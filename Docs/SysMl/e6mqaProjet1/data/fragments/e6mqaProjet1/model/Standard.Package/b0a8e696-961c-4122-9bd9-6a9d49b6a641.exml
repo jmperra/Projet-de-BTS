@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Appli de monitoring" version="4">
+  <OBJECT>
+    <ID name="Appli de monitoring" mc="Standard.Package" uid="b0a8e696-961c-4122-9bd9-6a9d49b6a641"/>
+    <PID name="e6mqaprojet1" mc="Standard.Package" uid="d4b1334b-18b4-4cda-a687-d2be8ca30af7"/>
+    <ATTRIBUTES>
+      <ATT name="IsInstantiable">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Appli de monitoring]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="OwnedElement">
+        <COMPID name="Visualiser le niveau de polution immédiat" mc="Standard.UseCase" uid="e761f9f3-8055-48cc-8668-c6756f967930"/>
+        <COMPID name="Piloter le boitier QAI" mc="Standard.UseCase" uid="f11c942e-74ae-4131-b72c-e6ac6d087fc0"/>
+        <COMPID name="Gérer une campagne de mesure" mc="Standard.UseCase" uid="4856653d-42ee-48fd-accc-b714a9759ce7"/>
+        <COMPID name="Lancer / stopper une campagne" mc="Standard.UseCase" uid="5bac04e0-928d-43f1-8d2f-b2921eaba14a"/>
+        <COMPID name="Renseigner paramètres de campagne" mc="Standard.UseCase" uid="009206f2-c5fe-4594-a5fc-298af955e282"/>
+        <COMPID name="S'identifier" mc="Standard.UseCase" uid="2aa4353b-2536-4b88-b0c3-764103c04293"/>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

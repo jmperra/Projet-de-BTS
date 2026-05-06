@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Diagramme de déploiement e6mqaprojet1" version="4">
+  <OBJECT>
+    <ID name="Diagramme de déploiement e6mqaprojet1" mc="Standard.DeploymentDiagram" uid="eef55c35-1ce5-4403-90d9-54c93a45d678"/>
+    <PID name="e6mqaprojet1" mc="Standard.Package" uid="d4b1334b-18b4-4cda-a687-d2be8ca30af7"/>
+    <ATTRIBUTES>
+      <ATT name="UiDataVersion">1</ATT>
+      <ATT name="UiData"><![CDATA[eJztVW1v2jAQ/itWvmOgJN2QUqo2qRBqViq6TtqnysTXzMwvmW1a8pP2O/bHZkNoKQWWSdW2D5Mixbrcc/fc3XNxfLoQHD2ANkzJk6CLOwE6HcTj6Qxyixh1pgDZqoSTQOkCC0WBM4XngmMKJVeVAGkpI4UmAgNlVmkMHLzV7PAYivTJlq5sARJkpvTdE4dOMIivtSpB2wpJIlxqTio1tymxxH37RPgcak5yznnQHsTtNeAV9MZWHIIXFR3tqmjN0Hh/g3OlAa+wDfglxOSEAl0nu1jYCdw3zHLlQtRIBAubTkeO4/LoD4maEm63amyvqjlUtwZOLFBHY6tlH7wJPXiL7w6RlGiKX40FAdxHUd6LWt0colYYdnqtfof2W1GY93skjOjxu/eHW8+JsZdSPcqMTIFv0bixmskiGNTpBCDqnh/fHQ22lA+CY/GNlFrNwHbj9hJ7sGDFYSQTJUplmHWT2pOwQajkC+NUg4+QMePbXL/2IjImv5rm7udFqsmjo5ORCvRLdfYOqfN5tVZ4g7mP4PdqM+CfWanfQ/0DgmR0nwiHODv7fDG5Oz9LLoeT8e1V+jYyabCom4N7ltCGIML/gvh7gvg4vn5rJfzq57DjjsT14LbYjqSFwk+37lV3zzXxE3jywz0=]]></ATT>
+      <ATT name="PreviewData"><![CDATA[data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAIAAAAmdTLBAAAAGElEQVR4nGP4TxlgGNU/qn9U/6j+EaofAB8cJiE1IQRUAAAAAElFTkSuQmCC]]></ATT>
+      <ATT name="JsStructure"></ATT>
+      <ATT name="Name"><![CDATA[Diagramme de déploiement e6mqaprojet1]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="Descriptor">
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="fc21f4d1-a758-4c8f-859a-fe5717252208"/>
+          <ATTRIBUTES>
+            <ATT name="Content"></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="description" mc="Infrastructure.NoteType" uid="00000000-0000-3e81-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

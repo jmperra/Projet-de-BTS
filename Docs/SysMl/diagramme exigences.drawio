@@ -1,0 +1,769 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="LE70E1Hw7PpQhPwncl-b">
+    <mxGraphModel dx="3227" dy="844" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-1" parent="1" style="html=1;shape=mxgraph.sysml.package;overflow=fill;labelX=110;strokeWidth=2;align=center;" value="&lt;p style=&quot;margin:0px;margin-top:4px;margin-left:7px;text-align:left;&quot;&gt;&lt;b&gt;req&lt;/b&gt;  ReqDiagram&lt;/p&gt;" vertex="1">
+          <mxGeometry height="2460" width="1150" x="10" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-5" edge="1" parent="1" style="rounded=0;html=1;labelBackgroundColor=none;endArrow=none;edgeStyle=elbowEdgeStyle;elbow=vertical;startArrow=sysMLPackCont;startSize=12;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="349.99999999999955" y="200" as="sourcePoint" />
+            <mxPoint x="210" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-6" edge="1" parent="1" style="rounded=0;html=1;labelBackgroundColor=none;endArrow=none;edgeStyle=elbowEdgeStyle;elbow=vertical;startArrow=sysMLPackCont;startSize=12;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="349.99999999999955" y="200" as="sourcePoint" />
+            <mxPoint x="390" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-21" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="90" width="240" x="120" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-22" parent="KZEmJow-5BXcJMVfkQJr-21" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-23" parent="KZEmJow-5BXcJMVfkQJr-21" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="Système de mesure de la qualité de l&#39;air" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-24" parent="KZEmJow-5BXcJMVfkQJr-21" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-26" parent="KZEmJow-5BXcJMVfkQJr-21" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-25" parent="KZEmJow-5BXcJMVfkQJr-21" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Le s&lt;span style=&quot;font-weight: 700; text-align: center;&quot;&gt;ystème de mesure de la qualité de l&#39;air&lt;/span&gt;&quot;" vertex="1">
+          <mxGeometry height="32" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-28" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="96" width="240" x="940" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-29" parent="KZEmJow-5BXcJMVfkQJr-28" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-30" parent="KZEmJow-5BXcJMVfkQJr-28" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="Mesure dans un ERP (ici un Lycée)" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-31" parent="KZEmJow-5BXcJMVfkQJr-28" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-33" parent="KZEmJow-5BXcJMVfkQJr-28" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-32" parent="KZEmJow-5BXcJMVfkQJr-28" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Le système doit pouvoir réaliser des mesures dans un Lycée&quot;" vertex="1">
+          <mxGeometry height="38" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-35" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="2310" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-36" parent="KZEmJow-5BXcJMVfkQJr-35" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-37" parent="KZEmJow-5BXcJMVfkQJr-35" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="Durée de mesure" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-38" parent="KZEmJow-5BXcJMVfkQJr-35" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-39" parent="KZEmJow-5BXcJMVfkQJr-35" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Non défini ?&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-40" parent="KZEmJow-5BXcJMVfkQJr-35" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-41" parent="KZEmJow-5BXcJMVfkQJr-35" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="26" width="240" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-42" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="98" width="240" x="1310" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-43" parent="KZEmJow-5BXcJMVfkQJr-42" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-44" parent="KZEmJow-5BXcJMVfkQJr-42" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="Conformité à la loi" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-45" parent="KZEmJow-5BXcJMVfkQJr-42" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-47" parent="KZEmJow-5BXcJMVfkQJr-42" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-46" parent="KZEmJow-5BXcJMVfkQJr-42" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Le système doit pouvoir réaliser des mesures dans un Lycée&quot;" vertex="1">
+          <mxGeometry height="40" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-50" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="98" width="240" x="1390" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-51" parent="KZEmJow-5BXcJMVfkQJr-50" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-52" parent="KZEmJow-5BXcJMVfkQJr-50" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;span style=&quot;font-weight: 400; text-align: left;&quot;&gt;&quot;décret n°2015-1000 du 17 août 2015&lt;/span&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-53" parent="KZEmJow-5BXcJMVfkQJr-50" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-54" parent="KZEmJow-5BXcJMVfkQJr-50" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-55" parent="KZEmJow-5BXcJMVfkQJr-50" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;décret n°2015-1000 du 17 août 2015&quot;" vertex="1">
+          <mxGeometry height="40" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-56" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="120" width="240" x="1480" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-57" parent="KZEmJow-5BXcJMVfkQJr-56" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-58" parent="KZEmJow-5BXcJMVfkQJr-56" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;span style=&quot;font-weight: 400; text-align: left;&quot;&gt;Arrêté du 27 décembre 2022&lt;/span&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-59" parent="KZEmJow-5BXcJMVfkQJr-56" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-60" parent="KZEmJow-5BXcJMVfkQJr-56" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-61" parent="KZEmJow-5BXcJMVfkQJr-56" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;l’Arrêté du 27 décembre 2022 fixant les conditions de réalisation de la mesure à lecture directe de la concentration en CO₂&quot;" vertex="1">
+          <mxGeometry height="62" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-68" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="98" width="240" x="1580" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-69" parent="KZEmJow-5BXcJMVfkQJr-68" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-70" parent="KZEmJow-5BXcJMVfkQJr-68" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;span style=&quot;font-weight: 400; text-align: left;&quot;&gt;Domaine de mesure&lt;/span&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-71" parent="KZEmJow-5BXcJMVfkQJr-68" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-72" parent="KZEmJow-5BXcJMVfkQJr-68" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-73" parent="KZEmJow-5BXcJMVfkQJr-68" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Domaine de mesure minimum : 0 à 5 000 parties par million (ppm)&quot;" vertex="1">
+          <mxGeometry height="40" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-74" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="98" width="240" x="1580" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-75" parent="KZEmJow-5BXcJMVfkQJr-74" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-76" parent="KZEmJow-5BXcJMVfkQJr-74" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;span style=&quot;font-weight: 400; text-align: left;&quot;&gt;Incertitude des mesures&lt;/span&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-77" parent="KZEmJow-5BXcJMVfkQJr-74" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-78" parent="KZEmJow-5BXcJMVfkQJr-74" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-79" parent="KZEmJow-5BXcJMVfkQJr-74" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Incertitude de mesure ± (50 ppm + 5 % de la valeur lue)&quot;" vertex="1">
+          <mxGeometry height="40" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-80" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="200" width="240" x="1580" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-81" parent="KZEmJow-5BXcJMVfkQJr-80" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-82" parent="KZEmJow-5BXcJMVfkQJr-80" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;span style=&quot;font-weight: 400; text-align: left;&quot;&gt;Affichage des mesures&lt;/span&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-83" parent="KZEmJow-5BXcJMVfkQJr-80" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-84" parent="KZEmJow-5BXcJMVfkQJr-80" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-85" parent="KZEmJow-5BXcJMVfkQJr-80" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;&lt;span style=&quot;background-color: transparent;&quot;&gt;Affichage de la mesure : en parties par million (ppm) ou par l&#39;utilisation d&#39;indicateurs corrélés à des valeurs de mesure.&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;L&#39;ensemble des valeurs de mesure est affiché y compris pour les mesures sous 400 ppm pour permettre d&#39;identifier un éventuel problème d&#39;étalonnage.&lt;/span&gt;&quot;" vertex="1">
+          <mxGeometry height="142" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-86" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="920" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-87" parent="KZEmJow-5BXcJMVfkQJr-86" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-88" parent="KZEmJow-5BXcJMVfkQJr-86" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Etalonnage&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-89" parent="KZEmJow-5BXcJMVfkQJr-86" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-90" parent="KZEmJow-5BXcJMVfkQJr-86" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-91" parent="KZEmJow-5BXcJMVfkQJr-86" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Le capteur de mesure doit être étalonné&lt;span style=&quot;background-color: transparent;&quot;&gt;.&lt;/span&gt;&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-92" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="1480" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-93" parent="KZEmJow-5BXcJMVfkQJr-92" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-94" parent="KZEmJow-5BXcJMVfkQJr-92" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Technologie de capteur&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-95" parent="KZEmJow-5BXcJMVfkQJr-92" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-96" parent="KZEmJow-5BXcJMVfkQJr-92" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-97" parent="KZEmJow-5BXcJMVfkQJr-92" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;spectrométrie d’absorption infrarouge non dispersif” (NDIR) ou technologie équivalente. &quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-98" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="1580" y="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-99" parent="KZEmJow-5BXcJMVfkQJr-98" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-100" parent="KZEmJow-5BXcJMVfkQJr-98" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Etalonnage&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-101" parent="KZEmJow-5BXcJMVfkQJr-98" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-102" parent="KZEmJow-5BXcJMVfkQJr-98" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-103" parent="KZEmJow-5BXcJMVfkQJr-98" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;réalisation d&#39;un étalonnage manuel non automatique selon les instructions du fournisseur de l&#39;appareil&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-110" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="120" width="240" x="1580" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-111" parent="KZEmJow-5BXcJMVfkQJr-110" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-112" parent="KZEmJow-5BXcJMVfkQJr-110" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Durée&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-113" parent="KZEmJow-5BXcJMVfkQJr-110" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-114" parent="KZEmJow-5BXcJMVfkQJr-110" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-115" parent="KZEmJow-5BXcJMVfkQJr-110" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;La mesure à lecture directe consiste en la surveillance de l&#39;affichage de l&#39;appareil sur une durée d&#39;au moins deux heures.. &quot;" vertex="1">
+          <mxGeometry height="62" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-116" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="360" width="240" x="2210" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-117" parent="KZEmJow-5BXcJMVfkQJr-116" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-118" parent="KZEmJow-5BXcJMVfkQJr-116" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Conditions cumulatives de mesures&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-119" parent="KZEmJow-5BXcJMVfkQJr-116" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-120" parent="KZEmJow-5BXcJMVfkQJr-116" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-121" parent="KZEmJow-5BXcJMVfkQJr-116" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;&lt;span style=&quot;background-color: transparent;&quot;&gt;1° &lt;b&gt;La mesure est réalisée en période de chauffe&lt;/b&gt; si elle existe et dans les conditions normales d&#39;exploitation de la pièce, en termes d&#39;activités et de pratiques d&#39;aération et ventilation ;&lt;/span&gt;&lt;div&gt;2° &lt;b&gt;La mesure est effectuée sur une période au cours &lt;/b&gt;de laquelle l&#39;effectif présent dans la pièce est compris entre 0,5 fois et 1,5 fois l&#39;effectif théorique de la pièce étudiée ;&lt;/div&gt;&lt;div&gt;3° La &lt;b&gt;mesure est réalisée pendant la période d&#39;occupation présentant le risque de confinement le plus élevé&lt;/b&gt; ;&lt;/div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;4°&lt;b&gt; L&#39;appareil est placé entre 1 mètre et 2 mètres de hauteur&lt;/b&gt;, loin des entrées et sorties d&#39;air, y compris des portes ou fenêtres ouvertes. Il n&#39;est pas placé dans l&#39;écoulement d&#39;air entre les ouvrants, ni à proximité immédiate de la bouche d&#39;une personne.&lt;/span&gt;&amp;nbsp;&quot;" vertex="1">
+          <mxGeometry height="302" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-122" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="280" width="240" x="1900" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-123" parent="KZEmJow-5BXcJMVfkQJr-122" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-124" parent="KZEmJow-5BXcJMVfkQJr-122" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;interpretation des mesures&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-125" parent="KZEmJow-5BXcJMVfkQJr-122" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-126" parent="KZEmJow-5BXcJMVfkQJr-122" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-127" parent="KZEmJow-5BXcJMVfkQJr-122" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;&lt;span style=&quot;background-color: transparent;&quot;&gt;- une concentration inférieure à 800 ppm de CO2 traduit un renouvellement de l&#39;air satisfaisant dans des locaux occupés. Le dépassement de cette valeur implique des actions permettant de revenir à une qualité de renouvellement de l&#39;air satisfaisante ;&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;- une concentration supérieure à 1 500 ppm de CO2 témoigne d&#39;un renouvellement de l&#39;air insuffisant. Le dépassement de cette valeur conduit à engager dans les plus brefs délais des actions permettant d&#39;agir sur les causes du dépassement et de revenir à une qualité de renouvellement de l&#39;air satisfaisante.&lt;/span&gt;&amp;nbsp;&quot;" vertex="1">
+          <mxGeometry height="222" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-128" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="170" width="240" x="2160" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-129" parent="KZEmJow-5BXcJMVfkQJr-128" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-130" parent="KZEmJow-5BXcJMVfkQJr-128" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Durée&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-131" parent="KZEmJow-5BXcJMVfkQJr-128" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-132" parent="KZEmJow-5BXcJMVfkQJr-128" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-133" parent="KZEmJow-5BXcJMVfkQJr-128" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;&lt;span style=&quot;background-color: transparent;&quot;&gt;En cas d’affichage de la mesure par indicateurs, une vérification préalable des valeurs minimale et maximale des&amp;nbsp;&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;seuils de mesure affichés par l’appareil est effectuée en cohérence avec les valeurs mentionnées à l’article 4&lt;/span&gt;&quot;" vertex="1">
+          <mxGeometry height="112" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-134" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="90" width="240" x="1860" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-135" parent="KZEmJow-5BXcJMVfkQJr-134" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-136" parent="KZEmJow-5BXcJMVfkQJr-134" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Affichage direct de la mesure&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-137" parent="KZEmJow-5BXcJMVfkQJr-134" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-138" parent="KZEmJow-5BXcJMVfkQJr-134" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-139" parent="KZEmJow-5BXcJMVfkQJr-134" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;L&#39;appareil affiche la mesure en direct&quot;" vertex="1">
+          <mxGeometry height="32" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-140" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="98" width="240" x="1030" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-141" parent="KZEmJow-5BXcJMVfkQJr-140" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-142" parent="KZEmJow-5BXcJMVfkQJr-140" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Protection physique du système&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-143" parent="KZEmJow-5BXcJMVfkQJr-140" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-144" parent="KZEmJow-5BXcJMVfkQJr-140" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-145" parent="KZEmJow-5BXcJMVfkQJr-140" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Doit résister à l&#39;installation pendant plusieurs jours dans une salle de classe&quot;" vertex="1">
+          <mxGeometry height="40" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-146" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="1050" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-147" parent="KZEmJow-5BXcJMVfkQJr-146" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-148" parent="KZEmJow-5BXcJMVfkQJr-146" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;span style=&quot;font-weight: 400; text-align: left;&quot;&gt;Protection physique du système&lt;/span&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-149" parent="KZEmJow-5BXcJMVfkQJr-146" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-151" parent="KZEmJow-5BXcJMVfkQJr-146" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-150" parent="KZEmJow-5BXcJMVfkQJr-146" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;A définir ?&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-152" parent="KZEmJow-5BXcJMVfkQJr-146" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="26" width="240" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-153" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="480" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-154" parent="KZEmJow-5BXcJMVfkQJr-153" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-155" parent="KZEmJow-5BXcJMVfkQJr-153" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Types de mesures&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-156" parent="KZEmJow-5BXcJMVfkQJr-153" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-157" parent="KZEmJow-5BXcJMVfkQJr-153" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-158" parent="KZEmJow-5BXcJMVfkQJr-153" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Niveau de CO² et COV&lt;span style=&quot;background-color: transparent;&quot;&gt;.&lt;/span&gt;&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-159" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="116" width="240" x="570" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-160" parent="KZEmJow-5BXcJMVfkQJr-159" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-161" parent="KZEmJow-5BXcJMVfkQJr-159" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Visualiser le niveau de polution sur le boitier de mesure&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="34" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-162" parent="KZEmJow-5BXcJMVfkQJr-159" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-163" parent="KZEmJow-5BXcJMVfkQJr-159" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-164" parent="KZEmJow-5BXcJMVfkQJr-159" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Le niveau de polution immédiat de CO² est affiché&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-165" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="106" width="240" x="570" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-166" parent="KZEmJow-5BXcJMVfkQJr-165" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-167" parent="KZEmJow-5BXcJMVfkQJr-165" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Affichage Led&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="24" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-168" parent="KZEmJow-5BXcJMVfkQJr-165" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-169" parent="KZEmJow-5BXcJMVfkQJr-165" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-170" parent="KZEmJow-5BXcJMVfkQJr-165" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Le niveau de polution immédiat de CO² est affiché par des Led Rouge, Organde et Verte&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-171" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="430" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-172" parent="KZEmJow-5BXcJMVfkQJr-171" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-173" parent="KZEmJow-5BXcJMVfkQJr-171" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Sauvegarde des données&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-174" parent="KZEmJow-5BXcJMVfkQJr-171" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-175" parent="KZEmJow-5BXcJMVfkQJr-171" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-176" parent="KZEmJow-5BXcJMVfkQJr-171" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Les données sont envoyées vers en SGBD distant&lt;span style=&quot;background-color: transparent;&quot;&gt;.&lt;/span&gt;&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-177" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="480" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-178" parent="KZEmJow-5BXcJMVfkQJr-177" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-179" parent="KZEmJow-5BXcJMVfkQJr-177" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Affichage&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-180" parent="KZEmJow-5BXcJMVfkQJr-177" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-181" parent="KZEmJow-5BXcJMVfkQJr-177" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-182" parent="KZEmJow-5BXcJMVfkQJr-177" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;une application graphique permet de visualiser les données sur un dashboard&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-183" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="540" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-184" parent="KZEmJow-5BXcJMVfkQJr-183" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-185" parent="KZEmJow-5BXcJMVfkQJr-183" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Affichage&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-186" parent="KZEmJow-5BXcJMVfkQJr-183" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-187" parent="KZEmJow-5BXcJMVfkQJr-183" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-188" parent="KZEmJow-5BXcJMVfkQJr-183" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Affichage par des graphiques ou des gauges&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-189" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="800" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-190" parent="KZEmJow-5BXcJMVfkQJr-189" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-191" parent="KZEmJow-5BXcJMVfkQJr-189" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Disponibilité et sécurisation des données&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-192" parent="KZEmJow-5BXcJMVfkQJr-189" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-193" parent="KZEmJow-5BXcJMVfkQJr-189" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-194" parent="KZEmJow-5BXcJMVfkQJr-189" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;La base de données est répliquée&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-195" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="100" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-196" parent="KZEmJow-5BXcJMVfkQJr-195" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-197" parent="KZEmJow-5BXcJMVfkQJr-195" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Budget&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-198" parent="KZEmJow-5BXcJMVfkQJr-195" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-199" parent="KZEmJow-5BXcJMVfkQJr-195" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-200" parent="KZEmJow-5BXcJMVfkQJr-195" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Le budget de 300 Euros doit être respecté&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-201" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="490" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-202" parent="KZEmJow-5BXcJMVfkQJr-201" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-203" parent="KZEmJow-5BXcJMVfkQJr-201" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-weight: 400;&quot;&gt;Capteur CO² et COV&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-204" parent="KZEmJow-5BXcJMVfkQJr-201" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-205" parent="KZEmJow-5BXcJMVfkQJr-201" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-206" parent="KZEmJow-5BXcJMVfkQJr-201" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Le capteur de mesure est un capteur SGP30 de chez AdFruit&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-207" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="-350" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-208" parent="KZEmJow-5BXcJMVfkQJr-207" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-209" parent="KZEmJow-5BXcJMVfkQJr-207" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Gestion de projet et génie logiciel&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-210" parent="KZEmJow-5BXcJMVfkQJr-207" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-211" parent="KZEmJow-5BXcJMVfkQJr-207" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-212" parent="KZEmJow-5BXcJMVfkQJr-207" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Contraintes du projet en terme de gestion de projet et génie logiciel&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-213" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="-410" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-214" parent="KZEmJow-5BXcJMVfkQJr-213" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-215" parent="KZEmJow-5BXcJMVfkQJr-213" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Qualité du dévelloppement logiciel&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-216" parent="KZEmJow-5BXcJMVfkQJr-213" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-217" parent="KZEmJow-5BXcJMVfkQJr-213" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-218" parent="KZEmJow-5BXcJMVfkQJr-213" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;La médélisation doit respecter UML 2.2&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-219" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="98" width="240" x="1800" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-220" parent="KZEmJow-5BXcJMVfkQJr-219" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-221" parent="KZEmJow-5BXcJMVfkQJr-219" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;span style=&quot;font-weight: 400; text-align: left;&quot;&gt;Respect des préconisations du COFRAC&lt;/span&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-222" parent="KZEmJow-5BXcJMVfkQJr-219" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-223" parent="KZEmJow-5BXcJMVfkQJr-219" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-224" parent="KZEmJow-5BXcJMVfkQJr-219" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;les préconisations du COFRAT doivent être respectées&quot;" vertex="1">
+          <mxGeometry height="40" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-225" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="-410" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-226" parent="KZEmJow-5BXcJMVfkQJr-225" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-227" parent="KZEmJow-5BXcJMVfkQJr-225" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Qualité du dévelloppement logiciel&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-228" parent="KZEmJow-5BXcJMVfkQJr-225" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-229" parent="KZEmJow-5BXcJMVfkQJr-225" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-230" parent="KZEmJow-5BXcJMVfkQJr-225" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;La médélisation UML doit être réalisée avec un AGL&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-231" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="98" width="240" x="1060" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-232" parent="KZEmJow-5BXcJMVfkQJr-231" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-233" parent="KZEmJow-5BXcJMVfkQJr-231" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Protection physique du système&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-234" parent="KZEmJow-5BXcJMVfkQJr-231" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-235" parent="KZEmJow-5BXcJMVfkQJr-231" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-236" parent="KZEmJow-5BXcJMVfkQJr-231" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Installation à l&#39;intérieur du batiment (salle de classe)&quot;" vertex="1">
+          <mxGeometry height="40" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-237" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="98" width="240" x="1070" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-238" parent="KZEmJow-5BXcJMVfkQJr-237" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-239" parent="KZEmJow-5BXcJMVfkQJr-237" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Dimensions&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-240" parent="KZEmJow-5BXcJMVfkQJr-237" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-241" parent="KZEmJow-5BXcJMVfkQJr-237" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-242" parent="KZEmJow-5BXcJMVfkQJr-237" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;le boitier doit avoir des dimensions réduites&quot;" vertex="1">
+          <mxGeometry height="40" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-243" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="98" width="240" x="1260" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-244" parent="KZEmJow-5BXcJMVfkQJr-243" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-245" parent="KZEmJow-5BXcJMVfkQJr-243" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Mode de pose du boitier&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-246" parent="KZEmJow-5BXcJMVfkQJr-243" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-247" parent="KZEmJow-5BXcJMVfkQJr-243" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-248" parent="KZEmJow-5BXcJMVfkQJr-243" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;le boitier doit pouvoir se fixer au mur simplement&quot;" vertex="1">
+          <mxGeometry height="40" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-255" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="150" width="240" x="780" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-256" parent="KZEmJow-5BXcJMVfkQJr-255" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-257" parent="KZEmJow-5BXcJMVfkQJr-255" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;Détecter un confinement critique&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-258" parent="KZEmJow-5BXcJMVfkQJr-255" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-259" parent="KZEmJow-5BXcJMVfkQJr-255" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-260" parent="KZEmJow-5BXcJMVfkQJr-255" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Le système doit détecter une situation de confinement critique lorsque l’indice de confinement atteint le niveau 5 ou lorsque le seuil CO² paramétré est dépassé&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&quot;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="92" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-261" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="-690" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-262" parent="KZEmJow-5BXcJMVfkQJr-261" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-263" parent="KZEmJow-5BXcJMVfkQJr-261" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Respect du cahier des charges&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-264" parent="KZEmJow-5BXcJMVfkQJr-261" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-265" parent="KZEmJow-5BXcJMVfkQJr-261" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-266" parent="KZEmJow-5BXcJMVfkQJr-261" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;Respecter le cahier des charges&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-267" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="-690" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-268" parent="KZEmJow-5BXcJMVfkQJr-267" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-269" parent="KZEmJow-5BXcJMVfkQJr-267" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Ergonomique&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-270" parent="KZEmJow-5BXcJMVfkQJr-267" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-271" parent="KZEmJow-5BXcJMVfkQJr-267" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-272" parent="KZEmJow-5BXcJMVfkQJr-267" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;le système est facile à prendre en main (apprentissage) et facile d&#39;utilisation&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-273" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="-690" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-274" parent="KZEmJow-5BXcJMVfkQJr-273" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-275" parent="KZEmJow-5BXcJMVfkQJr-273" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Intégrité&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-276" parent="KZEmJow-5BXcJMVfkQJr-273" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-277" parent="KZEmJow-5BXcJMVfkQJr-273" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-278" parent="KZEmJow-5BXcJMVfkQJr-273" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;le système est intègre en assurant la protection des fonctions et des données d&#39;accès non autorisées&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-279" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="-690" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-280" parent="KZEmJow-5BXcJMVfkQJr-279" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-281" parent="KZEmJow-5BXcJMVfkQJr-279" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Fiabilité&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-282" parent="KZEmJow-5BXcJMVfkQJr-279" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-283" parent="KZEmJow-5BXcJMVfkQJr-279" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-284" parent="KZEmJow-5BXcJMVfkQJr-279" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;le système a une gestion satisfaisante des erreurs de fonctionnement en cours d&#39;éxécution.&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-285" parent="1" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;" value="" vertex="1">
+          <mxGeometry height="100" width="240" x="-690" y="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-286" parent="KZEmJow-5BXcJMVfkQJr-285" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingTop=3;" value="&amp;lt;&amp;lt;requirement&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="16" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-287" parent="KZEmJow-5BXcJMVfkQJr-285" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontStyle=1" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Maintenabilité&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="18" width="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-288" parent="KZEmJow-5BXcJMVfkQJr-285" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-289" parent="KZEmJow-5BXcJMVfkQJr-285" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="Id=&quot;62j32.&quot;" vertex="1">
+          <mxGeometry height="16" width="240" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="KZEmJow-5BXcJMVfkQJr-290" parent="KZEmJow-5BXcJMVfkQJr-285" style="html=1;align=left;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;spacingLeft=10;" value="text=&quot;le système est maintenable facilement&quot;" vertex="1">
+          <mxGeometry height="42" width="240" y="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
