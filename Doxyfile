@@ -1,0 +1,199 @@
+# ============================================================
+# Doxyfile - Projet E6 MQA
+# Documentation Python + fichiers Docker/YAML/Markdown
+# ============================================================
+
+DOXYFILE_ENCODING      = UTF-8
+PROJECT_NAME           = "e6mqa"
+PROJECT_BRIEF          = "Documentation technique du projet E6 MQA"
+PROJECT_NUMBER         =
+OUTPUT_LANGUAGE        = French
+
+# ============================================================
+# Dossiers
+# ============================================================
+
+OUTPUT_DIRECTORY       = "C:/Users/jeanm/Documents/CNED/Projet E6/e6mqa/Docs/Code"
+INPUT                  = "C:/Users/jeanm/Documents/CNED/Projet E6/e6mqa/Code"
+
+RECURSIVE              = YES
+CREATE_SUBDIRS         = NO
+ALLOW_UNICODE_NAMES    = NO
+
+# Page d'accueil si tu as un README.md dans Code
+USE_MDFILE_AS_MAINPAGE = README.md
+
+# ============================================================
+# Optimisation Python
+# ============================================================
+
+OPTIMIZE_OUTPUT_JAVA   = YES
+PYTHON_DOCSTRING       = NO
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+HIDE_UNDOC_NAMESPACES  = YES
+
+# ============================================================
+# Fichiers analysés
+# ============================================================
+
+FILE_PATTERNS          = *.py \
+                         *.pyw \
+                         *.md \
+                         *.markdown \
+                         *.yml \
+                         *.yaml \
+                         Dockerfile \
+                         docker-compose.yml \
+                         docker-compose.yaml \
+                         *.env \
+                         *.env.example \
+                         *.txt
+
+EXTENSION_MAPPING      = yml=md \
+                         yaml=md \
+                         env=md
+
+INPUT_ENCODING         = UTF-8
+MARKDOWN_SUPPORT       = YES
+MARKDOWN_STRICT        = YES
+TOC_INCLUDE_HEADINGS   = 6
+
+# ============================================================
+# Exclusions
+# ============================================================
+
+EXCLUDE                =
+EXCLUDE_PATTERNS       = */__pycache__/* \
+                         */.venv/* \
+                         */venv/* \
+                         */env/* \
+                         */.git/* \
+                         */node_modules/* \
+                         */dist/* \
+                         */build/* \
+                         */html/* \
+                         */latex/*
+
+EXCLUDE_SYMLINKS       = NO
+
+# ============================================================
+# Navigation source
+# ============================================================
+
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = YES
+
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+REFERENCES_LINK_SOURCE = YES
+
+# ============================================================
+# Sorties générées
+# ============================================================
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_COLORSTYLE        = AUTO_LIGHT
+GENERATE_TREEVIEW      = YES
+FULL_SIDEBAR           = NO
+PAGE_OUTLINE_PANEL     = YES
+SEARCHENGINE           = YES
+
+GENERATE_LATEX         = NO
+GENERATE_RTF           = NO
+GENERATE_MAN           = NO
+GENERATE_XML           = NO
+GENERATE_DOCBOOK       = NO
+GENERATE_SQLITE3       = NO
+
+# ============================================================
+# Logs et avertissements
+# ============================================================
+
+QUIET                  = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = NO
+WARN_AS_ERROR          = NO
+WARN_FORMAT            = "$file:$line: $text"
+WARN_LOGFILE           =
+
+# ============================================================
+# Listes utiles
+# ============================================================
+
+GENERATE_TODOLIST      = YES
+GENERATE_TESTLIST      = YES
+GENERATE_BUGLIST       = YES
+GENERATE_DEPRECATEDLIST= YES
+
+# ============================================================
+# Apparence / index
+# ============================================================
+
+BRIEF_MEMBER_DESC      = YES
+REPEAT_BRIEF           = YES
+ALWAYS_DETAILED_SEC    = NO
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = "C:/Users/jeanm/Documents/CNED/Projet E6/e6mqa/Code"
+
+SORT_MEMBER_DOCS       = YES
+SORT_BRIEF_DOCS        = NO
+SORT_BY_SCOPE_NAME     = NO
+ALPHABETICAL_INDEX     = YES
+
+SHOW_FILES             = YES
+SHOW_NAMESPACES        = YES
+SHOW_INCLUDE_FILES     = NO
+SHOW_USED_FILES        = YES
+
+# ============================================================
+# Graphes
+# ============================================================
+
+HAVE_DOT               = NO
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = NO
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO
+DIRECTORY_GRAPH        = YES
+
+# ============================================================
+# Préprocesseur
+# Peu utile pour Python, mais laissé proprement configuré
+# ============================================================
+
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = NO
+SEARCH_INCLUDES        = NO
+SKIP_FUNCTION_MACROS   = YES
+
+# ============================================================
+# Diagrammes externes
+# ============================================================
+
+PLANTUML_JAR_PATH      =
+PLANTUML_INCLUDE_PATH  =
+MERMAID_RENDER_MODE    = CLIENT_SIDE
+MERMAID_JS_URL         = https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs
+
+# ============================================================
+# Divers
+# ============================================================
+
+TAB_SIZE               = 4
+TIMESTAMP              = NO
+CASE_SENSE_NAMES       = SYSTEM
+LOOKUP_CACHE_SIZE      = 0
+NUM_PROC_THREADS       = 0
