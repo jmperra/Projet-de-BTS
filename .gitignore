@@ -86,3 +86,14 @@ logs/
 # 8. Fichier de KeePass
 # -----------------------------------------------------
 *.kdbx
+
+
+# -----------------------------------------------------
+# 8. Fichier des VM
+# -----------------------------------------------------
+VM/
+Add-Content .gitignore "*.vdi"
+Add-Content .gitignore "*.vmdk"
+Add-Content .gitignore "*.qcow2"
+Add-Content .gitignore "*.iso"
+Add-Content .gitignore "*.ova"
