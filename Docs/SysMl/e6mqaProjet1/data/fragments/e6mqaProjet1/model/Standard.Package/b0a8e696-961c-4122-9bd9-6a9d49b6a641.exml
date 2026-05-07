@@ -20,6 +20,11 @@
         <COMPID name="Lancer / stopper une campagne" mc="Standard.UseCase" uid="5bac04e0-928d-43f1-8d2f-b2921eaba14a"/>
         <COMPID name="Renseigner paramètres de campagne" mc="Standard.UseCase" uid="009206f2-c5fe-4594-a5fc-298af955e282"/>
         <COMPID name="S'identifier" mc="Standard.UseCase" uid="2aa4353b-2536-4b88-b0c3-764103c04293"/>
+        <COMPID name="Laptop Agent de mesure" mc="Standard.Node" uid="8156a39e-f596-4733-bc7f-bfb5ac53150e"/>
+        <COMPID name="VM Réplication SGBD" mc="Standard.Node" uid="a97819e9-d1b0-4627-b59b-4f45a1c00264"/>
+        <COMPID name="Script Suvegarde MySQL" mc="Standard.Artifact" uid="d015df00-32c8-4a60-a657-37d26ef97614"/>
+        <COMPID name=".env" mc="Standard.Artifact" uid="a6abfdc1-546e-40d8-9c8c-a287ddaf4024"/>
+        <COMPID name="VM Apli Monitoring" mc="Standard.Node" uid="2b8b205e-abaa-46d9-8083-5969864daad7"/>
       </COMP>
     </DEPENDENCIES>
   </OBJECT>

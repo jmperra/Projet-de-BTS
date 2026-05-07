@@ -1,0 +1,368 @@
+Delivered-To: jeanmichel.perra@gmail.com
+Received: by 2002:a05:6a06:4e90:b0:785:6961:ad41 with SMTP id hz16csp1230718pib;
+        Thu, 7 May 2026 04:54:55 -0700 (PDT)
+X-Received: by 2002:a05:600c:8585:b0:487:2439:b7be with SMTP id 5b1f17b1804b1-48e51e0b5c1mr102141615e9.6.1778154895648;
+        Thu, 07 May 2026 04:54:55 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1778154895; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ZF5mtMedgOtWeSHkeOJ/KLKPOZVtAu48rPaeQWN3S4A6ag569R0qcgBir6Wo8lSS7s
+         3PuTwCFYbxqLv4pAJl2vbm4yFTGb2wQxLYqnndMhIg8S8EK9ZkX2+I2N3jAe+LUajUSE
+         A6ISETYWTgT+CZ3R7QlMRz7YIQct8jWNxlL+LZX8j097bEJPaHzu/ZtxRJ/aLSEUAQrT
+         YsNN6iTBHjGB5HGdwm1eTJ2DxiYIOk6BWW6pge5hjApPi7JeFmPT1LSM3IXuONIwe36+
+         c1Hs/3SLG1EhUBWxGG3RpBNAEO7kZFozzaEgNJn3ZoLOhGHrcIgn+HJyvTSmY1jta/YH
+         5/Gw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=priority:subject:content-language:mime-version:date:message-id:to
+         :from:ironport-hdrordr:ironport-data:dkim-signature;
+        bh=JOsj4zOGP1zvIuqPLO/84F4PfebPopCL3jdhQ0gfQT0=;
+        fh=35Z0iin4FnYMRlltowg87SXD+69k5/2lEb8fBW3c5Do=;
+        b=AOC+lIfzytFS3cwaID/pqHg/lIPwjgM3oOfOHT7wAmXtoyQTFho9Z++JSy3JTJKEWd
+         8eadLUQZsmTq1K2Vtpqbf2JVnXkeVqCvSRLMq62SgSntkg1k7AdFORpJUpmWaQC5oRBa
+         /jd4uWafefRfgs0prPC9JuX/n2cll3h9x7JJanHOqhZsRuijDzEdlzBJyhmZsAZgk2Xl
+         hs5yk/orYELX6te73bfImeHh1jnQhDLBlUX1gdh3OWVCs/AoXqerDHZ+K9HJZzVFIwbb
+         uiKV+C3PEM0W9/etOX8Iqz7TJWGp/Vjn/IfFK0n89vJRK07jV2WLx7adZJMCOiDQrrPG
+         xcaQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@ac-rennes.fr header.s=msg-nat header.b=j9Vn0Iz9;
+       spf=pass (google.com: domain of christophe.le-noan@ac-rennes.fr designates 193.54.151.84 as permitted sender) smtp.mailfrom=Christophe.Le-Noan@ac-rennes.fr
+Return-Path: <Christophe.Le-Noan@ac-rennes.fr>
+Received: from messagerie.education.gouv.fr (msg-b84.education.gouv.fr. [193.54.151.84])
+        by mx.google.com with ESMTPS id 5b1f17b1804b1-48e53943d07si93235355e9.13.2026.05.07.04.54.55
+        for <jeanmichel.perra@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 07 May 2026 04:54:55 -0700 (PDT)
+Received-SPF: pass (google.com: domain of christophe.le-noan@ac-rennes.fr designates 193.54.151.84 as permitted sender) client-ip=193.54.151.84;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@ac-rennes.fr header.s=msg-nat header.b=j9Vn0Iz9;
+       spf=pass (google.com: domain of christophe.le-noan@ac-rennes.fr designates 193.54.151.84 as permitted sender) smtp.mailfrom=Christophe.Le-Noan@ac-rennes.fr
+Received: from pr-antivirus-externe-out04.msg.in.phm.education.gouv.fr (pr-antivirus-externe-out04.msg.in.phm.education.gouv.fr [10.241.243.102])
+	by pr-mta-externe-out08.localdomain (Postfix) with ESMTP id 1E859805282C
+	for <jeanmichel.perra@gmail.com>; Thu,  7 May 2026 13:54:55 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ac-rennes.fr;
+	s=msg-nat; t=1778154895;
+	bh=JOsj4zOGP1zvIuqPLO/84F4PfebPopCL3jdhQ0gfQT0=;
+	h=From:To:Message-ID:Date:Subject:Content-Type;
+	b=j9Vn0Iz9ahRQrvf1RS6001iSfIgkT3qZFOO5TyEV5c/kMq4MDxur8aHJ/EvrV1iao
+	 pYHR4SbemS0Kl3L1tzJDSMNsL/Q3CtqI3sy4hzXkFqfq7V53IdFEkzrxp4NWVFuFHB
+	 8EP8nTftikaPNrVzoshgSQv24qPnEFV7TeAZWdyzurpbLeVxVJaxnz425nbdeTPdRS
+	 LvP2OiJ6NRFXlCStw3yOUn3gTEKcRwDhYlPoWVUiAllglTAorC3s6znVbTnDtMrzvi
+	 W1fb6pA95+TxuYKXTpe7VCV+VrFYOt7Zju6BXLutf3Nb3J4rg0BWvv05AgV4bRmLjZ
+	 wVIHK8L6RGhrA==
+X-CSE-ConnectionGUID: GoSkjzUiR9KhY1Vb+DFu7A==
+X-CSE-MsgGUID: OhKJWPiOTnmVUcYCYy30UQ==
+X-ThreatScanner-Verdict: Negative
+IronPort-Data: A9a23:W3CjlKlPOC0JWpN6j6CABWfo5gz7J0RdPkR7XQ2eYbSJt1+Wr1Gzt
+ xIbCGmHM/aMZjHxfd0gO4m+8B9TuJPSy98yQAJv/3o2Hi4T+ZvOCOrCIxarNUt+DCFioGGLT
+ Sk6QoOdRCzhZiaE/n9BCpC48z8kk/3OHuOiYAL9EngZbRd+Tys8gg5Ulec8g4p56fC0GArlV
+ ena+qUzA3f7nWQvWo4ow/jb8k034ayt4GpwUmEWPpingnePzhH5M7pPfcldH1OgKqFIE+izQ
+ fr0zb3R1gvx4xc3B9q5pa3we0sMT6S6FVDmZq1+AvXKbrBq/0Te445jXBYuQR4/Zwahxrid/
+ O5wWamYEm/FCEFsdNM1CHG0GwkmVUFPFSSuzXKX6aR/xGWeG5fgLmkH4Ojb8uT0984uaVyi+
+ 8D0JxgiaSuAhfCLwYjqaeld3/opb+XFIdw27yQIITHxVZ7KQLjbWeDP+dYd0Scsi9pIELPXf
+ 9JBM3xrax/JZxFIP14WDvrSns/x3j+lL2Qe8g7E4/Rni4TQ5FUZPLzFG9rPe8eWQt1VkwC8q
+ yfg+G3/KhgRccaSzzyI6TSinIcjmAuiBttLSuXgqZaGhnW0xk8xNyUXcme9pMeEgX+VasMEc
+ 3Etr39GQa8asRbDosPGdx+1qXiBvxUcVt4WC+Ag8gilxa/d4gLfDW8BJgOtc/Q+roozWTVv2
+ 0+VksnvCHlmqKXNEzSY7bjSrDX0ISgQa2IOeCQNUQoC5Z/sp5wtyBzVJjp+LJOIYhTOMWmY6
+ 1i3QOIW3t3/UeZjO32HwG36
+IronPort-HdrOrdr: A9a23:q5Bd0qGg9kJ6ppSipLqEI8eALOsnbusQ8zAXPidKOHpom62j5q
+ eTdZEgviMc5wx+ZJhNo7G90Yi7MAvhHP1OkO0s1NWZLWvbUQKTRelfBO3ZowEIcBeOk9K1u5
+ 0QEJRWOZnVIRxTkdv6iTPUL/8QhP2qtI2hmOu29RtQZDAvT40lzgt9DG+geHFedU1jKd4YLf
+ Onifav8ADQAkj/Ff7Lf0U4Yw==
+X-Talos-CUID: 9a23:xwYd6W4mHXqqnENI+Nss20kvGcI3T3znnVTQEhaGAyVFZqDKYArF
+X-Talos-MUID: 9a23:qrzBkwRxRm3gsW9uRXTLhBJAC/9pxJioDX4wmqQtitjfbRFJbmI=
+X-IronPort-AV: E=Sophos;i="6.23,221,1770591600"; 
+   d="scan'208,217";a="16116007"
+Received: from pr-mta-externe-app02.msg.in.phm.education.gouv.fr (HELO pr-mta-externe-app02.localdomain) ([10.241.249.68])
+  by pr-antivirus-externe-out04.msg.in.phm.education.gouv.fr with ESMTP; 07 May 2026 13:54:55 +0200
+Received: from ac-rennes.fr (unknown [192.168.87.4])
+	by pr-mta-externe-app02.localdomain (Postfix) with ESMTP id D954762EB01
+	for <jeanmichel.perra@gmail.com>; Thu,  7 May 2026 13:54:54 +0200 (CEST)
+Received: from [192.168.87.4] (Forwarded-For: 192.168.87.245) by
+ messmta4.in.ac-rennes.fr (mshttpd); Thu, 07 May 2026 13:54:54 +0200
+From: "Le-Noan Christophe" <Christophe.Le-Noan@ac-rennes.fr>
+To: Jean-Michel Perra <jeanmichel.perra@gmail.com>
+Message-ID: <2484bbf72d49209c.69fc99ae@ac-rennes.fr>
+Date: Thu, 07 May 2026 13:54:54 +0200
+X-Mailer: Oracle Communications Messenger Express 7u4-18.01 64bit (built
+ Jul 15 2010)
+MIME-Version: 1.0
+Content-Language: fr
+Subject: =?iso-8859-1?Q?Re_=3A_Demande_de_pr=E9cisions_pour_les_exigeanc?=
+ =?iso-8859-1?Q?es_du_projet_E6_-_BTS_Ciel?=
+X-Accept-Language: fr
+Priority: normal
+Content-Type: multipart/alternative;
+ boundary="--7b9144659f2cd4f6921d18a6dedf6d"
+
+This is a multi-part message in MIME format.
+
+----7b9144659f2cd4f6921d18a6dedf6d
+Content-Type: text/plain; charset=windows-1252
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+Bonjour Monsieur PERRA=2C
+
+
+je vous r=E9ponds dans le corps du message=2E
+Bonne journ=E9e et bon courage=2E
+Christophe LE NOAN
+
+Le 06/05/26=2C Jean-Michel Perra  =3Cjeanmichel=2Eperra=40gmail=2Ecom=3E=
+ a =E9crit =3A
+=3E =
+
+=3E Bonsoir=2C
+=3E =
+
+=3E J=27ai commenc=E9 =E0 travailler sur le projet que vous m=27avez con=
+fi=E9=2E
+=3E Je me tourne vers vous en tant que repr=E9sentant du ma=EEtre d=27ou=
+vrage pour affiner les exigences et le p=E9rim=E8tre du projet de mesure=
+ de la qualit=E9 de l=27air dans les salles de classe de lyc=E9es=2E
+=3E =
+
+=3E 1/ Est-ce que le syst=E8me doit pouvoir faire l=27acquisition avec p=
+lusieurs bo=EEtiers =3F
+=3E Oui=2C initialement cela =E9tait pr=E9vu=2E Il faudra donc pr=E9voir=
+ cela par un syst=E8me d=27identification du bo=EEtier et une mani=E8re =
+d=27horodater les donn=E9es pour distinguer 2 campagnes de mesures=2E
+=3E Les =E9tudiants avaient =E0 l=27=E9poque r=E9fl=E9chis sur les 2 opt=
+ions suivantes =3A
+=3E =
+
+=3E 	les campagnes sont enregistr=E9es distinctement en BDD
+=3E 	les donn=E9es seront purg=E9es =E0 l=27issue d=27une campagne (mais=
+ il y avait un syst=E8me de BDD locale sur chaque bo=EEtier=2C et les t=E9=
+l=E9versement en BDD globale se faisait =E0 l=27issue de chaque campagne=
+=2C donc cela vous concerne moins)
+=3E =
+
+=3E Nous les avions laiss=E9 libre de leur choix=2E2/ Si oui=2C combien =
+au maximum
+=3E 5 au maximum=2E
+=3E 3/ Est-ce que les niveaux de seuils pour l=27affichage des leds sur =
+le bo=EEtier de mesure doivent =EAtre cod=E9s en dur ou dans une table d=
+e param=E9trage non accessible =E0 un utilisateur=2C ce qui permet d=27=EA=
+tre s=FBr que les seuils restent conformes au d=E9cret n=B02015-1000 du =
+17 ao=FBt 2015 (400=2C 800 et 1500) ou est-ce que l=27agent de mesure do=
+it avoir la main pour le param=E9trage des seuils =3F Dans ce dernier ca=
+s=2C les usagers pourraient =EAtre tromp=E9s si les valeurs sont modifi=E9=
+es=2E
+=3E coder ces valeurs en dur pose toujours un soucis d=27=E9volutivit=E9=
+=2E Il semble donc pertinent de les enregistrer dans un fichier de confi=
+g (qui peut =EAtre au format JSON par exemple ou autre)
+=3E 4/ Y a-t-il des exigences de protection physique du bo=EEtier de mes=
+ure =3F Il sera positionn=E9 dans une salle de classe avec des lyc=E9ens=
+ parfois turbulents =E0 une hauteur entre 1 et 2 m selon le d=E9cret=2E =
+Un impact sur le prix peut =EAtre attendu en fonction du niveau d=27exig=
+ence attendu=2E
+=3E Nous =E9tions sur un syst=E8me d=27=E9tude de faisabilit=E9=2C donc =
+pas d=27exigences particuli=E8re=2E
+=3E Mais vous pouvez tr=E8s bien int=E9grer cette contrainte en l=27argu=
+mentant=2E
+=3E 5/ Y a-t-il une pr=E9conisation pour la fr=E9quence d=27=E9chantillo=
+nnage des mesures =3F Doivent-elles =EAtre param=E9trables par l=27agent=
+ de mesure de la qualit=E9 de l=27air =3F En quelques minutes=2C la fluc=
+tuation peut =EAtre importante en cas d=27a=E9ration de la pi=E8ce=2C pa=
+r exemple=2E Nous pourrions partir sur un pas de 30 s=2C non param=E9tra=
+ble=2E Est-ce que cela vous semble correspondre =E0 votre exigence =3F
+=3E Oui=2C cela me semble pertinent=2E Apr=E8s=2C vous pouvez imaginer q=
+ue lors du lancement de la campagne=2C le technicien soit amen=E9 a pouv=
+oir modifier ce param=E8tre (qui peut =EAtre int=E9gr=E9 =E0 votre fichi=
+er de config JSON)
+=3E 6/ Quelles donn=E9es souhaitez-vous attacher =E0 la campagne de mesu=
+re =3A Site=2C salle=2C date =3F Si plusieurs capteurs=2C il y aura plus=
+ieurs salles=2E
+=3E Effectivement=2C vous devez =EAtre amen=E9 lors de l=27appropriation=
+ du CdCF =E0 vous poser ce genre de questions=2E Donc oui=2C la structur=
+e de la BDD devra int=E9grer ces datas
+=3E 7/ Pour l=27=E9talonnage=2C je n=27ai pas encore compl=E8tement d=E9=
+frich=E9 le sujet=2C je n=27ai pas compris s=27il se fait une bonne fois=
+ pour toutes apr=E8s les premi=E8res douze heures d=27utilisation du cap=
+teur ou s=27il faut recommencer =E0 chaque fois qu=27il est remis sous t=
+ension=2E Je verrai cela lorsque je mettrai les mains dans le code pour =
+faire des tests unitaires=2E Mais peut-=EAtre avez-vous des pr=E9conisat=
+ions=3F Est-ce que 12h sans mesures exploitables pour chaque campagne vo=
+us convient =3F
+=3E Le probl=E8me d=27=E9talonnage est r=E9current et cela d=E9pend de l=
+a d=E9rive des capteurs=2E La fr=E9quences des =E9talonnages doit donc =EA=
+tre un sujet de r=E9flexion=2E Le coll=E8gue jury physicien sera certain=
+ement sensible =E0 cette r=E9flexion=2E =
+
+=3E 8/ Pour la redondance de la base de donn=E9es=2E Je pense partir ave=
+c deux VM Debian=2E Une pour le syst=E8me de monitoring avec la Bdd prin=
+cipale qui se trouverait =E0 proximit=E9 dans les locaux=2E Et la deuxi=E8=
+me Debian qui se trouverait (en th=E9orie =E0 distance) pour la r=E9plic=
+ation=2E Tel que c=27est indiqu=E9=2C on parle de r=E9plication pour la =
+disponibilit=E9=2E Mais j=27imagine qu=27il faut aussi faire une sauvega=
+rde r=E9guli=E8re de la base de donn=E9es=2E Est-ce que cela correspond =
+=E0 vos exigences =3F =
+
+=3E Oui=2C la r=E9plication pour assurer la disponibilit=E9 des datas en=
+ cas de reprise apr=E8s un probl=E8me de perte=2E Votre solution est int=
+=E9ressante=2E
+=3E 9/ Faut il une interface pour que l=27agent de mesure puisse restaur=
+er la base de donn=E9es =3F Si oui=2C comment voyez-vous les choses=2C o=
+n =E9crase tout =E0 la restauration =3F
+=3E =
+
+=3E 10/ Le capteur impos=E9 ne correspond pas directement aux exigences =
+r=E9glementaires du d=E9cret du n=B02015-1000 du 17 ao=FBt 2015 (=22spec=
+trom=E9trie d=92absorption infrarouge non dispersif=94 (NDIR) ou technol=
+ogie =E9quivalente=2E =22)=2E Maintenez-vous l=27exigence d=27utilisatio=
+n du capteur Grove SGP30 =3F
+=3E Oui effectivement=2C le capteur ne r=E9pond pas aux pr=E9conisations=
+ r=E8glementaires mais comme je vous le disais plus haut=2C il s=27agit =
+d=27un syst=E8me d=27=E9tude de faisabilit=E9 et donc c=27est surtout le=
+ principe qui prime=2E A l=27=E9poque nous avions utilis=E9 le SGP30 pou=
+r une raison de co=FBt=2E
+=3E 11/ Pour la fixation sur le mur=2C comme demand=E9 par le m=EAme d=E9=
+cret d=27application=2C comment voyez-vous la gestion de l=27alimentatio=
+n =E9lectrique=3F Une prise =E0 disposition ne doit pas toujours =EAtre =
+facile =E0 trouver=2E Une alimentation sur batterie =3F Si batterie=2C u=
+n Raspberry Pi 4 ne semble pas adapt=E9 si les mesures doivent durer plu=
+s d=27une dizaine d=27heures=2E Il faudra passer sur une plateforme moin=
+s =E9nergivore=2E Est-ce que le sujet fait partie de l=27=E9tude demand=E9=
+e =3F Dois-je travailler sur la gestion de l=27=E9nergie pour envisager =
+le d=E9ploiement sur une autre plateforme =3F
+=3E La gestion de l=27=E9nergie est parfois un point que nous int=E9gron=
+s lors des projets mixtes (IR - ER) =
+
+=3E Je vous remercie par avance pour votre retour et vous souhaite une b=
+onne soir=E9e=2C
+=3E =
+
+=3E Jean-Michel PERRA
+=3E 06 51 65 17 16
+=3E =
+
+=3E  =
+
+=3E 
+
+----7b9144659f2cd4f6921d18a6dedf6d
+Content-Type: text/html; charset=windows-1252
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+=3Cdiv=3EBonjour Monsieur PERRA=2C=3C/div=3E=3Cdiv=3E=3Cbr /=3E=3C/div=3E=
+=3Cdiv=3Eje vous r=E9ponds dans le corps du message=2E=3C/div=3E=3Cdiv=3E=
+Bonne journ=E9e et bon courage=2E=3C/div=3E=3Cdiv=3EChristophe LE NOAN=3C=
+/div=3E=3Cbr /=3E=3Cspan=3ELe 06/05/26=2C =3Cb class=3D=22name=22=3EJean=
+-Michel Perra =3C/b=3E =26lt=3Bjeanmichel=2Eperra=40gmail=2Ecom=26gt=3B =
+a =E9crit =3A=3C/span=3E=3Cblockquote cite=3D=22mid=3ACAObycdrcKOcRLH+fQ=
+fE6OLV=5F8-yxTgvYmmjsSLDL4HvtVZH6Fg=40mail=2Egmail=2Ecom=22 class=3D=22i=
+wcQuote=22 style=3D=22border-left=3A 1px solid =2300F=3B padding-left=3A=
+ 13px=3B margin-left=3A 0=3B=22 type=3D=22cite=22=3E=3Cdiv class=3D=22mi=
+mepart text html=22=3E=3Cdiv dir=3D=22ltr=22=3E=3Cbr /=3EBonsoir=2C=3Cbr=
+ /=3E=3Cbr /=3EJ=27ai commenc=E9 =E0 travailler sur le projet que vous m=
+=27avez confi=E9=2E=3Cbr /=3EJe me tourne vers vous en tant que repr=E9s=
+entant du ma=EEtre d=27ouvrage pour affiner les exigences et le p=E9rim=E8=
+tre du projet de mesure de la qualit=E9 de l=27air dans les salles de cl=
+asse de lyc=E9es=2E=3Cbr /=3E=3Cbr /=3E1/ Est-ce que le syst=E8me doit p=
+ouvoir faire l=27acquisition avec plusieurs bo=EEtiers =3F=3C/div=3E=3Cd=
+iv dir=3D=22ltr=22=3E=3Cfont color=3D=22=230000ff=22=3EOui=2C initialeme=
+nt cela =E9tait pr=E9vu=2E Il faudra donc pr=E9voir cela par un syst=E8m=
+e d=27identification du bo=EEtier et une mani=E8re d=27horodater les don=
+n=E9es pour distinguer 2 campagnes de mesures=2E=3C/font=3E=3C/div=3E=3C=
+div dir=3D=22ltr=22=3E=3Cfont color=3D=22=230000ff=22=3ELes =E9tudiants =
+avaient =E0 l=27=E9poque r=E9fl=E9chis sur les 2 options suivantes =3A=3C=
+/font=3E=3C/div=3E=3Cul dir=3D=22ltr=22=3E=3Cli=3E=3Cfont color=3D=22=23=
+0000ff=22=3Eles campagnes sont enregistr=E9es distinctement en BDD=3C/fo=
+nt=3E=3C/li=3E=3Cli=3E=3Cfont color=3D=22=230000ff=22=3Eles donn=E9es se=
+ront purg=E9es =E0 l=27issue d=27une campagne (mais il y avait un syst=E8=
+me de BDD locale sur chaque bo=EEtier=2C et les t=E9l=E9versement en BDD=
+ globale se faisait =E0 l=27issue de chaque campagne=2C donc cela vous c=
+oncerne moins)=3C/font=3E=3C/li=3E=3C/ul=3E=3Cfont color=3D=22=230000ff=22=
+=3ENous les avions laiss=E9 libre de leur choix=2E=3C/font=3E=3Cdiv dir=3D=
+=22ltr=22=3E2/ Si oui=2C combien au maximum=3Cbr /=3E=3Cfont color=3D=22=
+=230000ff=22=3E5 au maximum=2E=3C/font=3E=3Cbr /=3E3/ Est-ce que les niv=
+eaux de seuils pour l=27affichage des leds sur le bo=EEtier de mesure do=
+ivent =EAtre cod=E9s en dur ou dans une table de param=E9trage non acces=
+sible =E0 un utilisateur=2C ce qui permet d=27=EAtre s=FBr que les seuil=
+s restent conformes au d=E9cret n=B02015-1000 du 17 ao=FBt 2015 (400=2C =
+800 et 1500) ou est-ce que l=27agent de mesure doit avoir la main pour l=
+e param=E9trage des seuils =3F Dans ce dernier cas=2C les usagers pourra=
+ient =EAtre tromp=E9s si les valeurs sont modifi=E9es=2E=3C/div=3E=3Cdiv=
+ dir=3D=22ltr=22=3E=3Cfont color=3D=22=230000ff=22=3Ecoder ces valeurs e=
+n dur pose toujours un soucis d=27=E9volutivit=E9=2E Il semble donc pert=
+inent de les enregistrer dans un fichier de config (qui peut =EAtre au f=
+ormat JSON par exemple ou autre)=3C/font=3E=3Cbr /=3E4/ Y a-t-il des exi=
+gences de protection physique du bo=EEtier de mesure =3F Il sera positio=
+nn=E9 dans une salle de classe avec des lyc=E9ens parfois turbulents =E0=
+ une hauteur entre 1 et 2 m selon le d=E9cret=2E Un impact sur le prix p=
+eut =EAtre attendu en fonction du niveau d=27exigence attendu=2E=3Cbr /=3E=
+=3Cfont color=3D=22=230000ff=22=3ENous =E9tions sur un syst=E8me d=27=E9=
+tude de faisabilit=E9=2C donc pas d=27exigences particuli=E8re=2E=3C/fon=
+t=3E=3C/div=3E=3Cdiv dir=3D=22ltr=22=3E=3Cfont color=3D=22=230000ff=22=3E=
+Mais vous pouvez tr=E8s bien int=E9grer cette contrainte en l=27argument=
+ant=2E=3C/font=3E=3Cbr /=3E5/ Y a-t-il une pr=E9conisation pour la fr=E9=
+quence d=27=E9chantillonnage des mesures =3F Doivent-elles =EAtre param=E9=
+trables par l=27agent de mesure de la qualit=E9 de l=27air =3F En quelqu=
+es minutes=2C la fluctuation peut =EAtre importante en cas d=27a=E9ratio=
+n de la pi=E8ce=2C par exemple=2E Nous pourrions partir sur un pas de 30=
+ s=2C non param=E9trable=2E Est-ce que cela vous semble correspondre =E0=
+ votre exigence =3F=3Cbr /=3E=3Cfont color=3D=22=230000ff=22=3EOui=2C ce=
+la me semble pertinent=2E Apr=E8s=2C vous pouvez imaginer que lors du la=
+ncement de la campagne=2C le technicien soit amen=E9 a pouvoir modifier =
+ce param=E8tre (qui peut =EAtre int=E9gr=E9 =E0 votre fichier de config =
+JSON)=3C/font=3E=3C/div=3E=3Cdiv dir=3D=22ltr=22=3E6/ Quelles donn=E9es =
+souhaitez-vous attacher =E0 la campagne de mesure =3A Site=2C salle=2C d=
+ate =3F Si plusieurs capteurs=2C il y aura plusieurs salles=2E=3Cbr /=3E=
+=3Cfont color=3D=22=230000ff=22=3EEffectivement=2C vous devez =EAtre ame=
+n=E9 lors de l=27appropriation du CdCF =E0 vous poser ce genre de questi=
+ons=2E Donc oui=2C la structure de la BDD devra int=E9grer ces datas=3C/=
+font=3E=3Cbr /=3E7/ Pour l=27=E9talonnage=2C je n=27ai pas encore compl=E8=
+tement d=E9frich=E9 le sujet=2C je n=27ai pas compris s=27il se fait une=
+ bonne fois pour toutes apr=E8s les premi=E8res douze heures d=27utilisa=
+tion du capteur ou s=27il faut recommencer =E0 chaque fois qu=27il est r=
+emis sous tension=2E Je verrai cela lorsque je mettrai les mains dans le=
+ code pour faire des tests unitaires=2E Mais peut-=EAtre avez-vous des p=
+r=E9conisations=3F Est-ce =A0que 12h sans mesures exploitables pour chaq=
+ue campagne vous convient =3F=3Cbr /=3E=3Cfont color=3D=22=230000ff=22=3E=
+Le probl=E8me d=27=E9talonnage est r=E9current et cela d=E9pend de la d=E9=
+rive des capteurs=2E La fr=E9quences des =E9talonnages doit donc =EAtre =
+un sujet de r=E9flexion=2E Le coll=E8gue jury physicien sera certainemen=
+t sensible =E0 cette r=E9flexion=2E=A0=3C/font=3E=3Cbr /=3E8/ Pour la re=
+dondance de la base de donn=E9es=2E Je pense partir avec deux VM Debian=2E=
+ Une pour le syst=E8me de monitoring avec la Bdd principale qui se trouv=
+erait =E0 proximit=E9 dans les locaux=2E Et la deuxi=E8me Debian qui se =
+trouverait (en th=E9orie =E0 distance) pour la r=E9plication=2E Tel que =
+c=27est indiqu=E9=2C on parle de r=E9plication pour la disponibilit=E9=2E=
+ Mais j=27imagine qu=27il faut aussi faire une sauvegarde r=E9guli=E8re =
+de la base de donn=E9es=2E Est-ce que cela correspond =E0 vos exigences =
+=3F =3Cbr /=3E=3Cfont color=3D=22=230000cd=22=3EOui=2C la r=E9plication =
+pour assurer la disponibilit=E9 des datas en cas de reprise apr=E8s un p=
+robl=E8me de perte=2E Votre solution est int=E9ressante=2E=3C/font=3E=3C=
+br /=3E9/ Faut il une interface pour que l=27agent de mesure puisse rest=
+aurer la base de donn=E9es =3F Si oui=2C comment voyez-vous les choses=2C=
+ on =E9crase tout =E0 la restauration =3F=3Cbr /=3E=3Cbr /=3E10/ Le capt=
+eur impos=E9 ne correspond pas directement aux exigences r=E9glementaire=
+s du d=E9cret du n=B02015-1000 du 17 ao=FBt 2015 =A0(=26quot=3Bspectrom=E9=
+trie d=92absorption infrarouge non dispersif=94 (NDIR) ou technologie =E9=
+quivalente=2E =26quot=3B)=2E Maintenez-vous l=27exigence d=27utilisation=
+ du capteur Grove SGP30 =3F=3Cbr /=3E=3Cfont color=3D=22=230000ff=22=3EO=
+ui effectivement=2C le capteur ne r=E9pond pas aux pr=E9conisations r=E8=
+glementaires mais comme je vous le disais plus haut=2C il s=27agit d=27u=
+n syst=E8me d=27=E9tude de faisabilit=E9 et donc c=27est surtout le prin=
+cipe qui prime=2E A l=27=E9poque nous avions utilis=E9 le SGP30 pour une=
+ raison de co=FBt=2E=3C/font=3E=3Cbr /=3E11/ Pour la fixation sur le mur=
+=2C comme demand=E9 par le m=EAme d=E9cret d=27application=2C comment vo=
+yez-vous la gestion de l=27alimentation =E9lectrique=3F Une prise =E0 di=
+sposition ne doit pas toujours =EAtre facile =E0 trouver=2E Une alimenta=
+tion sur batterie =3F Si batterie=2C un Raspberry Pi 4 ne semble pas ada=
+pt=E9 si les mesures doivent durer plus d=27une dizaine d=27heures=2E Il=
+ faudra passer sur une plateforme moins =E9nergivore=2E Est-ce que le su=
+jet fait partie de l=27=E9tude demand=E9e =3F Dois-je travailler sur la =
+gestion de l=27=E9nergie pour envisager le d=E9ploiement sur une autre p=
+lateforme =3F=3C/div=3E=3Cdiv dir=3D=22ltr=22=3E=3Cfont color=3D=22=2300=
+00ff=22=3ELa gestion de l=27=E9nergie est parfois un point que nous int=E9=
+grons lors des projets mixtes (IR - ER)=A0=3C/font=3E=3Cbr /=3EJe vous r=
+emercie par avance pour votre retour et vous souhaite une bonne soir=E9e=
+=2C=3Cbr /=3E=3Cbr /=3EJean-Michel PERRA=3Cbr /=3E06 51 65 17 16=3Cbr /=3E=
+=3C/div=3E
+=3C/div=3E=3C/blockquote=3E
+
+
+----7b9144659f2cd4f6921d18a6dedf6d--

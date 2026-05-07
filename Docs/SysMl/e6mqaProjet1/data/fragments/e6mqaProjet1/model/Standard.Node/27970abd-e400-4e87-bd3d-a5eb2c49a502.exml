@@ -1,0 +1,16 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="VirtualBox" version="4">
+  <OBJECT>
+    <ID name="VirtualBox" mc="Standard.Node" uid="27970abd-e400-4e87-bd3d-a5eb2c49a502"/>
+    <PID name="Laptop Agent de mesure" mc="Standard.Node" uid="8156a39e-f596-4733-bc7f-bfb5ac53150e"/>
+    <ATTRIBUTES>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[VirtualBox]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES></DEPENDENCIES>
+  </OBJECT>
+</EXT>

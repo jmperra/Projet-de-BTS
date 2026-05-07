@@ -24,11 +24,14 @@
         <COMPID name="Agent Qualité de l'air" mc="Standard.Actor" uid="dd5ba077-74b8-4c82-88ca-5236b1c83626"/>
         <COMPID name="Usager" mc="Standard.Actor" uid="1bbc6125-edb5-4022-9a44-3f8c035e38d1"/>
         <COMPID name="BDD locale" mc="Standard.Actor" uid="44e05f37-90fa-4f5b-81fc-dbdb659c2941"/>
+        <COMPID name="Actor" mc="Standard.Actor" uid="01d30e08-c460-4e91-b970-8b8e0ba41084"/>
+        <COMPID name="Actor1" mc="Standard.Actor" uid="39f4c60c-1cbb-4b47-ba44-0e8c271e8b10"/>
       </COMP>
       <COMP relation="Product">
         <COMPID name="Diagramme de cas d'utilisation e6mqaprojet1" mc="Standard.UseCaseDiagram" uid="22245978-0fd8-4195-b28f-273a229b62dd"/>
         <COMPID name="Diagramme de déploiement e6mqaprojet1" mc="Standard.DeploymentDiagram" uid="eef55c35-1ce5-4403-90d9-54c93a45d678"/>
         <COMPID name="e6mqaprojet1 Diagramme de définition de blocs" mc="Standard.StaticDiagram" uid="a03ab67f-e012-46d9-bd21-8c16b0a0a663"/>
+        <COMPID name="Diagramme de déploiement e6mqaprojet1 (1)" mc="Standard.DeploymentDiagram" uid="8b276dce-61df-496f-96c9-a2ef93801de8"/>
       </COMP>
     </DEPENDENCIES>
   </OBJECT>

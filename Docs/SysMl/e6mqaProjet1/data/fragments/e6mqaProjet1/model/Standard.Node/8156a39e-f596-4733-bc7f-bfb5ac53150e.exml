@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Laptop Agent de mesure" version="4">
+  <OBJECT>
+    <ID name="Laptop Agent de mesure" mc="Standard.Node" uid="8156a39e-f596-4733-bc7f-bfb5ac53150e"/>
+    <PID name="Appli de monitoring" mc="Standard.Package" uid="b0a8e696-961c-4122-9bd9-6a9d49b6a641"/>
+    <ATTRIBUTES>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Laptop Agent de mesure]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="InternalStructure">
+        <OBJECT>
+          <ID name="Port 230V" mc="Standard.Port" uid="de2624db-b909-4e57-9180-ae48f883f83e"/>
+          <ATTRIBUTES>
+            <ATT name="IsBehavior">false</ATT>
+            <ATT name="IsService">true</ATT>
+            <ATT name="IsConjugated">false</ATT>
+            <ATT name="Direction">None</ATT>
+            <ATT name="IsConstant">false</ATT>
+            <ATT name="MultiplicityMin"><![CDATA[1]]></ATT>
+            <ATT name="MultiplicityMax"><![CDATA[1]]></ATT>
+            <ATT name="Value"></ATT>
+            <ATT name="Name"><![CDATA[Port 230V]]></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <COMP relation="Provided">
+              <OBJECT>
+                <ID name="ProvidedInterface" mc="Standard.ProvidedInterface" uid="79c8ea41-2a49-4c18-b53c-2925abf1225a"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[ProvidedInterface]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+            </COMP>
+          </DEPENDENCIES>
+        </OBJECT>
+      </COMP>
+      <COMP relation="OwnedElement">
+        <COMPID name="AP Wifi" mc="Standard.Node" uid="887a3f85-5c7f-4a37-ae10-a2c34d93566f"/>
+        <COMPID name="VirtualBox" mc="Standard.Node" uid="27970abd-e400-4e87-bd3d-a5eb2c49a502"/>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>
