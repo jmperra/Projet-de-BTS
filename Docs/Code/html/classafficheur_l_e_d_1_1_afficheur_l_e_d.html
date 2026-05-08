@@ -1,0 +1,628 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Référence de la classe afficheurLED.AfficheurLED</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classafficheur_l_e_d_1_1_afficheur_l_e_d.html','','classafficheur_l_e_d_1_1_afficheur_l_e_d-members'); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence de la classe afficheurLED.AfficheurLED</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:a378589723d2dc06aa31ccc1a1cd91844" id="r_a378589723d2dc06aa31ccc1a1cd91844"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a378589723d2dc06aa31ccc1a1cd91844">__init__</a> (self, int pin_led_verte, int pin_led_orange, int pin_led_rouge)</td></tr>
+<tr class="memitem:adaf31570212b62d750d5ff5ef1f23687" id="r_adaf31570212b62d750d5ff5ef1f23687"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#adaf31570212b62d750d5ff5ef1f23687">afficher_etat_co2</a> (self, int valeur_co2, int seuil_bas_co2, int seuil_haut_co2)</td></tr>
+<tr class="memitem:a4cb64c4243337cfa142d0e93efc8ce64" id="r_a4cb64c4243337cfa142d0e93efc8ce64"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#a4cb64c4243337cfa142d0e93efc8ce64">afficher_code</a> (self, str code)</td></tr>
+<tr class="memitem:a4f20a8f039a58be11287764104dcbfd0" id="r_a4f20a8f039a58be11287764104dcbfd0"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#a4f20a8f039a58be11287764104dcbfd0">eteindre</a> (self)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Attributs publics</h2></td></tr>
+<tr class="memitem:aee7c9f3b9fcbd8296517d228fafa5350" id="r_aee7c9f3b9fcbd8296517d228fafa5350"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aee7c9f3b9fcbd8296517d228fafa5350">led_verte</a> = LED(pin_led_verte)</td></tr>
+<tr class="memitem:accf15c32666fb3cd6565d8aa13433d24" id="r_accf15c32666fb3cd6565d8aa13433d24"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#accf15c32666fb3cd6565d8aa13433d24">led_orange</a> = LED(pin_led_orange)</td></tr>
+<tr class="memitem:a9775543df89cbc647a0fde4ebf82760d" id="r_a9775543df89cbc647a0fde4ebf82760d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9775543df89cbc647a0fde4ebf82760d">led_rouge</a> = LED(pin_led_rouge)</td></tr>
+<tr class="memitem:a6e0e3b8f75a51bd84b47c55fa227b869" id="r_a6e0e3b8f75a51bd84b47c55fa227b869"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a6e0e3b8f75a51bd84b47c55fa227b869">etat_courant</a> = &quot;ETEINT&quot;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Fonctions membres privées</h2></td></tr>
+<tr class="memitem:afa0650b284833057223022ce4265c8ff" id="r_afa0650b284833057223022ce4265c8ff"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#afa0650b284833057223022ce4265c8ff">__afficher_vert</a> (self)</td></tr>
+<tr class="memitem:aba3c2a1784667e0aff0e7d20d00c5c45" id="r_aba3c2a1784667e0aff0e7d20d00c5c45"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#aba3c2a1784667e0aff0e7d20d00c5c45">__afficher_orange</a> (self)</td></tr>
+<tr class="memitem:a3e9411ebcd3b2ea0174dd44f0e77c448" id="r_a3e9411ebcd3b2ea0174dd44f0e77c448"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#a3e9411ebcd3b2ea0174dd44f0e77c448">__afficher_rouge</a> (self)</td></tr>
+<tr class="memitem:aefbcf3fd3d3fcdd51e3afac030c42572" id="r_aefbcf3fd3d3fcdd51e3afac030c42572"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#aefbcf3fd3d3fcdd51e3afac030c42572">__clignoter</a> (self, LED led, str code, int frequence, int duty_cycle)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><pre class="fragment">@class AfficheurLED
+@brief Pilote les LEDs verte, orange et rouge du boîtier QAI.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00010">10</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentation des constructeurs et destructeur</h2>
+<a id="a378589723d2dc06aa31ccc1a1cd91844" name="a378589723d2dc06aa31ccc1a1cd91844"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a378589723d2dc06aa31ccc1a1cd91844">&#9670;&#160;</a></span>__init__()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">afficheurLED.AfficheurLED.__init__ </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>pin_led_verte</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>pin_led_orange</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>pin_led_rouge</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">@brief Constructeur.
+@param pin_led_verte Broche GPIO de la LED verte.
+@param pin_led_orange Broche GPIO de la LED orange.
+@param pin_led_rouge Broche GPIO de la LED rouge.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00016">16</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   16</span>    <span class="keyword">def </span>__init__(self, pin_led_verte: int, pin_led_orange: int, pin_led_rouge: int):</div>
+<div class="line"><span class="lineno">   17</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   18</span><span class="stringliteral">        @brief Constructeur.</span></div>
+<div class="line"><span class="lineno">   19</span><span class="stringliteral">        @param pin_led_verte Broche GPIO de la LED verte.</span></div>
+<div class="line"><span class="lineno">   20</span><span class="stringliteral">        @param pin_led_orange Broche GPIO de la LED orange.</span></div>
+<div class="line"><span class="lineno">   21</span><span class="stringliteral">        @param pin_led_rouge Broche GPIO de la LED rouge.</span></div>
+<div class="line"><span class="lineno">   22</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   23</span>        self.led_verte = LED(pin_led_verte)</div>
+<div class="line"><span class="lineno">   24</span>        self.led_orange = LED(pin_led_orange)</div>
+<div class="line"><span class="lineno">   25</span>        self.led_rouge = LED(pin_led_rouge)</div>
+<div class="line"><span class="lineno">   26</span>        self.etat_courant = <span class="stringliteral">&quot;ETEINT&quot;</span></div>
+<div class="line"><span class="lineno">   27</span>        self.eteindre()</div>
+<div class="line"><span class="lineno">   28</span> </div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions membres</h2>
+<a id="adaf31570212b62d750d5ff5ef1f23687" name="adaf31570212b62d750d5ff5ef1f23687"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adaf31570212b62d750d5ff5ef1f23687">&#9670;&#160;</a></span>afficher_etat_co2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None afficheurLED.AfficheurLED.afficher_etat_co2 </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>valeur_co2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>seuil_bas_co2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>seuil_haut_co2</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">@brief Affiche l'état CO2 avec les LEDs.
+@param valeur_co2 Valeur CO2 mesurée en ppm.
+@param seuil_bas_co2 Seuil bas CO2.
+@param seuil_haut_co2 Seuil haut CO2.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00029">29</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   29</span>    <span class="keyword">def </span>afficher_etat_co2(self, valeur_co2: int, seuil_bas_co2: int, seuil_haut_co2: int) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">   30</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   31</span><span class="stringliteral">        @brief Affiche l&#39;état CO2 avec les LEDs.</span></div>
+<div class="line"><span class="lineno">   32</span><span class="stringliteral">        @param valeur_co2 Valeur CO2 mesurée en ppm.</span></div>
+<div class="line"><span class="lineno">   33</span><span class="stringliteral">        @param seuil_bas_co2 Seuil bas CO2.</span></div>
+<div class="line"><span class="lineno">   34</span><span class="stringliteral">        @param seuil_haut_co2 Seuil haut CO2.</span></div>
+<div class="line"><span class="lineno">   35</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   36</span>        <span class="keywordflow">if</span> valeur_co2 &lt; seuil_bas_co2:</div>
+<div class="line"><span class="lineno">   37</span>            self.__afficher_vert()</div>
+<div class="line"><span class="lineno">   38</span>        <span class="keywordflow">elif</span> valeur_co2 &lt; seuil_haut_co2:</div>
+<div class="line"><span class="lineno">   39</span>            self.__afficher_orange()</div>
+<div class="line"><span class="lineno">   40</span>        <span class="keywordflow">else</span>:</div>
+<div class="line"><span class="lineno">   41</span>            self.__afficher_rouge()</div>
+<div class="line"><span class="lineno">   42</span> </div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="afficheur_l_e_d_8py_source.html#l00085">__afficher_orange()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00093">__afficher_rouge()</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00077">__afficher_vert()</a>.</p>
+
+</div>
+</div>
+<a id="a4cb64c4243337cfa142d0e93efc8ce64" name="a4cb64c4243337cfa142d0e93efc8ce64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cb64c4243337cfa142d0e93efc8ce64">&#9670;&#160;</a></span>afficher_code()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None afficheurLED.AfficheurLED.afficher_code </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>code</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">@brief Affiche un code système avec les LEDs.
+@param code Code à afficher : INIT, WIFI_ERR, MQTT_ERR, CAPTEUR_ERR, APPAIRAGE.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00043">43</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   43</span>    <span class="keyword">def </span>afficher_code(self, code: str) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">   44</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   45</span><span class="stringliteral">        @brief Affiche un code système avec les LEDs.</span></div>
+<div class="line"><span class="lineno">   46</span><span class="stringliteral">        @param code Code à afficher : INIT, WIFI_ERR, MQTT_ERR, CAPTEUR_ERR, APPAIRAGE.</span></div>
+<div class="line"><span class="lineno">   47</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   48</span>        code = code.upper()</div>
+<div class="line"><span class="lineno">   49</span> </div>
+<div class="line"><span class="lineno">   50</span>        <span class="keywordflow">if</span> code == <span class="stringliteral">&quot;INIT&quot;</span>:</div>
+<div class="line"><span class="lineno">   51</span>            self.__clignoter(self.led_verte, <span class="stringliteral">&quot;INIT&quot;</span>, 2, 50)</div>
+<div class="line"><span class="lineno">   52</span> </div>
+<div class="line"><span class="lineno">   53</span>        <span class="keywordflow">elif</span> code == <span class="stringliteral">&quot;WIFI_ERR&quot;</span>:</div>
+<div class="line"><span class="lineno">   54</span>            self.__clignoter(self.led_orange, <span class="stringliteral">&quot;WIFI_ERR&quot;</span>, 2, 50)</div>
+<div class="line"><span class="lineno">   55</span> </div>
+<div class="line"><span class="lineno">   56</span>        <span class="keywordflow">elif</span> code == <span class="stringliteral">&quot;MQTT_ERR&quot;</span>:</div>
+<div class="line"><span class="lineno">   57</span>            self.__clignoter(self.led_rouge, <span class="stringliteral">&quot;MQTT_ERR&quot;</span>, 2, 50)</div>
+<div class="line"><span class="lineno">   58</span> </div>
+<div class="line"><span class="lineno">   59</span>        <span class="keywordflow">elif</span> code == <span class="stringliteral">&quot;CAPTEUR_ERR&quot;</span>:</div>
+<div class="line"><span class="lineno">   60</span>            self.__clignoter(self.led_rouge, <span class="stringliteral">&quot;CAPTEUR_ERR&quot;</span>, 4, 50)</div>
+<div class="line"><span class="lineno">   61</span> </div>
+<div class="line"><span class="lineno">   62</span>        <span class="keywordflow">elif</span> code == <span class="stringliteral">&quot;APPAIRAGE&quot;</span>:</div>
+<div class="line"><span class="lineno">   63</span>            self.__clignoter(self.led_orange, <span class="stringliteral">&quot;APPAIRAGE&quot;</span>, 1, 50)</div>
+<div class="line"><span class="lineno">   64</span> </div>
+<div class="line"><span class="lineno">   65</span>        <span class="keywordflow">else</span>:</div>
+<div class="line"><span class="lineno">   66</span>            self.eteindre()</div>
+<div class="line"><span class="lineno">   67</span> </div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="afficheur_l_e_d_8py_source.html#l00101">__clignoter()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">eteindre()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00024">led_orange</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00025">led_rouge</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00023">led_verte</a>.</p>
+
+</div>
+</div>
+<a id="a4f20a8f039a58be11287764104dcbfd0" name="a4f20a8f039a58be11287764104dcbfd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f20a8f039a58be11287764104dcbfd0">&#9670;&#160;</a></span>eteindre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None afficheurLED.AfficheurLED.eteindre </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">@brief Éteint toutes les LEDs.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">68</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   68</span>    <span class="keyword">def </span>eteindre(self) -&gt; None:</div>
+<div class="line"><span class="lineno">   69</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   70</span><span class="stringliteral">        @brief Éteint toutes les LEDs.</span></div>
+<div class="line"><span class="lineno">   71</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   72</span>        self.led_verte.off()</div>
+<div class="line"><span class="lineno">   73</span>        self.led_orange.off()</div>
+<div class="line"><span class="lineno">   74</span>        self.led_rouge.off()</div>
+<div class="line"><span class="lineno">   75</span>        self.etat_courant = <span class="stringliteral">&quot;ETEINT&quot;</span></div>
+<div class="line"><span class="lineno">   76</span> </div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="afficheur_l_e_d_8py_source.html#l00026">etat_courant</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00024">led_orange</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00025">led_rouge</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00023">led_verte</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="afficheur_l_e_d_8py_source.html#l00085">__afficher_orange()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00093">__afficher_rouge()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00077">__afficher_vert()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00101">__clignoter()</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00043">afficher_code()</a>.</p>
+
+</div>
+</div>
+<a id="afa0650b284833057223022ce4265c8ff" name="afa0650b284833057223022ce4265c8ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa0650b284833057223022ce4265c8ff">&#9670;&#160;</a></span>__afficher_vert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None afficheurLED.AfficheurLED.__afficher_vert </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">@brief Allume uniquement la LED verte.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00077">77</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   77</span>    <span class="keyword">def </span>__afficher_vert(self) -&gt; None:</div>
+<div class="line"><span class="lineno">   78</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   79</span><span class="stringliteral">        @brief Allume uniquement la LED verte.</span></div>
+<div class="line"><span class="lineno">   80</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   81</span>        self.eteindre()</div>
+<div class="line"><span class="lineno">   82</span>        self.led_verte.on()</div>
+<div class="line"><span class="lineno">   83</span>        self.etat_courant = <span class="stringliteral">&quot;VERT&quot;</span></div>
+<div class="line"><span class="lineno">   84</span> </div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="afficheur_l_e_d_8py_source.html#l00026">etat_courant</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">eteindre()</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00023">led_verte</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="afficheur_l_e_d_8py_source.html#l00029">afficher_etat_co2()</a>.</p>
+
+</div>
+</div>
+<a id="aba3c2a1784667e0aff0e7d20d00c5c45" name="aba3c2a1784667e0aff0e7d20d00c5c45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba3c2a1784667e0aff0e7d20d00c5c45">&#9670;&#160;</a></span>__afficher_orange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None afficheurLED.AfficheurLED.__afficher_orange </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">@brief Allume uniquement la LED orange.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00085">85</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   85</span>    <span class="keyword">def </span>__afficher_orange(self) -&gt; None:</div>
+<div class="line"><span class="lineno">   86</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   87</span><span class="stringliteral">        @brief Allume uniquement la LED orange.</span></div>
+<div class="line"><span class="lineno">   88</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   89</span>        self.eteindre()</div>
+<div class="line"><span class="lineno">   90</span>        self.led_orange.on()</div>
+<div class="line"><span class="lineno">   91</span>        self.etat_courant = <span class="stringliteral">&quot;ORANGE&quot;</span></div>
+<div class="line"><span class="lineno">   92</span> </div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="afficheur_l_e_d_8py_source.html#l00026">etat_courant</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">eteindre()</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00024">led_orange</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="afficheur_l_e_d_8py_source.html#l00029">afficher_etat_co2()</a>.</p>
+
+</div>
+</div>
+<a id="a3e9411ebcd3b2ea0174dd44f0e77c448" name="a3e9411ebcd3b2ea0174dd44f0e77c448"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e9411ebcd3b2ea0174dd44f0e77c448">&#9670;&#160;</a></span>__afficher_rouge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None afficheurLED.AfficheurLED.__afficher_rouge </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">@brief Allume uniquement la LED rouge.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00093">93</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   93</span>    <span class="keyword">def </span>__afficher_rouge(self) -&gt; None:</div>
+<div class="line"><span class="lineno">   94</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   95</span><span class="stringliteral">        @brief Allume uniquement la LED rouge.</span></div>
+<div class="line"><span class="lineno">   96</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   97</span>        self.eteindre()</div>
+<div class="line"><span class="lineno">   98</span>        self.led_rouge.on()</div>
+<div class="line"><span class="lineno">   99</span>        self.etat_courant = <span class="stringliteral">&quot;ROUGE&quot;</span></div>
+<div class="line"><span class="lineno">  100</span> </div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="afficheur_l_e_d_8py_source.html#l00026">etat_courant</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">eteindre()</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00025">led_rouge</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="afficheur_l_e_d_8py_source.html#l00029">afficher_etat_co2()</a>.</p>
+
+</div>
+</div>
+<a id="aefbcf3fd3d3fcdd51e3afac030c42572" name="aefbcf3fd3d3fcdd51e3afac030c42572"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefbcf3fd3d3fcdd51e3afac030c42572">&#9670;&#160;</a></span>__clignoter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None afficheurLED.AfficheurLED.__clignoter </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LED</td>          <td class="paramname"><span class="paramname"><em>led</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>code</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>frequence</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>duty_cycle</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">@brief Fait clignoter une LED.
+@param led LED gpiozero à faire clignoter.
+@param code Code affiché.
+@param frequence Fréquence de clignotement en Hz.
+@param duty_cycle Rapport cyclique en pourcentage.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00101">101</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  101</span>    <span class="keyword">def </span>__clignoter(self, led: LED, code: str, frequence: int, duty_cycle: int) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  102</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  103</span><span class="stringliteral">        @brief Fait clignoter une LED.</span></div>
+<div class="line"><span class="lineno">  104</span><span class="stringliteral">        @param led LED gpiozero à faire clignoter.</span></div>
+<div class="line"><span class="lineno">  105</span><span class="stringliteral">        @param code Code affiché.</span></div>
+<div class="line"><span class="lineno">  106</span><span class="stringliteral">        @param frequence Fréquence de clignotement en Hz.</span></div>
+<div class="line"><span class="lineno">  107</span><span class="stringliteral">        @param duty_cycle Rapport cyclique en pourcentage.</span></div>
+<div class="line"><span class="lineno">  108</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  109</span>        self.eteindre()</div>
+<div class="line"><span class="lineno">  110</span>        self.etat_courant = code</div>
+<div class="line"><span class="lineno">  111</span> </div>
+<div class="line"><span class="lineno">  112</span>        periode = 1 / frequence</div>
+<div class="line"><span class="lineno">  113</span>        temps_on = periode * (duty_cycle / 100)</div>
+<div class="line"><span class="lineno">  114</span>        temps_off = periode - temps_on</div>
+<div class="line"><span class="lineno">  115</span> </div>
+<div class="line"><span class="lineno">  116</span>        <span class="keywordflow">for</span> _ <span class="keywordflow">in</span> range(5):</div>
+<div class="line"><span class="lineno">  117</span>            led.on()</div>
+<div class="line"><span class="lineno">  118</span>            time.sleep(temps_on)</div>
+<div class="line"><span class="lineno">  119</span>            led.off()</div>
+<div class="line"><span class="lineno">  120</span>            time.sleep(temps_off)</div>
+<div class="line"><span class="lineno">  121</span> </div>
+<div class="line"><span class="lineno">  122</span>        self.eteindre()</div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="afficheur_l_e_d_8py_source.html#l00026">etat_courant</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">eteindre()</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="afficheur_l_e_d_8py_source.html#l00043">afficher_code()</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentation des données membres</h2>
+<a id="aee7c9f3b9fcbd8296517d228fafa5350" name="aee7c9f3b9fcbd8296517d228fafa5350"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee7c9f3b9fcbd8296517d228fafa5350">&#9670;&#160;</a></span>led_verte</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">afficheurLED.AfficheurLED.led_verte = LED(pin_led_verte)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00023">23</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="afficheur_l_e_d_8py_source.html#l00077">__afficher_vert()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00043">afficher_code()</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">eteindre()</a>.</p>
+
+</div>
+</div>
+<a id="accf15c32666fb3cd6565d8aa13433d24" name="accf15c32666fb3cd6565d8aa13433d24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accf15c32666fb3cd6565d8aa13433d24">&#9670;&#160;</a></span>led_orange</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">afficheurLED.AfficheurLED.led_orange = LED(pin_led_orange)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00024">24</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="afficheur_l_e_d_8py_source.html#l00085">__afficher_orange()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00043">afficher_code()</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">eteindre()</a>.</p>
+
+</div>
+</div>
+<a id="a9775543df89cbc647a0fde4ebf82760d" name="a9775543df89cbc647a0fde4ebf82760d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9775543df89cbc647a0fde4ebf82760d">&#9670;&#160;</a></span>led_rouge</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">afficheurLED.AfficheurLED.led_rouge = LED(pin_led_rouge)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00025">25</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="afficheur_l_e_d_8py_source.html#l00093">__afficher_rouge()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00043">afficher_code()</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">eteindre()</a>.</p>
+
+</div>
+</div>
+<a id="a6e0e3b8f75a51bd84b47c55fa227b869" name="a6e0e3b8f75a51bd84b47c55fa227b869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e0e3b8f75a51bd84b47c55fa227b869">&#9670;&#160;</a></span>etat_courant</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">str afficheurLED.AfficheurLED.etat_courant = &quot;ETEINT&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="afficheur_l_e_d_8py_source.html#l00026">26</a> du fichier <a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="afficheur_l_e_d_8py_source.html#l00085">__afficher_orange()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00093">__afficher_rouge()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00077">__afficher_vert()</a>, <a class="el" href="afficheur_l_e_d_8py_source.html#l00101">__clignoter()</a>, et <a class="el" href="afficheur_l_e_d_8py_source.html#l00068">eteindre()</a>.</p>
+
+</div>
+</div>
+<hr/>La documentation de cette classe a été générée à partir du fichier suivant :<ul>
+<li>qai/scripts/modules/<a class="el" href="afficheur_l_e_d_8py_source.html">afficheurLED.py</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespaceafficheur_l_e_d.html">afficheurLED</a></li><li class="navelem"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html">AfficheurLED</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

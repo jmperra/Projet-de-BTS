@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
-<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Appli Mesures" version="4">
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="QAI Appli Mesures" version="4">
   <OBJECT>
-    <ID name="Appli Mesures" mc="Standard.Package" uid="4543ccbc-5d80-467f-84b3-587a3e9d3f45"/>
+    <ID name="QAI Appli Mesures" mc="Standard.Package" uid="4543ccbc-5d80-467f-84b3-587a3e9d3f45"/>
     <PID name="e6mqaprojet1" mc="Standard.Package" uid="d4b1334b-18b4-4cda-a687-d2be8ca30af7"/>
     <ATTRIBUTES>
       <ATT name="IsInstantiable">false</ATT>
@@ -9,7 +9,7 @@
       <ATT name="IsLeaf">false</ATT>
       <ATT name="IsRoot">false</ATT>
       <ATT name="Visibility">Public</ATT>
-      <ATT name="Name"><![CDATA[Appli Mesures]]></ATT>
+      <ATT name="Name"><![CDATA[QAI Appli Mesures]]></ATT>
       <ATT name="status">1970354901745664</ATT>
     </ATTRIBUTES>
     <DEPENDENCIES>

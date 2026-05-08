@@ -1,0 +1,284 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa:  Fichier source de qai/scripts/modules/afficheurLED.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('afficheur_l_e_d_8py_source.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">afficheurLED.py</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="afficheur_l_e_d_8py.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespaceafficheur_l_e_d.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="stringliteral">@file afficheurLED.py</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral">@brief Gestion des LEDs du boîtier QAI.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> time</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">from</span> gpiozero <span class="keyword">import</span> LED</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="foldopen" id="foldopen00010" data-start="" data-end="">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html">   10</a></span><span class="keyword">class </span><a class="code hl_class" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html">AfficheurLED</a>:</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="stringliteral">    @class AfficheurLED</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="stringliteral">    @brief Pilote les LEDs verte, orange et rouge du boîtier QAI.</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="foldopen" id="foldopen00016" data-start="" data-end="">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a378589723d2dc06aa31ccc1a1cd91844">   16</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a378589723d2dc06aa31ccc1a1cd91844">__init__</a>(self, pin_led_verte: int, pin_led_orange: int, pin_led_rouge: int):</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="stringliteral">        @brief Constructeur.</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="stringliteral">        @param pin_led_verte Broche GPIO de la LED verte.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="stringliteral">        @param pin_led_orange Broche GPIO de la LED orange.</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="stringliteral">        @param pin_led_rouge Broche GPIO de la LED rouge.</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aee7c9f3b9fcbd8296517d228fafa5350">   23</a></span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aee7c9f3b9fcbd8296517d228fafa5350">led_verte</a> = LED(pin_led_verte)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#accf15c32666fb3cd6565d8aa13433d24">   24</a></span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#accf15c32666fb3cd6565d8aa13433d24">led_orange</a> = LED(pin_led_orange)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a9775543df89cbc647a0fde4ebf82760d">   25</a></span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a9775543df89cbc647a0fde4ebf82760d">led_rouge</a> = LED(pin_led_rouge)</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a6e0e3b8f75a51bd84b47c55fa227b869">   26</a></span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a6e0e3b8f75a51bd84b47c55fa227b869">etat_courant</a> = <span class="stringliteral">&quot;ETEINT&quot;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">eteindre</a>()</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+</div>
+<div class="foldopen" id="foldopen00029" data-start="" data-end="">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#adaf31570212b62d750d5ff5ef1f23687">   29</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#adaf31570212b62d750d5ff5ef1f23687">afficher_etat_co2</a>(self, valeur_co2: int, seuil_bas_co2: int, seuil_haut_co2: int) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="stringliteral">        @brief Affiche l&#39;état CO2 avec les LEDs.</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="stringliteral">        @param valeur_co2 Valeur CO2 mesurée en ppm.</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="stringliteral">        @param seuil_bas_co2 Seuil bas CO2.</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="stringliteral">        @param seuil_haut_co2 Seuil haut CO2.</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">if</span> valeur_co2 &lt; seuil_bas_co2:</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#afa0650b284833057223022ce4265c8ff">__afficher_vert</a>()</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">elif</span> valeur_co2 &lt; seuil_haut_co2:</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aba3c2a1784667e0aff0e7d20d00c5c45">__afficher_orange</a>()</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keywordflow">else</span>:</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a3e9411ebcd3b2ea0174dd44f0e77c448">__afficher_rouge</a>()</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+</div>
+<div class="foldopen" id="foldopen00043" data-start="" data-end="">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4cb64c4243337cfa142d0e93efc8ce64">   43</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4cb64c4243337cfa142d0e93efc8ce64">afficher_code</a>(self, code: str) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="stringliteral">        @brief Affiche un code système avec les LEDs.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="stringliteral">        @param code Code à afficher : INIT, WIFI_ERR, MQTT_ERR, CAPTEUR_ERR, APPAIRAGE.</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        code = code.upper()</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordflow">if</span> code == <span class="stringliteral">&quot;INIT&quot;</span>:</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aefbcf3fd3d3fcdd51e3afac030c42572">__clignoter</a>(self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aee7c9f3b9fcbd8296517d228fafa5350">led_verte</a>, <span class="stringliteral">&quot;INIT&quot;</span>, 2, 50)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordflow">elif</span> code == <span class="stringliteral">&quot;WIFI_ERR&quot;</span>:</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aefbcf3fd3d3fcdd51e3afac030c42572">__clignoter</a>(self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#accf15c32666fb3cd6565d8aa13433d24">led_orange</a>, <span class="stringliteral">&quot;WIFI_ERR&quot;</span>, 2, 50)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">elif</span> code == <span class="stringliteral">&quot;MQTT_ERR&quot;</span>:</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aefbcf3fd3d3fcdd51e3afac030c42572">__clignoter</a>(self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a9775543df89cbc647a0fde4ebf82760d">led_rouge</a>, <span class="stringliteral">&quot;MQTT_ERR&quot;</span>, 2, 50)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">elif</span> code == <span class="stringliteral">&quot;CAPTEUR_ERR&quot;</span>:</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aefbcf3fd3d3fcdd51e3afac030c42572">__clignoter</a>(self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a9775543df89cbc647a0fde4ebf82760d">led_rouge</a>, <span class="stringliteral">&quot;CAPTEUR_ERR&quot;</span>, 4, 50)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">elif</span> code == <span class="stringliteral">&quot;APPAIRAGE&quot;</span>:</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aefbcf3fd3d3fcdd51e3afac030c42572">__clignoter</a>(self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#accf15c32666fb3cd6565d8aa13433d24">led_orange</a>, <span class="stringliteral">&quot;APPAIRAGE&quot;</span>, 1, 50)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">else</span>:</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">eteindre</a>()</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+</div>
+<div class="foldopen" id="foldopen00068" data-start="" data-end="">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">   68</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">eteindre</a>(self) -&gt; None:</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="stringliteral">        @brief Éteint toutes les LEDs.</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aee7c9f3b9fcbd8296517d228fafa5350">led_verte</a>.off()</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#accf15c32666fb3cd6565d8aa13433d24">led_orange</a>.off()</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a9775543df89cbc647a0fde4ebf82760d">led_rouge</a>.off()</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a6e0e3b8f75a51bd84b47c55fa227b869">etat_courant</a> = <span class="stringliteral">&quot;ETEINT&quot;</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+</div>
+<div class="foldopen" id="foldopen00077" data-start="" data-end="">
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#afa0650b284833057223022ce4265c8ff">   77</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#afa0650b284833057223022ce4265c8ff">__afficher_vert</a>(self) -&gt; None:</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="stringliteral">        @brief Allume uniquement la LED verte.</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">eteindre</a>()</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aee7c9f3b9fcbd8296517d228fafa5350">led_verte</a>.on()</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a6e0e3b8f75a51bd84b47c55fa227b869">etat_courant</a> = <span class="stringliteral">&quot;VERT&quot;</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+</div>
+<div class="foldopen" id="foldopen00085" data-start="" data-end="">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aba3c2a1784667e0aff0e7d20d00c5c45">   85</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aba3c2a1784667e0aff0e7d20d00c5c45">__afficher_orange</a>(self) -&gt; None:</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="stringliteral">        @brief Allume uniquement la LED orange.</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">eteindre</a>()</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#accf15c32666fb3cd6565d8aa13433d24">led_orange</a>.on()</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a6e0e3b8f75a51bd84b47c55fa227b869">etat_courant</a> = <span class="stringliteral">&quot;ORANGE&quot;</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+</div>
+<div class="foldopen" id="foldopen00093" data-start="" data-end="">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a3e9411ebcd3b2ea0174dd44f0e77c448">   93</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a3e9411ebcd3b2ea0174dd44f0e77c448">__afficher_rouge</a>(self) -&gt; None:</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="stringliteral">        @brief Allume uniquement la LED rouge.</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">eteindre</a>()</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a9775543df89cbc647a0fde4ebf82760d">led_rouge</a>.on()</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a6e0e3b8f75a51bd84b47c55fa227b869">etat_courant</a> = <span class="stringliteral">&quot;ROUGE&quot;</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+</div>
+<div class="foldopen" id="foldopen00101" data-start="" data-end="">
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aefbcf3fd3d3fcdd51e3afac030c42572">  101</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aefbcf3fd3d3fcdd51e3afac030c42572">__clignoter</a>(self, led: LED, code: str, frequence: int, duty_cycle: int) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="stringliteral">        @brief Fait clignoter une LED.</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="stringliteral">        @param led LED gpiozero à faire clignoter.</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="stringliteral">        @param code Code affiché.</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="stringliteral">        @param frequence Fréquence de clignotement en Hz.</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="stringliteral">        @param duty_cycle Rapport cyclique en pourcentage.</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">eteindre</a>()</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        self.<a class="code hl_variable" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a6e0e3b8f75a51bd84b47c55fa227b869">etat_courant</a> = code</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        periode = 1 / frequence</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        temps_on = periode * (duty_cycle / 100)</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        temps_off = periode - temps_on</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">for</span> _ <span class="keywordflow">in</span> range(5):</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            led.on()</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            time.sleep(temps_on)</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            led.off()</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            time.sleep(temps_off)</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        self.<a class="code hl_function" href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">eteindre</a>()</div>
+</div>
+</div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html">afficheurLED.AfficheurLED</a></div><div class="ttdef"><b>Definition</b> <a href="#l00010">afficheurLED.py:10</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_a378589723d2dc06aa31ccc1a1cd91844"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a378589723d2dc06aa31ccc1a1cd91844">afficheurLED.AfficheurLED.__init__</a></div><div class="ttdeci">__init__(self, int pin_led_verte, int pin_led_orange, int pin_led_rouge)</div><div class="ttdef"><b>Definition</b> <a href="#l00016">afficheurLED.py:16</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_a3e9411ebcd3b2ea0174dd44f0e77c448"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a3e9411ebcd3b2ea0174dd44f0e77c448">afficheurLED.AfficheurLED.__afficher_rouge</a></div><div class="ttdeci">None __afficher_rouge(self)</div><div class="ttdef"><b>Definition</b> <a href="#l00093">afficheurLED.py:93</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_a4cb64c4243337cfa142d0e93efc8ce64"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4cb64c4243337cfa142d0e93efc8ce64">afficheurLED.AfficheurLED.afficher_code</a></div><div class="ttdeci">None afficher_code(self, str code)</div><div class="ttdef"><b>Definition</b> <a href="#l00043">afficheurLED.py:43</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_a4f20a8f039a58be11287764104dcbfd0"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a4f20a8f039a58be11287764104dcbfd0">afficheurLED.AfficheurLED.eteindre</a></div><div class="ttdeci">None eteindre(self)</div><div class="ttdef"><b>Definition</b> <a href="#l00068">afficheurLED.py:68</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_a6e0e3b8f75a51bd84b47c55fa227b869"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a6e0e3b8f75a51bd84b47c55fa227b869">afficheurLED.AfficheurLED.etat_courant</a></div><div class="ttdeci">str etat_courant</div><div class="ttdef"><b>Definition</b> <a href="#l00026">afficheurLED.py:26</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_a9775543df89cbc647a0fde4ebf82760d"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#a9775543df89cbc647a0fde4ebf82760d">afficheurLED.AfficheurLED.led_rouge</a></div><div class="ttdeci">led_rouge</div><div class="ttdef"><b>Definition</b> <a href="#l00025">afficheurLED.py:25</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_aba3c2a1784667e0aff0e7d20d00c5c45"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aba3c2a1784667e0aff0e7d20d00c5c45">afficheurLED.AfficheurLED.__afficher_orange</a></div><div class="ttdeci">None __afficher_orange(self)</div><div class="ttdef"><b>Definition</b> <a href="#l00085">afficheurLED.py:85</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_accf15c32666fb3cd6565d8aa13433d24"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#accf15c32666fb3cd6565d8aa13433d24">afficheurLED.AfficheurLED.led_orange</a></div><div class="ttdeci">led_orange</div><div class="ttdef"><b>Definition</b> <a href="#l00024">afficheurLED.py:24</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_adaf31570212b62d750d5ff5ef1f23687"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#adaf31570212b62d750d5ff5ef1f23687">afficheurLED.AfficheurLED.afficher_etat_co2</a></div><div class="ttdeci">None afficher_etat_co2(self, int valeur_co2, int seuil_bas_co2, int seuil_haut_co2)</div><div class="ttdef"><b>Definition</b> <a href="#l00029">afficheurLED.py:29</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_aee7c9f3b9fcbd8296517d228fafa5350"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aee7c9f3b9fcbd8296517d228fafa5350">afficheurLED.AfficheurLED.led_verte</a></div><div class="ttdeci">led_verte</div><div class="ttdef"><b>Definition</b> <a href="#l00023">afficheurLED.py:23</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_aefbcf3fd3d3fcdd51e3afac030c42572"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#aefbcf3fd3d3fcdd51e3afac030c42572">afficheurLED.AfficheurLED.__clignoter</a></div><div class="ttdeci">None __clignoter(self, LED led, str code, int frequence, int duty_cycle)</div><div class="ttdef"><b>Definition</b> <a href="#l00101">afficheurLED.py:101</a></div></div>
+<div class="ttc" id="aclassafficheur_l_e_d_1_1_afficheur_l_e_d_html_afa0650b284833057223022ce4265c8ff"><div class="ttname"><a href="classafficheur_l_e_d_1_1_afficheur_l_e_d.html#afa0650b284833057223022ce4265c8ff">afficheurLED.AfficheurLED.__afficher_vert</a></div><div class="ttdeci">None __afficher_vert(self)</div><div class="ttdef"><b>Definition</b> <a href="#l00077">afficheurLED.py:77</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_0ea671e9bac4b76700fd1f40f596003c.html">qai</a></li><li class="navelem"><a href="dir_610de7bf3e8f9166f4a27359830585a4.html">scripts</a></li><li class="navelem"><a href="dir_9001c73a0297d0e9c4ea89892f33bbec.html">modules</a></li><li class="navelem"><a href="afficheur_l_e_d_8py.html">afficheurLED.py</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # ============================================================
 # Doxyfile - Projet E6 MQA
-# Documentation Python + fichiers Docker/YAML/Markdown
+# Documentation Python + Markdown + YAML + Docker
 # ============================================================
 
 DOXYFILE_ENCODING      = UTF-8
@@ -20,24 +20,38 @@ RECURSIVE              = YES
 CREATE_SUBDIRS         = NO
 ALLOW_UNICODE_NAMES    = NO
 
-# Page d'accueil si tu as un README.md dans Code
 USE_MDFILE_AS_MAINPAGE = README.md
 
 # ============================================================
-# Optimisation Python
+# Configuration adaptée à Python
 # ============================================================
 
-OPTIMIZE_OUTPUT_JAVA   = YES
-PYTHON_DOCSTRING       = NO
+OPTIMIZE_OUTPUT_FOR_C  = NO
+OPTIMIZE_OUTPUT_JAVA   = NO
+OPTIMIZE_FOR_FORTRAN   = NO
+OPTIMIZE_OUTPUT_VHDL   = NO
+
+PYTHON_DOCSTRING       = YES
 
 EXTRACT_ALL            = YES
 EXTRACT_PRIVATE        = YES
+EXTRACT_PRIV_VIRTUAL   = YES
+EXTRACT_PACKAGE        = YES
 EXTRACT_STATIC         = YES
 EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_LOCAL_METHODS  = YES
 
 HIDE_UNDOC_MEMBERS     = NO
 HIDE_UNDOC_CLASSES     = NO
-HIDE_UNDOC_NAMESPACES  = YES
+HIDE_UNDOC_NAMESPACES  = NO
+
+BRIEF_MEMBER_DESC      = YES
+REPEAT_BRIEF           = YES
+ALWAYS_DETAILED_SEC    = YES
+
+JAVADOC_AUTOBRIEF      = YES
+QT_AUTOBRIEF           = NO
+MULTILINE_CPP_IS_BRIEF = NO
 
 # ============================================================
 # Fichiers analysés
@@ -62,7 +76,7 @@ EXTENSION_MAPPING      = yml=md \
 
 INPUT_ENCODING         = UTF-8
 MARKDOWN_SUPPORT       = YES
-MARKDOWN_STRICT        = YES
+MARKDOWN_STRICT        = NO
 TOC_INCLUDE_HEADINGS   = 6
 
 # ============================================================
@@ -79,24 +93,26 @@ EXCLUDE_PATTERNS       = */__pycache__/* \
                          */dist/* \
                          */build/* \
                          */html/* \
-                         */latex/*
+                         */latex/* \
+                         */.pytest_cache/* \
+                         */.mypy_cache/*
 
-EXCLUDE_SYMLINKS       = NO
+EXCLUDE_SYMLINKS       = YES
 
 # ============================================================
 # Navigation source
 # ============================================================
 
 SOURCE_BROWSER         = YES
-INLINE_SOURCES         = NO
-STRIP_CODE_COMMENTS    = YES
+INLINE_SOURCES         = YES
+STRIP_CODE_COMMENTS    = NO
 
 REFERENCED_BY_RELATION = YES
 REFERENCES_RELATION    = YES
 REFERENCES_LINK_SOURCE = YES
 
 # ============================================================
-# Sorties générées
+# Sortie HTML
 # ============================================================
 
 GENERATE_HTML          = YES
@@ -104,7 +120,7 @@ HTML_OUTPUT            = html
 HTML_FILE_EXTENSION    = .html
 HTML_COLORSTYLE        = AUTO_LIGHT
 GENERATE_TREEVIEW      = YES
-FULL_SIDEBAR           = NO
+FULL_SIDEBAR           = YES
 PAGE_OUTLINE_PANEL     = YES
 SEARCHENGINE           = YES
 
@@ -142,13 +158,10 @@ GENERATE_DEPRECATEDLIST= YES
 # Apparence / index
 # ============================================================
 
-BRIEF_MEMBER_DESC      = YES
-REPEAT_BRIEF           = YES
-ALWAYS_DETAILED_SEC    = NO
 FULL_PATH_NAMES        = YES
 STRIP_FROM_PATH        = "C:/Users/jeanm/Documents/CNED/Projet E6/e6mqa/Code"
 
-SORT_MEMBER_DOCS       = YES
+SORT_MEMBER_DOCS       = NO
 SORT_BRIEF_DOCS        = NO
 SORT_BY_SCOPE_NAME     = NO
 ALPHABETICAL_INDEX     = YES
@@ -171,10 +184,9 @@ DIRECTORY_GRAPH        = YES
 
 # ============================================================
 # Préprocesseur
-# Peu utile pour Python, mais laissé proprement configuré
 # ============================================================
 
-ENABLE_PREPROCESSING   = YES
+ENABLE_PREPROCESSING   = NO
 MACRO_EXPANSION        = NO
 SEARCH_INCLUDES        = NO
 SKIP_FUNCTION_MACROS   = YES

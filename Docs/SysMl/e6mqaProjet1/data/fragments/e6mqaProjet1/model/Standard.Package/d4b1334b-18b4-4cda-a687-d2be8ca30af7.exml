@@ -19,19 +19,37 @@
         <COMPID name="LED" mc="Standard.Actor" uid="d8599e39-3ae2-4d3d-a46c-7e7b58264c38"/>
         <COMPID name="Capteur" mc="Standard.Actor" uid="8d5db46f-8fb6-44f1-b97a-f7d0b086aded"/>
         <COMPID name="Base de donnée distante" mc="Standard.Actor" uid="9b6050f2-5dcc-450b-99bc-8edf3d7efe42"/>
-        <COMPID name="Appli Mesures" mc="Standard.Package" uid="4543ccbc-5d80-467f-84b3-587a3e9d3f45"/>
+        <COMPID name="QAI Appli Mesures" mc="Standard.Package" uid="4543ccbc-5d80-467f-84b3-587a3e9d3f45"/>
         <COMPID name="Appli de monitoring" mc="Standard.Package" uid="b0a8e696-961c-4122-9bd9-6a9d49b6a641"/>
         <COMPID name="Agent Qualité de l'air" mc="Standard.Actor" uid="dd5ba077-74b8-4c82-88ca-5236b1c83626"/>
         <COMPID name="Usager" mc="Standard.Actor" uid="1bbc6125-edb5-4022-9a44-3f8c035e38d1"/>
         <COMPID name="BDD locale" mc="Standard.Actor" uid="44e05f37-90fa-4f5b-81fc-dbdb659c2941"/>
         <COMPID name="Actor" mc="Standard.Actor" uid="01d30e08-c460-4e91-b970-8b8e0ba41084"/>
         <COMPID name="Actor1" mc="Standard.Actor" uid="39f4c60c-1cbb-4b47-ba44-0e8c271e8b10"/>
+        <COMPID name="afficheurLED" mc="Standard.Class" uid="0dfe87bb-ad34-4a43-82c7-14d726b29bb9"/>
+        <COMPID name="void" mc="Standard.DataType" uid="619435f4-05a8-47e0-972c-8fb973fb2961"/>
+        <COMPID name="carteReseau" mc="Standard.Class" uid="93bab1a4-05a6-4351-aac9-dbe52beb2733"/>
+        <COMPID name="boitierQAI" mc="Standard.Class" uid="5d52fbda-def1-4b24-9666-4fe648ade6d9"/>
+        <COMPID name="capteurSGP30" mc="Standard.Class" uid="a8edded6-76ec-441a-8eae-0e4fecbc334f"/>
+        <COMPID name="I2C" mc="Standard.DataType" uid="ea905be8-dc23-443c-a4a2-8030f59676c8"/>
+        <COMPID name="AdafuitSGP30" mc="Standard.DataType" uid="363ecf2d-a46e-47b1-8574-56218b8c1611"/>
+        <COMPID name="mesure" mc="Standard.Class" uid="a5c813d4-d8b9-41d4-87e1-2d8859c56faa"/>
+        <COMPID name="datetime" mc="Standard.DataType" uid="9fd9b019-b1f5-4043-84eb-9268f5775afc"/>
+        <COMPID name="topicMqtt" mc="Standard.Class" uid="f1c850a4-1fe5-40d1-969a-be4010735213"/>
+        <COMPID name="campagneMesure" mc="Standard.Class" uid="e7756d35-e3ac-47ac-9d76-65138bdfaabf"/>
+        <COMPID name="piece" mc="Standard.Class" uid="7b7c5f32-7c6a-4d39-a6d5-ee1b1f713a05"/>
+        <COMPID name="serveurMonitoring" mc="Standard.Class" uid="61d7676e-9c84-4cdb-870c-5a23db5b5764"/>
+        <COMPID name="supervicionNodeRed" mc="Standard.Class" uid="38b4a897-bb1d-431c-bd1b-7df3acf4a324"/>
+        <COMPID name="baseDeDonnees" mc="Standard.Class" uid="642c393d-66dc-4647-b265-5783b0e1070f"/>
+        <COMPID name="list" mc="Standard.DataType" uid="ecb60727-0e44-4956-ba38-30b6483d3e1d"/>
+        <COMPID name="led" mc="Standard.Class" uid="b5d1d60f-772f-48b7-acef-bd8f659459d1"/>
       </COMP>
       <COMP relation="Product">
         <COMPID name="Diagramme de cas d'utilisation e6mqaprojet1" mc="Standard.UseCaseDiagram" uid="22245978-0fd8-4195-b28f-273a229b62dd"/>
         <COMPID name="Diagramme de déploiement e6mqaprojet1" mc="Standard.DeploymentDiagram" uid="eef55c35-1ce5-4403-90d9-54c93a45d678"/>
         <COMPID name="e6mqaprojet1 Diagramme de définition de blocs" mc="Standard.StaticDiagram" uid="a03ab67f-e012-46d9-bd21-8c16b0a0a663"/>
         <COMPID name="Diagramme de déploiement e6mqaprojet1 (1)" mc="Standard.DeploymentDiagram" uid="8b276dce-61df-496f-96c9-a2ef93801de8"/>
+        <COMPID name="Diagramme de classe e6mqaprojet1" mc="Standard.ClassDiagram" uid="1abde9b1-ffa9-4262-a540-16f6c3e0a162"/>
       </COMP>
     </DEPENDENCIES>
   </OBJECT>
