@@ -9,13 +9,14 @@
 import sys
 from pathlib import Path
 
+
 REPERTOIRE_TESTS = Path(__file__).resolve().parent
 REPERTOIRE_SCRIPTS = REPERTOIRE_TESTS.parent
 REPERTOIRE_MODULES = REPERTOIRE_SCRIPTS / "modules"
 
 sys.path.insert(0, str(REPERTOIRE_MODULES))
 
-from capteurSGP30 import Capteur  # noqa: E402
+from capteurSGP30 import CapteurSGP30  # noqa: E402
 
 
 def main() -> None:
@@ -23,17 +24,24 @@ def main() -> None:
     @brief Point d'entrée du programme d'étalonnage.
     """
 
-    capteur = Capteur()
+    print("Initialisation du capteur SGP30...")
+
+    capteur = CapteurSGP30()
 
     if not capteur.estActif():
-        print("Capteur SGP30 non actif.")
+        print("Résultat final : échec, capteur SGP30 non actif.")
         return
 
-    capteur.etalonner(
+    resultat = capteur.etalonner(
         duree_heures=12,
         intervalle_lecture=1,
-        intervalle_sauvegarde=10
+        intervalle_sauvegarde=1800
     )
+
+    if resultat:
+        print("Résultat final : étalonnage terminé avec succès.")
+    else:
+        print("Résultat final : étalonnage échoué ou interrompu.")
 
 
 if __name__ == "__main__":

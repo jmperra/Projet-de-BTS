@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-@file capteur.py
+@file capteurSGP30.py
 @brief Gestion du capteur de qualité de l'air SGP30.
 
 @details
@@ -10,7 +10,8 @@ Cette classe permet :
 - d'initialiser le capteur SGP30 ;
 - de lire les mesures eCO2 et TVOC ;
 - de charger une baseline depuis un fichier JSON ;
-- de sauvegarder la baseline dans un fichier JSON ;
+- de sauvegarder une baseline dans un fichier JSON ;
+- de lancer une phase d'étalonnage longue ;
 - de vérifier si le capteur est actif.
 
 Le fichier de baseline est stocké dans :
@@ -18,6 +19,7 @@ Le fichier de baseline est stocké dans :
 """
 
 import json
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -26,15 +28,15 @@ import busio
 import adafruit_sgp30
 
 
-class Capteur:
+class CapteurSGP30:
     """
-    @class Capteur
+    @class CapteurSGP30
     @brief Gère le capteur SGP30 du boîtier QAI.
     """
 
     def __init__(self):
         """
-        @brief Constructeur de la classe Capteur.
+        @brief Constructeur de la classe CapteurSGP30.
         """
 
         self.capteur = None
@@ -45,13 +47,7 @@ class Capteur:
         self.baseline_eco2 = None
         self.baseline_tvoc = None
 
-        self.repertoire_modules = Path(__file__).resolve().parent
-        self.repertoire_scripts = self.repertoire_modules.parent
-        self.fichier_baseline = (
-            self.repertoire_scripts
-            / "config"
-            / "sgp30_baseline.json"
-        )
+        self.fichier_baseline = Path("/opt/qai/scripts/config/sgp30_baseline.json")
 
         self.initialiser()
 
@@ -66,7 +62,6 @@ class Capteur:
             self.capteur = adafruit_sgp30.Adafruit_SGP30(i2c)
 
             self.actif = True
-
             self.charger_baseline()
 
             return True
@@ -128,11 +123,12 @@ class Capteur:
     def charger_baseline(self) -> bool:
         """
         @brief Charge la baseline SGP30 depuis le fichier JSON.
-        @return True si la baseline est chargée, False sinon.
+        @return True si la baseline est lue depuis le fichier, False sinon.
 
         @details
-        La baseline est appliquée au capteur uniquement si les valeurs
-        baselineEco2 et baselineTvoc existent dans le fichier JSON.
+        La baseline est chargée dans les attributs Python. Selon la version de
+        la bibliothèque utilisée, les propriétés baseline_eCO2 et baseline_TVOC
+        peuvent ne pas être réinjectables dans le capteur.
         """
 
         if not self.actif:
@@ -155,9 +151,6 @@ class Capteur:
             if self.baseline_tvoc is None:
                 return False
 
-            self.capteur.baseline_eCO2 = int(self.baseline_eco2)
-            self.capteur.baseline_TVOC = int(self.baseline_tvoc)
-
             return True
 
         except Exception as erreur:
@@ -168,10 +161,6 @@ class Capteur:
         """
         @brief Sauvegarde la baseline actuelle du capteur dans le fichier JSON.
         @return True si la sauvegarde est réussie, False sinon.
-
-        @details
-        Cette méthode doit être appelée après une période de stabilisation
-        suffisante du capteur.
         """
 
         if not self.actif:
@@ -180,6 +169,9 @@ class Capteur:
         try:
             self.baseline_eco2 = self.capteur.baseline_eCO2
             self.baseline_tvoc = self.capteur.baseline_TVOC
+
+            if self.baseline_eco2 is None or self.baseline_tvoc is None:
+                return False
 
             donnees = {
                 "baselineEco2": self.baseline_eco2,
@@ -214,39 +206,24 @@ class Capteur:
 
         return self.baseline_tvoc
 
-
-    def __creer_fichier_baseline(self) -> None:
-        """
-        @brief Crée un fichier JSON de baseline vide si absent.
-        """
-
-        donnees = {
-            "baselineEco2": None,
-            "baselineTvoc": None,
-            "dateSauvegarde": None
-        }
-
-        self.fichier_baseline.parent.mkdir(parents=True, exist_ok=True)
-
-        with open(self.fichier_baseline, "w", encoding="utf-8") as fichier:
-            json.dump(donnees, fichier, indent=4)
-
-    def etalonner(self, duree_heures: int = 12, intervalle_lecture: int = 1, intervalle_sauvegarde: int = 1800) -> bool:
+    def etalonner(
+        self,
+        duree_heures: int = 12,
+        intervalle_lecture: int = 1,
+        intervalle_sauvegarde: int = 1800
+    ) -> bool:
         """
         @brief Lance une phase longue d'étalonnage du capteur SGP30.
         @param duree_heures Durée de l'étalonnage en heures.
         @param intervalle_lecture Intervalle entre deux mesures en secondes.
         @param intervalle_sauvegarde Intervalle entre deux sauvegardes de baseline en secondes.
-        @return True si l'étalonnage s'est terminé correctement, False sinon.
+        @return True si l'étalonnage est terminé avec sauvegarde finale, False sinon.
 
         @details
-        Cette méthode est prévue pour être lancée pendant une longue période,
-        par exemple une nuit. Elle affiche les mesures dans le terminal Linux
-        et sauvegarde régulièrement la baseline dans le fichier JSON.
+        Cette méthode est prévue pour être lancée par un technicien.
+        Elle affiche les mesures horodatées dans le terminal Linux et sauvegarde
+        régulièrement la baseline dans le fichier JSON.
         """
-
-        import time
-        from datetime import datetime
 
         if not self.actif:
             print("Erreur : capteur SGP30 non actif.")
@@ -260,7 +237,7 @@ class Capteur:
         print("ÉTALONNAGE LONG DU CAPTEUR SGP30")
         print("=" * 80)
         print(f"Début              : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-        print(f"Durée prévue       : {duree_heures} heures")
+        print(f"Durée prévue       : {duree_heures} heure(s)")
         print(f"Lecture toutes les : {intervalle_lecture} seconde(s)")
         print(f"Sauvegarde toutes  : {intervalle_sauvegarde} seconde(s)")
         print(f"Fichier baseline   : {self.fichier_baseline}")
@@ -298,8 +275,9 @@ class Capteur:
                 )
 
                 if time.time() - derniere_sauvegarde >= intervalle_sauvegarde:
+                    derniere_sauvegarde = time.time()
+
                     if self.sauvegarder_baseline():
-                        derniere_sauvegarde = time.time()
                         print(
                             f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] "
                             "Baseline sauvegardée.",
@@ -317,6 +295,8 @@ class Capteur:
         except KeyboardInterrupt:
             print()
             print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Arrêt manuel demandé.")
+            print("Étalonnage interrompu avant la fin.")
+            return False
 
         print("=" * 80)
         print("Sauvegarde finale de la baseline")
@@ -324,7 +304,25 @@ class Capteur:
 
         if self.sauvegarder_baseline():
             print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Baseline finale sauvegardée.")
+            print("Étalonnage terminé avec succès.")
             return True
 
         print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Échec sauvegarde baseline finale.")
-        return False            
+        print("Étalonnage terminé avec erreur.")
+        return False
+
+    def __creer_fichier_baseline(self) -> None:
+        """
+        @brief Crée un fichier JSON de baseline vide si absent.
+        """
+
+        donnees = {
+            "baselineEco2": None,
+            "baselineTvoc": None,
+            "dateSauvegarde": None
+        }
+
+        self.fichier_baseline.parent.mkdir(parents=True, exist_ok=True)
+
+        with open(self.fichier_baseline, "w", encoding="utf-8") as fichier:
+            json.dump(donnees, fichier, indent=4)

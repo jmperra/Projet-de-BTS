@@ -2,117 +2,421 @@
 # -*- coding: utf-8 -*-
 
 """
-@file test_capteurSGP30.py
-@brief Test manuel console de la classe Capteur.
+@file capteurSGP30.py
+@brief Gestion du capteur de qualité de l'air SGP30.
+
+@details
+Cette classe permet :
+- d'initialiser le capteur SGP30 ;
+- de lire les mesures eCO2 et TVOC ;
+- de charger une baseline depuis un fichier JSON ;
+- de sauvegarder une baseline dans un fichier JSON ;
+- de lancer une phase d'étalonnage longue ;
+- de vérifier si le capteur est actif.
+
+Le fichier de baseline est stocké dans :
+/opt/qai/scripts/config/sgp30_baseline.json
 """
 
-import sys
+import json
 import time
+from datetime import datetime
 from pathlib import Path
 
-
-REPERTOIRE_TESTS = Path(__file__).resolve().parent
-REPERTOIRE_SCRIPTS = REPERTOIRE_TESTS.parent
-REPERTOIRE_MODULES = REPERTOIRE_SCRIPTS / "modules"
-
-sys.path.insert(0, str(REPERTOIRE_MODULES))
-
-from capteurSGP30 import Capteur  # noqa: E402
+import board
+import busio
+import adafruit_sgp30
 
 
-def pause(message: str = "Appuie sur Entrée pour continuer...") -> None:
+class CapteurSGP30:
     """
-    @brief Met le test en pause.
-    @param message Message affiché.
-    """
-    input(f"\n{message}")
+    @class CapteurSGP30
+    @brief Gère le capteur SGP30 du boîtier QAI.
 
+    @details
+    Cette classe encapsule l'accès au capteur SGP30 via le bus I2C.
 
-def titre(texte: str) -> None:
-    """
-    @brief Affiche un titre de test.
-    @param texte Texte du titre.
-    """
-    print("\n" + "=" * 60)
-    print(texte)
-    print("=" * 60)
+    Elle permet :
+    - l'initialisation matérielle du capteur ;
+    - la lecture des mesures eCO2 et TVOC ;
+    - le chargement et la sauvegarde des baselines ;
+    - la réalisation d'un étalonnage long.
 
+    @var capteur
+    Instance Python du capteur Adafruit_SGP30.
 
-def afficher_capteur(capteur: Capteur) -> None:
-    """
-    @brief Affiche l'état du capteur.
-    @param capteur Instance de Capteur.
-    """
-    print(f"Capteur actif  : {capteur.estActif()}")
-    print(f"CO2            : {capteur.getCO2()} ppm")
-    print(f"TVOC           : {capteur.getTVOC()} ppb")
-    print(f"Baseline eCO2  : {capteur.getBaselineEco2()}")
-    print(f"Baseline TVOC  : {capteur.getBaselineTvoc()}")
+    @var eco2
+    Dernière valeur eCO2 mesurée en ppm.
 
+    @var tvoc
+    Dernière valeur TVOC mesurée en ppb.
 
-def main() -> None:
-    """
-    @brief Point d'entrée du test.
+    @var actif
+    Indique si le capteur est initialisé et fonctionnel.
+
+    @var baseline_eco2
+    Dernière baseline eCO2 connue.
+
+    @var baseline_tvoc
+    Dernière baseline TVOC connue.
+
+    @var fichier_baseline
+    Chemin du fichier JSON contenant les baselines.
     """
 
-    titre("TEST CLASSE CAPTEUR SGP30")
+    def __init__(self):
+        """
+        @brief Constructeur de la classe CapteurSGP30.
 
-    print(f"Répertoire tests   : {REPERTOIRE_TESTS}")
-    print(f"Répertoire modules : {REPERTOIRE_MODULES}")
+        @details
+        Initialise les attributs Python puis tente
+        l'initialisation du capteur physique.
+        """
 
-    pause("Vérifie que le SGP30 est branché, puis appuie sur Entrée...")
+        ## Instance bas niveau du capteur SGP30.
+        self.capteur = None
 
-    titre("1 - INITIALISATION")
-    capteur = Capteur()
-    afficher_capteur(capteur)
-    pause()
+        ## Dernière mesure eCO2 en ppm.
+        self.eco2 = 0
 
-    if not capteur.estActif():
-        titre("ERREUR CAPTEUR")
-        print("Le capteur n'est pas actif.")
-        print("Vérifications à faire :")
-        print("- I2C activé avec raspi-config")
-        print("- capteur visible avec : i2cdetect -y 1")
-        print("- bibliothèque installée : pip install adafruit-circuitpython-sgp30")
-        return
+        ## Dernière mesure TVOC en ppb.
+        self.tvoc = 0
 
-    titre("2 - LECTURE SIMPLE")
-    resultat = capteur.lire_mesure()
-    print(f"Lecture réussie : {resultat}")
-    afficher_capteur(capteur)
-    pause()
+        ## État d’activité du capteur.
+        self.actif = False
 
-    titre("3 - LECTURES SUCCESSIVES")
-    print("60 lectures espacées d'une seconde.")
+        ## Baseline eCO2 chargée ou lue depuis le capteur.
+        self.baseline_eco2 = None
 
-    for i in range(1, 60):
-        resultat = capteur.lire_mesure()
-        print(
-            f"Lecture {i}/5 | "
-            f"OK={resultat} | "
-            f"CO2={capteur.getCO2()} ppm | "
-            f"TVOC={capteur.getTVOC()} ppb"
+        ## Baseline TVOC chargée ou lue depuis le capteur.
+        self.baseline_tvoc = None
+
+        ## Fichier JSON utilisé pour sauvegarder les baselines.
+        self.fichier_baseline = Path(
+            "/opt/qai/scripts/config/sgp30_baseline.json"
         )
-        time.sleep(1)
 
-    pause()
+        self.initialiser()
 
-    titre("4 - CHARGEMENT BASELINE")
-    resultat = capteur.charger_baseline()
-    print(f"Chargement baseline : {resultat}")
-    afficher_capteur(capteur)
-    pause()
+    def initialiser(self) -> bool:
+        """
+        @brief Initialise le capteur SGP30.
 
-    titre("5 - SAUVEGARDE BASELINE")
-    print("Attention : utile surtout après stabilisation du capteur.")
-    resultat = capteur.sauvegarder_baseline()
-    print(f"Sauvegarde baseline : {resultat}")
-    afficher_capteur(capteur)
-    pause()
+        @details
+        Cette méthode :
+        - initialise le bus I2C ;
+        - crée l'objet Adafruit_SGP30 ;
+        - charge les baselines sauvegardées.
 
-    titre("FIN DU TEST")
-    print("Test terminé.")
+        @return
+        - True si l'initialisation réussit ;
+        - False sinon.
+        """
 
+        try:
+            i2c = busio.I2C(board.SCL, board.SDA)
+            self.capteur = adafruit_sgp30.Adafruit_SGP30(i2c)
 
-if __name__ == "__main__":
-    main()
+            self.actif = True
+
+            self.charger_baseline()
+
+            return True
+
+        except Exception as erreur:
+
+            print(f"Erreur initialisation capteur SGP30 : {erreur}")
+
+            self.capteur = None
+            self.actif = False
+
+            return False
+
+    def lire_mesure(self) -> bool:
+        """
+        @brief Lit les mesures du capteur SGP30.
+
+        @details
+        Lit :
+        - la concentration eCO2 ;
+        - la concentration TVOC.
+
+        Les valeurs sont stockées dans :
+        - self.eco2 ;
+        - self.tvoc.
+
+        @return
+        - True si la lecture réussit ;
+        - False sinon.
+        """
+
+        if not self.actif:
+            return False
+
+        try:
+
+            self.eco2 = self.capteur.eCO2
+            self.tvoc = self.capteur.TVOC
+
+            return True
+
+        except Exception as erreur:
+
+            print(f"Erreur lecture capteur SGP30 : {erreur}")
+
+            self.actif = False
+
+            return False
+
+    def getCO2(self) -> int:
+        """
+        @brief Retourne la dernière valeur eCO2.
+
+        @return Valeur eCO2 en ppm.
+        """
+
+        return self.eco2
+
+    def getTVOC(self) -> int:
+        """
+        @brief Retourne la dernière valeur TVOC.
+
+        @return Valeur TVOC en ppb.
+        """
+
+        return self.tvoc
+
+    def estActif(self) -> bool:
+        """
+        @brief Indique si le capteur est actif.
+
+        @return
+        - True si le capteur fonctionne ;
+        - False sinon.
+        """
+
+        return self.actif
+
+    def charger_baseline(self) -> bool:
+        """
+        @brief Charge les baselines depuis le fichier JSON.
+
+        @details
+        Lit le fichier :
+        /opt/qai/scripts/config/sgp30_baseline.json
+
+        Les valeurs chargées sont stockées dans :
+        - self.baseline_eco2 ;
+        - self.baseline_tvoc.
+
+        @return
+        - True si le chargement réussit ;
+        - False sinon.
+        """
+
+        if not self.actif:
+            return False
+
+        if not self.fichier_baseline.exists():
+            self.__creer_fichier_baseline()
+            return False
+
+        try:
+
+            with open(
+                self.fichier_baseline,
+                "r",
+                encoding="utf-8"
+            ) as fichier:
+
+                donnees = json.load(fichier)
+
+            self.baseline_eco2 = donnees.get("baselineEco2")
+            self.baseline_tvoc = donnees.get("baselineTvoc")
+
+            if self.baseline_eco2 is None:
+                return False
+
+            if self.baseline_tvoc is None:
+                return False
+
+            return True
+
+        except Exception as erreur:
+
+            print(f"Erreur chargement baseline SGP30 : {erreur}")
+
+            return False
+
+    def sauvegarder_baseline(self) -> bool:
+        """
+        @brief Sauvegarde la baseline du capteur.
+
+        @details
+        Lit les baselines courantes depuis le capteur
+        puis les sauvegarde dans le fichier JSON.
+
+        @return
+        - True si la sauvegarde réussit ;
+        - False sinon.
+        """
+
+        if not self.actif:
+            return False
+
+        try:
+
+            self.baseline_eco2 = self.capteur.baseline_eCO2
+            self.baseline_tvoc = self.capteur.baseline_TVOC
+
+            if self.baseline_eco2 is None:
+                return False
+
+            if self.baseline_tvoc is None:
+                return False
+
+            donnees = {
+                "baselineEco2": self.baseline_eco2,
+                "baselineTvoc": self.baseline_tvoc,
+                "dateSauvegarde":
+                    datetime.now().isoformat(timespec="seconds")
+            }
+
+            self.fichier_baseline.parent.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+            with open(
+                self.fichier_baseline,
+                "w",
+                encoding="utf-8"
+            ) as fichier:
+
+                json.dump(donnees, fichier, indent=4)
+
+            return True
+
+        except Exception as erreur:
+
+            print(f"Erreur sauvegarde baseline SGP30 : {erreur}")
+
+            return False
+
+    def getBaselineEco2(self) -> int | None:
+        """
+        @brief Retourne la baseline eCO2.
+
+        @return
+        Valeur de baseline eCO2 ou None.
+        """
+
+        return self.baseline_eco2
+
+    def getBaselineTvoc(self) -> int | None:
+        """
+        @brief Retourne la baseline TVOC.
+
+        @return
+        Valeur de baseline TVOC ou None.
+        """
+
+        return self.baseline_tvoc
+
+    def etalonner(
+        self,
+        duree_heures: int = 12,
+        intervalle_lecture: int = 1,
+        intervalle_sauvegarde: int = 1800
+    ) -> bool:
+        """
+        @brief Lance un étalonnage long du capteur.
+
+        @param duree_heures
+        Durée totale de l'étalonnage.
+
+        @param intervalle_lecture
+        Temps entre deux lectures en secondes.
+
+        @param intervalle_sauvegarde
+        Temps entre deux sauvegardes de baseline.
+
+        @return
+        - True si l'étalonnage se termine correctement ;
+        - False sinon.
+        """
+
+        if not self.actif:
+
+            print("Erreur : capteur SGP30 non actif.")
+
+            return False
+
+        duree_totale = duree_heures * 3600
+
+        debut = time.time()
+
+        derniere_sauvegarde = 0
+
+        print("=" * 80)
+        print("ÉTALONNAGE LONG DU CAPTEUR SGP30")
+        print("=" * 80)
+
+        try:
+
+            while time.time() - debut < duree_totale:
+
+                lecture_ok = self.lire_mesure()
+
+                print(
+                    f"lecture={lecture_ok} | "
+                    f"CO2={self.eco2} ppm | "
+                    f"TVOC={self.tvoc} ppb"
+                )
+
+                if (
+                    time.time() - derniere_sauvegarde
+                    >= intervalle_sauvegarde
+                ):
+
+                    derniere_sauvegarde = time.time()
+
+                    self.sauvegarder_baseline()
+
+                time.sleep(intervalle_lecture)
+
+        except KeyboardInterrupt:
+
+            print("Étalonnage interrompu.")
+
+            return False
+
+        return self.sauvegarder_baseline()
+
+    def __creer_fichier_baseline(self) -> None:
+        """
+        @brief Crée un fichier JSON de baseline vide.
+
+        @details
+        Ce fichier est créé automatiquement si aucun
+        fichier de baseline n'existe.
+        """
+
+        donnees = {
+            "baselineEco2": None,
+            "baselineTvoc": None,
+            "dateSauvegarde": None
+        }
+
+        self.fichier_baseline.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        with open(
+            self.fichier_baseline,
+            "w",
+            encoding="utf-8"
+        ) as fichier:
+
+            json.dump(donnees, fichier, indent=4)
