@@ -214,6 +214,7 @@ class Capteur:
 
         return self.baseline_tvoc
 
+
     def __creer_fichier_baseline(self) -> None:
         """
         @brief Crée un fichier JSON de baseline vide si absent.
@@ -229,3 +230,101 @@ class Capteur:
 
         with open(self.fichier_baseline, "w", encoding="utf-8") as fichier:
             json.dump(donnees, fichier, indent=4)
+
+    def etalonner(self, duree_heures: int = 12, intervalle_lecture: int = 1, intervalle_sauvegarde: int = 1800) -> bool:
+        """
+        @brief Lance une phase longue d'étalonnage du capteur SGP30.
+        @param duree_heures Durée de l'étalonnage en heures.
+        @param intervalle_lecture Intervalle entre deux mesures en secondes.
+        @param intervalle_sauvegarde Intervalle entre deux sauvegardes de baseline en secondes.
+        @return True si l'étalonnage s'est terminé correctement, False sinon.
+
+        @details
+        Cette méthode est prévue pour être lancée pendant une longue période,
+        par exemple une nuit. Elle affiche les mesures dans le terminal Linux
+        et sauvegarde régulièrement la baseline dans le fichier JSON.
+        """
+
+        import time
+        from datetime import datetime
+
+        if not self.actif:
+            print("Erreur : capteur SGP30 non actif.")
+            return False
+
+        duree_totale = duree_heures * 60 * 60
+        debut = time.time()
+        derniere_sauvegarde = 0
+
+        print("=" * 80)
+        print("ÉTALONNAGE LONG DU CAPTEUR SGP30")
+        print("=" * 80)
+        print(f"Début              : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"Durée prévue       : {duree_heures} heures")
+        print(f"Lecture toutes les : {intervalle_lecture} seconde(s)")
+        print(f"Sauvegarde toutes  : {intervalle_sauvegarde} seconde(s)")
+        print(f"Fichier baseline   : {self.fichier_baseline}")
+        print("Arrêt manuel       : CTRL+C")
+        print("=" * 80)
+
+        try:
+            while time.time() - debut < duree_totale:
+
+                horodatage = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                temps_ecoule = int(time.time() - debut)
+
+                heures = temps_ecoule // 3600
+                minutes = (temps_ecoule % 3600) // 60
+                secondes = temps_ecoule % 60
+
+                lecture_ok = self.lire_mesure()
+
+                try:
+                    self.baseline_eco2 = self.capteur.baseline_eCO2
+                    self.baseline_tvoc = self.capteur.baseline_TVOC
+                except Exception:
+                    self.baseline_eco2 = None
+                    self.baseline_tvoc = None
+
+                print(
+                    f"[{horodatage}] "
+                    f"T+{heures:02d}:{minutes:02d}:{secondes:02d} | "
+                    f"lecture={lecture_ok} | "
+                    f"CO2={self.eco2} ppm | "
+                    f"TVOC={self.tvoc} ppb | "
+                    f"baseline_eCO2={self.baseline_eco2} | "
+                    f"baseline_TVOC={self.baseline_tvoc}",
+                    flush=True
+                )
+
+                if time.time() - derniere_sauvegarde >= intervalle_sauvegarde:
+                    if self.sauvegarder_baseline():
+                        derniere_sauvegarde = time.time()
+                        print(
+                            f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] "
+                            "Baseline sauvegardée.",
+                            flush=True
+                        )
+                    else:
+                        print(
+                            f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] "
+                            "Baseline non sauvegardée.",
+                            flush=True
+                        )
+
+                time.sleep(intervalle_lecture)
+
+        except KeyboardInterrupt:
+            print()
+            print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Arrêt manuel demandé.")
+
+        print("=" * 80)
+        print("Sauvegarde finale de la baseline")
+        print("=" * 80)
+
+        if self.sauvegarder_baseline():
+            print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Baseline finale sauvegardée.")
+            return True
+
+        print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Échec sauvegarde baseline finale.")
+        return False            

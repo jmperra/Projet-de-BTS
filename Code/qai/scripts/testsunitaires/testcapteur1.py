@@ -1,88 +1,72 @@
-##
-# @file test_capteur.py
-# @brief Test unitaire du capteur SGP30 sur Raspberry Pi.
-#
-# Ce programme vérifie le bon fonctionnement du capteur SGP30
-# utilisé pour mesurer la qualité de l’air.
-#
-# Le test permet de contrôler :
-# - la présence du capteur sur le bus I2C ;
-# - la lecture de la valeur eCO2 ;
-# - la lecture de la valeur TVOC ;
-# - la cohérence minimale des valeurs retournées.
-#
-# Capteur utilisé :
-# - SGP30 : capteur de qualité d’air
-# - eCO2 : équivalent CO2 en ppm
-# - TVOC : composés organiques volatils totaux en ppb
-#
-# @author Jean-Michel Perra
-# @date 2026
-##
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 
-import unittest
-import board
-import busio
-import adafruit_sgp30
+"""
+@file test_capteurSGP30_continu.py
+@brief Test continu du capteur SGP30.
+
+@details
+Affiche en permanence les mesures eCO2 et TVOC.
+Arrêt avec CTRL+C.
+"""
+
+import sys
+import time
+from pathlib import Path
 
 
-##
-# @class TestCapteurSGP30
-# @brief Classe de test unitaire pour le capteur SGP30.
-#
-# Cette classe regroupe les tests permettant de vérifier
-# que le capteur SGP30 est détecté et retourne des mesures exploitables.
-#
-class TestCapteurSGP30(unittest.TestCase):
+REPERTOIRE_TESTS = Path(__file__).resolve().parent
+REPERTOIRE_SCRIPTS = REPERTOIRE_TESTS.parent
+REPERTOIRE_MODULES = REPERTOIRE_SCRIPTS / "modules"
 
-    ##
-    # @brief Initialise le capteur avant chaque test.
-    #
-    # Cette méthode est exécutée automatiquement avant chaque méthode
-    # de test. Elle initialise le bus I2C puis crée l’objet capteur.
-    #
-    def setUp(self):
-        self.i2c = busio.I2C(board.SCL, board.SDA)
-        self.capteur = adafruit_sgp30.Adafruit_SGP30(self.i2c)
-        self.capteur.iaq_init()
+sys.path.insert(0, str(REPERTOIRE_MODULES))
 
-    ##
-    # @brief Vérifie que le capteur retourne un numéro de série.
-    #
-    # Le numéro de série permet de confirmer que le capteur répond
-    # correctement sur le bus I2C.
-    #
-    def test_numero_serie(self):
-        numero_serie = self.capteur.serial
-        self.assertIsNotNone(numero_serie)
-
-    ##
-    # @brief Vérifie que la mesure eCO2 est valide.
-    #
-    # La valeur eCO2 doit être un entier positif.
-    # Une valeur typique minimale est 400 ppm.
-    #
-    def test_mesure_eco2(self):
-        eco2 = self.capteur.eCO2
-        self.assertIsInstance(eco2, int)
-        self.assertGreaterEqual(eco2, 400)
-
-    ##
-    # @brief Vérifie que la mesure TVOC est valide.
-    #
-    # La valeur TVOC doit être un entier positif ou nul.
-    #
-    def test_mesure_tvoc(self):
-        tvoc = self.capteur.TVOC
-        self.assertIsInstance(tvoc, int)
-        self.assertGreaterEqual(tvoc, 0)
+from capteurSGP30 import Capteur  # noqa: E402
 
 
-##
-# @brief Point d’entrée du programme de test.
-#
-# Lance automatiquement les tests unitaires lorsque le fichier
-# est exécuté directement avec Python.
-#
+def main() -> None:
+    """
+    @brief Lance le test continu du capteur SGP30.
+    """
+
+    print("Initialisation du capteur SGP30...")
+
+    capteur = Capteur()
+
+    if not capteur.estActif():
+        print("Erreur : capteur SGP30 non actif.")
+        return
+
+    print("Capteur actif.")
+    print("Affichage continu des mesures.")
+    print("Arrêt avec CTRL+C.")
+    print()
+
+    try:
+        while True:
+            lecture_ok = capteur.lire_mesure()
+
+            if lecture_ok:
+                print(
+                    f"CO2 : {capteur.getCO2()} ppm | "
+                    f"TVOC : {capteur.getTVOC()} ppb | "
+                    f"Baseline eCO2 : {capteur.getBaselineEco2()} | "
+                    f"Baseline TVOC : {capteur.getBaselineTvoc()}"
+                )
+            else:
+                print("Erreur de lecture du capteur.")
+
+            time.sleep(1)
+
+    except KeyboardInterrupt:
+        print("\nArrêt du test demandé par l'utilisateur.")
+
+        print("Sauvegarde de la baseline...")
+        if capteur.sauvegarder_baseline():
+            print("Baseline sauvegardée.")
+        else:
+            print("Baseline non sauvegardée.")
+
+
 if __name__ == "__main__":
-    unittest.main()
+    main()

@@ -83,9 +83,9 @@ def main() -> None:
     pause()
 
     titre("3 - LECTURES SUCCESSIVES")
-    print("5 lectures espacées d'une seconde.")
+    print("60 lectures espacées d'une seconde.")
 
-    for i in range(1, 6):
+    for i in range(1, 60):
         resultat = capteur.lire_mesure()
         print(
             f"Lecture {i}/5 | "
