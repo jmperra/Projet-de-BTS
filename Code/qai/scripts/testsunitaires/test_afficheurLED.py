@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-@file test_afficheurLED_console.py
+@file test_afficheurLED.py
 @brief Script de test manuel en console de la classe AfficheurLED.
 
 @details
@@ -12,10 +12,6 @@ Code/qai/scripts/testsunitaires/
 Il charge :
 - la classe AfficheurLED depuis Code/qai/scripts/modules/afficheurLED.py
 - la configuration GPIO depuis Code/qai/scripts/config/leds_config.json
-
-Le test est volontairement simple :
-une action est lancée, un retour écran est affiché, puis le script attend
-que l'utilisateur appuie sur Entrée avant de passer au test suivant.
 """
 
 import json
@@ -34,7 +30,7 @@ FICHIER_CONFIG_LEDS = REPERTOIRE_SCRIPTS / "config" / "leds_config.json"
 
 sys.path.insert(0, str(REPERTOIRE_MODULES))
 
-from afficheurLED import AfficheurLED
+from afficheurLED import AfficheurLED  # noqa: E402
 
 
 # ============================================================================
@@ -99,7 +95,7 @@ def afficher_etat(afficheur: AfficheurLED) -> None:
     @param afficheur Instance de AfficheurLED.
     """
 
-    print(f"État courant : {afficheur.etat_courant}")
+    print(f"État courant : {afficheur.etatCourant}")
 
 
 # ============================================================================
@@ -108,7 +104,7 @@ def afficher_etat(afficheur: AfficheurLED) -> None:
 
 def tester_affichage_co2(afficheur: AfficheurLED) -> None:
     """
-    @brief Teste afficher_etat_co2().
+    @brief Teste afficherEtatCO2().
     @param afficheur Instance de AfficheurLED.
     """
 
@@ -118,28 +114,28 @@ def tester_affichage_co2(afficheur: AfficheurLED) -> None:
     afficher_titre("TEST CO2 : LED VERTE")
     print("Valeur testée : 800 ppm")
     print("Résultat attendu : LED verte allumée")
-    afficheur.afficher_etat_co2(800, seuil_bas, seuil_haut)
+    afficheur.afficherEtatCO2(800, seuil_bas, seuil_haut)
     afficher_etat(afficheur)
     pause()
 
     afficher_titre("TEST CO2 : LED ORANGE")
     print("Valeur testée : 1200 ppm")
     print("Résultat attendu : LED orange allumée")
-    afficheur.afficher_etat_co2(1200, seuil_bas, seuil_haut)
+    afficheur.afficherEtatCO2(1200, seuil_bas, seuil_haut)
     afficher_etat(afficheur)
     pause()
 
     afficher_titre("TEST CO2 : LED ROUGE")
     print("Valeur testée : 2000 ppm")
     print("Résultat attendu : LED rouge allumée")
-    afficheur.afficher_etat_co2(2000, seuil_bas, seuil_haut)
+    afficheur.afficherEtatCO2(2000, seuil_bas, seuil_haut)
     afficher_etat(afficheur)
     pause()
 
 
 def tester_codes_systeme(afficheur: AfficheurLED) -> None:
     """
-    @brief Teste afficher_code().
+    @brief Teste afficherCode().
     @param afficheur Instance de AfficheurLED.
     """
 
@@ -153,15 +149,10 @@ def tester_codes_systeme(afficheur: AfficheurLED) -> None:
     ]
 
     for code, description in tests:
-
         afficher_titre(f"TEST CODE : {code}")
-
         print(f"Résultat attendu : {description}")
-
-        afficheur.afficher_code(code)
-
+        afficheur.afficherCode(code)
         afficher_etat(afficheur)
-
         pause()
 
 
@@ -172,13 +163,11 @@ def tester_extinction(afficheur: AfficheurLED) -> None:
     """
 
     afficher_titre("TEST ETEINDRE")
-
     print("Résultat attendu : toutes les LEDs éteintes")
 
     afficheur.eteindre()
 
     afficher_etat(afficheur)
-
     pause("Appuie sur Entrée pour terminer...")
 
 
@@ -194,7 +183,6 @@ def main() -> None:
     afficher_titre("TEST MANUEL AFFICHAGE LEDs")
 
     configuration = charger_configuration_leds()
-
     afficher_configuration(configuration)
 
     pause("Appuie sur Entrée pour initialiser les LEDs...")
@@ -206,27 +194,20 @@ def main() -> None:
     )
 
     print("\nAfficheur initialisé.")
-
     afficher_etat(afficheur)
 
     pause("Appuie sur Entrée pour commencer les tests...")
 
     try:
-
         tester_affichage_co2(afficheur)
-
         tester_codes_systeme(afficheur)
-
         tester_extinction(afficheur)
 
         afficher_titre("FIN DES TESTS")
-
         print("Tous les tests sont terminés.")
 
     finally:
-
         afficheur.eteindre()
-
         print("Sécurité : LEDs éteintes.")
 
 

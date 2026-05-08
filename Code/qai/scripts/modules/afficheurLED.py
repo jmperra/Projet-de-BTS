@@ -20,47 +20,60 @@ class AfficheurLED:
         @param pin_led_orange Broche GPIO de la LED orange.
         @param pin_led_rouge Broche GPIO de la LED rouge.
         """
-        self.led_verte = LED(pin_led_verte)
-        self.led_orange = LED(pin_led_orange)
-        self.led_rouge = LED(pin_led_rouge)
-        self.etat_courant = "ETEINT"
+
+        self.pinLedVerte = pin_led_verte
+        self.pinLedOrange = pin_led_orange
+        self.pinLedRouge = pin_led_rouge
+
+        self.ledVerte = LED(self.pinLedVerte)
+        self.ledOrange = LED(self.pinLedOrange)
+        self.ledRouge = LED(self.pinLedRouge)
+
+        self.etatCourant = "ETEINT"
         self.eteindre()
 
-    def afficher_etat_co2(self, valeur_co2: int, seuil_bas_co2: int, seuil_haut_co2: int) -> None:
+    def afficherEtatCO2(self, valeurCO2: int, seuilBasCO2: int, seuilHautCO2: int) -> None:
         """
         @brief Affiche l'état CO2 avec les LEDs.
-        @param valeur_co2 Valeur CO2 mesurée en ppm.
-        @param seuil_bas_co2 Seuil bas CO2.
-        @param seuil_haut_co2 Seuil haut CO2.
+        @param valeurCO2 Valeur CO2 mesurée en ppm.
+        @param seuilBasCO2 Seuil bas CO2.
+        @param seuilHautCO2 Seuil haut CO2.
         """
-        if valeur_co2 < seuil_bas_co2:
-            self.__afficher_vert()
-        elif valeur_co2 < seuil_haut_co2:
-            self.__afficher_orange()
-        else:
-            self.__afficher_rouge()
 
-    def afficher_code(self, code: str) -> None:
+        if valeurCO2 < seuilBasCO2:
+            self.__afficherVert()
+        elif valeurCO2 < seuilHautCO2:
+            self.__afficherOrange()
+        else:
+            self.__afficherRouge()
+
+    def afficherCode(self, code: str) -> None:
         """
         @brief Affiche un code système avec les LEDs.
         @param code Code à afficher : INIT, WIFI_ERR, MQTT_ERR, CAPTEUR_ERR, APPAIRAGE.
         """
+
         code = code.upper()
 
         if code == "INIT":
-            self.__clignoter(self.led_verte, "INIT", 2, 50)
+            self.etatCourant = "INIT"
+            self.__clignoter(self.ledVerte, 2, 50)
 
         elif code == "WIFI_ERR":
-            self.__clignoter(self.led_orange, "WIFI_ERR", 2, 50)
+            self.etatCourant = "WIFI_ERR"
+            self.__clignoter(self.ledOrange, 2, 50)
 
         elif code == "MQTT_ERR":
-            self.__clignoter(self.led_rouge, "MQTT_ERR", 2, 50)
+            self.etatCourant = "MQTT_ERR"
+            self.__clignoter(self.ledRouge, 2, 50)
 
         elif code == "CAPTEUR_ERR":
-            self.__clignoter(self.led_rouge, "CAPTEUR_ERR", 4, 50)
+            self.etatCourant = "CAPTEUR_ERR"
+            self.__clignoter(self.ledRouge, 4, 50)
 
         elif code == "APPAIRAGE":
-            self.__clignoter(self.led_orange, "APPAIRAGE", 1, 50)
+            self.etatCourant = "APPAIRAGE"
+            self.__clignoter(self.ledOrange, 1, 50)
 
         else:
             self.eteindre()
@@ -69,48 +82,53 @@ class AfficheurLED:
         """
         @brief Éteint toutes les LEDs.
         """
-        self.led_verte.off()
-        self.led_orange.off()
-        self.led_rouge.off()
-        self.etat_courant = "ETEINT"
 
-    def __afficher_vert(self) -> None:
+        self.ledVerte.off()
+        self.ledOrange.off()
+        self.ledRouge.off()
+        self.etatCourant = "ETEINT"
+
+    def __afficherVert(self) -> None:
         """
         @brief Allume uniquement la LED verte.
         """
-        self.eteindre()
-        self.led_verte.on()
-        self.etat_courant = "VERT"
 
-    def __afficher_orange(self) -> None:
+        self.eteindre()
+        self.ledVerte.on()
+        self.etatCourant = "VERT"
+
+    def __afficherOrange(self) -> None:
         """
         @brief Allume uniquement la LED orange.
         """
-        self.eteindre()
-        self.led_orange.on()
-        self.etat_courant = "ORANGE"
 
-    def __afficher_rouge(self) -> None:
+        self.eteindre()
+        self.ledOrange.on()
+        self.etatCourant = "ORANGE"
+
+    def __afficherRouge(self) -> None:
         """
         @brief Allume uniquement la LED rouge.
         """
-        self.eteindre()
-        self.led_rouge.on()
-        self.etat_courant = "ROUGE"
 
-    def __clignoter(self, led: LED, code: str, frequence: int, duty_cycle: int) -> None:
+        self.eteindre()
+        self.ledRouge.on()
+        self.etatCourant = "ROUGE"
+
+    def __clignoter(self, led: LED, frequence: int, dutyCycle: int) -> None:
         """
         @brief Fait clignoter une LED.
         @param led LED gpiozero à faire clignoter.
-        @param code Code affiché.
         @param frequence Fréquence de clignotement en Hz.
-        @param duty_cycle Rapport cyclique en pourcentage.
+        @param dutyCycle Rapport cyclique en pourcentage.
         """
-        self.eteindre()
-        self.etat_courant = code
+
+        self.ledVerte.off()
+        self.ledOrange.off()
+        self.ledRouge.off()
 
         periode = 1 / frequence
-        temps_on = periode * (duty_cycle / 100)
+        temps_on = periode * (dutyCycle / 100)
         temps_off = periode - temps_on
 
         for _ in range(5):
@@ -118,5 +136,11 @@ class AfficheurLED:
             time.sleep(temps_on)
             led.off()
             time.sleep(temps_off)
+
+    def __del__(self):
+        """
+        @brief Destructeur.
+        @details Éteint les LEDs lors de la destruction de l'objet.
+        """
 
         self.eteindre()
