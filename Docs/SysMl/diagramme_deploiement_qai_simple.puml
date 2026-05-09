@@ -1,0 +1,70 @@
+@startuml
+title Diagramme de deploiement - Systeme QAI
+
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+actor "Technicien" as TECH
+
+node "Boitier QAI\nRaspberry Pi" as PI
+artifact "Application Python\nAcquisition et LEDs" as APP_PI
+artifact "Capteur SGP30" as SGP30
+artifact "Client MQTT TLS" as CLIENT_MQTT
+
+node "Micro-DNS local\nvmmonitoring.eryann.lan" as DNS
+
+node "VM Debian durcie\nServeur de monitoring" as VM
+component "Apache 2\nReverse proxy HTTPS" as APACHE
+component "Node-RED\nDashboard et interface technicien" as NODERED
+component "Mosquitto\nBroker MQTT TLS" as MOSQUITTO
+component "Service Python\nTraitement metier" as SERVICE
+database "MySQL / MariaDB\nBase principale QAI" as MYSQL
+artifact "Scripts de sauvegarde\n/var/backups/qai" as BACKUP
+
+node "Serveur distant" as DISTANT
+database "MySQL / MariaDB\nBase repliquee" as MYSQL_DIST
+
+PI -- APP_PI
+PI -- SGP30
+PI -- CLIENT_MQTT
+
+VM -- APACHE
+VM -- NODERED
+VM -- MOSQUITTO
+VM -- SERVICE
+VM -- MYSQL
+VM -- BACKUP
+
+DISTANT -- MYSQL_DIST
+
+TECH --> DNS : resolution DNS
+DNS --> APACHE : HTTPS
+APACHE --> NODERED : reverse proxy local
+
+SGP30 --> APP_PI : mesures
+APP_PI --> CLIENT_MQTT : publication MQTT
+
+CLIENT_MQTT --> MOSQUITTO : MQTT TLS\nannonce et mesures
+MOSQUITTO --> CLIENT_MQTT : MQTT TLS\nconfiguration et commandes
+
+MOSQUITTO --> SERVICE : messages MQTT
+SERVICE --> MOSQUITTO : commandes et configuration
+
+SERVICE --> MYSQL : lecture et ecriture
+NODERED --> MYSQL : consultation et administration
+
+MYSQL --> BACKUP : dump SQL compresse
+MYSQL --> MYSQL_DIST : replication MySQL
+
+note right of PI
+Le boitier ne se connecte jamais directement a MySQL.
+Identification par adresse MAC Wi-Fi.
+end note
+
+note bottom of VM
+La VM heberge Mosquitto, Node-RED,
+Python, MySQL, Apache et les sauvegardes.
+end note
+
+@enduml

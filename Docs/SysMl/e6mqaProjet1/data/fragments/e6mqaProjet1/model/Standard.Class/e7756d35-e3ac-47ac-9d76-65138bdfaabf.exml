@@ -85,7 +85,7 @@
           </DEPENDENCIES>
         </OBJECT>
         <OBJECT>
-          <ID name="nomCampagne" mc="Standard.Attribute" uid="7119a0b8-5d5b-49d9-b0d3-4401f605dc65"/>
+          <ID name="nom" mc="Standard.Attribute" uid="7119a0b8-5d5b-49d9-b0d3-4401f605dc65"/>
           <ATTRIBUTES>
             <ATT name="TypeConstraint"></ATT>
             <ATT name="Value"></ATT>
@@ -99,7 +99,7 @@
             <ATT name="Visibility">Private</ATT>
             <ATT name="IsClass">false</ATT>
             <ATT name="IsAbstract">false</ATT>
-            <ATT name="Name"><![CDATA[nomCampagne]]></ATT>
+            <ATT name="Name"><![CDATA[nom]]></ATT>
             <ATT name="status">1970354901745664</ATT>
           </ATTRIBUTES>
           <DEPENDENCIES>
@@ -109,7 +109,7 @@
           </DEPENDENCIES>
         </OBJECT>
         <OBJECT>
-          <ID name="adresseCampagne" mc="Standard.Attribute" uid="a8a70b82-01c9-48d2-9d7e-b9bbb2a0f58e"/>
+          <ID name="adresse" mc="Standard.Attribute" uid="a8a70b82-01c9-48d2-9d7e-b9bbb2a0f58e"/>
           <ATTRIBUTES>
             <ATT name="TypeConstraint"></ATT>
             <ATT name="Value"></ATT>
@@ -123,7 +123,7 @@
             <ATT name="Visibility">Private</ATT>
             <ATT name="IsClass">false</ATT>
             <ATT name="IsAbstract">false</ATT>
-            <ATT name="Name"><![CDATA[adresseCampagne]]></ATT>
+            <ATT name="Name"><![CDATA[adresse]]></ATT>
             <ATT name="status">1970354901745664</ATT>
           </ATTRIBUTES>
           <DEPENDENCIES>
@@ -133,7 +133,7 @@
           </DEPENDENCIES>
         </OBJECT>
         <OBJECT>
-          <ID name="debutCampagne" mc="Standard.Attribute" uid="2abad06e-e56c-4542-8ef7-62b7bbd5c1f2"/>
+          <ID name="date_debut" mc="Standard.Attribute" uid="2abad06e-e56c-4542-8ef7-62b7bbd5c1f2"/>
           <ATTRIBUTES>
             <ATT name="TypeConstraint"></ATT>
             <ATT name="Value"></ATT>
@@ -147,7 +147,7 @@
             <ATT name="Visibility">Private</ATT>
             <ATT name="IsClass">false</ATT>
             <ATT name="IsAbstract">false</ATT>
-            <ATT name="Name"><![CDATA[debutCampagne]]></ATT>
+            <ATT name="Name"><![CDATA[date_debut]]></ATT>
             <ATT name="status">1970354901745664</ATT>
           </ATTRIBUTES>
           <DEPENDENCIES>
@@ -157,7 +157,7 @@
           </DEPENDENCIES>
         </OBJECT>
         <OBJECT>
-          <ID name="finCampagne" mc="Standard.Attribute" uid="5eca7e0e-f199-4337-917d-3e8e93256b61"/>
+          <ID name="date_fin" mc="Standard.Attribute" uid="5eca7e0e-f199-4337-917d-3e8e93256b61"/>
           <ATTRIBUTES>
             <ATT name="TypeConstraint"></ATT>
             <ATT name="Value"></ATT>
@@ -171,7 +171,7 @@
             <ATT name="Visibility">Private</ATT>
             <ATT name="IsClass">false</ATT>
             <ATT name="IsAbstract">false</ATT>
-            <ATT name="Name"><![CDATA[finCampagne]]></ATT>
+            <ATT name="Name"><![CDATA[date_fin]]></ATT>
             <ATT name="status">1970354901745664</ATT>
           </ATTRIBUTES>
           <DEPENDENCIES>
@@ -253,7 +253,7 @@
           </DEPENDENCIES>
         </OBJECT>
         <OBJECT>
-          <ID name="codePostalCampagne" mc="Standard.Attribute" uid="7c7faeba-cc19-42ab-abde-9d599d2f6193"/>
+          <ID name="codePostal" mc="Standard.Attribute" uid="7c7faeba-cc19-42ab-abde-9d599d2f6193"/>
           <ATTRIBUTES>
             <ATT name="TypeConstraint"></ATT>
             <ATT name="Value"></ATT>
@@ -267,7 +267,7 @@
             <ATT name="Visibility">Private</ATT>
             <ATT name="IsClass">false</ATT>
             <ATT name="IsAbstract">false</ATT>
-            <ATT name="Name"><![CDATA[codePostalCampagne]]></ATT>
+            <ATT name="Name"><![CDATA[codePostal]]></ATT>
             <ATT name="status">1970354901745664</ATT>
           </ATTRIBUTES>
           <DEPENDENCIES>

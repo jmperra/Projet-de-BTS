@@ -1,0 +1,263 @@
+Architecture recommandée
+
+Le boîtier peut être connecté :
+
+au Wi-Fi ;
+au broker MQTT ;
+au serveur ;
+
+sans forcément mesurer ni transmettre.
+
+Il attend simplement :
+
+une configuration ;
+puis un ordre de démarrage.
+États du boîtier recommandés
+BOOT
+↓
+CONNECTE_WIFI
+↓
+CONNECTE_MQTT
+↓
+APPAIRE
+↓
+CONFIGURE
+↓
+EN_ATTENTE_DEMARRAGE
+↓
+MESURE_ACTIVE
+↓
+MESURE_ARRETEE
+Fonctionnement recommandé
+Au démarrage
+
+Le boîtier :
+
+se connecte au Wi-Fi ;
+se connecte au broker MQTT ;
+s’annonce ;
+attend une configuration.
+
+Il n’envoie PAS encore les mesures.
+
+Procédure de paramétrage de campagne
+
+1. Connexion du technicien
+
+Le technicien :
+
+ouvre l’interface Node-RED ;
+s’authentifie.
+
+Les droits d’administration deviennent accessibles :
+
+création campagne ;
+modification paramètres ;
+lancement/arrêt ;
+appairage.
+
+2. Création de la campagne
+
+Le technicien renseigne :
+
+Paramètre	Exemple
+Nom campagne	Collège Lesage Mai 2026
++ elements de l'adresse
+Date début	09/05/2026
+Date fin	16/05/2026
+Salle	B204
+Fréquence mesure	60 s
+Seuil bas CO2	800 ppm
+Seuil haut CO2	1000 ppm
+
+
+La campagne est enregistrée dans MySQL.
+
+3. Association du boîtier
+
+Le technicien choisit :
+
+un boîtier détecté automatiquement ;
+une salle.
+
+Exemple :
+
+MAC : B8:27:EB:12:34:56
+→ Salle B204
+
+Le serveur crée l’association.
+
+4. Transmission de la configuration
+
+Le serveur publie :
+
+Topic :
+
+qai/boitiers/B8-27-EB-12-34-56/config
+
+Payload :
+
+{
+  "campagne": "College Lesage Mai 2026",
+  "frequence": 60,
+  "seuil_co2_orange": 800,
+  "seuil_co2_rouge": 1000,
+  "seuil_tvoc": 250,
+  "salle": "B204"
+}
+
+Le boîtier :
+
+stocke les paramètres ;
+répond ACK ;
+passe en état :
+CONFIGURE
+
+Mais il ne mesure toujours pas.
+
+5. Lancement de la campagne
+
+Le technicien clique :
+
+Démarrer campagne
+
+Le serveur publie :
+
+Topic :
+
+qai/boitiers/B8-27-EB-12-34-56/cmd
+
+Payload :
+
+{
+  "commande": "START"
+}
+6. Démarrage des mesures
+
+Le boîtier :
+
+active la boucle de mesure ;
+lit le capteur ;
+active les LED ;
+commence les publications MQTT.
+
+Exemple :
+
+qai/mesures/B8-27-EB-12-34-56
+
+Payload :
+
+{
+  "timestamp": "2026-05-09T14:15:00",
+  "co2": 742,
+  "tvoc": 36,
+  "etat_air": "VERT"
+}
+
+Le serveur :
+
+reçoit ;
+contrôle ;
+enregistre en base.
+7. Visualisation Node-RED
+
+Node-RED :
+
+lit MySQL ;
+affiche :
+jauges ;
+graphiques ;
+état des boîtiers ;
+alertes.
+
+Cette partie reste accessible sans authentification.
+
+8. Arrêt de la campagne
+
+Le technicien clique :
+
+Arrêter campagne
+
+Le serveur publie :
+
+{
+  "commande": "STOP"
+}
+
+Le boîtier :
+
+arrête les acquisitions ;
+arrête les publications MQTT ;
+garde uniquement :
+Wi-Fi ;
+MQTT ;
+supervision minimale.
+
+Il passe en état :
+
+MESURE_ARRETEE
+Pourquoi cette architecture est meilleure
+Avantages
+1. Mesures propres
+
+Tu sais exactement :
+
+quand une campagne commence ;
+quand elle se termine.
+2. Pas de pollution de la base
+
+Tu évites :
+
+des mesures hors campagne ;
+des données inutiles.
+3. Pilotage centralisé
+
+Tout passe par :
+
+Node-RED ;
+le serveur.
+
+Le boîtier reste simple.
+
+4. Compatible avec plusieurs boîtiers
+
+Très important pour ton besoin de 5 boîtiers.
+
+Chaque boîtier :
+
+reçoit ses propres commandes ;
+possède ses propres topics.
+5. Supervision plus professionnelle
+
+Tu peux afficher :
+
+connecté ;
+configuré ;
+campagne active ;
+hors ligne ;
+erreur capteur ;
+batterie faible (plus tard).
+Architecture MQTT recommandée
+Topics
+Découverte
+qai/boitiers/annonce
+Configuration
+qai/boitiers/<mac>/config
+Commandes
+qai/boitiers/<mac>/cmd
+État du boîtier
+qai/boitiers/<mac>/status
+Mesures
+qai/mesures/<mac>
+Comportement conseillé du boîtier
+Toujours actifs
+Wi-Fi ;
+MQTT ;
+heartbeat/status.
+Actifs uniquement en campagne
+lecture capteur ;
+enregistrement ;
+publication mesures ;
+LEDs métier.
+
+C’est beaucoup plus propre et plus “industriel” comme fonctionnement.

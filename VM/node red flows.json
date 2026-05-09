@@ -1,0 +1,634 @@
+[
+    {
+        "id": "0d5f8a0a43a8fde7",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c7bf2b7896ca1835",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "75390c48fbf44662",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "15ea3148efdb5cfc",
+        "type": "ui-page",
+        "name": "Modification utilisateur",
+        "ui": "c7bf2b7896ca1835",
+        "path": "/admin2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "75390c48fbf44662",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "74c79e94caa1a04c",
+        "type": "MySQLdatabase",
+        "name": "qai_db",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "qai_db",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "e3fc9f7658122df3",
+        "type": "ui-page",
+        "name": "Création des utilisateurs",
+        "ui": "c7bf2b7896ca1835",
+        "path": "/admin1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "75390c48fbf44662",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": -1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "414574ba49ccd622",
+        "type": "ui-group",
+        "name": "Création utilisateur",
+        "page": "e3fc9f7658122df3",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "4ae86f8cc10a1c5b",
+        "type": "ui-group",
+        "name": "Modification utilisateur",
+        "page": "15ea3148efdb5cfc",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "9de9bed816c06163",
+        "type": "ui-form",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "Création utilisateur",
+        "group": "414574ba49ccd622",
+        "label": "Création utilisateur",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "options": [
+            {
+                "label": "Login",
+                "key": "login",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Mot de passe",
+                "key": "mot_de_passe",
+                "type": "password",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Role",
+                "key": "role",
+                "type": "dropdown",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Actif",
+                "key": "actif",
+                "type": "switch",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "login": "",
+            "mot_de_passe": "",
+            "role": "",
+            "actif": false
+        },
+        "payload": "",
+        "submit": "Créer le compte",
+        "cancel": "clear",
+        "resetOnSubmit": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [
+            {
+                "dropdown": "role",
+                "value": "technicien",
+                "label": "technicien"
+            },
+            {
+                "dropdown": "role",
+                "value": "admin",
+                "label": "admin"
+            }
+        ],
+        "x": 130,
+        "y": 280,
+        "wires": [
+            [
+                "26d78a6f402ea713"
+            ]
+        ]
+    },
+    {
+        "id": "26d78a6f402ea713",
+        "type": "function",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "Créer technicien",
+        "func": "const bcrypt = global.get(\"bcrypt\");\n\nlet login = msg.payload.login;\nlet mot_de_passe = msg.payload.mot_de_passe;\nlet nom = msg.payload.nom || msg.payload.login;\nlet role = msg.payload.role || \"technicien\";\nlet actif = msg.payload.actif ? 1 : 0;\n\nif (!login || !mot_de_passe) {\n    msg.payload = \"Erreur : login et mot de passe obligatoires.\";\n    return [null, msg];\n}\nlet hash = bcrypt.hashSync(mot_de_passe, 8);\n\nmsg.topic = `\nINSERT INTO technicien\n(login, mot_de_passe_hash, nom, role, actif)\nVALUES (?, ?, ?, ?, ?)\n`;\n\nmsg.payload = [\n    login,\n    hash,\n    nom,\n    role,\n    actif\n];\n\nflow.set(\"dernier_login_cree\", login);\nflow.set(\"dernier_role_cree\", role);\nflow.set(\"dernier_actif_cree\", actif);\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 280,
+        "wires": [
+            [
+                "e7b412515f65d754"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "e7b412515f65d754",
+        "type": "mysql",
+        "z": "0d5f8a0a43a8fde7",
+        "mydb": "74c79e94caa1a04c",
+        "name": "qai_db",
+        "x": 550,
+        "y": 280,
+        "wires": [
+            [
+                "89419916ae421a25"
+            ]
+        ]
+    },
+    {
+        "id": "c47bb2be238d0953",
+        "type": "ui-notification",
+        "z": "0d5f8a0a43a8fde7",
+        "ui": "c7bf2b7896ca1835",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "10",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 960,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "89419916ae421a25",
+        "type": "function",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "Message succès",
+        "func": "let login = flow.get(\"dernier_login_cree\");\nlet role = flow.get(\"dernier_role_cree\");\nlet actif = flow.get(\"dernier_actif_cree\");\n\nmsg.payload =\n    \"Compte créé avec succès\\n\\n\" +\n    \"Login : \" + login + \"\\n\" +\n    \"Rôle : \" + role + \"\\n\" +\n    \"Actif : \" + (actif ? \"oui\" : \"non\") + \"\\n\" +\n    \"Mot de passe : hashé en base\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 280,
+        "wires": [
+            [
+                "c47bb2be238d0953"
+            ]
+        ]
+    },
+    {
+        "id": "64caf24956cfa9bc",
+        "type": "debug",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "2934f51e267f891a",
+        "type": "mysql",
+        "z": "0d5f8a0a43a8fde7",
+        "mydb": "74c79e94caa1a04c",
+        "name": "qai_db",
+        "x": 650,
+        "y": 660,
+        "wires": [
+            [
+                "ed9b6955d8452f50"
+            ]
+        ]
+    },
+    {
+        "id": "d7a1ddcd0a0de149",
+        "type": "ui-notification",
+        "z": "0d5f8a0a43a8fde7",
+        "ui": "c7bf2b7896ca1835",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "10",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 1100,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5968522715491c88",
+        "type": "function",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "Préparer modification technicien",
+        "func": "const bcrypt = global.get(\"bcrypt\");\n\nlet login = flow.get(\"login_selectionne\");\nlet role = msg.payload.role || flow.get(\"role_selectionne\") || \"technicien\";\nlet actif = msg.payload.actif ? 1 : 0;\nlet nouveau_mot_de_passe = msg.payload.nouveau_mot_de_passe;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 660,
+        "wires": [
+            [
+                "2934f51e267f891a",
+                "64caf24956cfa9bc"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "ed9b6955d8452f50",
+        "type": "function",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "Message modification OK",
+        "func": "let login = flow.get(\"dernier_login_modifie\");\nlet role = flow.get(\"dernier_role_modifie\");\nlet actif = flow.get(\"dernier_actif_modifie\");\nlet mdp = flow.get(\"mot_de_passe_modifie\");\n\nmsg.payload =\n    \"Compte modifié avec succès\\n\\n\" +\n    \"Login : \" + login + \"\\n\" +\n    \"Rôle : \" + role + \"\\n\" +\n    \"Actif : \" + (actif ? \"oui\" : \"non\") + \"\\n\" +\n    \"Mot de passe modifié : \" + (mdp ? \"oui\" : \"non\");\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 660,
+        "wires": [
+            [
+                "d7a1ddcd0a0de149"
+            ]
+        ]
+    },
+    {
+        "id": "9f81e275cddab450",
+        "type": "function",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "SQL liste techniciens",
+        "func": "msg.topic = \"SELECT login, role, actif FROM technicien ORDER BY login\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 740,
+        "wires": [
+            [
+                "9a7988874f57e2f3"
+            ]
+        ]
+    },
+    {
+        "id": "9a7988874f57e2f3",
+        "type": "mysql",
+        "z": "0d5f8a0a43a8fde7",
+        "mydb": "74c79e94caa1a04c",
+        "name": "qai_db",
+        "x": 590,
+        "y": 740,
+        "wires": [
+            [
+                "68e8260aba2ab56b"
+            ]
+        ]
+    },
+    {
+        "id": "68e8260aba2ab56b",
+        "type": "function",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "Préparer liste déroulante",
+        "func": "let users = msg.payload;\n\nflow.set(\"liste_utilisateurs\", users);\n\nlet options = users.map(user => {\n    return {\n        label: user.login + \" (\" + user.role + \")\",\n        value: user.login\n    };\n});\n\nmsg.ui_update = {\n    options: options\n};\n\nmsg.payload = options.length > 0 ? options[0].value : null;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 740,
+        "wires": [
+            [
+                "de416961c60d281e"
+            ]
+        ]
+    },
+    {
+        "id": "040649d139ce1cf3",
+        "type": "function",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "Pré-remplir formulaire modification",
+        "func": "let login = msg.payload;\nlet users = flow.get(\"liste_utilisateurs\") || [];\n\nlet user = users.find(u => u.login === login);\n\nif (!user) {\n    return null;\n}\n\nflow.set(\"login_selectionne\", login);\nflow.set(\"role_selectionne\", user.role);\nflow.set(\"actif_selectionne\", user.actif === 1 || user.actif === true);\n\nreturn null;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1380,
+        "y": 740,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "cd50034ad4d29a6d",
+        "type": "ui-button",
+        "z": "0d5f8a0a43a8fde7",
+        "group": "4ae86f8cc10a1c5b",
+        "name": "Charger utilisateurs",
+        "label": "Charger la liste des utilisateurs",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 170,
+        "y": 740,
+        "wires": [
+            [
+                "9f81e275cddab450"
+            ]
+        ]
+    },
+    {
+        "id": "de416961c60d281e",
+        "type": "ui-dropdown",
+        "z": "0d5f8a0a43a8fde7",
+        "group": "4ae86f8cc10a1c5b",
+        "name": "Utilisateurs à modifier.",
+        "label": "Utilisateur à modifier",
+        "tooltip": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "login",
+                "value": "login",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "typeIsComboBox": false,
+        "msgTrigger": "onChange",
+        "x": 1080,
+        "y": 740,
+        "wires": [
+            [
+                "040649d139ce1cf3"
+            ]
+        ]
+    },
+    {
+        "id": "a7e9d2db813a6462",
+        "type": "ui-form",
+        "z": "0d5f8a0a43a8fde7",
+        "name": "Modification utilisateur",
+        "group": "4ae86f8cc10a1c5b",
+        "label": "Modification utilisateur",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "options": [
+            {
+                "label": "Nouveau mot de passe",
+                "key": "nouveau_mot_de_passe",
+                "type": "password",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Role",
+                "key": "role",
+                "type": "dropdown",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Actif",
+                "key": "actif",
+                "type": "switch",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "nouveau_mot_de_passe": "",
+            "role": "",
+            "actif": false
+        },
+        "payload": "",
+        "submit": "Modifier le compte",
+        "cancel": "clear",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [
+            {
+                "dropdown": "role",
+                "value": "technicien",
+                "label": "technicien"
+            },
+            {
+                "dropdown": "role",
+                "value": "admin",
+                "label": "admin"
+            }
+        ],
+        "x": 180,
+        "y": 660,
+        "wires": [
+            [
+                "5968522715491c88"
+            ]
+        ]
+    },
+    {
+        "id": "6b1fd82157d6feb6",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2",
+            "node-red-node-mysql": "3.0.0"
+        }
+    }
+]
