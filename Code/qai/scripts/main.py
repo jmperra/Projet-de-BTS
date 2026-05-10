@@ -131,6 +131,9 @@ while True:
         "tvoc": tvoc
     }
 
+    print("Topic MQTT :", topic)
+    print("Payload MQTT :", json.dumps(payload, ensure_ascii=False))
+
     client.publish(
         topic,
         json.dumps(payload),
