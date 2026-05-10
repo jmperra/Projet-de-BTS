@@ -129,33 +129,24 @@ def connecter_bdd():
         password=MYSQL_PASSWORD
     )
 
-
 def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
     """
     @brief Enregistre ou met à jour un boîtier QAI.
 
     @details
     La table boitier_qai utilise mac_wifi comme clé primaire.
-
-    Si le boîtier n'existe pas :
-    - une nouvelle ligne est créée ;
-    - l'état d'appairage est placé à en_attente_appairage ;
-    - la date de dernier contact est renseignée.
-
-    Si le boîtier existe déjà :
-    - son hostname est mis à jour ;
-    - son IP est mise à jour ;
-    - sa date de dernier contact est actualisée ;
-    - ses états sont mis à jour.
-
-    @param donnees Dictionnaire contenant les données reçues par MQTT.
-    @return Aucun retour.
+    Cette version utilise un UPSERT MariaDB :
+    - première annonce : INSERT ;
+    - annonces suivantes : UPDATE.
     """
     mac = donnees.get("mac")
 
     if not mac:
         print("[ERREUR] Message sans adresse MAC")
         return
+
+    # Normalisation : une seule forme en base
+    mac = str(mac).strip().upper().replace("-", ":")
 
     hostname = donnees.get("hostname")
     ip = donnees.get("ip")
@@ -165,83 +156,55 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
     etat_connexion = donnees.get("etat_connexion", "connecte_mqtt")
     qualite_signal_wifi = donnees.get("qualite_signal_wifi")
 
+    requete_upsert = """
+        INSERT INTO boitier_qai
+        (
+            mac_wifi,
+            hostname,
+            date_dernier_contact,
+            etat_appairage,
+            etat_etalonnage,
+            etat_connexion,
+            ip,
+            qualite_signal_wifi
+        )
+        VALUES (%s, %s, NOW(), %s, %s, %s, %s, %s)
+        ON DUPLICATE KEY UPDATE
+            hostname = VALUES(hostname),
+            date_dernier_contact = NOW(),
+            etat_appairage = VALUES(etat_appairage),
+            etat_etalonnage = VALUES(etat_etalonnage),
+            etat_connexion = VALUES(etat_connexion),
+            ip = VALUES(ip),
+            qualite_signal_wifi = VALUES(qualite_signal_wifi)
+    """
+
     connexion = connecter_bdd()
     curseur = connexion.cursor()
 
-    requete_select = """
-        SELECT mac_wifi
-        FROM boitier_qai
-        WHERE mac_wifi = %s
-    """
-
-    curseur.execute(requete_select, (mac,))
-    resultat = curseur.fetchone()
-
-    if resultat is None:
-        requete_insert = """
-            INSERT INTO boitier_qai
-            (
-                mac_wifi,
-                hostname,
-                date_dernier_contact,
-                etat_appairage,
-                etat_etalonnage,
-                etat_connexion,
-                ip,
-                qualite_signal_wifi
-            )
-            VALUES (%s, %s, NOW(), %s, %s, %s, %s, %s)
-        """
-
-        curseur.execute(
-            requete_insert,
-            (
-                mac,
-                hostname,
-                etat_appairage,
-                etat_etalonnage,
-                etat_connexion,
-                ip,
-                qualite_signal_wifi
-            )
+    curseur.execute(
+        requete_upsert,
+        (
+            mac,
+            hostname,
+            etat_appairage,
+            etat_etalonnage,
+            etat_connexion,
+            ip,
+            qualite_signal_wifi
         )
-
-        print(f"[NOUVEAU] Boîtier ajouté : {mac} - {ip}")
-
-    else:
-        requete_update = """
-            UPDATE boitier_qai
-            SET
-                hostname = %s,
-                date_dernier_contact = NOW(),
-                etat_appairage = %s,
-                etat_etalonnage = %s,
-                etat_connexion = %s,
-                ip = %s,
-                qualite_signal_wifi = %s
-            WHERE mac_wifi = %s
-        """
-
-        curseur.execute(
-            requete_update,
-            (
-                hostname,
-                etat_appairage,
-                etat_etalonnage,
-                etat_connexion,
-                ip,
-                qualite_signal_wifi,
-                mac
-            )
-        )
-
-        print(f"[MAJ] Boîtier déjà connu : {mac} - dernier contact mis à jour")
+    )
 
     connexion.commit()
+
+    if curseur.rowcount == 1:
+        print(f"[NOUVEAU] Boîtier ajouté : {mac} - {ip}")
+    else:
+        print(f"[MAJ] Boîtier mis à jour : {mac} - {ip}")
+
     curseur.close()
     connexion.close()
-
-
+    
 # ============================================================================
 # Fonctions MQTT
 # ============================================================================
