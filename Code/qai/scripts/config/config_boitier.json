@@ -1,0 +1,7 @@
+{
+    "campagne_id": null,
+    "active": false,
+    "frequence_echantillonnage": 10,
+    "seuil_bas_co2": 1000,
+    "seuil_haut_co2": 1700
+}
