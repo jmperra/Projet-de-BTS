@@ -6,19 +6,18 @@
 @brief Réception MQTT des mesures QAI et insertion dans MariaDB.
 
 @details
-Ce service écoute les mesures publiées par les boîtiers QAI sur le topic :
-
-qai/mesures/+
+Ce service écoute les mesures publiées par les boîtiers QAI sur le topic
+défini dans le fichier config/.env.
 
 À chaque mesure reçue :
 - le message JSON est décodé ;
-- l'adresse MAC du boîtier est récupérée ;
+- l'adresse MAC du boîtier est normalisée ;
 - la pièce associée au boîtier est recherchée ;
 - les seuils CO2 de la campagne sont récupérés ;
 - la qualité de l'air est calculée ;
 - la mesure est insérée dans la table mesure.
 
-Le fichier de configuration utilisé est :
+La configuration est lue strictement depuis :
 
 /opt/qaimonitor/scripts/config/.env
 """
@@ -38,81 +37,63 @@ from dotenv import load_dotenv
 # ============================================================================
 
 REPERTOIRE_SCRIPT = Path(__file__).resolve().parent
-"""Répertoire contenant le script courant."""
-
 FICHIER_ENV = REPERTOIRE_SCRIPT / "config" / ".env"
-"""Fichier contenant les paramètres MQTT et MariaDB."""
 
 
 # ============================================================================
-# Chargement de la configuration
+# Chargement strict de la configuration
 # ============================================================================
+
+if not FICHIER_ENV.exists():
+    raise RuntimeError(f"Fichier .env introuvable : {FICHIER_ENV}")
 
 load_dotenv(FICHIER_ENV)
 
-MQTT_BROKER = os.getenv("MQTT_BROKER", "vmmonitoring.eryann.lan")
-"""Adresse DNS ou IP du broker MQTT."""
 
-MQTT_PORT = int(os.getenv("MQTT_PORT", "8883"))
-"""Port MQTT sécurisé TLS."""
+def lire_variable_env(nom: str) -> str:
+    """
+    Lit une variable d'environnement obligatoire depuis le fichier .env.
 
-MQTT_USER = os.getenv("MQTT_USER")
-"""Nom d'utilisateur MQTT du serveur de monitoring."""
+    Le service s'arrête volontairement si une variable est absente.
+    Cela évite d'utiliser des valeurs codées en dur dans le code source.
 
-MQTT_PASSWORD = os.getenv("MQTT_PASSWORD")
-"""Mot de passe MQTT du serveur de monitoring."""
+    @param nom Nom de la variable attendue.
+    @return Valeur de la variable.
+    """
 
-MQTT_CERT = os.getenv("MQTT_CERT", "/etc/mosquitto/certs/server.crt")
-"""Certificat CA utilisé pour vérifier le broker MQTT."""
+    valeur = os.getenv(nom)
 
-MQTT_TOPIC_MESURES = os.getenv("MQTT_TOPIC_MESURES", "qai/mesures/+")
-"""Topic MQTT utilisé pour recevoir les mesures des boîtiers."""
+    if valeur is None or valeur.strip() == "":
+        raise RuntimeError(f"Variable absente dans le .env : {nom}")
 
-MYSQL_HOST = os.getenv("MYSQL_HOST", "localhost")
-"""Adresse du serveur MariaDB."""
+    return valeur.strip()
 
-MYSQL_PORT = int(os.getenv("MYSQL_PORT", "3306"))
-"""Port MariaDB."""
 
-MYSQL_DATABASE = os.getenv("MYSQL_DATABASE", "qai_db")
-"""Nom de la base MariaDB."""
+MQTT_BROKER = lire_variable_env("MQTT_BROKER")
+MQTT_PORT = int(lire_variable_env("MQTT_PORT"))
+MQTT_USER = lire_variable_env("MQTT_USER")
+MQTT_PASSWORD = lire_variable_env("MQTT_PASSWORD")
+MQTT_CERT = lire_variable_env("MQTT_CERT")
+MQTT_TOPIC_MESURES = lire_variable_env("MQTT_TOPIC_MESURES")
 
-MYSQL_USER = os.getenv("MYSQL_USER")
-"""Utilisateur MariaDB applicatif."""
-
-MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD")
-"""Mot de passe MariaDB applicatif."""
+MYSQL_HOST = lire_variable_env("MYSQL_HOST")
+MYSQL_PORT = int(lire_variable_env("MYSQL_PORT"))
+MYSQL_DATABASE = lire_variable_env("MYSQL_DATABASE")
+MYSQL_USER = lire_variable_env("MYSQL_USER")
+MYSQL_PASSWORD = lire_variable_env("MYSQL_PASSWORD")
 
 
 # ============================================================================
-# Vérification de la configuration
+# Vérification complémentaire
 # ============================================================================
 
 def verifier_configuration() -> None:
     """
-    @brief Vérifie les paramètres obligatoires du service.
+    Vérifie les éléments de configuration externes au fichier .env.
 
-    @details
-    Le service nécessite :
-    - les identifiants MQTT ;
-    - le certificat TLS ;
-    - les identifiants MariaDB.
-
-    @return Aucun retour.
-    @exception RuntimeError Si une variable obligatoire est absente.
+    Actuellement :
+    - existence du certificat CA MQTT.
     """
-
-    variables_obligatoires = {
-        "MQTT_USER": MQTT_USER,
-        "MQTT_PASSWORD": MQTT_PASSWORD,
-        "MQTT_CERT": MQTT_CERT,
-        "MYSQL_USER": MYSQL_USER,
-        "MYSQL_PASSWORD": MYSQL_PASSWORD,
-    }
-
-    for nom, valeur in variables_obligatoires.items():
-        if not valeur:
-            raise RuntimeError(f"Variable absente dans le .env : {nom}")
 
     if not Path(MQTT_CERT).exists():
         raise RuntimeError(f"Certificat MQTT introuvable : {MQTT_CERT}")
@@ -124,7 +105,7 @@ def verifier_configuration() -> None:
 
 def connecter_bdd():
     """
-    @brief Ouvre une connexion à la base MariaDB.
+    Ouvre une connexion à la base MariaDB.
 
     @return Objet connexion MariaDB.
     """
@@ -140,9 +121,8 @@ def connecter_bdd():
 
 def recuperer_piece_et_seuils(mac_wifi: str) -> dict | None:
     """
-    @brief Récupère la pièce et les seuils associés à un boîtier.
+    Récupère la pièce et les seuils associés à un boîtier.
 
-    @details
     La table piece fait le lien entre :
     - le boîtier ;
     - la campagne ;
@@ -150,40 +130,40 @@ def recuperer_piece_et_seuils(mac_wifi: str) -> dict | None:
 
     Les seuils CO2 sont récupérés depuis la table campagne_mesure.
 
-    @param mac_wifi Adresse MAC Wi-Fi du boîtier.
-    @return Dictionnaire contenant id_piece, seuil_bas_co2 et seuil_haut_co2,
-            ou None si aucun appairage actif n'est trouvé.
+    @param mac_wifi Adresse MAC Wi-Fi normalisée du boîtier.
+    @return Dictionnaire contenant id_piece, seuil_bas_co2, seuil_haut_co2
+            et active, ou None si aucun appairage n'est trouvé.
     """
 
     connexion = connecter_bdd()
     curseur = connexion.cursor(dictionary=True)
 
-    requete = """
-        SELECT
-            p.id_piece,
-            c.seuil_bas_co2,
-            c.seuil_haut_co2,
-            c.active
-        FROM piece p
-        INNER JOIN campagne_mesure c
-            ON p.id_campagne = c.id_campagne
-        WHERE p.mac_wifi_boitier = %s
-        ORDER BY c.date_debut DESC
-        LIMIT 1
-    """
+    try:
+        requete = """
+            SELECT
+                p.id_piece,
+                c.seuil_bas_co2,
+                c.seuil_haut_co2,
+                c.active
+            FROM piece p
+            INNER JOIN campagne_mesure c
+                ON p.id_campagne = c.id_campagne
+            WHERE p.mac_wifi_boitier = %s
+            ORDER BY c.date_debut DESC
+            LIMIT 1
+        """
 
-    curseur.execute(requete, (mac_wifi,))
-    resultat = curseur.fetchone()
+        curseur.execute(requete, (mac_wifi,))
+        return curseur.fetchone()
 
-    curseur.close()
-    connexion.close()
-
-    return resultat
+    finally:
+        curseur.close()
+        connexion.close()
 
 
 def calculer_qualite_air(co2: int, seuil_bas: int, seuil_haut: int) -> str:
     """
-    @brief Calcule la qualité de l'air à partir du CO2.
+    Calcule la qualité de l'air à partir du CO2.
 
     @param co2 Valeur CO2 mesurée en ppm.
     @param seuil_bas Seuil bas CO2 de la campagne.
@@ -202,15 +182,9 @@ def calculer_qualite_air(co2: int, seuil_bas: int, seuil_haut: int) -> str:
 
 def inserer_mesure(donnees: dict) -> None:
     """
-    @brief Insère une mesure reçue par MQTT dans MariaDB.
+    Insère une mesure reçue par MQTT dans MariaDB.
 
-    @details
-    Le message attendu contient au minimum :
-    - mac ;
-    - co2 ;
-    - tvoc.
-
-    Exemple de payload :
+    Payload attendu :
 
     {
         "mac": "AA:BB:CC:DD:EE:FF",
@@ -220,7 +194,6 @@ def inserer_mesure(donnees: dict) -> None:
     }
 
     @param donnees Dictionnaire issu du message JSON MQTT.
-    @return Aucun retour.
     """
 
     mac = donnees.get("mac")
@@ -239,7 +212,9 @@ def inserer_mesure(donnees: dict) -> None:
         print("[ERREUR] Mesure sans valeur TVOC")
         return
 
-    mac = mac.upper()
+    # Normalisation identique aux autres services :
+    # d8:3a... ou D8-3A... deviennent D8:3A:DD:DD:16:44.
+    mac = str(mac).strip().upper().replace("-", ":")
 
     contexte = recuperer_piece_et_seuils(mac)
 
@@ -266,33 +241,35 @@ def inserer_mesure(donnees: dict) -> None:
     connexion = connecter_bdd()
     curseur = connexion.cursor()
 
-    requete_insert = """
-        INSERT INTO mesure
-        (
-            id_piece,
-            timestamp_mesure,
-            co2,
-            tvoc,
-            qualite_air
+    try:
+        requete_insert = """
+            INSERT INTO mesure
+            (
+                id_piece,
+                timestamp_mesure,
+                co2,
+                tvoc,
+                qualite_air
+            )
+            VALUES (%s, %s, %s, %s, %s)
+        """
+
+        curseur.execute(
+            requete_insert,
+            (
+                id_piece,
+                timestamp_mesure,
+                int(co2),
+                int(tvoc),
+                qualite_air
+            )
         )
-        VALUES (%s, %s, %s, %s, %s)
-    """
 
-    curseur.execute(
-        requete_insert,
-        (
-            id_piece,
-            timestamp_mesure,
-            int(co2),
-            int(tvoc),
-            qualite_air
-        )
-    )
+        connexion.commit()
 
-    connexion.commit()
-
-    curseur.close()
-    connexion.close()
+    finally:
+        curseur.close()
+        connexion.close()
 
     print(
         f"[MESURE] mac={mac} | "
@@ -304,22 +281,14 @@ def inserer_mesure(donnees: dict) -> None:
 
 
 # ============================================================================
-# Fonctions MQTT
+# MQTT
 # ============================================================================
 
 def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
     """
-    @brief Callback appelée lors de la connexion MQTT.
+    Callback appelée lors de la connexion MQTT.
 
-    @details
     Si la connexion réussit, le service s'abonne au topic des mesures.
-
-    @param client Client MQTT.
-    @param userdata Données utilisateur.
-    @param flags Drapeaux MQTT.
-    @param reason_code Code de retour de connexion.
-    @param properties Propriétés MQTT.
-    @return Aucun retour.
     """
 
     if reason_code == 0:
@@ -332,18 +301,7 @@ def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
 
 def on_message(client, userdata, msg) -> None:
     """
-    @brief Callback appelée à la réception d'une mesure MQTT.
-
-    @details
-    Le payload MQTT est :
-    - décodé en UTF-8 ;
-    - converti depuis JSON ;
-    - transmis à la fonction d'insertion MariaDB.
-
-    @param client Client MQTT.
-    @param userdata Données utilisateur.
-    @param msg Message MQTT reçu.
-    @return Aucun retour.
+    Callback appelée à la réception d'une mesure MQTT.
     """
 
     try:
@@ -371,19 +329,7 @@ def on_message(client, userdata, msg) -> None:
 
 def main() -> None:
     """
-    @brief Point d'entrée principal du service.
-
-    @details
-    Cette fonction :
-    - vérifie la configuration ;
-    - crée un client MQTT ;
-    - force MQTT v3.1.1 ;
-    - active TLS ;
-    - configure les callbacks ;
-    - se connecte au broker ;
-    - lance l'écoute continue des mesures.
-
-    @return Aucun retour.
+    Point d'entrée principal du service.
     """
 
     verifier_configuration()
@@ -401,6 +347,7 @@ def main() -> None:
     client.on_message = on_message
 
     print("[DEMARRAGE] Réception des mesures QAI")
+    print(f"[CONFIG] Fichier .env : {FICHIER_ENV}")
     print(f"[CONFIG] Broker MQTT : {MQTT_BROKER}:{MQTT_PORT}")
     print(f"[CONFIG] Topic écouté : {MQTT_TOPIC_MESURES}")
     print(f"[CONFIG] Base MariaDB : {MYSQL_DATABASE}")

@@ -12,6 +12,7 @@ Cette classe permet :
 - de charger une baseline depuis un fichier JSON ;
 - de sauvegarder une baseline dans un fichier JSON ;
 - de lancer une phase d'étalonnage longue ;
+- de transmettre une progression d'étalonnage via callback ;
 - de vérifier si le capteur est actif.
 
 Le fichier de baseline est stocké dans :
@@ -124,11 +125,6 @@ class CapteurSGP30:
         """
         @brief Charge la baseline SGP30 depuis le fichier JSON.
         @return True si la baseline est lue depuis le fichier, False sinon.
-
-        @details
-        La baseline est chargée dans les attributs Python. Selon la version de
-        la bibliothèque utilisée, les propriétés baseline_eCO2 et baseline_TVOC
-        peuvent ne pas être réinjectables dans le capteur.
         """
 
         if not self.actif:
@@ -208,28 +204,38 @@ class CapteurSGP30:
 
     def etalonner(
         self,
-        duree_heures: int = 12,
+        duree_heures: float = 12,
         intervalle_lecture: int = 1,
-        intervalle_sauvegarde: int = 1800
+        intervalle_sauvegarde: int = 1800,
+        callback_progression=None
     ) -> bool:
         """
         @brief Lance une phase longue d'étalonnage du capteur SGP30.
+
         @param duree_heures Durée de l'étalonnage en heures.
         @param intervalle_lecture Intervalle entre deux mesures en secondes.
         @param intervalle_sauvegarde Intervalle entre deux sauvegardes de baseline en secondes.
-        @return True si l'étalonnage est terminé avec sauvegarde finale, False sinon.
+        @param callback_progression Fonction appelée à chaque cycle avec :
+            progression,
+            temps_restant,
+            eco2,
+            tvoc,
+            baseline_eco2,
+            baseline_tvoc
 
-        @details
-        Cette méthode est prévue pour être lancée par un technicien.
-        Elle affiche les mesures horodatées dans le terminal Linux et sauvegarde
-        régulièrement la baseline dans le fichier JSON.
+        @return True si l'étalonnage est terminé avec sauvegarde finale, False sinon.
         """
 
         if not self.actif:
             print("Erreur : capteur SGP30 non actif.")
             return False
 
-        duree_totale = duree_heures * 60 * 60
+        duree_totale = int(duree_heures * 60 * 60)
+
+        if duree_totale <= 0:
+            print("Erreur : durée d'étalonnage invalide.")
+            return False
+
         debut = time.time()
         derniere_sauvegarde = 0
 
@@ -247,8 +253,14 @@ class CapteurSGP30:
         try:
             while time.time() - debut < duree_totale:
 
+                maintenant = time.time()
                 horodatage = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                temps_ecoule = int(time.time() - debut)
+
+                temps_ecoule = int(maintenant - debut)
+                temps_restant = max(0, duree_totale - temps_ecoule)
+
+                progression = int((temps_ecoule / duree_totale) * 100)
+                progression = min(99, max(0, progression))
 
                 heures = temps_ecoule // 3600
                 minutes = (temps_ecoule % 3600) // 60
@@ -263,9 +275,21 @@ class CapteurSGP30:
                     self.baseline_eco2 = None
                     self.baseline_tvoc = None
 
+                if callback_progression is not None:
+                    callback_progression(
+                        progression,
+                        temps_restant,
+                        self.eco2,
+                        self.tvoc,
+                        self.baseline_eco2,
+                        self.baseline_tvoc
+                    )
+
                 print(
                     f"[{horodatage}] "
                     f"T+{heures:02d}:{minutes:02d}:{secondes:02d} | "
+                    f"progression={progression}% | "
+                    f"reste={temps_restant}s | "
                     f"lecture={lecture_ok} | "
                     f"CO2={self.eco2} ppm | "
                     f"TVOC={self.tvoc} ppb | "
@@ -302,7 +326,19 @@ class CapteurSGP30:
         print("Sauvegarde finale de la baseline")
         print("=" * 80)
 
-        if self.sauvegarder_baseline():
+        sauvegarde_finale = self.sauvegarder_baseline()
+
+        if sauvegarde_finale:
+            if callback_progression is not None:
+                callback_progression(
+                    100,
+                    0,
+                    self.eco2,
+                    self.tvoc,
+                    self.baseline_eco2,
+                    self.baseline_tvoc
+                )
+
             print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Baseline finale sauvegardée.")
             print("Étalonnage terminé avec succès.")
             return True
