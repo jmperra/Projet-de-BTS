@@ -11,8 +11,9 @@ Ce script :
 - initialise les LEDs ;
 - initialise le capteur SGP30 ;
 - se connecte au broker MQTT en TLS ;
-- publie les mesures CO2/TVOC ;
 - écoute la configuration envoyée par le serveur de monitoring ;
+- écoute les commandes START / STOP ;
+- publie les mesures CO2/TVOC uniquement quand les mesures sont actives ;
 - sauvegarde la configuration reçue dans config_boitier.json.
 """
 
@@ -59,25 +60,22 @@ CERT_CA = os.getenv("MQTT_CERT")
 
 
 # ============================================================================
+# État global du boîtier
+# ============================================================================
+
+MESURE_ACTIVE = False
+
+
+# ============================================================================
 # Fonctions de configuration
 # ============================================================================
 
 def charger_config_boitier() -> dict:
-    """
-    @brief Charge la configuration locale du boîtier.
-    @return Dictionnaire de configuration.
-    """
-
     with open(FICHIER_CONFIG, "r", encoding="utf-8") as fichier:
         return json.load(fichier)
 
 
 def sauvegarder_config_boitier(nouvelle_config: dict) -> None:
-    """
-    @brief Sauvegarde la configuration reçue par MQTT.
-    @param nouvelle_config Nouvelle configuration du boîtier.
-    """
-
     with open(FICHIER_CONFIG, "w", encoding="utf-8") as fichier:
         json.dump(
             nouvelle_config,
@@ -88,62 +86,93 @@ def sauvegarder_config_boitier(nouvelle_config: dict) -> None:
 
 
 def charger_config_leds() -> dict:
-    """
-    @brief Charge la configuration GPIO des LEDs.
-    @return Dictionnaire contenant les broches GPIO.
-    """
-
     with open(FICHIER_LEDS, "r", encoding="utf-8") as fichier:
         return json.load(fichier)
 
 
 # ============================================================================
-# Callback MQTT
+# Traitement MQTT
 # ============================================================================
 
-def on_message(client, userdata, msg) -> None:
+def traiter_configuration(donnees: dict) -> None:
     """
-    @brief Callback appelée à la réception d'une configuration MQTT.
-
-    @details
-    Le message reçu est sauvegardé dans :
-    /opt/qai/scripts/config/config_boitier.json
-
-    @param client Client MQTT.
-    @param userdata Données utilisateur.
-    @param msg Message MQTT reçu.
+    Traite une configuration reçue sur le topic /config.
     """
 
     global config
 
+    cles_obligatoires = [
+        "campagne_id",
+        "active",
+        "frequence_echantillonnage",
+        "seuil_bas_co2",
+        "seuil_haut_co2"
+    ]
+
+    for cle in cles_obligatoires:
+        if cle not in donnees:
+            print(f"Configuration ignorée : clé absente {cle}")
+            return
+
+    sauvegarder_config_boitier(donnees)
+    config = donnees
+
+    print("Configuration sauvegardée et appliquée.")
+
+
+def traiter_commande(donnees: dict) -> None:
+    """
+    Traite les commandes START / STOP reçues depuis Node-RED.
+    """
+
+    global MESURE_ACTIVE
+
+    commande = donnees.get("commande")
+
+    if not commande:
+        print("[COMMANDE] Message sans commande")
+        return
+
+    commande = str(commande).upper()
+
+    if commande == "START":
+        MESURE_ACTIVE = True
+        print("[COMMANDE] START reçu : mesures activées")
+
+    elif commande == "STOP":
+        MESURE_ACTIVE = False
+        print("[COMMANDE] STOP reçu : mesures arrêtées")
+
+    else:
+        print(f"[COMMANDE] Commande inconnue : {commande}")
+
+
+def on_message(client, userdata, msg) -> None:
+    """
+    Callback appelée à la réception d'un message MQTT.
+    """
+
     try:
         payload = msg.payload.decode("utf-8")
+        donnees = json.loads(payload)
 
-        print("Configuration MQTT reçue :")
+        print(f"[MQTT] Message reçu sur {msg.topic}")
         print(payload)
 
-        nouvelle_config = json.loads(payload)
+        if msg.topic == topic_config:
+            traiter_configuration(donnees)
+            return
 
-        cles_obligatoires = [
-            "campagne_id",
-            "active",
-            "frequence_echantillonnage",
-            "seuil_bas_co2",
-            "seuil_haut_co2"
-        ]
+        if msg.topic == topic_commande:
+            traiter_commande(donnees)
+            return
 
-        for cle in cles_obligatoires:
-            if cle not in nouvelle_config:
-                print(f"Configuration ignorée : clé absente {cle}")
-                return
+        print(f"[MQTT] Topic non traité : {msg.topic}")
 
-        sauvegarder_config_boitier(nouvelle_config)
-        config = nouvelle_config
-
-        print("Configuration sauvegardée et appliquée.")
-
+    except json.JSONDecodeError:
+        print("[ERREUR] Message MQTT non valide : JSON incorrect")
     except Exception as erreur:
-        print(f"Erreur réception configuration : {erreur}")
+        print(f"[ERREUR MQTT] {erreur}")
 
 
 # ============================================================================
@@ -161,7 +190,7 @@ config_leds = charger_config_leds()
 print("Initialisation réseau...")
 carte = CarteReseau()
 
-mac = carte.getMac()
+mac = carte.getMac().upper()
 mac_topic = mac.upper().replace(":", "-")
 
 print("MAC :", mac)
@@ -199,12 +228,18 @@ client.on_message = on_message
 client.connect(BROKER, PORT, 60)
 
 topic_config = f"qai/boitiers/{mac_topic}/config"
+topic_commande = f"qai/boitiers/{mac_topic}/cmd"
+topic_mesures = f"qai/mesures/{mac}"
 
 client.subscribe(topic_config)
+client.subscribe(topic_commande)
+
 client.loop_start()
 
 print("MQTT connecté")
 print("Abonnement configuration :", topic_config)
+print("Abonnement commandes :", topic_commande)
+print("Topic mesures :", topic_mesures)
 
 
 # ============================================================================
@@ -213,10 +248,16 @@ print("Abonnement configuration :", topic_config)
 
 while True:
 
-    if not config.get("active", False):
-        print("Campagne inactive : attente...")
+    if not MESURE_ACTIVE:
+        print("Mesures arrêtées : attente commande START...")
         afficheur.afficherCode("APPAIRAGE")
-        time.sleep(10)
+        time.sleep(5)
+        continue
+
+    if not config.get("active", False):
+        print("Configuration inactive : attente configuration active...")
+        afficheur.afficherCode("APPAIRAGE")
+        time.sleep(5)
         continue
 
     lecture_ok = capteur.lire_mesure()
@@ -238,8 +279,6 @@ while True:
         config["seuil_haut_co2"]
     )
 
-    topic = f"qai/mesures/{mac}"
-
     payload = {
         "mac": mac,
         "campagne_id": config["campagne_id"],
@@ -247,11 +286,11 @@ while True:
         "tvoc": tvoc
     }
 
-    print("Topic MQTT :", topic)
+    print("Topic MQTT :", topic_mesures)
     print("Payload MQTT :", json.dumps(payload, ensure_ascii=False))
 
     client.publish(
-        topic,
+        topic_mesures,
         json.dumps(payload),
         qos=1
     )
