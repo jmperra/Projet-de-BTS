@@ -1,5 +1,7 @@
 {
-  "baselineEco2": 39490,
-  "baselineTvoc": 39351,
-  "dateSauvegarde": "2026-05-10T22:33:15"
+    "en_cours": false,
+    "date_debut": null,
+    "date_fin": null,
+    "duree_s": null,
+    "resultat": "aucun"
 }

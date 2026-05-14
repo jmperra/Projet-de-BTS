@@ -6,32 +6,24 @@
 @brief Gestion MQTT du boîtier QAI.
 
 @details
-Ce module centralise :
-- la connexion MQTT TLS ;
-- les reconnexions automatiques ;
-- les publications MQTT ;
-- les callbacks MQTT ;
-- les abonnements MQTT ;
-- le traitement des commandes et configurations.
+Ce module centralise la connexion MQTT TLS, les publications JSON, les callbacks,
+les abonnements, ainsi que le traitement des commandes et configurations reçues.
+
+La configuration du boîtier est conservée dans un dictionnaire partagé. Lorsqu'une
+nouvelle configuration MQTT est reçue, le dictionnaire est modifié avec clear()
+puis update() afin que les autres modules conservent la même référence mémoire.
 """
 
 import json
 import socket
+import ssl
 import time
 
 import paho.mqtt.client as mqtt
 
 from services.configuration import parametres
-from services.etat import (
-    LOCK_ETAT,
-    memoriser_erreur,
-    snapshot_etat
-)
+from services.etat import LOCK_ETAT, signaler_erreur, resoudre_erreur, snapshot_etat
 
-
-# ============================================================================
-# Variables globales MQTT
-# ============================================================================
 
 CLIENT_MQTT = None
 
@@ -44,113 +36,126 @@ CONTEXTE = None
 CONFIG = None
 
 
-# ============================================================================
-# Fonctions utilitaires
-# ============================================================================
+def afficher_codes_actifs() -> None:
+    """
+    @brief Met à jour l'affichage LED à partir des codes actifs.
+
+    @details
+    La fonction lit les codes LED actifs dans l'état global et les transmet à
+    l'afficheur LED. Si l'afficheur n'est pas disponible, aucune exception n'est
+    propagée afin de ne pas bloquer le service MQTT.
+
+    @return Aucun retour.
+    """
+
+    if not CONTEXTE or not CONTEXTE.get("afficheur"):
+        return
+
+    try:
+        CONTEXTE["afficheur"].afficherCodePrioritaire(snapshot_etat()["codes_led_actifs"])
+    except Exception as erreur:
+        signaler_erreur("SYSTEM_ERR", f"Erreur affichage LED MQTT : {erreur}")
+
 
 def format_hms(secondes: int) -> str:
     """
-    @brief Convertit des secondes en HH:MM:SS.
+    @brief Convertit une durée en secondes au format HH:MM:SS.
 
-    @param secondes Temps en secondes.
-    @return Temps formaté.
+    @param secondes Durée en secondes.
+    @return Durée formatée sous forme HH:MM:SS.
     """
 
     secondes = max(0, int(secondes))
-
     heures = secondes // 3600
     minutes = (secondes % 3600) // 60
     reste = secondes % 60
-
     return f"{heures:02d}:{minutes:02d}:{reste:02d}"
 
 
-# ============================================================================
-# Publication MQTT
-# ============================================================================
+def client_mqtt_disponible() -> bool:
+    """
+    @brief Vérifie si le client MQTT peut publier.
 
-def publier_json(
-    topic: str,
-    payload: dict,
-    qos: int = 1,
-    attendre_ack: bool = False,
-    timeout_s: float = 5.0
-) -> bool:
+    @return True si le client MQTT existe et est connecté, False sinon.
+    """
+
+    return CLIENT_MQTT is not None and CLIENT_MQTT.is_connected()
+
+
+def publier_json(topic: str, payload: dict, qos: int = 1, attendre_ack: bool = False, timeout_s: float = 5.0) -> bool:
     """
     @brief Publie un message JSON MQTT.
 
-    @details
-    Par défaut, la fonction n'attend pas l'accusé local de publication afin
-    d'éviter les blocages dans les callbacks MQTT.
-
-    @param topic Topic MQTT.
-    @param payload Payload JSON.
-    @param qos Niveau QoS.
-    @param attendre_ack Attend la confirmation locale de publication.
-    @param timeout_s Timeout d'attente.
-    @return True si la publication est acceptée par le client MQTT.
+    @param topic Topic MQTT de destination.
+    @param payload Dictionnaire à sérialiser en JSON.
+    @param qos Niveau QoS MQTT.
+    @param attendre_ack Indique si la confirmation locale doit être attendue.
+    @param timeout_s Durée maximale d'attente de l'accusé local.
+    @return True si la publication est acceptée, False sinon.
     """
 
-    if CLIENT_MQTT is None:
-        memoriser_erreur("Client MQTT non initialisé")
+    if not topic:
+        signaler_erreur("MQTT_ERR", "Topic MQTT vide")
+        afficher_codes_actifs()
+        return False
+
+    if not client_mqtt_disponible():
+        signaler_erreur("MQTT_ERR", "Client MQTT non connecté")
+        afficher_codes_actifs()
         return False
 
     try:
-        info = CLIENT_MQTT.publish(
-            topic,
-            json.dumps(payload),
-            qos=qos
-        )
+        info = CLIENT_MQTT.publish(topic, json.dumps(payload), qos=qos)
 
         if info.rc != mqtt.MQTT_ERR_SUCCESS:
-            memoriser_erreur(
-                f"Publication MQTT refusée : topic={topic}, rc={info.rc}"
-            )
+            signaler_erreur("MQTT_ERR", f"Publication MQTT refusée : topic={topic}, rc={info.rc}")
+            afficher_codes_actifs()
             return False
 
         if attendre_ack:
             info.wait_for_publish(timeout=timeout_s)
-
             if not info.is_published():
-                memoriser_erreur(
-                    f"Publication MQTT non confirmée : {topic}"
-                )
+                signaler_erreur("MQTT_ERR", f"Publication MQTT non confirmée : {topic}")
+                afficher_codes_actifs()
                 return False
 
+        resoudre_erreur("MQTT_ERR")
+        afficher_codes_actifs()
         return True
 
     except Exception as erreur:
-        memoriser_erreur(
-            f"Erreur publication MQTT {topic} : {erreur}"
-        )
+        signaler_erreur("MQTT_ERR", f"Erreur publication MQTT {topic} : {erreur}")
+        afficher_codes_actifs()
         return False
 
-
-# ============================================================================
-# Publications métier
-# ============================================================================
 
 def publier_annonce() -> bool:
     """
     @brief Publie l'annonce du boîtier.
 
-    @return True si la publication est acceptée.
+    @details
+    L'annonce permet au serveur de connaître ou mettre à jour les informations
+    principales du boîtier : adresse MAC, nom réseau, adresse IP, état courant,
+    état d'étalonnage et qualité du signal Wi-Fi.
+
+    @return True si la publication est acceptée, False sinon.
     """
+
+    etat = snapshot_etat()
 
     payload = {
         "mac": CONTEXTE["mac"],
         "mac_topic": CONTEXTE["mac_topic"],
         "hostname": socket.gethostname(),
         "ip": CONTEXTE["carte"].getIP(),
-        "status_mesure": snapshot_etat()["status_mesure"]
+        "etat": etat["status_mesure"],
+        "status_mesure": etat["status_mesure"],
+        "etat_etalonnage": etat["etat_etalonnage_detail"],
+        "etat_connexion": "connecte_mqtt",
+        "qualite_signal_wifi": CONTEXTE["carte"].qualiteSignalWifi()
     }
 
-    ok = publier_json(
-        topic=parametres.MQTT_TOPIC_ANNONCE,
-        payload=payload,
-        qos=1,
-        attendre_ack=False
-    )
+    ok = publier_json(parametres.MQTT_TOPIC_ANNONCE, payload, qos=1)
 
     if ok:
         print("[ANNONCE]", json.dumps(payload, ensure_ascii=False))
@@ -162,42 +167,53 @@ def publier_status() -> bool:
     """
     @brief Publie le status complet du boîtier.
 
-    @return True si la publication est acceptée.
+    @details
+    Le status contient l'état courant du boîtier, les informations réseau,
+    l'état de la mesure, la campagne active, la baseline du capteur et les
+    erreurs actives.
+
+    Si le client MQTT est connecté, MQTT_ERR est résolue avant la construction
+    du payload afin d'éviter de publier une ancienne erreur déjà corrigée.
+
+    @return True si la publication est acceptée, False sinon.
     """
 
+    if not client_mqtt_disponible():
+        signaler_erreur("MQTT_ERR", "Client MQTT non connecté")
+        afficher_codes_actifs()
+        return False
+
+    resoudre_erreur("MQTT_ERR")
     etat = snapshot_etat()
+
+    try:
+        baseline_eco2 = CONTEXTE["capteur"].getBaselineEco2()
+        baseline_tvoc = CONTEXTE["capteur"].getBaselineTvoc()
+    except Exception as erreur:
+        baseline_eco2 = None
+        baseline_tvoc = None
+        signaler_erreur("CAPTEUR_ERR", f"Lecture baseline impossible : {erreur}")
 
     payload = {
         "mac": CONTEXTE["mac"],
         "mac_topic": CONTEXTE["mac_topic"],
         "hostname": socket.gethostname(),
         "ip": CONTEXTE["carte"].getIP(),
-
         "mqtt_connecte": etat["mqtt_connecte"],
         "status_mesure": etat["status_mesure"],
         "active": etat["mesure_active"],
-
-        "campagne_id": CONFIG.get("campagne_id"),
-
-        "baseline_eco2": CONTEXTE["capteur"].getBaselineEco2(),
-        "baseline_tvoc": CONTEXTE["capteur"].getBaselineTvoc(),
-
+        "campagne_id": CONFIG.get("campagne_id") if CONFIG else None,
+        "baseline_eco2": baseline_eco2,
+        "baseline_tvoc": baseline_tvoc,
         "etat_etalonnage_detail": etat["etat_etalonnage_detail"],
         "progression_etalonnage": etat["progression_etalonnage"],
         "temps_restant_etalonnage_s": etat["temps_restant_etalonnage_s"],
-        "temps_restant_etalonnage_hms": format_hms(
-            etat["temps_restant_etalonnage_s"]
-        ),
-
-        "derniere_erreur": etat["derniere_erreur"]
+        "temps_restant_etalonnage_hms": format_hms(etat["temps_restant_etalonnage_s"]),
+        "erreurs_actives": etat["erreurs_actives"],
+        "codes_led_actifs": etat["codes_led_actifs"]
     }
 
-    ok = publier_json(
-        topic=TOPIC_STATUS,
-        payload=payload,
-        qos=1,
-        attendre_ack=False
-    )
+    ok = publier_json(TOPIC_STATUS, payload, qos=1)
 
     if ok:
         print("[STATUS]", json.dumps(payload, ensure_ascii=False))
@@ -205,32 +221,24 @@ def publier_status() -> bool:
     return ok
 
 
-def publier_mesure(
-    co2: int,
-    tvoc: int
-) -> bool:
+def publier_mesure(co2: int, tvoc: int) -> bool:
     """
     @brief Publie une mesure CO2/TVOC.
 
-    @param co2 Valeur CO2.
-    @param tvoc Valeur TVOC.
-    @return True si la publication est confirmée.
+    @param co2 Valeur CO2 mesurée en ppm.
+    @param tvoc Valeur TVOC mesurée en ppb.
+    @return True si la publication est confirmée, False sinon.
     """
 
     payload = {
         "mac": CONTEXTE["mac"],
-        "campagne_id": CONFIG.get("campagne_id"),
+        "mac_topic": CONTEXTE["mac_topic"],
+        "campagne_id": CONFIG.get("campagne_id") if CONFIG else None,
         "co2": co2,
         "tvoc": tvoc
     }
 
-    ok = publier_json(
-        topic=TOPIC_MESURES,
-        payload=payload,
-        qos=1,
-        attendre_ack=True,
-        timeout_s=5.0
-    )
+    ok = publier_json(TOPIC_MESURES, payload, qos=1, attendre_ack=True, timeout_s=5.0)
 
     if ok:
         print("[MESURE]", json.dumps(payload, ensure_ascii=False))
@@ -238,110 +246,83 @@ def publier_mesure(
     return ok
 
 
-# ============================================================================
-# Traitement messages MQTT
-# ============================================================================
-
-def traiter_configuration(
-    donnees: dict
-) -> None:
+def traiter_configuration(donnees: dict) -> None:
     """
-    @brief Applique une configuration MQTT.
+    @brief Applique une configuration MQTT reçue.
 
-    @param donnees Configuration reçue.
+    @details
+    La configuration reçue est validée puis sauvegardée dans le fichier local.
+    Le dictionnaire CONFIG est ensuite mis à jour sans changer de référence.
+    Cette méthode permet à main.py et aux autres services d'utiliser directement
+    les nouvelles valeurs.
+
+    @param donnees Configuration reçue depuis le topic de configuration.
+    @return Aucun retour.
     """
-
-    global CONFIG
 
     try:
-        from services.configuration import (
-            valider_config_boitier,
-            sauvegarder_config_boitier
-        )
+        from services.configuration import sauvegarder_config_boitier, valider_config_boitier
 
         valider_config_boitier(donnees)
         sauvegarder_config_boitier(donnees)
 
-        CONFIG = donnees
+        if CONFIG is None:
+            raise RuntimeError("Configuration locale non initialisée")
 
+        CONFIG.clear()
+        CONFIG.update(donnees)
+
+        resoudre_erreur("CONFIG_ERR")
         print("[CONFIG] Configuration appliquée")
-        publier_status()
 
     except Exception as erreur:
-        memoriser_erreur(
-            f"Erreur configuration MQTT : {erreur}"
-        )
-        publier_status()
+        signaler_erreur("CONFIG_ERR", f"Erreur configuration MQTT : {erreur}")
+
+    afficher_codes_actifs()
+    publier_status()
 
 
-def traiter_commande(
-    donnees: dict
-) -> None:
+def traiter_commande(donnees: dict) -> None:
     """
     @brief Traite une commande MQTT.
 
-    @param donnees Payload JSON reçu.
+    @param donnees Payload JSON reçu depuis le topic de commande.
+    @return Aucun retour.
     """
 
     try:
-        from services.mesure_service import (
-            activer_mesure,
-            desactiver_mesure
-        )
+        from services.mesure_service import activer_mesure, desactiver_mesure
+        from services.etalonnage_service import lancer_etalonnage, reset_baseline
 
-        from services.etalonnage_service import (
-            lancer_etalonnage,
-            reset_baseline
-        )
-
-        commande = str(
-            donnees.get("commande", "")
-        ).upper()
+        commande = str(donnees.get("commande", "")).upper()
 
         if commande == "START":
             activer_mesure()
-
+            resoudre_erreur("CONFIG_ERR")
         elif commande == "STOP":
             desactiver_mesure()
-
+            resoudre_erreur("CONFIG_ERR")
         elif commande == "ETALONNAGE":
-            duree_s = donnees.get(
-                "duree_s",
-                parametres.QAI_ETALONNAGE_DUREE_DEFAUT_S
-            )
-
-            lancer_etalonnage(int(duree_s))
-
+            lancer_etalonnage(int(donnees.get("duree_s", parametres.QAI_ETALONNAGE_DUREE_DEFAUT_S)))
+            resoudre_erreur("CONFIG_ERR")
         elif commande == "RESET_BASELINE":
             reset_baseline()
-
+            resoudre_erreur("CONFIG_ERR")
         else:
-            memoriser_erreur(
-                f"Commande inconnue : {commande}"
-            )
-
-        publier_status()
+            signaler_erreur("CONFIG_ERR", f"Commande inconnue : {commande}")
 
     except Exception as erreur:
-        memoriser_erreur(
-            f"Erreur commande MQTT : {erreur}"
-        )
-        publier_status()
+        signaler_erreur("SYSTEM_ERR", f"Erreur commande MQTT : {erreur}")
+
+    afficher_codes_actifs()
+    publier_status()
 
 
-# ============================================================================
-# Callbacks MQTT
-# ============================================================================
-
-def on_connect(
-    client_mqtt,
-    userdata,
-    flags,
-    reason_code,
-    properties=None
-):
+def on_connect(client_mqtt, userdata, flags, reason_code, properties=None):
     """
-    @brief Callback connexion MQTT.
+    @brief Callback appelée lors d'une connexion MQTT.
+
+    @return Aucun retour.
     """
 
     from services import etat
@@ -350,32 +331,29 @@ def on_connect(
         with LOCK_ETAT:
             etat.MQTT_CONNECTE = True
 
+        resoudre_erreur("MQTT_ERR")
+        resoudre_erreur("TLS_ERR")
         print("[MQTT] Connecté")
 
-        client_mqtt.subscribe(TOPIC_CONFIG)
-        client_mqtt.subscribe(TOPIC_COMMANDE)
+        client_mqtt.subscribe(TOPIC_CONFIG, qos=1)
+        client_mqtt.subscribe(TOPIC_COMMANDE, qos=1)
 
         publier_annonce()
         publier_status()
+        return
 
-    else:
-        with LOCK_ETAT:
-            etat.MQTT_CONNECTE = False
+    with LOCK_ETAT:
+        etat.MQTT_CONNECTE = False
 
-        memoriser_erreur(
-            f"Connexion MQTT refusée : {reason_code}"
-        )
+    signaler_erreur("MQTT_ERR", f"Connexion MQTT refusée : {reason_code}")
+    afficher_codes_actifs()
 
 
-def on_disconnect(
-    client_mqtt,
-    userdata,
-    disconnect_flags,
-    reason_code,
-    properties=None
-):
+def on_disconnect(client_mqtt, userdata, disconnect_flags, reason_code, properties=None):
     """
-    @brief Callback déconnexion MQTT.
+    @brief Callback appelée lors d'une déconnexion MQTT.
+
+    @return Aucun retour.
     """
 
     from services import etat
@@ -383,88 +361,70 @@ def on_disconnect(
     with LOCK_ETAT:
         etat.MQTT_CONNECTE = False
 
+    signaler_erreur("MQTT_ERR", f"Déconnexion MQTT : {reason_code}")
+    afficher_codes_actifs()
     print(f"[MQTT] Déconnexion : {reason_code}")
 
 
-def on_message(
-    client_mqtt,
-    userdata,
-    msg
-):
+def on_message(client_mqtt, userdata, msg):
     """
-    @brief Callback réception MQTT.
+    @brief Callback appelée lors de la réception d'un message MQTT.
+
+    @return Aucun retour.
     """
 
     try:
-        payload = msg.payload.decode("utf-8")
-        donnees = json.loads(payload)
-
+        donnees = json.loads(msg.payload.decode("utf-8"))
         print(f"[MQTT] Message : {msg.topic}")
 
         if msg.topic == TOPIC_CONFIG:
             traiter_configuration(donnees)
-
         elif msg.topic == TOPIC_COMMANDE:
             traiter_commande(donnees)
 
     except json.JSONDecodeError as erreur:
-        memoriser_erreur(
-            f"JSON MQTT invalide : {erreur}"
-        )
+        signaler_erreur("CONFIG_ERR", f"JSON MQTT invalide : {erreur}")
+        afficher_codes_actifs()
 
     except Exception as erreur:
-        memoriser_erreur(
-            f"Erreur réception MQTT : {erreur}"
-        )
+        signaler_erreur("MQTT_ERR", f"Erreur réception MQTT : {erreur}")
+        afficher_codes_actifs()
 
 
-# ============================================================================
-# Initialisation MQTT
-# ============================================================================
-
-def initialiser_mqtt(
-    contexte: dict,
-    config: dict
-) -> mqtt.Client:
+def initialiser_mqtt(contexte: dict, config: dict) -> mqtt.Client:
     """
     @brief Initialise le client MQTT.
 
-    @param contexte Contexte matériel.
-    @param config Configuration métier.
-    @return Client MQTT connecté.
+    @details
+    Cette fonction prépare les topics MQTT du boîtier, configure le client Paho,
+    active TLS, installe les callbacks puis tente la connexion au broker.
+
+    Les topics propres au boîtier utilisent mac_topic, c'est-à-dire l'adresse MAC
+    transformée avec des tirets. Cela évite de mélanger deux formats de topics
+    dans l'application.
+
+    @param contexte Contexte matériel du boîtier.
+    @param config Configuration métier locale du boîtier.
+    @return Client MQTT initialisé et connecté.
+    @raise RuntimeError Si la configuration TLS est invalide ou si la MAC est absente.
     """
 
-    global CLIENT_MQTT
-    global CONTEXTE
-    global CONFIG
+    global CLIENT_MQTT, CONTEXTE, CONFIG
+    global TOPIC_CONFIG, TOPIC_COMMANDE, TOPIC_STATUS, TOPIC_MESURES
 
-    global TOPIC_CONFIG
-    global TOPIC_COMMANDE
-    global TOPIC_STATUS
-    global TOPIC_MESURES
+    if not contexte.get("mac"):
+        raise RuntimeError("Adresse MAC Wi-Fi absente")
+
+    if not contexte.get("mac_topic"):
+        contexte["mac_topic"] = contexte["mac"].replace(":", "-").lower()
 
     CONTEXTE = contexte
     CONFIG = config
 
-    TOPIC_CONFIG = (
-        f"{parametres.QAI_TOPIC_PREFIX}"
-        f"/boitiers/{contexte['mac_topic']}/config"
-    )
-
-    TOPIC_COMMANDE = (
-        f"{parametres.QAI_TOPIC_PREFIX}"
-        f"/boitiers/{contexte['mac_topic']}/cmd"
-    )
-
-    TOPIC_STATUS = (
-        f"{parametres.QAI_TOPIC_PREFIX}"
-        f"/boitiers/{contexte['mac_topic']}/status"
-    )
-
-    TOPIC_MESURES = (
-        f"{parametres.QAI_TOPIC_PREFIX}"
-        f"/mesures/{contexte['mac']}"
-    )
+    TOPIC_CONFIG = f"{parametres.QAI_TOPIC_PREFIX}/boitiers/{contexte['mac_topic']}/config"
+    TOPIC_COMMANDE = f"{parametres.QAI_TOPIC_PREFIX}/boitiers/{contexte['mac_topic']}/cmd"
+    TOPIC_STATUS = f"{parametres.QAI_TOPIC_PREFIX}/boitiers/{contexte['mac_topic']}/status"
+    TOPIC_MESURES = f"{parametres.QAI_TOPIC_PREFIX}/mesures/{contexte['mac_topic']}"
 
     client = mqtt.Client(
         callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
@@ -473,15 +433,15 @@ def initialiser_mqtt(
     )
 
     CLIENT_MQTT = client
+    client.username_pw_set(parametres.MQTT_USER, parametres.MQTT_PASSWORD)
 
-    client.username_pw_set(
-        parametres.MQTT_USER,
-        parametres.MQTT_PASSWORD
-    )
-
-    client.tls_set(
-        ca_certs=parametres.MQTT_CERT
-    )
+    try:
+        client.tls_set(ca_certs=parametres.MQTT_CERT)
+        resoudre_erreur("TLS_ERR")
+    except (ssl.SSLError, FileNotFoundError, OSError) as erreur:
+        signaler_erreur("TLS_ERR", f"Erreur TLS MQTT : {erreur}")
+        afficher_codes_actifs()
+        raise RuntimeError("Configuration TLS MQTT invalide") from erreur
 
     client.reconnect_delay_set(
         min_delay=parametres.MQTT_RECONNECT_MIN_DELAY,
@@ -494,25 +454,21 @@ def initialiser_mqtt(
 
     while True:
         try:
-            client.connect(
-                parametres.MQTT_BROKER,
-                parametres.MQTT_PORT,
-                parametres.MQTT_KEEPALIVE
-            )
-
+            client.connect(parametres.MQTT_BROKER, parametres.MQTT_PORT, parametres.MQTT_KEEPALIVE)
+            resoudre_erreur("MQTT_ERR")
             break
 
-        except Exception as erreur:
-            memoriser_erreur(
-                f"Connexion MQTT impossible : {erreur}"
-            )
+        except ssl.SSLError as erreur:
+            signaler_erreur("TLS_ERR", f"Connexion TLS MQTT impossible : {erreur}")
+            afficher_codes_actifs()
+            time.sleep(parametres.MQTT_RECONNECT_MIN_DELAY)
 
-            time.sleep(
-                parametres.MQTT_RECONNECT_MIN_DELAY
-            )
+        except Exception as erreur:
+            signaler_erreur("MQTT_ERR", f"Connexion MQTT impossible : {erreur}")
+            afficher_codes_actifs()
+            time.sleep(parametres.MQTT_RECONNECT_MIN_DELAY)
 
     client.loop_start()
-
     print("[MQTT] Initialisé")
 
     return client

@@ -6,63 +6,44 @@
 @brief Point d'entrée principal du boîtier QAI.
 
 @details
-Ce fichier orchestre le fonctionnement global du boîtier QAI.
+Ce fichier orchestre le fonctionnement global du boîtier QAI :
+- vérification et chargement des fichiers de configuration ;
+- initialisation du matériel local ;
+- initialisation de l'étalonnage ;
+- initialisation de la communication MQTT ;
+- exécution continue de la boucle de mesure.
 
-Il délègue les responsabilités aux modules spécialisés :
-- services.configuration : lecture et validation de la configuration ;
-- services.etat : état global et erreurs ;
-- services.mesure_service : matériel, LEDs et mesures ;
-- services.mqtt_service : communication MQTT ;
-- services.etalonnage_service : étalonnage et baseline.
-
-Le main.py reste volontairement court afin de conserver une architecture
-modulaire, lisible et maintenable.
+La configuration est passée sous forme de dictionnaire partagé afin que les
+mises à jour reçues par MQTT restent visibles dans la boucle principale.
 """
 
 import sys
 import time
 
-from services.configuration import (
-    verifier_fichiers_obligatoires,
-    charger_config_boitier,
-    charger_config_leds,
-    parametres
-)
-
-from services.etat import memoriser_erreur
-
-from services.mesure_service import (
-    initialiser_materiel,
-    executer_cycle_mesure
-)
-
+from services.configuration import verifier_fichiers_obligatoires, charger_config_boitier, charger_config_leds, parametres
+from services.etat import signaler_erreur, resoudre_erreur, snapshot_etat
+from services.mesure_service import initialiser_materiel, executer_cycle_mesure
 from services.mqtt_service import initialiser_mqtt
+from services.etalonnage_service import initialiser_etalonnage, detecter_etalonnage_interrompu, sauvegarder_baseline_periodique
 
-from services.etalonnage_service import (
-    initialiser_etalonnage,
-    detecter_etalonnage_interrompu,
-    sauvegarder_baseline_periodique
-)
-
-
-# ============================================================================
-# Initialisation application
-# ============================================================================
 
 def initialiser_application() -> tuple:
     """
     @brief Initialise l'application QAI.
 
     @details
-    Cette fonction vérifie les fichiers obligatoires, charge les configurations,
-    initialise le matériel, initialise le service d'étalonnage puis connecte
-    le client MQTT.
+    La fonction prépare le boîtier avant l'entrée dans la boucle principale.
+    Elle vérifie les fichiers indispensables, charge les configurations,
+    initialise le matériel, l'étalonnage et le service MQTT.
 
-    @return Tuple contenant :
-            - client MQTT ;
-            - contexte matériel ;
-            - configuration boîtier.
-    @raise Exception En cas d'erreur critique d'initialisation.
+    Une vérification est réalisée sur l'adresse MAC Wi-Fi. Cette adresse sert
+    d'identifiant au boîtier dans les échanges MQTT et dans la base serveur. Le
+    programme s'arrête si elle est absente afin d'éviter des topics invalides.
+
+    @return Tuple contenant le client MQTT, le contexte matériel et la
+    configuration partagée du boîtier.
+    @raise RuntimeError Si l'adresse MAC Wi-Fi du boîtier est absente.
+    @raise Exception Propage toute erreur critique empêchant le démarrage.
     """
 
     verifier_fichiers_obligatoires()
@@ -70,118 +51,99 @@ def initialiser_application() -> tuple:
     config = charger_config_boitier()
     config_leds = charger_config_leds()
 
-    contexte = initialiser_materiel(
-        config_leds
-    )
+    contexte = initialiser_materiel(config_leds)
 
-    initialiser_etalonnage(
-        contexte
-    )
+    if not contexte.get("mac"):
+        raise RuntimeError("Adresse MAC Wi-Fi introuvable : démarrage MQTT impossible.")
 
-    client_mqtt = initialiser_mqtt(
-        contexte=contexte,
-        config=config
-    )
+    if not contexte.get("mac_topic"):
+        contexte["mac_topic"] = contexte["mac"].replace(":", "-").lower()
+
+    initialiser_etalonnage(contexte)
+
+    client_mqtt = initialiser_mqtt(contexte=contexte, config=config)
 
     detecter_etalonnage_interrompu()
 
-    return (
-        client_mqtt,
-        contexte,
-        config
-    )
+    return client_mqtt, contexte, config
 
 
-# ============================================================================
-# Boucle principale
-# ============================================================================
-
-def boucle_principale(
-    client_mqtt,
-    contexte: dict,
-    config: dict
-) -> None:
+def afficher_erreurs_actives(contexte: dict) -> None:
     """
-    @brief Exécute la boucle principale du boîtier.
+    @brief Met à jour l'affichage LED à partir des erreurs actives.
 
     @details
-    La boucle appelle le service de mesure à chaque cycle. Elle protège le
-    programme contre les erreurs non critiques afin que le service ne s'arrête
-    pas brutalement.
+    L'état global du boîtier contient la liste des codes LED actifs. Cette
+    fonction transmet cette liste à l'afficheur, qui applique ensuite ses règles
+    internes de priorité.
 
-    @param client_mqtt Client MQTT connecté.
-    @param contexte Contexte matériel.
-    @param config Configuration boîtier.
+    @param contexte Contexte matériel contenant l'objet afficheur.
+    @return Aucun retour.
+    """
+
+    afficheur = contexte.get("afficheur")
+    if afficheur:
+        afficheur.afficherCodePrioritaire(snapshot_etat()["codes_led_actifs"])
+
+
+def boucle_principale(client_mqtt, contexte: dict, config: dict) -> None:
+    """
+    @brief Exécute la boucle principale du boîtier QAI.
+
+    @details
+    La boucle principale réalise les traitements périodiques :
+    - sauvegarde régulière de la baseline du capteur ;
+    - exécution d'un cycle de mesure ;
+    - publication des mesures et statuts par les services spécialisés ;
+    - gestion des erreurs non bloquantes.
+
+    Le dictionnaire config est conservé comme objet partagé. Si mqtt_service le
+    modifie avec clear() puis update(), les nouvelles valeurs sont directement
+    utilisées ici sans recharger le fichier de configuration.
+
+    @param client_mqtt Client MQTT initialisé.
+    @param contexte Contexte matériel du boîtier.
+    @param config Configuration courante du boîtier.
+    @return Aucun retour.
     """
 
     dernier_status = 0
     derniere_sauvegarde_baseline = time.time()
 
     while True:
-
         try:
-            if (
-                time.time() - derniere_sauvegarde_baseline
-                >= parametres.QAI_INTERVALLE_SAUVEGARDE_BASELINE
-            ):
+            maintenant = time.time()
+
+            if maintenant - derniere_sauvegarde_baseline >= parametres.QAI_INTERVALLE_SAUVEGARDE_BASELINE:
                 sauvegarder_baseline_periodique()
+                derniere_sauvegarde_baseline = maintenant
 
-                derniere_sauvegarde_baseline = time.time()
-
-            (
-                dernier_status,
-                derniere_sauvegarde_baseline
-            ) = executer_cycle_mesure(
+            dernier_status, _ = executer_cycle_mesure(
                 client_mqtt=client_mqtt,
                 contexte=contexte,
                 config=config,
                 dernier_status=dernier_status,
-                derniere_sauvegarde_baseline=(
-                    derniere_sauvegarde_baseline
-                )
+                derniere_sauvegarde_baseline=derniere_sauvegarde_baseline
             )
+
+            resoudre_erreur("SYSTEM_ERR")
 
         except Exception as erreur:
-            memoriser_erreur(
-                f"Erreur non bloquante boucle principale : {erreur}"
-            )
+            signaler_erreur("SYSTEM_ERR", f"Erreur non bloquante boucle principale : {erreur}")
 
             try:
-                contexte["afficheur"].afficherCode(
-                    "CAPTEUR_ERR"
-                )
-
+                afficher_erreurs_actives(contexte)
             except Exception:
                 pass
 
-            time.sleep(
-                parametres.QAI_INTERVALLE_ATTENTE
-            )
+            time.sleep(parametres.QAI_INTERVALLE_ATTENTE)
 
-
-# ============================================================================
-# Programme principal
-# ============================================================================
 
 if __name__ == "__main__":
-
     try:
-        (
-            client_mqtt,
-            contexte,
-            config
-        ) = initialiser_application()
+        client_mqtt, contexte, config = initialiser_application()
+        boucle_principale(client_mqtt=client_mqtt, contexte=contexte, config=config)
 
     except Exception as erreur:
-        print(
-            f"[ERREUR CRITIQUE] "
-            f"Initialisation impossible : {erreur}"
-        )
-
+        print(f"[ERREUR CRITIQUE] Initialisation impossible : {erreur}")
         sys.exit(1)
-
-    boucle_principale(
-        client_mqtt=client_mqtt,
-        contexte=contexte,
-        config=config
-    )

@@ -15,6 +15,7 @@ Fonctions principales :
 - normalisation de l'adresse MAC ;
 - mise à jour de l'état de connexion du boîtier ;
 - mise à jour de l'état de mesure ;
+- mise à jour des baselines du capteur ;
 - mise à jour des informations d'étalonnage ;
 - mise à jour de la date du dernier contact.
 
@@ -26,7 +27,6 @@ Payload MQTT attendu :
     "hostname": "qai",
     "ip": "192.168.70.13",
     "status_mesure": "etalonnage",
-    "active": false,
     "campagne_id": 6,
     "baseline_eco2": 39490,
     "baseline_tvoc": 39351,
@@ -38,7 +38,7 @@ Payload MQTT attendu :
 
 @note
 Les paramètres techniques sont chargés depuis :
-/opt/qai/scripts/config/.env
+/opt/qaimonitor/scripts/config/.env
 """
 
 import json
@@ -50,17 +50,9 @@ import paho.mqtt.client as mqtt
 from dotenv import load_dotenv
 
 
-# ============================================================================
-# Chemins du projet
-# ============================================================================
-
 REPERTOIRE_SCRIPT = Path(__file__).resolve().parent
 FICHIER_ENV = REPERTOIRE_SCRIPT / "config" / ".env"
 
-
-# ============================================================================
-# Chargement configuration .env
-# ============================================================================
 
 if not FICHIER_ENV.exists():
     raise RuntimeError(f"Fichier .env introuvable : {FICHIER_ENV}")
@@ -74,13 +66,7 @@ def lire_variable_env(nom: str) -> str:
 
     @param nom Nom de la variable d'environnement.
     @return Valeur de la variable sous forme de chaîne.
-
     @throws RuntimeError Si la variable est absente ou vide.
-
-    @details
-    Le service est volontairement strict :
-    si une variable obligatoire manque, le service s'arrête immédiatement.
-    Cela évite un fonctionnement silencieux avec une configuration incomplète.
     """
 
     valeur = os.getenv(nom)
@@ -97,7 +83,6 @@ def lire_variable_env_int(nom: str) -> int:
 
     @param nom Nom de la variable.
     @return Valeur entière.
-
     @throws RuntimeError Si la valeur n'est pas convertible en entier.
     """
 
@@ -106,31 +91,19 @@ def lire_variable_env_int(nom: str) -> int:
     try:
         return int(valeur)
     except ValueError as erreur:
-        raise RuntimeError(
-            f"Variable entière invalide dans le .env : {nom}={valeur}"
-        ) from erreur
+        raise RuntimeError(f"Variable entière invalide dans le .env : {nom}={valeur}") from erreur
 
-
-# ============================================================================
-# Paramètres MQTT depuis .env
-# ============================================================================
 
 MQTT_BROKER = lire_variable_env("MQTT_BROKER")
 MQTT_PORT = lire_variable_env_int("MQTT_PORT")
 MQTT_USER = lire_variable_env("MQTT_USER")
 MQTT_PASSWORD = lire_variable_env("MQTT_PASSWORD")
 MQTT_CERT = lire_variable_env("MQTT_CERT")
-
 MQTT_TOPIC_STATUS = lire_variable_env("MQTT_TOPIC_STATUS")
 
 MQTT_KEEPALIVE = int(os.getenv("MQTT_KEEPALIVE", "60"))
 MQTT_RECONNECT_MIN_DELAY = int(os.getenv("MQTT_RECONNECT_MIN_DELAY", "5"))
 MQTT_RECONNECT_MAX_DELAY = int(os.getenv("MQTT_RECONNECT_MAX_DELAY", "60"))
-
-
-# ============================================================================
-# Paramètres MariaDB depuis .env
-# ============================================================================
 
 MYSQL_HOST = lire_variable_env("MYSQL_HOST")
 MYSQL_PORT = lire_variable_env_int("MYSQL_PORT")
@@ -138,10 +111,6 @@ MYSQL_DATABASE = lire_variable_env("MYSQL_DATABASE")
 MYSQL_USER = lire_variable_env("MYSQL_USER")
 MYSQL_PASSWORD = lire_variable_env("MYSQL_PASSWORD")
 
-
-# ============================================================================
-# Vérification configuration
-# ============================================================================
 
 def verifier_configuration() -> None:
     """
@@ -154,40 +123,39 @@ def verifier_configuration() -> None:
         raise RuntimeError(f"Certificat MQTT introuvable : {MQTT_CERT}")
 
 
-# ============================================================================
-# Fonctions utilitaires
-# ============================================================================
-
 def normaliser_mac(mac: str) -> str:
     """
     @brief Normalise une adresse MAC.
 
     @param mac Adresse MAC reçue depuis le payload MQTT.
     @return Adresse MAC en majuscules avec séparateurs deux-points.
-
-    @details
-    Accepte les formats :
-    - D8:3A:DD:DD:16:44
-    - D8-3A-DD-DD-16-44
     """
 
     return str(mac).strip().upper().replace("-", ":")
 
 
-def convertir_booleen(valeur) -> int:
+def convertir_entier_ou_none(valeur) -> int | None:
     """
-    @brief Convertit une valeur booléenne Python en entier SQL.
+    @brief Convertit une valeur en entier ou retourne None.
+
+    @details
+    Cette fonction est utilisée pour les champs optionnels envoyés par le
+    boîtier, comme les baselines du capteur. Si la valeur est absente ou
+    invalide, None est retourné afin de conserver la valeur déjà présente en
+    base avec COALESCE.
 
     @param valeur Valeur à convertir.
-    @return 1 si vrai, 0 sinon.
+    @return Entier converti ou None.
     """
 
-    return 1 if bool(valeur) else 0
+    if valeur is None:
+        return None
 
+    try:
+        return int(valeur)
+    except (TypeError, ValueError):
+        return None
 
-# ============================================================================
-# Connexion MariaDB
-# ============================================================================
 
 def connecter_bdd():
     """
@@ -205,15 +173,9 @@ def connecter_bdd():
     )
 
 
-# ============================================================================
-# Mise à jour boîtier
-# ============================================================================
-
 def mettre_a_jour_boitier(donnees: dict) -> None:
     """
     @brief Met à jour l'état d'un boîtier QAI dans MariaDB.
-
-    @param donnees Payload MQTT décodé sous forme de dictionnaire.
 
     @details
     Champs exploités :
@@ -221,12 +183,16 @@ def mettre_a_jour_boitier(donnees: dict) -> None:
     - hostname ;
     - ip ;
     - status_mesure ;
-    - active ;
+    - baseline_eco2 ;
+    - baseline_tvoc ;
     - etat_etalonnage_detail ;
     - progression_etalonnage ;
     - temps_restant_etalonnage_s.
 
-    La colonne date_dernier_contact est mise à jour avec NOW().
+    Le champ active n'est pas traité ici, car l'état actif/inactif appartient à
+    la table campagne_mesure et non à la table boitier_qai.
+
+    @param donnees Payload MQTT décodé sous forme de dictionnaire.
     """
 
     mac = donnees.get("mac")
@@ -239,22 +205,17 @@ def mettre_a_jour_boitier(donnees: dict) -> None:
 
     hostname = donnees.get("hostname")
     ip = donnees.get("ip")
-
     status_mesure = donnees.get("status_mesure", "stop")
-    active = convertir_booleen(donnees.get("active", False))
-
+    baseline_eco2 = convertir_entier_ou_none(donnees.get("baseline_eco2"))
+    baseline_tvoc = convertir_entier_ou_none(donnees.get("baseline_tvoc"))
     etat_etalonnage = donnees.get("etat_etalonnage_detail", "aucun")
-    progression_etalonnage = donnees.get("progression_etalonnage", 0)
-    temps_restant_etalonnage_s = donnees.get("temps_restant_etalonnage_s", 0)
+    progression_etalonnage = convertir_entier_ou_none(donnees.get("progression_etalonnage"))
+    temps_restant_etalonnage_s = convertir_entier_ou_none(donnees.get("temps_restant_etalonnage_s"))
 
-    try:
-        progression_etalonnage = int(progression_etalonnage)
-    except (TypeError, ValueError):
+    if progression_etalonnage is None:
         progression_etalonnage = 0
 
-    try:
-        temps_restant_etalonnage_s = int(temps_restant_etalonnage_s)
-    except (TypeError, ValueError):
+    if temps_restant_etalonnage_s is None:
         temps_restant_etalonnage_s = 0
 
     connexion = connecter_bdd()
@@ -267,6 +228,8 @@ def mettre_a_jour_boitier(donnees: dict) -> None:
                 hostname = COALESCE(%s, hostname),
                 ip = %s,
                 status_mesure = %s,
+                baseline_eco2 = COALESCE(%s, baseline_eco2),
+                baseline_tvoc = COALESCE(%s, baseline_tvoc),
                 etat_connexion = %s,
                 date_dernier_contact = NOW(),
                 etat_etalonnage = %s,
@@ -281,6 +244,8 @@ def mettre_a_jour_boitier(donnees: dict) -> None:
                 hostname,
                 ip,
                 status_mesure,
+                baseline_eco2,
+                baseline_tvoc,
                 "connecte_mqtt",
                 etat_etalonnage,
                 progression_etalonnage,
@@ -299,6 +264,8 @@ def mettre_a_jour_boitier(donnees: dict) -> None:
                 f"hostname={hostname} | "
                 f"ip={ip} | "
                 f"status={status_mesure} | "
+                f"baseline_eco2={baseline_eco2} | "
+                f"baseline_tvoc={baseline_tvoc} | "
                 f"etalonnage={etat_etalonnage} | "
                 f"progression={progression_etalonnage}% | "
                 f"reste={temps_restant_etalonnage_s}s"
@@ -308,10 +275,6 @@ def mettre_a_jour_boitier(donnees: dict) -> None:
         curseur.close()
         connexion.close()
 
-
-# ============================================================================
-# Callbacks MQTT
-# ============================================================================
 
 def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
     """
@@ -326,11 +289,8 @@ def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
 
     if reason_code == 0:
         print("[MQTT] Connexion réussie")
-
-        client.subscribe(MQTT_TOPIC_STATUS)
-
+        client.subscribe(MQTT_TOPIC_STATUS, qos=1)
         print(f"[MQTT] Abonnement au topic : {MQTT_TOPIC_STATUS}")
-
     else:
         print(f"[MQTT] Erreur de connexion : {reason_code}")
 
@@ -356,10 +316,6 @@ def on_message(client, userdata, msg) -> None:
     @param client Client MQTT.
     @param userdata Données utilisateur.
     @param msg Message MQTT reçu.
-
-    @details
-    Le message est décodé en UTF-8, converti depuis JSON,
-    puis transmis à mettre_a_jour_boitier().
     """
 
     try:
@@ -381,22 +337,13 @@ def on_message(client, userdata, msg) -> None:
         print(f"[ERREUR] {erreur}")
 
 
-# ============================================================================
-# Programme principal
-# ============================================================================
-
 def main() -> None:
     """
     @brief Point d'entrée principal du service reception_status_boitier.
 
     @details
-    Initialise :
-    - la vérification de configuration ;
-    - le client MQTT ;
-    - l'authentification MQTT ;
-    - TLS ;
-    - les callbacks ;
-    - la boucle MQTT bloquante.
+    Initialise la vérification de configuration, le client MQTT, TLS, les
+    callbacks et la boucle MQTT bloquante.
     """
 
     verifier_configuration()
@@ -426,12 +373,7 @@ def main() -> None:
     print(f"[CONFIG] Certificat MQTT : {MQTT_CERT}")
     print(f"[CONFIG] Base MariaDB : {MYSQL_DATABASE}")
 
-    client.connect(
-        MQTT_BROKER,
-        MQTT_PORT,
-        MQTT_KEEPALIVE
-    )
-
+    client.connect(MQTT_BROKER, MQTT_PORT, MQTT_KEEPALIVE)
     client.loop_forever()
 
 
