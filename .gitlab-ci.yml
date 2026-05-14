@@ -1,53 +1,95 @@
+# Définition des étapes de la pipeline GitLab CI/CD.
+# Les jobs seront exécutés dans cet ordre.
 stages:
-  - quality
-  - test
-  - security
-  - documentation
+  - quality        # Vérification de la qualité du code Python
+  - test           # Exécution des tests automatisés
+  - security       # Analyses de sécurité GitLab
+  - documentation  # Génération de la documentation Doxygen
 
+# Variables globales utilisées par les jobs.
 variables:
+  # Répertoire de cache utilisé par pip pour éviter de retélécharger les paquets à chaque pipeline.
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
 
+  # Chemins Python ajoutés pour que les scripts et les tests retrouvent les modules du projet.
+  PYTHONPATH: "$CI_PROJECT_DIR/Code/qai/scripts:$CI_PROJECT_DIR/Code/qai/scripts/modules:$CI_PROJECT_DIR/Code/qaimonitor/scripts"
+
+  # Profondeur maximale de recherche utilisée par certains analyseurs GitLab, notamment SAST.
+  SEARCH_MAX_DEPTH: "20"
+
+# Cache GitLab utilisé pour accélérer les installations Python.
 cache:
   paths:
     - .cache/pip/
 
+# Inclusion des modèles GitLab officiels pour la sécurité.
 include:
+  # Analyse statique de sécurité du code.
   - template: Jobs/SAST.gitlab-ci.yml
+
+  # Détection de secrets éventuellement présents dans le dépôt.
   - template: Jobs/Secret-Detection.gitlab-ci.yml
 
+# Job de qualité du code Python.
 python_quality:
   stage: quality
   image: python:3.12-slim
   before_script:
+    # Affiche la version de Python utilisée dans le conteneur CI.
     - python --version
+
+    # Met à jour pip.
     - pip install --upgrade pip
+
+    # Installe Ruff, outil de lint rapide pour Python.
     - pip install ruff
   script:
+    # Analyse le code Python avec Ruff.
     - ruff check Code/
+
+    # Vérifie que tous les fichiers Python peuvent être compilés.
     - python -m compileall Code/
 
+# Job de tests Python.
 python_tests:
   stage: test
   image: python:3.12-slim
   before_script:
+    # Affiche la version de Python utilisée dans le conteneur CI.
+    - python --version
+
+    # Met à jour pip.
     - pip install --upgrade pip
+
+    # Installe les dépendances du projet si le fichier requirements.txt existe.
     - if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - pip install pytest
+
+    # Installe les dépendances nécessaires aux tests logiciels.
+    - pip install pytest python-dotenv paho-mqtt mysql-connector-python
   script:
-    - if find Code -type f -name "test_*.py" | grep -q .; then pytest Code/; else echo "Aucun test pytest détecté"; fi
+    # Lance les tests Python en ignorant les tests matériels.
+    # Les fichiers *_materiel.py nécessitent le Raspberry Pi, les GPIO ou le capteur SGP30.
+    - pytest Code/ --ignore-glob="*_materiel.py"
   allow_failure: true
 
+# Job de génération de documentation.
 doxygen:
   stage: documentation
   image: alpine:latest
   before_script:
+    # Installe Doxygen et Graphviz dans le conteneur Alpine.
     - apk add --no-cache doxygen graphviz
   script:
+    # Génère la documentation technique à partir du Doxyfile.
     - doxygen Doxyfile
   artifacts:
+    # Fichiers conservés par GitLab après exécution du job.
     paths:
       - docs/Doxygen/
       - html/
+
+    # Durée de conservation des artefacts.
     expire_in: 1 week
   only:
+    # La documentation est générée uniquement sur la branche principale.
     - main
