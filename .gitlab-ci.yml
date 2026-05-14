@@ -1,89 +1,138 @@
-# Définition des étapes de la pipeline GitLab CI/CD.
-# Les jobs seront exécutés dans cet ordre.
-stages:
-  - quality        # Vérification de la qualité du code Python
-  - test           # Exécution des tests automatisés
-  - security       # Analyses de sécurité GitLab
-  - documentation  # Génération de la documentation Doxygen
+# Pipeline CI/CD du projet e6mqa.
+# Objectif : vérifier la qualité du code, lancer les tests logiciels,
+# effectuer des contrôles de sécurité et générer la documentation Doxygen.
 
-# Variables globales utilisées par les jobs.
+stages:
+  - quality
+  - test
+  - security
+  - documentation
+
+# Variables globales disponibles dans tous les jobs.
 variables:
-  # Répertoire de cache utilisé par pip pour éviter de retélécharger les paquets à chaque pipeline.
+  # Cache pip utilisé pour accélérer les installations Python entre deux pipelines.
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
 
-  # Chemins Python ajoutés pour que les scripts et les tests retrouvent les modules du projet.
+  # Chemins Python du projet pour permettre aux tests de retrouver les modules.
   PYTHONPATH: "$CI_PROJECT_DIR/Code/qai/scripts:$CI_PROJECT_DIR/Code/qai/scripts/modules:$CI_PROJECT_DIR/Code/qaimonitor/scripts"
 
-  # Profondeur maximale de recherche utilisée par certains analyseurs GitLab, notamment SAST.
+  # Profondeur de recherche utilisée par certains analyseurs GitLab.
   SEARCH_MAX_DEPTH: "20"
 
-# Cache GitLab utilisé pour accélérer les installations Python.
+# Cache partagé entre les jobs.
 cache:
   paths:
     - .cache/pip/
 
-# Inclusion des modèles GitLab officiels pour la sécurité.
+# Inclusion des modèles GitLab de sécurité.
 include:
-  # Analyse statique de sécurité du code.
+  # Analyse statique de sécurité du code source.
   - template: Jobs/SAST.gitlab-ci.yml
 
-  # Détection de secrets éventuellement présents dans le dépôt.
+  # Détection de secrets : mots de passe, clés, tokens, certificats oubliés.
   - template: Jobs/Secret-Detection.gitlab-ci.yml
 
-# Job de qualité du code Python.
+# Vérification de la qualité du code Python.
 python_quality:
   stage: quality
   image: python:3.12-slim
   before_script:
-    # Affiche la version de Python utilisée dans le conteneur CI.
+    # Affiche la version de Python utilisée dans le conteneur GitLab.
     - python --version
 
     # Met à jour pip.
     - pip install --upgrade pip
 
-    # Installe Ruff, outil de lint rapide pour Python.
+    # Installe Ruff, outil de lint Python rapide.
     - pip install ruff
   script:
-    # Analyse le code Python avec Ruff.
+    # Vérifie le style et certaines erreurs Python.
     - ruff check Code/
 
-    # Vérifie que tous les fichiers Python peuvent être compilés.
+    # Vérifie que tous les fichiers Python sont syntaxiquement valides.
     - python -m compileall Code/
 
-# Job de tests Python.
+# Exécution des tests Python automatisables dans GitLab CI.
 python_tests:
   stage: test
   image: python:3.12-slim
   before_script:
-    # Affiche la version de Python utilisée dans le conteneur CI.
     - python --version
-
-    # Met à jour pip.
     - pip install --upgrade pip
-
-    # Installe les dépendances du projet si le fichier requirements.txt existe.
     - if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
-    # Installe les dépendances nécessaires aux tests logiciels.
-    - pip install pytest python-dotenv paho-mqtt mysql-connector-python
+    - pip install pytest pytest-cov python-dotenv paho-mqtt mysql-connector-python
   script:
-    # Lance les tests Python en ignorant les tests matériels.
-    # Les fichiers *_materiel.py nécessitent le Raspberry Pi, les GPIO ou le capteur SGP30.
-    - pytest Code/ --ignore-glob="*_materiel.py"
+    - mkdir -p reports
+    - |
+      if find Code -type f -name "test_*.py" ! -name "*_materiel.py" | grep -q .; then
+        pytest Code/ --ignore-glob="*_materiel.py" --junitxml=reports/pytest.xml --cov=Code --cov-report=term --cov-report=xml:reports/coverage.xml
+      else
+        echo "Aucun test logiciel détecté. Les tests matériels sont ignorés dans GitLab CI."
+      fi
+  artifacts:
+    when: always
+    paths:
+      - reports/
+    expire_in: 1 week
   allow_failure: true
 
-# Job de génération de documentation.
+# Vérification simple pour éviter de versionner des fichiers sensibles.
+check_sensitive_files:
+  stage: security
+  image: alpine:latest
+  script:
+    # Recherche des fichiers qui ne doivent pas être présents dans le dépôt Git.
+    - |
+      if find . -type f \( -name ".env" -o -name "*.key" -o -name "*.pem" -o -name "*.p12" -o -name "*.kdbx" \) | grep -q .; then
+        echo "Erreur : fichier sensible détecté dans le dépôt."
+        find . -type f \( -name ".env" -o -name "*.key" -o -name "*.pem" -o -name "*.p12" -o -name "*.kdbx" \)
+        exit 1
+      fi
+
+    # Message affiché si aucun fichier sensible n’est trouvé.
+    - echo "Aucun fichier sensible interdit détecté."
+
+# Génération de la documentation technique Doxygen.
 doxygen:
   stage: documentation
   image: alpine:latest
   before_script:
+    # Installe Doxygen et Graphviz dans le conteneur Alpine.
     - apk add --no-cache doxygen graphviz
+
+    # Crée le dossier de sortie pour éviter les erreurs si le dossier n’existe pas.
     - mkdir -p docs/Doxygen
   script:
+    # Génère la documentation à partir du fichier Doxyfile.
     - doxygen Doxyfile
   artifacts:
+    # Fichiers conservés et téléchargeables depuis GitLab.
     paths:
       - docs/Doxygen/
+      - html/
+      - README.md
     expire_in: 1 week
+  only:
+    # La documentation est générée uniquement sur la branche principale.
+    - main
+
+# Job manuel d’aide au déploiement.
+# Il ne déploie rien automatiquement sur le Raspberry ou la VM.
+deploy_manual_help:
+  stage: documentation
+  image: alpine:latest
+  script:
+    - echo "Déploiement manuel recommandé :"
+    - echo "Sur le Raspberry Pi QAI :"
+    - echo "  git pull"
+    - echo "  sudo systemctl restart qai.service"
+    - echo "  journalctl -u qai.service -f"
+    - echo "Sur la VM de monitoring :"
+    - echo "  git pull"
+    - echo "  sudo systemctl restart qaimonitor-annonces.service"
+    - echo "  sudo systemctl restart qaimonitor-mesures.service"
+    - echo "  sudo systemctl restart qaimonitor-status.service"
+    - echo "  sudo systemctl restart qaimonitor-surveillance-mesures.service"
+  when: manual
   only:
     - main
