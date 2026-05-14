@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"Code/qai/scripts/testsunitaires/*.py" = ["E402"]
