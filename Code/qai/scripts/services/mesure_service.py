@@ -29,6 +29,7 @@ from services.etat import (
     snapshot_etat
 )
 from services.mqtt_service import publier_mesure, publier_status
+from qai_common.validation import normaliser_mac, normaliser_mac_topic
 
 
 # ============================================================================
@@ -213,8 +214,8 @@ def initialiser_materiel(config_leds: dict) -> dict:
     print("Initialisation réseau...")
     carte = CarteReseau()
 
-    mac = carte.getMac().upper()
-    mac_topic = mac.replace(":", "-")
+    mac = normaliser_mac(carte.getMac())
+    mac_topic = normaliser_mac_topic(mac)
 
     print("MAC :", mac)
     print("IP :", carte.getIP())
@@ -255,13 +256,7 @@ def initialiser_materiel(config_leds: dict) -> dict:
 # Cycle mesure
 # ============================================================================
 
-def executer_cycle_mesure(
-    client_mqtt,
-    contexte: dict,
-    config: dict,
-    dernier_status: float,
-    derniere_sauvegarde_baseline: float
-):
+def executer_cycle_mesure(contexte: dict, config: dict, dernier_status: float) -> float:
     """
     @brief Exécute un cycle de fonctionnement du boîtier.
 
@@ -270,15 +265,14 @@ def executer_cycle_mesure(
     états d'attente, lit le capteur SGP30, met à jour la qualité d'air, publie
     la mesure MQTT et temporise selon la fréquence d'échantillonnage.
 
-    Les erreurs actives sont ajoutées avec signaler_erreur() et retirées avec
-    resoudre_erreur() lorsque le défaut n'est plus présent.
+    La sauvegarde de baseline n'est pas traitée ici. Elle reste gérée dans
+    main.py afin de séparer le cycle de mesure de la maintenance périodique du
+    capteur.
 
-    @param client_mqtt Client MQTT utilisé par les services de publication.
     @param contexte Contexte matériel du boîtier.
     @param config Configuration métier de la campagne locale.
     @param dernier_status Timestamp de la dernière publication de status.
-    @param derniere_sauvegarde_baseline Timestamp de dernière sauvegarde baseline.
-    @return Tuple contenant le nouveau dernier_status et derniere_sauvegarde_baseline.
+    @return Nouveau timestamp de dernière publication de status.
     """
 
     maintenant = time.time()
@@ -294,20 +288,26 @@ def executer_cycle_mesure(
     if etat["etalonnage_en_cours"]:
         definir_et_afficher_codes(contexte, ["ETALONNAGE"])
         time.sleep(parametres.QAI_INTERVALLE_ATTENTE)
-        return dernier_status, derniere_sauvegarde_baseline
+        return dernier_status
 
     retirer_code_led("ETALONNAGE")
 
-    if not etat["mesure_active"]:
-        definir_et_afficher_codes(contexte, ["CAMPAGNE_INACTIVE"])
+    if config.get("campagne_id") is None:
+        definir_et_afficher_codes(contexte, ["NON_APPAIRE"])
         time.sleep(parametres.QAI_INTERVALLE_ATTENTE)
-        return dernier_status, derniere_sauvegarde_baseline
+        return dernier_status
 
     if not config.get("active", False):
         definir_et_afficher_codes(contexte, ["CAMPAGNE_INACTIVE"])
         time.sleep(parametres.QAI_INTERVALLE_ATTENTE)
-        return dernier_status, derniere_sauvegarde_baseline
+        return dernier_status
 
+    if not etat["mesure_active"]:
+        definir_et_afficher_codes(contexte, ["CAMPAGNE_INACTIVE"])
+        time.sleep(parametres.QAI_INTERVALLE_ATTENTE)
+        return dernier_status
+
+    retirer_code_led("NON_APPAIRE")
     retirer_code_led("CAMPAGNE_INACTIVE")
 
     lecture_ok = contexte["capteur"].lire_mesure()
@@ -317,7 +317,7 @@ def executer_cycle_mesure(
         afficher_codes_actifs(contexte)
         publier_status()
         time.sleep(parametres.QAI_INTERVALLE_ATTENTE)
-        return dernier_status, derniere_sauvegarde_baseline
+        return dernier_status
 
     resoudre_erreur("CAPTEUR_ERR")
 
@@ -333,4 +333,4 @@ def executer_cycle_mesure(
 
     time.sleep(int(config["frequence_echantillonnage"]))
 
-    return dernier_status, derniere_sauvegarde_baseline
+    return dernier_status

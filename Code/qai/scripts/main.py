@@ -92,6 +92,7 @@ def boucle_principale(client_mqtt, contexte: dict, config: dict) -> None:
 
     @details
     La boucle principale réalise les traitements périodiques :
+    - maintien du client MQTT actif ;
     - sauvegarde régulière de la baseline du capteur ;
     - exécution d'un cycle de mesure ;
     - publication des mesures et statuts par les services spécialisés ;
@@ -114,17 +115,14 @@ def boucle_principale(client_mqtt, contexte: dict, config: dict) -> None:
         try:
             maintenant = time.time()
 
+            if client_mqtt:
+                client_mqtt.loop(timeout=0.1)
+
             if maintenant - derniere_sauvegarde_baseline >= parametres.QAI_INTERVALLE_SAUVEGARDE_BASELINE:
                 sauvegarder_baseline_periodique()
                 derniere_sauvegarde_baseline = maintenant
 
-            dernier_status, _ = executer_cycle_mesure(
-                client_mqtt=client_mqtt,
-                contexte=contexte,
-                config=config,
-                dernier_status=dernier_status,
-                derniere_sauvegarde_baseline=derniere_sauvegarde_baseline
-            )
+            dernier_status = executer_cycle_mesure(contexte, config, dernier_status)
 
             resoudre_erreur("SYSTEM_ERR")
 

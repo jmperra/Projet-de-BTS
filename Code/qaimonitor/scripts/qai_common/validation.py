@@ -108,6 +108,11 @@ def nettoyer_hostname(valeur) -> str | None:
     """
     @brief Nettoie et valide un nom d'hôte réseau.
 
+    @details
+    Le hostname est limité aux lettres, chiffres, points et tirets. Il ne doit
+    pas commencer ou finir par un tiret, ne doit pas commencer ou finir par un
+    point, et ne doit pas contenir deux points consécutifs.
+
     @param valeur Nom d'hôte reçu depuis MQTT.
     @return Nom d'hôte nettoyé, ou None si la valeur est absente ou invalide.
     """
@@ -120,7 +125,7 @@ def nettoyer_hostname(valeur) -> str | None:
         print(f"[ERREUR] Hostname invalide ignoré : {hostname}")
         return None
 
-    if hostname.startswith("-") or hostname.endswith("-") or ".." in hostname:
+    if hostname.startswith("-") or hostname.endswith("-") or hostname.startswith(".") or hostname.endswith(".") or ".." in hostname:
         print(f"[ERREUR] Hostname mal formé ignoré : {hostname}")
         return None
 
@@ -165,3 +170,42 @@ def verifier_valeur_autorisee(valeur, valeurs_autorisees: list[str], defaut: str
         return defaut
 
     return valeur
+
+def extraire_mac_depuis_topic(topic: str, prefixe: str, suffixe: str) -> str | None:
+    """Extrait et valide la MAC présente dans un topic MQTT."""
+    if not isinstance(topic, str) or not isinstance(prefixe, str) or not isinstance(suffixe, str):
+        return None
+
+    if not topic.startswith(prefixe) or not topic.endswith(suffixe):
+        return None
+
+    mac_topic = topic[len(prefixe):len(topic) - len(suffixe)] if suffixe else topic[len(prefixe):]
+    mac_topic = normaliser_mac(mac_topic)
+
+    return mac_topic if mac_valide(mac_topic) else None
+
+
+def verifier_coherence_mac_topic(topic: str, mac_json: str, prefixe: str, suffixe: str) -> bool:
+    """Vérifie que la MAC du topic correspond à la MAC du JSON."""
+    mac_topic = extraire_mac_depuis_topic(topic, prefixe, suffixe)
+
+    mac_json_normalisee = normaliser_mac(mac_json)
+    if not mac_valide(mac_json_normalisee):
+        return False
+
+    return mac_topic is not None and mac_topic == mac_json_normalisee
+
+
+def champ_present(payload: dict, nom: str) -> bool:
+    """Vérifie qu’un champ attendu est présent et non vide."""
+    if not isinstance(payload, dict) or nom not in payload:
+        return False
+
+    valeur = payload[nom]
+    if valeur is None:
+        return False
+
+    if isinstance(valeur, str) and valeur.strip() == "":
+        return False
+
+    return True

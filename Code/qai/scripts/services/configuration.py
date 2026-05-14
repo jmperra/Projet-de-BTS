@@ -16,10 +16,9 @@ Les erreurs levées par ce module sont traitées par les services appelants :
 """
 
 import json
-import os
 from pathlib import Path
 
-from dotenv import load_dotenv
+from qai_common.config import lire_env, lire_env_int
 
 
 # ============================================================================
@@ -37,16 +36,6 @@ FICHIER_ETAT_ETALONNAGE = REPERTOIRE_CONFIG / "etat_etalonnage.json"
 
 
 # ============================================================================
-# Chargement .env
-# ============================================================================
-
-if not FICHIER_ENV.exists():
-    raise RuntimeError(f"Fichier .env introuvable : {FICHIER_ENV}")
-
-load_dotenv(FICHIER_ENV)
-
-
-# ============================================================================
 # Lecture variables environnement
 # ============================================================================
 
@@ -55,20 +44,15 @@ def lire_variable_env(nom: str) -> str:
     @brief Lit une variable obligatoire du fichier .env.
 
     @details
-    La variable est lue depuis l'environnement chargé par python-dotenv. Une
-    variable absente ou vide est considérée comme une erreur de configuration.
+    La lecture réelle est déléguée à qai_common.config afin de partager la même
+    logique de contrôle entre les scripts du boîtier et les scripts serveur.
 
     @param nom Nom de la variable d'environnement.
     @return Valeur de la variable sans espaces en début ou fin.
     @raise RuntimeError Si la variable est absente ou vide.
     """
 
-    valeur = os.getenv(nom)
-
-    if valeur is None or valeur.strip() == "":
-        raise RuntimeError(f"Variable .env absente ou vide : {nom}")
-
-    return valeur.strip()
+    return lire_env(nom)
 
 
 def lire_variable_env_int(nom: str, minimum: int | None = None) -> int:
@@ -76,8 +60,9 @@ def lire_variable_env_int(nom: str, minimum: int | None = None) -> int:
     @brief Lit une variable entière obligatoire du fichier .env.
 
     @details
-    La valeur est d'abord lue comme une chaîne, puis convertie en entier. Un
-    minimum peut être fourni pour éviter une configuration incohérente.
+    La conversion et le contrôle de borne minimale sont délégués à
+    qai_common.config afin d'éviter de dupliquer la logique de lecture des
+    variables d'environnement.
 
     @param nom Nom de la variable d'environnement.
     @param minimum Valeur minimale autorisée, ou None si aucun minimum.
@@ -85,17 +70,7 @@ def lire_variable_env_int(nom: str, minimum: int | None = None) -> int:
     @raise RuntimeError Si la variable est absente, vide, non entière ou trop petite.
     """
 
-    valeur = lire_variable_env(nom)
-
-    try:
-        entier = int(valeur)
-    except ValueError as erreur:
-        raise RuntimeError(f"Variable entière invalide : {nom}={valeur}") from erreur
-
-    if minimum is not None and entier < minimum:
-        raise RuntimeError(f"Variable trop petite : {nom}={entier}")
-
-    return entier
+    return lire_env_int(nom, minimum)
 
 
 # ============================================================================
@@ -134,6 +109,11 @@ class Parametres:
 
     QAI_INTERVALLE_STATUS = lire_variable_env_int("QAI_INTERVALLE_STATUS", 1)
     QAI_INTERVALLE_ATTENTE = lire_variable_env_int("QAI_INTERVALLE_ATTENTE", 1)
+    QAI_FREQUENCE_MIN_S = lire_variable_env_int("QAI_FREQUENCE_MIN_S", 1)
+    QAI_FREQUENCE_MAX_S = lire_variable_env_int("QAI_FREQUENCE_MAX_S", QAI_FREQUENCE_MIN_S)
+
+    QAI_CO2_MIN_PPM = lire_variable_env_int("QAI_CO2_MIN_PPM", 0)
+    QAI_CO2_MAX_PPM = lire_variable_env_int("QAI_CO2_MAX_PPM", QAI_CO2_MIN_PPM)
     QAI_INTERVALLE_SAUVEGARDE_BASELINE = lire_variable_env_int(
         "QAI_INTERVALLE_SAUVEGARDE_BASELINE",
         60
@@ -239,8 +219,13 @@ def valider_config_boitier(config_boitier: dict) -> None:
     @brief Valide la configuration métier du boîtier.
 
     @details
-    La configuration doit contenir les informations nécessaires au cycle de
-    mesure : campagne, état actif, fréquence d'échantillonnage et seuils CO2.
+    La configuration locale peut représenter deux états :
+    - boîtier non encore associé à une campagne : campagne_id vaut None ;
+    - boîtier associé à une campagne : campagne_id est un entier positif.
+
+    Une campagne ne peut être active que si un identifiant de campagne valide
+    est présent. Les autres paramètres restent obligatoires afin de conserver
+    une configuration exploitable dès le démarrage du programme.
 
     @param config_boitier Configuration locale du boîtier.
     @return Aucun retour.
@@ -253,30 +238,49 @@ def valider_config_boitier(config_boitier: dict) -> None:
         if cle not in config_boitier:
             raise ValueError(f"Clé absente : {cle}")
 
-    try:
-        frequence = int(config_boitier["frequence_echantillonnage"])
-        seuil_bas = int(config_boitier["seuil_bas_co2"])
-        seuil_haut = int(config_boitier["seuil_haut_co2"])
-    except (TypeError, ValueError) as erreur:
-        raise ValueError(
-            "frequence_echantillonnage, seuil_bas_co2 et seuil_haut_co2 doivent être des entiers"
-        ) from erreur
-
     if not isinstance(config_boitier["active"], bool):
         raise ValueError("active doit être booléen")
 
-    if frequence <= 0:
-        raise ValueError("frequence_echantillonnage invalide")
+    try:
+        campagne_id = config_boitier["campagne_id"]
+        frequence = int(config_boitier["frequence_echantillonnage"])
+        seuil_bas = int(config_boitier["seuil_bas_co2"])
+        seuil_haut = int(config_boitier["seuil_haut_co2"])
 
-    if seuil_bas < 0:
-        raise ValueError("seuil_bas_co2 invalide")
+        if campagne_id is not None:
+            campagne_id = int(campagne_id)
+    except (TypeError, ValueError) as erreur:
+        raise ValueError(
+            "campagne_id doit être null ou un entier ; frequence_echantillonnage, "
+            "seuil_bas_co2 et seuil_haut_co2 doivent être des entiers"
+        ) from erreur
 
-    if seuil_haut <= 0:
-        raise ValueError("seuil_haut_co2 invalide")
+    if campagne_id is not None and campagne_id <= 0:
+        raise ValueError("campagne_id invalide")
+
+    if campagne_id is None and config_boitier["active"]:
+        raise ValueError("active ne peut pas être vrai si campagne_id est null")
+
+    if frequence < parametres.QAI_FREQUENCE_MIN_S or frequence > parametres.QAI_FREQUENCE_MAX_S:
+        raise ValueError(
+            f"frequence_echantillonnage invalide : {frequence} "
+            f"(attendu entre {parametres.QAI_FREQUENCE_MIN_S} et {parametres.QAI_FREQUENCE_MAX_S})"
+        )
+
+    if seuil_bas < parametres.QAI_CO2_MIN_PPM or seuil_bas > parametres.QAI_CO2_MAX_PPM:
+        raise ValueError(
+            f"seuil_bas_co2 invalide : {seuil_bas} "
+            f"(attendu entre {parametres.QAI_CO2_MIN_PPM} et {parametres.QAI_CO2_MAX_PPM})"
+        )
+
+    if seuil_haut < parametres.QAI_CO2_MIN_PPM or seuil_haut > parametres.QAI_CO2_MAX_PPM:
+        raise ValueError(
+            f"seuil_haut_co2 invalide : {seuil_haut} "
+            f"(attendu entre {parametres.QAI_CO2_MIN_PPM} et {parametres.QAI_CO2_MAX_PPM})"
+        )
 
     if seuil_bas >= seuil_haut:
-        raise ValueError("seuil_bas_co2 >= seuil_haut_co2")
-
+        raise ValueError("seuil_bas_co2 doit être inférieur à seuil_haut_co2")
 
 def valider_config_leds(config_leds: dict) -> None:
     """

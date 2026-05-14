@@ -18,11 +18,14 @@ import json
 import socket
 import ssl
 import time
+from datetime import datetime, timezone
 
 import paho.mqtt.client as mqtt
 
 from services.configuration import parametres
 from services.etat import LOCK_ETAT, signaler_erreur, resoudre_erreur, snapshot_etat
+from qai_common.json_mqtt import decoder_payload_json
+from qai_common.validation import nettoyer_hostname, nettoyer_ip, normaliser_mac, normaliser_mac_topic, verifier_coherence_mac_topic
 
 
 CLIENT_MQTT = None
@@ -34,6 +37,20 @@ TOPIC_MESURES = None
 
 CONTEXTE = None
 CONFIG = None
+
+
+def horodatage_utc() -> str:
+    """
+    @brief Génère un horodatage UTC au format ISO 8601.
+
+    @details
+    Cet horodatage est ajouté aux messages MQTT émis par le boîtier afin de
+    dater les annonces, les statuts et les mesures côté serveur.
+
+    @return Timestamp UTC au format ISO 8601.
+    """
+
+    return datetime.now(timezone.utc).isoformat()
 
 
 def afficher_codes_actifs() -> None:
@@ -144,10 +161,11 @@ def publier_annonce() -> bool:
     etat = snapshot_etat()
 
     payload = {
+        "timestamp": horodatage_utc(),
         "mac": CONTEXTE["mac"],
         "mac_topic": CONTEXTE["mac_topic"],
-        "hostname": socket.gethostname(),
-        "ip": CONTEXTE["carte"].getIP(),
+        "hostname": nettoyer_hostname(socket.gethostname()),
+        "ip": nettoyer_ip(CONTEXTE["carte"].getIP()),
         "etat": etat["status_mesure"],
         "status_mesure": etat["status_mesure"],
         "etat_etalonnage": etat["etat_etalonnage_detail"],
@@ -172,9 +190,6 @@ def publier_status() -> bool:
     l'état de la mesure, la campagne active, la baseline du capteur et les
     erreurs actives.
 
-    Si le client MQTT est connecté, MQTT_ERR est résolue avant la construction
-    du payload afin d'éviter de publier une ancienne erreur déjà corrigée.
-
     @return True si la publication est acceptée, False sinon.
     """
 
@@ -195,13 +210,15 @@ def publier_status() -> bool:
         signaler_erreur("CAPTEUR_ERR", f"Lecture baseline impossible : {erreur}")
 
     payload = {
+        "timestamp": horodatage_utc(),
         "mac": CONTEXTE["mac"],
         "mac_topic": CONTEXTE["mac_topic"],
-        "hostname": socket.gethostname(),
-        "ip": CONTEXTE["carte"].getIP(),
+        "hostname": nettoyer_hostname(socket.gethostname()),
+        "ip": nettoyer_ip(CONTEXTE["carte"].getIP()),
         "mqtt_connecte": etat["mqtt_connecte"],
         "status_mesure": etat["status_mesure"],
-        "active": etat["mesure_active"],
+        "campagne_active": CONFIG.get("active", False) if CONFIG else False,
+        "mesure_active": etat["mesure_active"],
         "campagne_id": CONFIG.get("campagne_id") if CONFIG else None,
         "baseline_eco2": baseline_eco2,
         "baseline_tvoc": baseline_tvoc,
@@ -231,6 +248,7 @@ def publier_mesure(co2: int, tvoc: int) -> bool:
     """
 
     payload = {
+        "timestamp": horodatage_utc(),
         "mac": CONTEXTE["mac"],
         "mac_topic": CONTEXTE["mac_topic"],
         "campagne_id": CONFIG.get("campagne_id") if CONFIG else None,
@@ -251,10 +269,9 @@ def traiter_configuration(donnees: dict) -> None:
     @brief Applique une configuration MQTT reçue.
 
     @details
-    La configuration reçue est validée puis sauvegardée dans le fichier local.
-    Le dictionnaire CONFIG est ensuite mis à jour sans changer de référence.
-    Cette méthode permet à main.py et aux autres services d'utiliser directement
-    les nouvelles valeurs.
+    Le message MQTT peut contenir des champs techniques comme mac, utilisés
+    uniquement pour contrôler la cohérence entre le topic et le payload. Seules
+    les clés métier utiles au boîtier sont conservées dans config_boitier.json.
 
     @param donnees Configuration reçue depuis le topic de configuration.
     @return Aucun retour.
@@ -263,14 +280,22 @@ def traiter_configuration(donnees: dict) -> None:
     try:
         from services.configuration import sauvegarder_config_boitier, valider_config_boitier
 
-        valider_config_boitier(donnees)
-        sauvegarder_config_boitier(donnees)
+        config_locale = {
+            "campagne_id": donnees.get("campagne_id"),
+            "active": donnees.get("active"),
+            "frequence_echantillonnage": donnees.get("frequence_echantillonnage"),
+            "seuil_bas_co2": donnees.get("seuil_bas_co2"),
+            "seuil_haut_co2": donnees.get("seuil_haut_co2")
+        }
+
+        valider_config_boitier(config_locale)
+        sauvegarder_config_boitier(config_locale)
 
         if CONFIG is None:
             raise RuntimeError("Configuration locale non initialisée")
 
         CONFIG.clear()
-        CONFIG.update(donnees)
+        CONFIG.update(config_locale)
 
         resoudre_erreur("CONFIG_ERR")
         print("[CONFIG] Configuration appliquée")
@@ -286,6 +311,11 @@ def traiter_commande(donnees: dict) -> None:
     """
     @brief Traite une commande MQTT.
 
+    @details
+    Les commandes acceptées sont START, STOP, ETALONNAGE et RESET_BASELINE.
+    La durée d'étalonnage reçue par MQTT est convertie en entier puis bornée
+    afin d'éviter une durée négative, nulle ou trop longue.
+
     @param donnees Payload JSON reçu depuis le topic de commande.
     @return Aucun retour.
     """
@@ -297,17 +327,35 @@ def traiter_commande(donnees: dict) -> None:
         commande = str(donnees.get("commande", "")).upper()
 
         if commande == "START":
-            activer_mesure()
-            resoudre_erreur("CONFIG_ERR")
+            if CONFIG is None or not CONFIG.get("active") or CONFIG.get("campagne_id") is None:
+                signaler_erreur("CONFIG_ERR", "Commande START refusée : aucune campagne active configurée")
+            else:
+                activer_mesure()
+                resoudre_erreur("CONFIG_ERR")
+
         elif commande == "STOP":
             desactiver_mesure()
             resoudre_erreur("CONFIG_ERR")
+
         elif commande == "ETALONNAGE":
-            lancer_etalonnage(int(donnees.get("duree_s", parametres.QAI_ETALONNAGE_DUREE_DEFAUT_S)))
+            try:
+                duree_s = int(donnees.get("duree_s", parametres.QAI_ETALONNAGE_DUREE_DEFAUT_S))
+            except (TypeError, ValueError) as erreur:
+                raise ValueError("duree_s doit être un entier") from erreur
+
+            if duree_s < parametres.QAI_ETALONNAGE_DUREE_MIN_S:
+                raise ValueError(f"duree_s trop courte : minimum {parametres.QAI_ETALONNAGE_DUREE_MIN_S} s")
+
+            if duree_s > parametres.QAI_ETALONNAGE_DUREE_MAX_S:
+                raise ValueError(f"duree_s trop longue : maximum {parametres.QAI_ETALONNAGE_DUREE_MAX_S} s")
+
+            lancer_etalonnage(duree_s)
             resoudre_erreur("CONFIG_ERR")
+
         elif commande == "RESET_BASELINE":
             reset_baseline()
             resoudre_erreur("CONFIG_ERR")
+
         else:
             signaler_erreur("CONFIG_ERR", f"Commande inconnue : {commande}")
 
@@ -370,21 +418,38 @@ def on_message(client_mqtt, userdata, msg):
     """
     @brief Callback appelée lors de la réception d'un message MQTT.
 
+    @details
+    Le payload est décodé par qai_common afin de centraliser les contrôles
+    UTF-8, JSON et taille maximale. Avant d'appliquer une configuration ou une
+    commande, la fonction vérifie aussi que la MAC contenue dans le JSON
+    correspond bien à la MAC présente dans le topic MQTT.
+
     @return Aucun retour.
     """
 
     try:
-        donnees = json.loads(msg.payload.decode("utf-8"))
+        donnees = decoder_payload_json(msg.payload, taille_max=2048)
+        if donnees is None:
+            signaler_erreur("CONFIG_ERR", "Payload MQTT invalide")
+            afficher_codes_actifs()
+            return
+
         print(f"[MQTT] Message : {msg.topic}")
+        prefixe = f"{parametres.QAI_TOPIC_PREFIX}/boitiers/"
 
         if msg.topic == TOPIC_CONFIG:
+            if not verifier_coherence_mac_topic(msg.topic, donnees.get("mac"), prefixe, "/config"):
+                signaler_erreur("CONFIG_ERR", "MAC incohérente entre topic et JSON")
+                afficher_codes_actifs()
+                return
             traiter_configuration(donnees)
-        elif msg.topic == TOPIC_COMMANDE:
-            traiter_commande(donnees)
 
-    except json.JSONDecodeError as erreur:
-        signaler_erreur("CONFIG_ERR", f"JSON MQTT invalide : {erreur}")
-        afficher_codes_actifs()
+        elif msg.topic == TOPIC_COMMANDE:
+            if not verifier_coherence_mac_topic(msg.topic, donnees.get("mac"), prefixe, "/cmd"):
+                signaler_erreur("CONFIG_ERR", "MAC incohérente entre topic et JSON")
+                afficher_codes_actifs()
+                return
+            traiter_commande(donnees)
 
     except Exception as erreur:
         signaler_erreur("MQTT_ERR", f"Erreur réception MQTT : {erreur}")
@@ -416,7 +481,9 @@ def initialiser_mqtt(contexte: dict, config: dict) -> mqtt.Client:
         raise RuntimeError("Adresse MAC Wi-Fi absente")
 
     if not contexte.get("mac_topic"):
-        contexte["mac_topic"] = contexte["mac"].replace(":", "-").lower()
+        contexte["mac_topic"] = normaliser_mac_topic(contexte["mac"])
+
+    contexte["mac"] = normaliser_mac(contexte["mac"])
 
     CONTEXTE = contexte
     CONFIG = config

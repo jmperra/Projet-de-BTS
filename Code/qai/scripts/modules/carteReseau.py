@@ -20,6 +20,8 @@ L'absence d'interface Wi-Fi est donc considérée comme une erreur critique.
 import re
 import subprocess
 
+from qai_common.validation import mac_valide, nettoyer_ip, normaliser_mac
+
 
 class CarteReseau:
     """
@@ -49,21 +51,11 @@ class CarteReseau:
     def rafraichir(self) -> None:
         """
         @brief Met à jour les informations réseau.
-
-        @details
-        La méthode détecte l'interface Wi-Fi, récupère sa MAC, détecte
-        l'interface possédant une adresse IPv4 et calcule la qualité du signal
-        Wi-Fi lorsque l'information est disponible.
         """
 
         self.interface_wifi = self.__detecter_interface_wifi()
         self.wifi = self.interface_wifi != ""
-
-        if self.wifi:
-            self.mac = self.__recuperer_mac(self.interface_wifi)
-        else:
-            self.mac = ""
-
+        self.mac = self.__recuperer_mac(self.interface_wifi) if self.wifi else ""
         self.interface = self.__detecter_interface_active()
         self.ip = self.__recuperer_ip(self.interface)
         self.qualiteSignal = self.__recuperer_qualite_signal_wifi()
@@ -71,11 +63,6 @@ class CarteReseau:
     def verifier_wifi_obligatoire(self) -> None:
         """
         @brief Vérifie que l'interface Wi-Fi obligatoire est disponible.
-
-        @details
-        Le boîtier QAI utilise l'adresse MAC Wi-Fi pour l'appairage, les topics
-        MQTT et l'identification en base. Le programme ne doit donc pas continuer
-        avec une MAC vide.
 
         @raise RuntimeError Si aucune interface Wi-Fi ou aucune MAC Wi-Fi valide
         n'est détectée.
@@ -85,14 +72,13 @@ class CarteReseau:
             raise RuntimeError("Aucune interface Wi-Fi détectée : démarrage du boîtier QAI impossible.")
 
         if not self.mac:
-            raise RuntimeError(f"Adresse MAC introuvable pour l'interface Wi-Fi {self.interface_wifi}.")
+            raise RuntimeError(f"Adresse MAC introuvable ou invalide pour l'interface Wi-Fi {self.interface_wifi}.")
 
     def getMac(self) -> str:
         """
         @brief Retourne l'adresse MAC identifiant le boîtier.
-        @return Adresse MAC de l'interface Wi-Fi.
+        @return Adresse MAC normalisée de l'interface Wi-Fi.
         """
-
         return self.mac
 
     def getIP(self) -> str:
@@ -100,7 +86,6 @@ class CarteReseau:
         @brief Retourne l'adresse IP active.
         @return Adresse IP IPv4 de l'interface active.
         """
-
         return self.ip
 
     def getInterface(self) -> str:
@@ -108,7 +93,6 @@ class CarteReseau:
         @brief Retourne l'interface actuellement utilisée pour l'adresse IP.
         @return Nom de l'interface active.
         """
-
         return self.interface
 
     def getInterfaceWifi(self) -> str:
@@ -116,7 +100,6 @@ class CarteReseau:
         @brief Retourne le nom de l'interface Wi-Fi détectée.
         @return Nom de l'interface Wi-Fi.
         """
-
         return self.interface_wifi
 
     def estConnecte(self) -> bool:
@@ -124,7 +107,6 @@ class CarteReseau:
         @brief Indique si le boîtier possède au moins une adresse IP.
         @return True si une adresse IP est présente, False sinon.
         """
-
         return self.ip != ""
 
     def estWifi(self) -> bool:
@@ -132,7 +114,6 @@ class CarteReseau:
         @brief Indique si une interface Wi-Fi est présente.
         @return True si une interface Wi-Fi existe.
         """
-
         return self.wifi
 
     def qualiteSignalWifi(self) -> int:
@@ -140,7 +121,6 @@ class CarteReseau:
         @brief Retourne la qualité du signal Wi-Fi.
         @return Qualité du signal Wi-Fi entre 0 et 100.
         """
-
         return self.qualiteSignal
 
     def __executer_commande(self, commande: list) -> str:
@@ -168,7 +148,6 @@ class CarteReseau:
 
         for ligne in sortie.splitlines():
             ligne = ligne.strip()
-
             if ligne.startswith("Interface "):
                 return ligne.replace("Interface ", "").strip()
 
@@ -203,10 +182,10 @@ class CarteReseau:
 
     def __recuperer_ip(self, interface: str) -> str:
         """
-        @brief Récupère l'adresse IPv4 de l'interface.
+        @brief Récupère et valide l'adresse IPv4 de l'interface.
 
         @param interface Nom de l'interface réseau.
-        @return Adresse IPv4 sans le masque CIDR.
+        @return Adresse IPv4 sans le masque CIDR, ou chaîne vide si invalide.
         """
 
         if interface == "":
@@ -216,28 +195,25 @@ class CarteReseau:
         recherche = re.search(r"inet\s+(\d+\.\d+\.\d+\.\d+)", sortie)
 
         if recherche:
-            return recherche.group(1)
+            return nettoyer_ip(recherche.group(1))
 
         return ""
 
     def __recuperer_mac(self, interface: str) -> str:
         """
-        @brief Récupère l'adresse MAC de l'interface.
+        @brief Récupère et valide l'adresse MAC de l'interface.
 
         @param interface Nom de l'interface réseau.
-        @return Adresse MAC de l'interface.
+        @return Adresse MAC normalisée, ou chaîne vide si invalide.
         """
 
         if interface == "":
             return ""
 
         sortie = self.__executer_commande(["cat", f"/sys/class/net/{interface}/address"])
-        mac = sortie.lower().strip()
+        mac = normaliser_mac(sortie)
 
-        if re.match(r"^[0-9a-f]{2}(:[0-9a-f]{2}){5}$", mac):
-            return mac
-
-        return ""
+        return mac if mac_valide(mac) else ""
 
     def __recuperer_qualite_signal_wifi(self) -> int:
         """

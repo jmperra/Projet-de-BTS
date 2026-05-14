@@ -19,6 +19,8 @@ La configuration, la connexion MariaDB, le client MQTT TLS, la validation MAC et
 le décodage JSON MQTT sont factorisés dans le module commun qai_common.
 """
 
+from datetime import datetime, timezone
+
 import mysql.connector
 
 from qai_common.bdd import MYSQL_DATABASE, connecter_bdd
@@ -34,6 +36,32 @@ TAILLE_MAX_PAYLOAD = lire_env_int("QAI_TAILLE_MAX_PAYLOAD_ANNONCE", 1)
 
 ETATS_CONNEXION_AUTORISES = ["connecte_mqtt", "deconnecte", "inconnu"]
 ETATS_ETALONNAGE_AUTORISES = ["non_verifie", "aucun", "demande", "etalonnage_en_cours", "etalonnage_termine", "etalonnage_erreur"]
+
+
+def convertir_timestamp_mqtt(valeur) -> str:
+    """
+    @brief Convertit le timestamp MQTT du boîtier en date MariaDB.
+
+    @details
+    Le timestamp reçu permet de dater le dernier contact avec l'heure d'émission
+    du boîtier. Si le champ est absent ou invalide, l'heure de réception côté VM
+    est utilisée comme valeur de secours.
+
+    @param valeur Timestamp reçu dans le payload MQTT.
+    @return Date au format YYYY-MM-DD HH:MM:SS pour MariaDB.
+    """
+
+    if valeur:
+        try:
+            texte = str(valeur).strip().replace("Z", "+00:00")
+            date = datetime.fromisoformat(texte)
+            if date.tzinfo is None:
+                date = date.replace(tzinfo=timezone.utc)
+            return date.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            print(f"[AVERTISSEMENT] Timestamp MQTT invalide ignoré : {valeur}")
+
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def convertir_qualite_signal_wifi(valeur) -> int | None:
@@ -94,6 +122,7 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
     etat_etalonnage = verifier_valeur_autorisee(etat_etalonnage, ETATS_ETALONNAGE_AUTORISES, "non_verifie", "etat_etalonnage")
     etat_connexion = verifier_valeur_autorisee(etat_connexion, ETATS_CONNEXION_AUTORISES, "connecte_mqtt", "etat_connexion")
     qualite_signal_wifi = convertir_qualite_signal_wifi(donnees.get("qualite_signal_wifi"))
+    timestamp_contact = convertir_timestamp_mqtt(donnees.get("timestamp"))
 
     requete = """
         INSERT INTO boitier_qai
@@ -107,10 +136,10 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
             ip,
             qualite_signal_wifi
         )
-        VALUES (%s, %s, NOW(), %s, %s, %s, %s, %s)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         ON DUPLICATE KEY UPDATE
             hostname = COALESCE(VALUES(hostname), hostname),
-            date_dernier_contact = NOW(),
+            date_dernier_contact = VALUES(date_dernier_contact),
             etat_etalonnage = VALUES(etat_etalonnage),
             etat_connexion = VALUES(etat_connexion),
             ip = COALESCE(VALUES(ip), ip),
@@ -126,6 +155,7 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
             (
                 mac,
                 hostname,
+                timestamp_contact,
                 "en_attente_appairage",
                 etat_etalonnage,
                 etat_connexion,
@@ -136,9 +166,9 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
         connexion.commit()
 
         if curseur.rowcount == 1:
-            print(f"[NOUVEAU] Boîtier ajouté : {mac} - {ip}")
+            print(f"[NOUVEAU] Boîtier ajouté : {mac} - {ip} - contact={timestamp_contact}")
         else:
-            print(f"[MAJ] Boîtier mis à jour : {mac} - {ip}")
+            print(f"[MAJ] Boîtier mis à jour : {mac} - {ip} - contact={timestamp_contact}")
 
     finally:
         curseur.close()

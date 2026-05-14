@@ -16,6 +16,8 @@ Le boîtier ne modifie pas etat_appairage. Cet état reste piloté côté serveu
 interface technicien.
 """
 
+from datetime import datetime, timezone
+
 import mysql.connector
 
 from qai_common.bdd import MYSQL_DATABASE, connecter_bdd
@@ -40,6 +42,32 @@ ETATS_ETALONNAGE_AUTORISES = [
     "baseline_reset",
     "erreur_reset_baseline"
 ]
+
+
+def convertir_timestamp_mqtt(valeur) -> str:
+    """
+    @brief Convertit le timestamp MQTT du boîtier en date MariaDB.
+
+    @details
+    Le timestamp reçu permet de dater le dernier contact avec l'heure d'émission
+    du status. Si le champ est absent ou invalide, l'heure de réception côté VM
+    est utilisée comme valeur de secours.
+
+    @param valeur Timestamp reçu dans le payload MQTT.
+    @return Date au format YYYY-MM-DD HH:MM:SS pour MariaDB.
+    """
+
+    if valeur:
+        try:
+            texte = str(valeur).strip().replace("Z", "+00:00")
+            date = datetime.fromisoformat(texte)
+            if date.tzinfo is None:
+                date = date.replace(tzinfo=timezone.utc)
+            return date.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            print(f"[AVERTISSEMENT] Timestamp MQTT invalide ignoré : {valeur}")
+
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def extraire_mac_topic_status(topic: str) -> str | None:
@@ -131,6 +159,7 @@ def mettre_a_jour_boitier(donnees: dict, topic: str) -> None:
     baseline_tvoc = convertir_entier_ou_none(donnees.get("baseline_tvoc"))
     progression_etalonnage = borner_entier(donnees.get("progression_etalonnage"), 0, 100, 0)
     temps_restant_etalonnage_s = borner_entier(donnees.get("temps_restant_etalonnage_s"), 0, 86400, 0)
+    timestamp_contact = convertir_timestamp_mqtt(donnees.get("timestamp"))
 
     requete = """
         UPDATE boitier_qai
@@ -141,7 +170,7 @@ def mettre_a_jour_boitier(donnees: dict, topic: str) -> None:
             baseline_eco2 = COALESCE(%s, baseline_eco2),
             baseline_tvoc = COALESCE(%s, baseline_tvoc),
             etat_connexion = %s,
-            date_dernier_contact = NOW(),
+            date_dernier_contact = %s,
             etat_etalonnage = %s,
             progression_etalonnage = %s,
             temps_restant_etalonnage_s = %s
@@ -161,6 +190,7 @@ def mettre_a_jour_boitier(donnees: dict, topic: str) -> None:
                 baseline_eco2,
                 baseline_tvoc,
                 "connecte_mqtt",
+                timestamp_contact,
                 etat_etalonnage,
                 progression_etalonnage,
                 temps_restant_etalonnage_s,
@@ -182,7 +212,8 @@ def mettre_a_jour_boitier(donnees: dict, topic: str) -> None:
                 f"baseline_tvoc={baseline_tvoc} | "
                 f"etalonnage={etat_etalonnage} | "
                 f"progression={progression_etalonnage}% | "
-                f"reste={temps_restant_etalonnage_s}s"
+                f"reste={temps_restant_etalonnage_s}s | "
+                f"contact={timestamp_contact}"
             )
 
     finally:
