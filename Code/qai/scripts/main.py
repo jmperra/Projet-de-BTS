@@ -9,24 +9,33 @@
 Ce script pilote le boîtier de mesure de qualité de l'air intérieur.
 
 Fonctions principales :
+- vérification stricte du fichier .env ;
+- vérification des fichiers de configuration obligatoires ;
+- validation de la configuration locale du boîtier ;
 - initialisation du réseau ;
 - initialisation des LEDs ;
 - initialisation du capteur SGP30 ;
-- connexion MQTT TLS ;
+- connexion MQTT TLS avec réessais ;
+- reconnexion MQTT automatique ;
 - réception des configurations MQTT ;
+- validation des configurations MQTT reçues ;
 - réception des commandes START / STOP / ETALONNAGE / RESET_BASELINE ;
-- publication des mesures CO2 / TVOC ;
+- publication des mesures CO2 / TVOC avec contrôle de publication ;
 - publication périodique du status du boîtier ;
+- publication de la dernière erreur connue dans le status MQTT ;
 - gestion non bloquante de l'étalonnage ;
 - détection d'un étalonnage interrompu après coupure ;
-- sauvegarde périodique de la baseline SGP30.
+- sauvegarde périodique de la baseline SGP30 ;
+- protection globale de la boucle principale contre les erreurs non prévues.
 
 Architecture retenue :
 - le boîtier reste connecté en permanence au broker MQTT ;
 - les mesures sont activées uniquement via START ;
 - l'étalonnage fonctionne dans un thread séparé ;
 - le heartbeat MQTT reste actif pendant l'étalonnage ;
-- un fichier etat_etalonnage.json permet de détecter une interruption.
+- un fichier etat_etalonnage.json permet de détecter une interruption ;
+- le broker MQTT est reconnecté automatiquement par paho-mqtt ;
+- les erreurs non critiques ne doivent pas arrêter le service.
 
 @note
 Les paramètres techniques sont chargés depuis :
@@ -72,35 +81,98 @@ FICHIER_ETAT_ETALONNAGE = (
     REPERTOIRE_SCRIPT / "config" / "etat_etalonnage.json"
 )
 
+if not FICHIER_ENV.exists():
+    raise RuntimeError(f"Fichier .env introuvable : {FICHIER_ENV}")
+
 load_dotenv(FICHIER_ENV)
+
+
+# ============================================================================
+# Fonctions de lecture et validation du .env
+# ============================================================================
+
+def lire_variable_env(nom: str) -> str:
+    """
+    @brief Lit une variable obligatoire du fichier .env.
+
+    @details
+    Le programme s'arrête volontairement si une variable obligatoire est
+    absente ou vide. Cela évite les erreurs silencieuses au démarrage.
+
+    @param nom Nom de la variable attendue.
+    @return Valeur de la variable.
+    @raise RuntimeError Si la variable est absente ou vide.
+    """
+
+    valeur = os.getenv(nom)
+
+    if valeur is None or valeur.strip() == "":
+        raise RuntimeError(f"Variable .env absente ou vide : {nom}")
+
+    return valeur.strip()
+
+
+def lire_variable_env_int(nom: str, minimum: int | None = None) -> int:
+    """
+    @brief Lit une variable entière obligatoire du fichier .env.
+
+    @param nom Nom de la variable attendue.
+    @param minimum Valeur minimale acceptée, ou None si pas de minimum.
+    @return Valeur entière lue.
+    @raise RuntimeError Si la variable est absente, vide ou invalide.
+    """
+
+    valeur = lire_variable_env(nom)
+
+    try:
+        entier = int(valeur)
+    except ValueError as erreur:
+        raise RuntimeError(
+            f"Variable .env non entière : {nom}={valeur}"
+        ) from erreur
+
+    if minimum is not None and entier < minimum:
+        raise RuntimeError(
+            f"Variable .env trop petite : {nom}={entier}, "
+            f"minimum={minimum}"
+        )
+
+    return entier
 
 
 # ============================================================================
 # Paramètres MQTT
 # ============================================================================
 
-MQTT_BROKER = os.getenv("MQTT_BROKER")
-MQTT_PORT = int(os.getenv("MQTT_PORT"))
-MQTT_USER = os.getenv("MQTT_USER")
-MQTT_PASSWORD = os.getenv("MQTT_PASSWORD")
-MQTT_CERT = os.getenv("MQTT_CERT")
+MQTT_BROKER = lire_variable_env("MQTT_BROKER")
+MQTT_PORT = lire_variable_env_int("MQTT_PORT", 1)
+MQTT_USER = lire_variable_env("MQTT_USER")
+MQTT_PASSWORD = lire_variable_env("MQTT_PASSWORD")
+MQTT_CERT = lire_variable_env("MQTT_CERT")
 
-MQTT_KEEPALIVE = int(os.getenv("MQTT_KEEPALIVE"))
-MQTT_RECONNECT_MIN_DELAY = int(os.getenv("MQTT_RECONNECT_MIN_DELAY"))
-MQTT_RECONNECT_MAX_DELAY = int(os.getenv("MQTT_RECONNECT_MAX_DELAY"))
+MQTT_KEEPALIVE = lire_variable_env_int("MQTT_KEEPALIVE", 10)
+MQTT_RECONNECT_MIN_DELAY = lire_variable_env_int(
+    "MQTT_RECONNECT_MIN_DELAY",
+    1
+)
+MQTT_RECONNECT_MAX_DELAY = lire_variable_env_int(
+    "MQTT_RECONNECT_MAX_DELAY",
+    MQTT_RECONNECT_MIN_DELAY
+)
 
-MQTT_TOPIC_ANNONCE = os.getenv("MQTT_TOPIC_ANNONCE")
-QAI_TOPIC_PREFIX = os.getenv("QAI_TOPIC_PREFIX")
+MQTT_TOPIC_ANNONCE = lire_variable_env("MQTT_TOPIC_ANNONCE")
+QAI_TOPIC_PREFIX = lire_variable_env("QAI_TOPIC_PREFIX")
 
 
 # ============================================================================
 # Paramètres fonctionnement
 # ============================================================================
 
-QAI_INTERVALLE_STATUS = int(os.getenv("QAI_INTERVALLE_STATUS"))
-QAI_INTERVALLE_ATTENTE = int(os.getenv("QAI_INTERVALLE_ATTENTE"))
-QAI_INTERVALLE_SAUVEGARDE_BASELINE = int(
-    os.getenv("QAI_INTERVALLE_SAUVEGARDE_BASELINE")
+QAI_INTERVALLE_STATUS = lire_variable_env_int("QAI_INTERVALLE_STATUS", 1)
+QAI_INTERVALLE_ATTENTE = lire_variable_env_int("QAI_INTERVALLE_ATTENTE", 1)
+QAI_INTERVALLE_SAUVEGARDE_BASELINE = lire_variable_env_int(
+    "QAI_INTERVALLE_SAUVEGARDE_BASELINE",
+    60
 )
 
 
@@ -108,16 +180,19 @@ QAI_INTERVALLE_SAUVEGARDE_BASELINE = int(
 # Paramètres étalonnage
 # ============================================================================
 
-QAI_ETALONNAGE_DUREE_DEFAUT_S = int(
-    os.getenv("QAI_ETALONNAGE_DUREE_DEFAUT_S")
+QAI_ETALONNAGE_DUREE_DEFAUT_S = lire_variable_env_int(
+    "QAI_ETALONNAGE_DUREE_DEFAUT_S",
+    60
 )
 
-QAI_ETALONNAGE_INTERVALLE_LECTURE = int(
-    os.getenv("QAI_ETALONNAGE_INTERVALLE_LECTURE")
+QAI_ETALONNAGE_INTERVALLE_LECTURE = lire_variable_env_int(
+    "QAI_ETALONNAGE_INTERVALLE_LECTURE",
+    1
 )
 
-QAI_ETALONNAGE_INTERVALLE_SAUVEGARDE = int(
-    os.getenv("QAI_ETALONNAGE_INTERVALLE_SAUVEGARDE")
+QAI_ETALONNAGE_INTERVALLE_SAUVEGARDE = lire_variable_env_int(
+    "QAI_ETALONNAGE_INTERVALLE_SAUVEGARDE",
+    1
 )
 
 
@@ -127,8 +202,10 @@ QAI_ETALONNAGE_INTERVALLE_SAUVEGARDE = int(
 
 MESURE_ACTIVE = False
 ETALONNAGE_EN_COURS = False
+MQTT_CONNECTE = False
 
 ETAT_ETALONNAGE_DETAIL = "aucun"
+DERNIERE_ERREUR = None
 
 PROGRESSION_ETALONNAGE = 0
 TEMPS_RESTANT_ETALONNAGE_S = 0
@@ -137,25 +214,118 @@ LOCK_ETAT = threading.Lock()
 
 
 # ============================================================================
+# Fonctions erreurs
+# ============================================================================
+
+def memoriser_erreur(message: str) -> None:
+    """
+    @brief Mémorise et affiche la dernière erreur connue du boîtier.
+
+    @details
+    La dernière erreur est intégrée au status MQTT pour permettre à la VM de
+    supervision de connaître le dernier problème local rencontré.
+
+    @param message Message d'erreur à mémoriser.
+    """
+
+    global DERNIERE_ERREUR
+
+    DERNIERE_ERREUR = {
+        "date": datetime.now().isoformat(timespec="seconds"),
+        "message": message
+    }
+
+    print(f"[ERREUR] {message}")
+
+
+def verifier_fichiers_obligatoires() -> None:
+    """
+    @brief Vérifie l'existence des fichiers obligatoires.
+
+    @details
+    Cette vérification est réalisée au démarrage avant l'initialisation du
+    matériel et de MQTT.
+
+    @raise RuntimeError Si un fichier obligatoire est absent.
+    """
+
+    fichiers = [
+        FICHIER_ENV,
+        FICHIER_CONFIG,
+        FICHIER_LEDS,
+        Path(MQTT_CERT)
+    ]
+
+    for fichier in fichiers:
+        if not fichier.exists():
+            raise RuntimeError(f"Fichier obligatoire introuvable : {fichier}")
+
+
+# ============================================================================
 # Fonctions configuration
 # ============================================================================
 
+def valider_config_boitier(config_boitier: dict) -> None:
+    """
+    @brief Vérifie la cohérence d'une configuration boîtier.
+
+    @details
+    Cette fonction est utilisée au démarrage pour la configuration locale et à
+    la réception d'une nouvelle configuration MQTT.
+
+    @param config_boitier Configuration à valider.
+    @raise ValueError Si la configuration est incomplète ou incohérente.
+    """
+
+    cles_obligatoires = [
+        "campagne_id",
+        "active",
+        "frequence_echantillonnage",
+        "seuil_bas_co2",
+        "seuil_haut_co2"
+    ]
+
+    for cle in cles_obligatoires:
+        if cle not in config_boitier:
+            raise ValueError(f"Clé absente : {cle}")
+
+    frequence = int(config_boitier["frequence_echantillonnage"])
+    seuil_bas = int(config_boitier["seuil_bas_co2"])
+    seuil_haut = int(config_boitier["seuil_haut_co2"])
+
+    if frequence <= 0:
+        raise ValueError("frequence_echantillonnage doit être > 0")
+
+    if seuil_bas >= seuil_haut:
+        raise ValueError("seuil_bas_co2 doit être inférieur à seuil_haut_co2")
+
+    if not isinstance(config_boitier["active"], bool):
+        raise ValueError("active doit être un booléen true/false")
+
+
 def charger_config_boitier() -> dict:
     """
-    @brief Charge la configuration locale du boîtier.
+    @brief Charge et valide la configuration locale du boîtier.
 
-    @return Dictionnaire contenant la configuration.
+    @return Dictionnaire contenant la configuration validée.
+    @raise ValueError Si la configuration est invalide.
+    @raise OSError Si le fichier est inaccessible.
+    @raise json.JSONDecodeError Si le JSON est invalide.
     """
 
     with open(FICHIER_CONFIG, "r", encoding="utf-8") as fichier:
-        return json.load(fichier)
+        config_lue = json.load(fichier)
+
+    valider_config_boitier(config_lue)
+
+    return config_lue
 
 
 def sauvegarder_config_boitier(nouvelle_config: dict) -> None:
     """
     @brief Sauvegarde la configuration locale du boîtier.
 
-    @param nouvelle_config Configuration à enregistrer.
+    @param nouvelle_config Configuration validée à enregistrer.
     """
 
     with open(FICHIER_CONFIG, "w", encoding="utf-8") as fichier:
@@ -171,11 +341,18 @@ def charger_config_leds() -> dict:
     """
     @brief Charge la configuration des LEDs.
 
-    @return Dictionnaire configuration LEDs.
+    @return Dictionnaire contenant la configuration LEDs.
+    @raise ValueError Si une clé LED obligatoire est absente.
     """
 
     with open(FICHIER_LEDS, "r", encoding="utf-8") as fichier:
-        return json.load(fichier)
+        config_leds_lue = json.load(fichier)
+
+    for cle in ["pinLedVerte", "pinLedOrange", "pinLedRouge"]:
+        if cle not in config_leds_lue:
+            raise ValueError(f"Clé LED absente : {cle}")
+
+    return config_leds_lue
 
 
 # ============================================================================
@@ -226,10 +403,12 @@ def snapshot_etat() -> dict:
         return {
             "mesure_active": MESURE_ACTIVE,
             "etalonnage_en_cours": ETALONNAGE_EN_COURS,
+            "mqtt_connecte": MQTT_CONNECTE,
             "etat_etalonnage_detail": ETAT_ETALONNAGE_DETAIL,
             "progression_etalonnage": PROGRESSION_ETALONNAGE,
             "temps_restant_etalonnage_s": TEMPS_RESTANT_ETALONNAGE_S,
-            "status_mesure": get_status_mesure_sans_lock()
+            "status_mesure": get_status_mesure_sans_lock(),
+            "derniere_erreur": DERNIERE_ERREUR
         }
 
 
@@ -245,6 +424,7 @@ def charger_etat_etalonnage() -> dict:
 
     @details
     Si le fichier n'existe pas, un état par défaut est retourné.
+    Si le fichier est illisible, le boîtier continue à fonctionner.
     """
 
     if not FICHIER_ETAT_ETALONNAGE.exists():
@@ -265,7 +445,7 @@ def charger_etat_etalonnage() -> dict:
             return json.load(fichier)
 
     except Exception as erreur:
-        print(f"[ETALONNAGE] Erreur lecture état : {erreur}")
+        memoriser_erreur(f"Erreur lecture état étalonnage : {erreur}")
 
         return {
             "en_cours": False,
@@ -344,9 +524,8 @@ def detecter_etalonnage_interrompu() -> None:
     @brief Détecte un étalonnage interrompu au démarrage.
 
     @details
-    Si le fichier etat_etalonnage.json indique qu'un étalonnage était
-    en cours lors du dernier arrêt, alors cet étalonnage est considéré
-    comme invalide et doit être relancé depuis le début.
+    Si le fichier etat_etalonnage.json indique qu'un étalonnage était en cours
+    lors du dernier arrêt, alors cet étalonnage est considéré comme invalide.
     """
 
     global ETAT_ETALONNAGE_DETAIL
@@ -367,14 +546,61 @@ def detecter_etalonnage_interrompu() -> None:
 
 
 # ============================================================================
-# Fonctions MQTT
+# Fonctions MQTT publication
 # ============================================================================
 
-def publier_annonce(client_mqtt: mqtt.Client) -> None:
+def publier_json(
+    client_mqtt: mqtt.Client,
+    topic: str,
+    payload: dict,
+    qos: int = 1,
+    attendre_ack: bool = True,
+    timeout_s: float = 5.0
+) -> bool:
+    """
+    @brief Publie un message JSON MQTT avec contrôle de publication.
+
+    @details
+    Cette fonction vérifie que paho-mqtt a bien terminé la publication du
+    message. Cela confirme que le message a été remis au client MQTT local et
+    traité selon le QoS demandé. Ce n'est pas un accusé applicatif de la VM.
+
+    @param client_mqtt Client MQTT.
+    @param topic Topic de publication.
+    @param payload Dictionnaire à sérialiser en JSON.
+    @param qos Niveau QoS MQTT.
+    @param attendre_ack True pour attendre la fin de publication.
+    @param timeout_s Durée maximale d'attente de l'acquittement local.
+    @return True si la publication est confirmée, False sinon.
+    """
+
+    try:
+        info = client_mqtt.publish(
+            topic,
+            json.dumps(payload),
+            qos=qos
+        )
+
+        if attendre_ack:
+            info.wait_for_publish(timeout=timeout_s)
+
+        if not info.is_published():
+            memoriser_erreur(f"Publication MQTT non confirmée : {topic}")
+            return False
+
+        return True
+
+    except Exception as erreur:
+        memoriser_erreur(f"Erreur publication MQTT {topic} : {erreur}")
+        return False
+
+
+def publier_annonce(client_mqtt: mqtt.Client) -> bool:
     """
     @brief Publie l'annonce initiale du boîtier.
 
     @param client_mqtt Client MQTT connecté.
+    @return True si la publication est confirmée, False sinon.
     """
 
     payload = {
@@ -385,20 +611,20 @@ def publier_annonce(client_mqtt: mqtt.Client) -> None:
         "status_mesure": snapshot_etat()["status_mesure"]
     }
 
-    client_mqtt.publish(
-        MQTT_TOPIC_ANNONCE,
-        json.dumps(payload),
-        qos=1
-    )
+    ok = publier_json(client_mqtt, MQTT_TOPIC_ANNONCE, payload, qos=1)
 
-    print("[ANNONCE]", json.dumps(payload, ensure_ascii=False))
+    if ok:
+        print("[ANNONCE]", json.dumps(payload, ensure_ascii=False))
+
+    return ok
 
 
-def publier_status(client_mqtt: mqtt.Client) -> None:
+def publier_status(client_mqtt: mqtt.Client) -> bool:
     """
     @brief Publie le status complet du boîtier.
 
     @param client_mqtt Client MQTT connecté.
+    @return True si la publication est confirmée, False sinon.
     """
 
     etat = snapshot_etat()
@@ -408,43 +634,41 @@ def publier_status(client_mqtt: mqtt.Client) -> None:
         "mac_topic": mac_topic,
         "hostname": socket.gethostname(),
         "ip": carte.getIP(),
-
+        "mqtt_connecte": etat["mqtt_connecte"],
         "status_mesure": etat["status_mesure"],
         "active": etat["mesure_active"],
-
         "campagne_id": config.get("campagne_id"),
-
         "baseline_eco2": capteur.getBaselineEco2(),
         "baseline_tvoc": capteur.getBaselineTvoc(),
-
         "etat_etalonnage_detail": etat["etat_etalonnage_detail"],
         "progression_etalonnage": etat["progression_etalonnage"],
         "temps_restant_etalonnage_s": etat["temps_restant_etalonnage_s"],
         "temps_restant_etalonnage_hms": format_hms(
             etat["temps_restant_etalonnage_s"]
-        )
+        ),
+        "derniere_erreur": etat["derniere_erreur"]
     }
 
-    client_mqtt.publish(
-        topic_status,
-        json.dumps(payload),
-        qos=1
-    )
+    ok = publier_json(client_mqtt, topic_status, payload, qos=1)
 
-    print("[STATUS]", json.dumps(payload, ensure_ascii=False))
+    if ok:
+        print("[STATUS]", json.dumps(payload, ensure_ascii=False))
+
+    return ok
 
 
 def publier_mesure(
     client_mqtt: mqtt.Client,
     co2: int,
     tvoc: int
-) -> None:
+) -> bool:
     """
-    @brief Publie une mesure CO2 / TVOC.
+    @brief Publie une mesure CO2 / TVOC avec contrôle de publication.
 
     @param client_mqtt Client MQTT connecté.
     @param co2 Valeur CO2 en ppm.
     @param tvoc Valeur TVOC en ppb.
+    @return True si la publication est confirmée, False sinon.
     """
 
     payload = {
@@ -454,13 +678,14 @@ def publier_mesure(
         "tvoc": tvoc
     }
 
-    client_mqtt.publish(
-        topic_mesures,
-        json.dumps(payload),
-        qos=1
-    )
+    ok = publier_json(client_mqtt, topic_mesures, payload, qos=1)
 
-    print("[MESURE]", json.dumps(payload, ensure_ascii=False))
+    if ok:
+        print("[MESURE]", json.dumps(payload, ensure_ascii=False))
+    else:
+        memoriser_erreur("Mesure lue mais publication MQTT non confirmée")
+
+    return ok
 
 
 # ============================================================================
@@ -480,7 +705,7 @@ def sauvegarder_baseline_periodique() -> None:
     if capteur.sauvegarder_baseline():
         print("[BASELINE] Baseline sauvegardée.")
     else:
-        print("[BASELINE] Sauvegarde impossible.")
+        memoriser_erreur("Sauvegarde baseline impossible")
 
 
 def reset_baseline(client_mqtt: mqtt.Client) -> None:
@@ -508,7 +733,7 @@ def reset_baseline(client_mqtt: mqtt.Client) -> None:
         capteur.charger_baseline()
 
     except Exception as erreur:
-        print(f"[BASELINE] Erreur : {erreur}")
+        memoriser_erreur(f"Erreur reset baseline : {erreur}")
 
         with LOCK_ETAT:
             ETAT_ETALONNAGE_DETAIL = "erreur_reset_baseline"
@@ -558,10 +783,6 @@ def thread_etalonnage(
 
     @param client_mqtt Client MQTT connecté.
     @param duree_s Durée de l'étalonnage en secondes.
-
-    @details
-    À la fin de l'étalonnage, le fichier etat_etalonnage.json est mis à jour
-    avec le résultat final.
     """
 
     global MESURE_ACTIVE
@@ -590,7 +811,7 @@ def thread_etalonnage(
         )
 
     except Exception as erreur:
-        print(f"[ETALONNAGE] Erreur : {erreur}")
+        memoriser_erreur(f"Erreur étalonnage : {erreur}")
         resultat = False
 
     with LOCK_ETAT:
@@ -627,6 +848,10 @@ def lancer_etalonnage(
     global PROGRESSION_ETALONNAGE
     global TEMPS_RESTANT_ETALONNAGE_S
 
+    if duree_s <= 0:
+        memoriser_erreur("Durée d'étalonnage invalide")
+        return
+
     with LOCK_ETAT:
         if ETALONNAGE_EN_COURS:
             print("[ETALONNAGE] Déjà en cours.")
@@ -657,31 +882,35 @@ def lancer_etalonnage(
 
 def traiter_configuration(donnees: dict) -> None:
     """
-    @brief Applique une configuration MQTT.
+    @brief Applique une configuration MQTT après validation.
 
     @param donnees Configuration reçue.
     """
 
     global config
+    global ETAT_ETALONNAGE_DETAIL
 
-    cles_obligatoires = [
-        "campagne_id",
-        "active",
-        "frequence_echantillonnage",
-        "seuil_bas_co2",
-        "seuil_haut_co2"
-    ]
+    try:
+        valider_config_boitier(donnees)
 
-    for cle in cles_obligatoires:
-        if cle not in donnees:
-            print(f"[CONFIG] Clé absente : {cle}")
-            return
+    except Exception as erreur:
+        memoriser_erreur(f"Configuration MQTT refusée : {erreur}")
 
-    sauvegarder_config_boitier(donnees)
+        with LOCK_ETAT:
+            ETAT_ETALONNAGE_DETAIL = "erreur_config"
 
-    config = donnees
+        publier_status(client)
+        return
 
-    print("[CONFIG] Configuration appliquée.")
+    try:
+        sauvegarder_config_boitier(donnees)
+        config = donnees
+        print("[CONFIG] Configuration appliquée.")
+        publier_status(client)
+
+    except Exception as erreur:
+        memoriser_erreur(f"Erreur sauvegarde configuration : {erreur}")
+        publier_status(client)
 
 
 def traiter_commande(
@@ -701,6 +930,7 @@ def traiter_commande(
     commande = donnees.get("commande")
 
     if not commande:
+        memoriser_erreur("Commande MQTT sans champ commande")
         return
 
     commande = str(commande).upper()
@@ -727,16 +957,24 @@ def traiter_commande(
         if duree_s is None:
             duree_s = QAI_ETALONNAGE_DUREE_DEFAUT_S
 
+        try:
+            duree_s = int(duree_s)
+        except ValueError:
+            memoriser_erreur("Durée étalonnage MQTT invalide")
+            publier_status(client_mqtt)
+            return
+
         lancer_etalonnage(
             client_mqtt,
-            int(duree_s)
+            duree_s
         )
 
     elif commande == "RESET_BASELINE":
         reset_baseline(client_mqtt)
 
     else:
-        print(f"[COMMANDE] Inconnue : {commande}")
+        memoriser_erreur(f"Commande inconnue : {commande}")
+        publier_status(client_mqtt)
 
 
 def on_message(client_mqtt, userdata, msg) -> None:
@@ -763,8 +1001,48 @@ def on_message(client_mqtt, userdata, msg) -> None:
                 donnees
             )
 
+    except json.JSONDecodeError as erreur:
+        memoriser_erreur(f"Message MQTT JSON invalide : {erreur}")
+
     except Exception as erreur:
-        print(f"[MQTT] Erreur : {erreur}")
+        memoriser_erreur(f"Erreur traitement MQTT : {erreur}")
+
+
+def on_connect(client_mqtt, userdata, flags, reason_code, properties=None):
+    """
+    @brief Callback connexion MQTT.
+
+    @details
+    Cette fonction est appelée lors de la connexion initiale et lors des
+    reconnexions automatiques. Elle réabonne le boîtier à ses topics et publie
+    son annonce ainsi que son status.
+
+    @param client_mqtt Client MQTT.
+    @param userdata Données utilisateur.
+    @param flags Drapeaux MQTT.
+    @param reason_code Code de retour de connexion.
+    @param properties Propriétés MQTT optionnelles.
+    """
+
+    global MQTT_CONNECTE
+
+    if reason_code == 0:
+        with LOCK_ETAT:
+            MQTT_CONNECTE = True
+
+        print("[MQTT] Connecté")
+
+        client_mqtt.subscribe(topic_config)
+        client_mqtt.subscribe(topic_commande)
+
+        publier_annonce(client_mqtt)
+        publier_status(client_mqtt)
+
+    else:
+        with LOCK_ETAT:
+            MQTT_CONNECTE = False
+
+        memoriser_erreur(f"Connexion MQTT refusée : {reason_code}")
 
 
 def on_disconnect(
@@ -784,48 +1062,167 @@ def on_disconnect(
     @param properties Propriétés MQTT optionnelles.
     """
 
+    global MQTT_CONNECTE
+
+    with LOCK_ETAT:
+        MQTT_CONNECTE = False
+
     print(f"[MQTT] Déconnexion : {reason_code}")
 
 
 # ============================================================================
-# Chargement configuration
+# Initialisation MQTT
 # ============================================================================
 
-config = charger_config_boitier()
-config_leds = charger_config_leds()
+def connecter_mqtt_avec_reessai(client_mqtt: mqtt.Client) -> None:
+    """
+    @brief Connecte le client MQTT avec réessais.
+
+    @details
+    Si le broker MQTT est indisponible au démarrage, le boîtier ne s'arrête
+    pas. Il retente la connexion toutes les MQTT_RECONNECT_MIN_DELAY secondes.
+
+    @param client_mqtt Client MQTT configuré.
+    """
+
+    while True:
+        try:
+            client_mqtt.connect(
+                MQTT_BROKER,
+                MQTT_PORT,
+                MQTT_KEEPALIVE
+            )
+
+            print("[MQTT] Connexion initiale demandée")
+            return
+
+        except Exception as erreur:
+            memoriser_erreur(f"Connexion MQTT impossible : {erreur}")
+            time.sleep(MQTT_RECONNECT_MIN_DELAY)
 
 
 # ============================================================================
-# Initialisation matériel
+# Boucle principale
 # ============================================================================
 
-print("Initialisation réseau...")
+def executer_cycle_mesure() -> None:
+    """
+    @brief Exécute un cycle de fonctionnement du boîtier.
 
-carte = CarteReseau()
+    @details
+    Le cycle comprend :
+    - publication périodique du status ;
+    - sauvegarde périodique de la baseline ;
+    - vérification de l'état courant ;
+    - lecture du capteur si les mesures sont actives ;
+    - affichage LED ;
+    - publication MQTT de la mesure.
+    """
 
-mac = carte.getMac().upper()
-mac_topic = mac.replace(":", "-")
+    global dernier_status
+    global derniere_sauvegarde_baseline
 
-print("MAC :", mac)
-print("IP :", carte.getIP())
+    maintenant = time.time()
 
-print("Initialisation LEDs...")
+    if maintenant - dernier_status >= QAI_INTERVALLE_STATUS:
+        publier_status(client)
+        dernier_status = maintenant
 
-afficheur = AfficheurLED(
-    config_leds["pinLedVerte"],
-    config_leds["pinLedOrange"],
-    config_leds["pinLedRouge"]
-)
+    if (
+        maintenant - derniere_sauvegarde_baseline
+        >= QAI_INTERVALLE_SAUVEGARDE_BASELINE
+    ):
+        sauvegarder_baseline_periodique()
+        derniere_sauvegarde_baseline = maintenant
 
-afficheur.afficherCode("INIT")
+    etat = snapshot_etat()
 
-print("Initialisation capteur...")
+    if etat["etalonnage_en_cours"]:
+        afficheur.afficherCode("APPAIRAGE")
+        time.sleep(QAI_INTERVALLE_ATTENTE)
+        return
 
-capteur = CapteurSGP30()
+    if not etat["mesure_active"]:
+        afficheur.afficherCode("APPAIRAGE")
+        time.sleep(QAI_INTERVALLE_ATTENTE)
+        return
 
-if not capteur.estActif():
-    print("[ERREUR] Capteur SGP30 absent")
-    afficheur.afficherCode("CAPTEUR_ERR")
+    if not config.get("active", False):
+        afficheur.afficherCode("APPAIRAGE")
+        time.sleep(QAI_INTERVALLE_ATTENTE)
+        return
+
+    lecture_ok = capteur.lire_mesure()
+
+    if not lecture_ok:
+        memoriser_erreur("Lecture capteur SGP30 impossible")
+        afficheur.afficherCode("CAPTEUR_ERR")
+        time.sleep(QAI_INTERVALLE_ATTENTE)
+        return
+
+    co2 = capteur.getCO2()
+    tvoc = capteur.getTVOC()
+
+    print(f"CO2={co2} ppm | TVOC={tvoc} ppb")
+
+    afficheur.afficherEtatCO2(
+        co2,
+        config["seuil_bas_co2"],
+        config["seuil_haut_co2"]
+    )
+
+    publier_mesure(
+        client,
+        co2,
+        tvoc
+    )
+
+    time.sleep(
+        int(config["frequence_echantillonnage"])
+    )
+
+
+# ============================================================================
+# Initialisation application
+# ============================================================================
+
+try:
+    verifier_fichiers_obligatoires()
+
+    config = charger_config_boitier()
+    config_leds = charger_config_leds()
+
+    print("Initialisation réseau...")
+
+    carte = CarteReseau()
+
+    mac = carte.getMac().upper()
+    mac_topic = mac.replace(":", "-")
+
+    print("MAC :", mac)
+    print("IP :", carte.getIP())
+
+    print("Initialisation LEDs...")
+
+    afficheur = AfficheurLED(
+        config_leds["pinLedVerte"],
+        config_leds["pinLedOrange"],
+        config_leds["pinLedRouge"]
+    )
+
+    afficheur.afficherCode("INIT")
+
+    print("Initialisation capteur...")
+
+    capteur = CapteurSGP30()
+
+    if not capteur.estActif():
+        print("[ERREUR] Capteur SGP30 absent")
+        afficheur.afficherCode("CAPTEUR_ERR")
+        sys.exit(1)
+
+except Exception as erreur_initialisation:
+    print(f"[ERREUR CRITIQUE] Initialisation impossible : {erreur_initialisation}")
     sys.exit(1)
 
 
@@ -860,6 +1257,7 @@ client.tls_set(
     ca_certs=MQTT_CERT
 )
 
+client.on_connect = on_connect
 client.on_message = on_message
 client.on_disconnect = on_disconnect
 
@@ -868,25 +1266,15 @@ client.reconnect_delay_set(
     max_delay=MQTT_RECONNECT_MAX_DELAY
 )
 
-client.connect(
-    MQTT_BROKER,
-    MQTT_PORT,
-    MQTT_KEEPALIVE
-)
-
-client.subscribe(topic_config)
-client.subscribe(topic_commande)
+connecter_mqtt_avec_reessai(client)
 
 client.loop_start()
 
-print("MQTT connecté")
+print("MQTT initialisé")
 print("Broker :", MQTT_BROKER)
 print("Certificat :", MQTT_CERT)
 
 detecter_etalonnage_interrompu()
-
-publier_annonce(client)
-publier_status(client)
 
 
 # ============================================================================
@@ -902,61 +1290,15 @@ derniere_sauvegarde_baseline = time.time()
 # ============================================================================
 
 while True:
+    try:
+        executer_cycle_mesure()
 
-    maintenant = time.time()
+    except Exception as erreur:
+        memoriser_erreur(f"Erreur non bloquante boucle principale : {erreur}")
 
-    if maintenant - dernier_status >= QAI_INTERVALLE_STATUS:
-        publier_status(client)
-        dernier_status = maintenant
+        try:
+            afficheur.afficherCode("CAPTEUR_ERR")
+        except Exception:
+            pass
 
-    if (
-        maintenant - derniere_sauvegarde_baseline
-        >= QAI_INTERVALLE_SAUVEGARDE_BASELINE
-    ):
-        sauvegarder_baseline_periodique()
-        derniere_sauvegarde_baseline = maintenant
-
-    etat = snapshot_etat()
-
-    if etat["etalonnage_en_cours"]:
-        afficheur.afficherCode("APPAIRAGE")
         time.sleep(QAI_INTERVALLE_ATTENTE)
-        continue
-
-    if not etat["mesure_active"]:
-        afficheur.afficherCode("APPAIRAGE")
-        time.sleep(QAI_INTERVALLE_ATTENTE)
-        continue
-
-    if not config.get("active", False):
-        afficheur.afficherCode("APPAIRAGE")
-        time.sleep(QAI_INTERVALLE_ATTENTE)
-        continue
-
-    lecture_ok = capteur.lire_mesure()
-
-    if not lecture_ok:
-        afficheur.afficherCode("CAPTEUR_ERR")
-        time.sleep(QAI_INTERVALLE_ATTENTE)
-        continue
-
-    co2 = capteur.getCO2()
-    tvoc = capteur.getTVOC()
-
-    print(f"CO2={co2} ppm | TVOC={tvoc} ppb")
-
-    afficheur.afficherEtatCO2(
-        co2,
-        config["seuil_bas_co2"],
-        config["seuil_haut_co2"]
-    )
-
-    publier_mesure(
-        client,
-        co2,
-        tvoc
-    )
-
-    time.sleep(
-        config["frequence_echantillonnage"]
-    )

@@ -15,7 +15,12 @@ défini dans le fichier config/.env.
 - la pièce associée au boîtier est recherchée ;
 - les seuils CO2 de la campagne sont récupérés ;
 - la qualité de l'air est calculée ;
-- la mesure est insérée dans la table mesure.
+- la mesure est insérée dans la table mesure ;
+- la date de dernière mesure du boîtier est mise à jour dans boitier_qai.
+
+Cette dernière mise à jour permet au service de supervision de vérifier
+rapidement si un boîtier publie encore des mesures, sans parcourir la table
+historique mesure.
 
 La configuration est lue strictement depuis :
 
@@ -52,13 +57,15 @@ load_dotenv(FICHIER_ENV)
 
 def lire_variable_env(nom: str) -> str:
     """
-    Lit une variable d'environnement obligatoire depuis le fichier .env.
+    @brief Lit une variable d'environnement obligatoire.
 
+    @details
     Le service s'arrête volontairement si une variable est absente.
     Cela évite d'utiliser des valeurs codées en dur dans le code source.
 
     @param nom Nom de la variable attendue.
     @return Valeur de la variable.
+    @throw RuntimeError Si la variable est absente ou vide.
     """
 
     valeur = os.getenv(nom)
@@ -89,10 +96,12 @@ MYSQL_PASSWORD = lire_variable_env("MYSQL_PASSWORD")
 
 def verifier_configuration() -> None:
     """
-    Vérifie les éléments de configuration externes au fichier .env.
+    @brief Vérifie les éléments de configuration externes au fichier .env.
 
-    Actuellement :
-    - existence du certificat CA MQTT.
+    @details
+    Actuellement, la vérification porte sur l'existence du certificat CA MQTT.
+
+    @throw RuntimeError Si le certificat MQTT est introuvable.
     """
 
     if not Path(MQTT_CERT).exists():
@@ -105,7 +114,7 @@ def verifier_configuration() -> None:
 
 def connecter_bdd():
     """
-    Ouvre une connexion à la base MariaDB.
+    @brief Ouvre une connexion à la base MariaDB.
 
     @return Objet connexion MariaDB.
     """
@@ -121,8 +130,9 @@ def connecter_bdd():
 
 def recuperer_piece_et_seuils(mac_wifi: str) -> dict | None:
     """
-    Récupère la pièce et les seuils associés à un boîtier.
+    @brief Récupère la pièce et les seuils associés à un boîtier.
 
+    @details
     La table piece fait le lien entre :
     - le boîtier ;
     - la campagne ;
@@ -163,7 +173,7 @@ def recuperer_piece_et_seuils(mac_wifi: str) -> dict | None:
 
 def calculer_qualite_air(co2: int, seuil_bas: int, seuil_haut: int) -> str:
     """
-    Calcule la qualité de l'air à partir du CO2.
+    @brief Calcule la qualité de l'air à partir du CO2.
 
     @param co2 Valeur CO2 mesurée en ppm.
     @param seuil_bas Seuil bas CO2 de la campagne.
@@ -180,9 +190,53 @@ def calculer_qualite_air(co2: int, seuil_bas: int, seuil_haut: int) -> str:
     return "ROUGE"
 
 
+def mettre_a_jour_date_derniere_mesure(
+    curseur,
+    mac_wifi: str,
+    timestamp_mesure: str
+) -> None:
+    """
+    @brief Met à jour la date de dernière mesure du boîtier.
+
+    @details
+    Cette fonction met à jour la colonne date_derniere_mesure dans la table
+    boitier_qai. Cette information représente l'état courant du boîtier et
+    permet à un service de supervision de détecter rapidement l'absence de
+    nouvelles mesures.
+
+    La table mesure reste l'historique complet, tandis que boitier_qai conserve
+    la dernière information utile pour la supervision.
+
+    @param curseur Curseur MariaDB déjà ouvert.
+    @param mac_wifi Adresse MAC Wi-Fi normalisée du boîtier.
+    @param timestamp_mesure Date et heure de la mesure insérée.
+    """
+
+    requete_update = """
+        UPDATE boitier_qai
+        SET
+            date_derniere_mesure = %s,
+            etat_connexion = 'connecte'
+        WHERE mac_wifi = %s
+    """
+
+    curseur.execute(
+        requete_update,
+        (
+            timestamp_mesure,
+            mac_wifi
+        )
+    )
+
+
 def inserer_mesure(donnees: dict) -> None:
     """
-    Insère une mesure reçue par MQTT dans MariaDB.
+    @brief Insère une mesure reçue par MQTT dans MariaDB.
+
+    @details
+    Après l'insertion dans la table mesure, la table boitier_qai est également
+    mise à jour avec la date de dernière mesure reçue. Les deux opérations sont
+    réalisées dans la même transaction afin d'éviter un état incohérent.
 
     Payload attendu :
 
@@ -212,8 +266,6 @@ def inserer_mesure(donnees: dict) -> None:
         print("[ERREUR] Mesure sans valeur TVOC")
         return
 
-    # Normalisation identique aux autres services :
-    # d8:3a... ou D8-3A... deviennent D8:3A:DD:DD:16:44.
     mac = str(mac).strip().upper().replace("-", ":")
 
     contexte = recuperer_piece_et_seuils(mac)
@@ -265,7 +317,17 @@ def inserer_mesure(donnees: dict) -> None:
             )
         )
 
+        mettre_a_jour_date_derniere_mesure(
+            curseur,
+            mac,
+            timestamp_mesure
+        )
+
         connexion.commit()
+
+    except Exception:
+        connexion.rollback()
+        raise
 
     finally:
         curseur.close()
@@ -276,7 +338,8 @@ def inserer_mesure(donnees: dict) -> None:
         f"id_piece={id_piece} | "
         f"CO2={co2} ppm | "
         f"TVOC={tvoc} ppb | "
-        f"qualite={qualite_air}"
+        f"qualite={qualite_air} | "
+        f"date_derniere_mesure={timestamp_mesure}"
     )
 
 
@@ -286,9 +349,16 @@ def inserer_mesure(donnees: dict) -> None:
 
 def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
     """
-    Callback appelée lors de la connexion MQTT.
+    @brief Callback appelée lors de la connexion MQTT.
 
+    @details
     Si la connexion réussit, le service s'abonne au topic des mesures.
+
+    @param client Client MQTT.
+    @param userdata Données utilisateur MQTT.
+    @param flags Drapeaux de connexion MQTT.
+    @param reason_code Code de retour de connexion.
+    @param properties Propriétés MQTT optionnelles.
     """
 
     if reason_code == 0:
@@ -301,7 +371,11 @@ def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
 
 def on_message(client, userdata, msg) -> None:
     """
-    Callback appelée à la réception d'une mesure MQTT.
+    @brief Callback appelée à la réception d'une mesure MQTT.
+
+    @param client Client MQTT.
+    @param userdata Données utilisateur MQTT.
+    @param msg Message MQTT reçu.
     """
 
     try:
@@ -329,7 +403,11 @@ def on_message(client, userdata, msg) -> None:
 
 def main() -> None:
     """
-    Point d'entrée principal du service.
+    @brief Point d'entrée principal du service.
+
+    @details
+    Initialise la configuration, prépare le client MQTT TLS, puis démarre
+    l'écoute permanente des messages de mesure.
     """
 
     verifier_configuration()
