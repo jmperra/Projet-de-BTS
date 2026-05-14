@@ -13,8 +13,8 @@ OUTPUT_LANGUAGE        = French
 # Dossiers
 # ============================================================
 
-OUTPUT_DIRECTORY       = "C:/Users/jeanm/Documents/CNED/Projet E6/e6mqa/Docs/Code"
-INPUT                  = "C:/Users/jeanm/Documents/CNED/Projet E6/e6mqa/Code"
+INPUT = Code README.md
+OUTPUT_DIRECTORY = docs/Doxygen
 
 RECURSIVE              = YES
 CREATE_SUBDIRS         = NO

@@ -77,19 +77,13 @@ doxygen:
   stage: documentation
   image: alpine:latest
   before_script:
-    # Installe Doxygen et Graphviz dans le conteneur Alpine.
     - apk add --no-cache doxygen graphviz
+    - mkdir -p docs/Doxygen
   script:
-    # Génère la documentation technique à partir du Doxyfile.
     - doxygen Doxyfile
   artifacts:
-    # Fichiers conservés par GitLab après exécution du job.
     paths:
       - docs/Doxygen/
-      - html/
-
-    # Durée de conservation des artefacts.
     expire_in: 1 week
   only:
-    # La documentation est générée uniquement sur la branche principale.
     - main
