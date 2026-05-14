@@ -5,115 +5,73 @@
 @file reception_annonce_boitier.py
 @brief Réception MQTT des annonces de boîtiers QAI et enregistrement MariaDB.
 
-Ce service écoute le topic MQTT d'annonce des boîtiers QAI.
+@details
+Ce service écoute le topic MQTT d'annonce des boîtiers QAI. À chaque annonce
+reçue, le payload JSON est contrôlé, l'adresse MAC est normalisée, les champs
+réseau sont validés, puis le boîtier est créé ou mis à jour dans la table
+boitier_qai.
 
-À chaque annonce reçue :
-- le message JSON est décodé ;
-- l'adresse MAC est normalisée ;
-- le boîtier est créé s'il n'existe pas ;
-- sinon, ses informations sont mises à jour.
+Le boîtier ne peut pas modifier librement son etat_appairage. Cet état est fixé
+à en_attente_appairage uniquement lors de la première création, puis reste piloté
+par le serveur ou par l'interface technicien.
 
-La table boitier_qai utilise mac_wifi comme clé primaire.
+La configuration, la connexion MariaDB, le client MQTT TLS, la validation MAC et
+le décodage JSON MQTT sont factorisés dans le module commun qai_common.
 """
 
-import json
-import os
-from pathlib import Path
-
 import mysql.connector
-import paho.mqtt.client as mqtt
-from dotenv import load_dotenv
+
+from qai_common.bdd import MYSQL_DATABASE, connecter_bdd
+from qai_common.config import FICHIER_ENV, lire_env, lire_env_int
+from qai_common.json_mqtt import decoder_payload_json
+from qai_common.mqtt_client import MQTT_BROKER, MQTT_PORT, MQTT_QOS, connecter_client_mqtt, creer_client_mqtt
+from qai_common.validation import borner_entier, mac_valide, nettoyer_hostname, nettoyer_ip, nettoyer_texte, normaliser_mac, verifier_valeur_autorisee
 
 
-# ============================================================================
-# Chemins du projet
-# ============================================================================
+MQTT_TOPIC_ANNONCE = lire_env("MQTT_TOPIC_ANNONCE")
+MQTT_CLIENT_ID_ANNONCE = lire_env("MQTT_CLIENT_ID_ANNONCE")
+TAILLE_MAX_PAYLOAD = lire_env_int("QAI_TAILLE_MAX_PAYLOAD_ANNONCE", 1)
 
-REPERTOIRE_SCRIPT = Path(__file__).resolve().parent
-FICHIER_ENV = REPERTOIRE_SCRIPT / "config" / ".env"
-
-
-# ============================================================================
-# Chargement strict de la configuration
-# ============================================================================
-
-if not FICHIER_ENV.exists():
-    raise RuntimeError(f"Fichier .env introuvable : {FICHIER_ENV}")
-
-load_dotenv(FICHIER_ENV)
+ETATS_CONNEXION_AUTORISES = ["connecte_mqtt", "deconnecte", "inconnu"]
+ETATS_ETALONNAGE_AUTORISES = ["non_verifie", "aucun", "demande", "etalonnage_en_cours", "etalonnage_termine", "etalonnage_erreur"]
 
 
-def lire_variable_env(nom: str) -> str:
+def convertir_qualite_signal_wifi(valeur) -> int | None:
     """
-    Lit une variable du fichier .env.
+    @brief Convertit et valide la qualité du signal Wi-Fi.
 
-    Le service s'arrête si la variable est absente.
-    Cela évite d'utiliser des valeurs codées en dur.
-    """
+    @details
+    La qualité du signal Wi-Fi doit être comprise entre 0 et 100. Si la valeur
+    est absente, vide ou impossible à convertir, la fonction retourne None afin
+    d'éviter d'enregistrer une donnée invalide en base.
 
-    valeur = os.getenv(nom)
-
-    if valeur is None or valeur.strip() == "":
-        raise RuntimeError(f"Variable absente dans le .env : {nom}")
-
-    return valeur.strip()
-
-
-MQTT_BROKER = lire_variable_env("MQTT_BROKER")
-MQTT_PORT = int(lire_variable_env("MQTT_PORT"))
-MQTT_USER = lire_variable_env("MQTT_USER")
-MQTT_PASSWORD = lire_variable_env("MQTT_PASSWORD")
-MQTT_CERT = lire_variable_env("MQTT_CERT")
-MQTT_TOPIC_ANNONCE = lire_variable_env("MQTT_TOPIC_ANNONCE")
-
-MYSQL_HOST = lire_variable_env("MYSQL_HOST")
-MYSQL_PORT = int(lire_variable_env("MYSQL_PORT"))
-MYSQL_DATABASE = lire_variable_env("MYSQL_DATABASE")
-MYSQL_USER = lire_variable_env("MYSQL_USER")
-MYSQL_PASSWORD = lire_variable_env("MYSQL_PASSWORD")
-
-
-# ============================================================================
-# Vérification complémentaire
-# ============================================================================
-
-def verifier_configuration() -> None:
-    """
-    Vérifie les éléments non contrôlables par os.getenv :
-    - existence du certificat MQTT.
+    @param valeur Valeur reçue dans le payload MQTT.
+    @return Qualité Wi-Fi entre 0 et 100, ou None si la valeur est invalide.
     """
 
-    if not Path(MQTT_CERT).exists():
-        raise RuntimeError(f"Certificat MQTT introuvable : {MQTT_CERT}")
+    if valeur is None:
+        return None
 
+    qualite = borner_entier(valeur, 0, 100, -1)
 
-# ============================================================================
-# Base MariaDB
-# ============================================================================
+    if qualite == -1:
+        return None
 
-def connecter_bdd():
-    """
-    Ouvre une connexion à MariaDB.
-    """
-
-    return mysql.connector.connect(
-        host=MYSQL_HOST,
-        port=MYSQL_PORT,
-        database=MYSQL_DATABASE,
-        user=MYSQL_USER,
-        password=MYSQL_PASSWORD
-    )
+    return qualite
 
 
 def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
     """
-    Crée ou met à jour un boîtier QAI.
+    @brief Crée ou met à jour un boîtier QAI dans MariaDB.
 
-    La requête utilise un UPSERT MariaDB :
-    - INSERT lors de la première annonce ;
-    - UPDATE lors des annonces suivantes.
+    @details
+    La fonction utilise une requête UPSERT MariaDB avec ON DUPLICATE KEY UPDATE.
+    Lors de la première création, etat_appairage est fixé à
+    en_attente_appairage. Lors des mises à jour suivantes, etat_appairage n'est
+    pas modifié afin d'empêcher un boîtier de changer lui-même son état
+    d'appairage.
 
-    Cela garantit une seule ligne par boîtier grâce à la clé primaire mac_wifi.
+    @param donnees Dictionnaire issu du payload JSON MQTT.
     """
 
     mac = donnees.get("mac")
@@ -122,17 +80,20 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
         print("[ERREUR] Message sans adresse MAC")
         return
 
-    # Normalisation unique en base :
-    # D8-3A-DD-DD-16-44 ou d8:3a:... deviennent D8:3A:DD:DD:16:44.
-    mac = str(mac).strip().upper().replace("-", ":")
+    mac = normaliser_mac(mac)
 
-    hostname = donnees.get("hostname")
-    ip = donnees.get("ip")
+    if not mac_valide(mac):
+        print(f"[ERREUR] Adresse MAC invalide ignorée : {mac}")
+        return
 
-    etat_appairage = donnees.get("etat", "en_attente_appairage")
-    etat_etalonnage = donnees.get("etat_etalonnage", "non_verifie")
-    etat_connexion = donnees.get("etat_connexion", "connecte_mqtt")
-    qualite_signal_wifi = donnees.get("qualite_signal_wifi")
+    hostname = nettoyer_hostname(donnees.get("hostname"))
+    ip = nettoyer_ip(donnees.get("ip"))
+    etat_etalonnage = nettoyer_texte(donnees.get("etat_etalonnage"), "non_verifie", 64)
+    etat_connexion = nettoyer_texte(donnees.get("etat_connexion"), "connecte_mqtt", 64)
+
+    etat_etalonnage = verifier_valeur_autorisee(etat_etalonnage, ETATS_ETALONNAGE_AUTORISES, "non_verifie", "etat_etalonnage")
+    etat_connexion = verifier_valeur_autorisee(etat_connexion, ETATS_CONNEXION_AUTORISES, "connecte_mqtt", "etat_connexion")
+    qualite_signal_wifi = convertir_qualite_signal_wifi(donnees.get("qualite_signal_wifi"))
 
     requete = """
         INSERT INTO boitier_qai
@@ -148,13 +109,12 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
         )
         VALUES (%s, %s, NOW(), %s, %s, %s, %s, %s)
         ON DUPLICATE KEY UPDATE
-            hostname = VALUES(hostname),
+            hostname = COALESCE(VALUES(hostname), hostname),
             date_dernier_contact = NOW(),
-            etat_appairage = VALUES(etat_appairage),
             etat_etalonnage = VALUES(etat_etalonnage),
             etat_connexion = VALUES(etat_connexion),
-            ip = VALUES(ip),
-            qualite_signal_wifi = VALUES(qualite_signal_wifi)
+            ip = COALESCE(VALUES(ip), ip),
+            qualite_signal_wifi = COALESCE(VALUES(qualite_signal_wifi), qualite_signal_wifi)
     """
 
     connexion = connecter_bdd()
@@ -166,14 +126,13 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
             (
                 mac,
                 hostname,
-                etat_appairage,
+                "en_attente_appairage",
                 etat_etalonnage,
                 etat_connexion,
                 ip,
                 qualite_signal_wifi
             )
         )
-
         connexion.commit()
 
         if curseur.rowcount == 1:
@@ -186,18 +145,20 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
         connexion.close()
 
 
-# ============================================================================
-# MQTT
-# ============================================================================
-
 def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
     """
-    Callback appelée lors de la connexion MQTT.
+    @brief Callback appelée lors de la connexion au broker MQTT.
+
+    @param client Client MQTT.
+    @param userdata Données utilisateur MQTT.
+    @param flags Drapeaux MQTT.
+    @param reason_code Code de retour de connexion.
+    @param properties Propriétés MQTT optionnelles.
     """
 
     if reason_code == 0:
         print("[MQTT] Connexion réussie")
-        client.subscribe(MQTT_TOPIC_ANNONCE)
+        client.subscribe(MQTT_TOPIC_ANNONCE, qos=MQTT_QOS)
         print(f"[MQTT] Abonnement au topic : {MQTT_TOPIC_ANNONCE}")
     else:
         print(f"[MQTT] Erreur de connexion : {reason_code}")
@@ -205,20 +166,23 @@ def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
 
 def on_message(client, userdata, msg) -> None:
     """
-    Callback appelée lorsqu'une annonce de boîtier est reçue.
+    @brief Callback appelée à la réception d'une annonce MQTT.
+
+    @param client Client MQTT.
+    @param userdata Données utilisateur MQTT.
+    @param msg Message MQTT reçu.
     """
 
     try:
-        payload = msg.payload.decode("utf-8")
-        donnees = json.loads(payload)
+        donnees = decoder_payload_json(msg.payload, TAILLE_MAX_PAYLOAD)
+
+        if donnees is None:
+            return
 
         print(f"[MQTT] Message reçu sur {msg.topic}")
-        print(json.dumps(donnees, indent=4, ensure_ascii=False))
+        print(f"[MQTT] Payload annonce reçu pour mac={donnees.get('mac')}")
 
         enregistrer_ou_mettre_a_jour_boitier(donnees)
-
-    except json.JSONDecodeError:
-        print("[ERREUR] Message MQTT non valide : JSON incorrect")
 
     except mysql.connector.Error as erreur:
         print(f"[ERREUR BDD] {erreur}")
@@ -227,25 +191,16 @@ def on_message(client, userdata, msg) -> None:
         print(f"[ERREUR] {erreur}")
 
 
-# ============================================================================
-# Programme principal
-# ============================================================================
-
 def main() -> None:
     """
-    Point d'entrée du service.
+    @brief Point d'entrée principal du service.
+
+    @details
+    Crée le client MQTT TLS avec la configuration commune, associe les callbacks,
+    se connecte au broker puis lance l'écoute permanente des annonces de boîtiers.
     """
 
-    verifier_configuration()
-
-    client = mqtt.Client(
-        callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
-        client_id="qaimonitor-reception-annonces",
-        protocol=mqtt.MQTTv311
-    )
-
-    client.username_pw_set(MQTT_USER, MQTT_PASSWORD)
-    client.tls_set(ca_certs=MQTT_CERT)
+    client = creer_client_mqtt(MQTT_CLIENT_ID_ANNONCE)
 
     client.on_connect = on_connect
     client.on_message = on_message
@@ -256,7 +211,7 @@ def main() -> None:
     print(f"[CONFIG] Topic écouté : {MQTT_TOPIC_ANNONCE}")
     print(f"[CONFIG] Base MariaDB : {MYSQL_DATABASE}")
 
-    client.connect(MQTT_BROKER, MQTT_PORT, 60)
+    connecter_client_mqtt(client)
     client.loop_forever()
 
 

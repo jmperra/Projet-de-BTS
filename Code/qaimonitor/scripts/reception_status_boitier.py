@@ -6,238 +6,152 @@
 @brief Réception MQTT des états des boîtiers QAI.
 
 @details
-Ce service écoute les messages MQTT de status publiés par les boîtiers QAI.
+Ce service écoute les messages MQTT de status publiés par les boîtiers QAI. Il
+contrôle le payload JSON, vérifie la cohérence entre la MAC du topic MQTT et la
+MAC du JSON, valide les champs réseau, puis met à jour dans MariaDB l'état de
+connexion, l'état de mesure, les baselines du capteur, l'avancement de
+l'étalonnage et la date du dernier contact.
 
-Fonctions principales :
-- connexion au broker MQTT en TLS ;
-- abonnement au topic de status des boîtiers ;
-- décodage du payload JSON ;
-- normalisation de l'adresse MAC ;
-- mise à jour de l'état de connexion du boîtier ;
-- mise à jour de l'état de mesure ;
-- mise à jour des baselines du capteur ;
-- mise à jour des informations d'étalonnage ;
-- mise à jour de la date du dernier contact.
-
-Payload MQTT attendu :
-
-{
-    "mac": "D8:3A:DD:DD:16:44",
-    "mac_topic": "D8-3A-DD-DD-16-44",
-    "hostname": "qai",
-    "ip": "192.168.70.13",
-    "status_mesure": "etalonnage",
-    "campagne_id": 6,
-    "baseline_eco2": 39490,
-    "baseline_tvoc": 39351,
-    "etat_etalonnage_detail": "etalonnage_en_cours",
-    "progression_etalonnage": 42,
-    "temps_restant_etalonnage_s": 20880,
-    "temps_restant_etalonnage_hms": "05:48:00"
-}
-
-@note
-Les paramètres techniques sont chargés depuis :
-/opt/qaimonitor/scripts/config/.env
+Le boîtier ne modifie pas etat_appairage. Cet état reste piloté côté serveur ou
+interface technicien.
 """
 
-import json
-import os
-from pathlib import Path
-
 import mysql.connector
-import paho.mqtt.client as mqtt
-from dotenv import load_dotenv
+
+from qai_common.bdd import MYSQL_DATABASE, connecter_bdd
+from qai_common.config import FICHIER_ENV, lire_env, lire_env_int
+from qai_common.json_mqtt import decoder_payload_json
+from qai_common.mqtt_client import MQTT_BROKER, MQTT_CERT, MQTT_PORT, MQTT_QOS, connecter_client_mqtt, creer_client_mqtt
+from qai_common.validation import borner_entier, convertir_entier_ou_none, mac_valide, nettoyer_hostname, nettoyer_ip, nettoyer_texte, normaliser_mac, verifier_valeur_autorisee
 
 
-REPERTOIRE_SCRIPT = Path(__file__).resolve().parent
-FICHIER_ENV = REPERTOIRE_SCRIPT / "config" / ".env"
+MQTT_TOPIC_STATUS = lire_env("MQTT_TOPIC_STATUS")
+MQTT_CLIENT_ID_STATUS = lire_env("MQTT_CLIENT_ID_STATUS")
+TAILLE_MAX_PAYLOAD = lire_env_int("QAI_TAILLE_MAX_PAYLOAD_STATUS", 1)
+
+STATUTS_MESURE_AUTORISES = ["stop", "mesure", "etalonnage"]
+ETATS_ETALONNAGE_AUTORISES = [
+    "aucun",
+    "demande",
+    "etalonnage_en_cours",
+    "etalonnage_termine",
+    "etalonnage_erreur",
+    "etalonnage_interrompu",
+    "baseline_reset",
+    "erreur_reset_baseline"
+]
 
 
-if not FICHIER_ENV.exists():
-    raise RuntimeError(f"Fichier .env introuvable : {FICHIER_ENV}")
-
-load_dotenv(FICHIER_ENV)
-
-
-def lire_variable_env(nom: str) -> str:
+def extraire_mac_topic_status(topic: str) -> str | None:
     """
-    @brief Lit une variable obligatoire depuis le fichier .env.
-
-    @param nom Nom de la variable d'environnement.
-    @return Valeur de la variable sous forme de chaîne.
-    @throws RuntimeError Si la variable est absente ou vide.
-    """
-
-    valeur = os.getenv(nom)
-
-    if valeur is None or valeur.strip() == "":
-        raise RuntimeError(f"Variable absente dans le .env : {nom}")
-
-    return valeur.strip()
-
-
-def lire_variable_env_int(nom: str) -> int:
-    """
-    @brief Lit une variable obligatoire entière depuis le fichier .env.
-
-    @param nom Nom de la variable.
-    @return Valeur entière.
-    @throws RuntimeError Si la valeur n'est pas convertible en entier.
-    """
-
-    valeur = lire_variable_env(nom)
-
-    try:
-        return int(valeur)
-    except ValueError as erreur:
-        raise RuntimeError(f"Variable entière invalide dans le .env : {nom}={valeur}") from erreur
-
-
-MQTT_BROKER = lire_variable_env("MQTT_BROKER")
-MQTT_PORT = lire_variable_env_int("MQTT_PORT")
-MQTT_USER = lire_variable_env("MQTT_USER")
-MQTT_PASSWORD = lire_variable_env("MQTT_PASSWORD")
-MQTT_CERT = lire_variable_env("MQTT_CERT")
-MQTT_TOPIC_STATUS = lire_variable_env("MQTT_TOPIC_STATUS")
-
-MQTT_KEEPALIVE = int(os.getenv("MQTT_KEEPALIVE", "60"))
-MQTT_RECONNECT_MIN_DELAY = int(os.getenv("MQTT_RECONNECT_MIN_DELAY", "5"))
-MQTT_RECONNECT_MAX_DELAY = int(os.getenv("MQTT_RECONNECT_MAX_DELAY", "60"))
-
-MYSQL_HOST = lire_variable_env("MYSQL_HOST")
-MYSQL_PORT = lire_variable_env_int("MYSQL_PORT")
-MYSQL_DATABASE = lire_variable_env("MYSQL_DATABASE")
-MYSQL_USER = lire_variable_env("MYSQL_USER")
-MYSQL_PASSWORD = lire_variable_env("MYSQL_PASSWORD")
-
-
-def verifier_configuration() -> None:
-    """
-    @brief Vérifie les prérequis de configuration du service.
-
-    @throws RuntimeError Si le certificat MQTT est introuvable.
-    """
-
-    if not Path(MQTT_CERT).exists():
-        raise RuntimeError(f"Certificat MQTT introuvable : {MQTT_CERT}")
-
-
-def normaliser_mac(mac: str) -> str:
-    """
-    @brief Normalise une adresse MAC.
-
-    @param mac Adresse MAC reçue depuis le payload MQTT.
-    @return Adresse MAC en majuscules avec séparateurs deux-points.
-    """
-
-    return str(mac).strip().upper().replace("-", ":")
-
-
-def convertir_entier_ou_none(valeur) -> int | None:
-    """
-    @brief Convertit une valeur en entier ou retourne None.
+    @brief Extrait la MAC présente dans un topic MQTT de status.
 
     @details
-    Cette fonction est utilisée pour les champs optionnels envoyés par le
-    boîtier, comme les baselines du capteur. Si la valeur est absente ou
-    invalide, None est retourné afin de conserver la valeur déjà présente en
-    base avec COALESCE.
+    Le format attendu est : qai/boitiers/AA-BB-CC-DD-EE-FF/status.
+    La MAC extraite est normalisée au format AA:BB:CC:DD:EE:FF.
 
-    @param valeur Valeur à convertir.
-    @return Entier converti ou None.
+    @param topic Topic MQTT reçu.
+    @return MAC normalisée, ou None si le topic est invalide.
     """
 
-    if valeur is None:
+    morceaux = str(topic).split("/")
+
+    if len(morceaux) != 4 or morceaux[0] != "qai" or morceaux[1] != "boitiers" or morceaux[3] != "status":
+        print(f"[ERREUR] Topic status invalide : {topic}")
         return None
 
-    try:
-        return int(valeur)
-    except (TypeError, ValueError):
+    mac_topic = normaliser_mac(morceaux[2])
+
+    if not mac_valide(mac_topic):
+        print(f"[ERREUR] MAC invalide dans le topic status : {morceaux[2]}")
         return None
 
+    return mac_topic
 
-def connecter_bdd():
+
+def verifier_coherence_topic_payload(topic: str, donnees: dict) -> str | None:
     """
-    @brief Ouvre une connexion à la base MariaDB.
+    @brief Vérifie que la MAC du topic MQTT correspond à la MAC du payload JSON.
 
-    @return Objet connexion MariaDB.
+    @param topic Topic MQTT reçu.
+    @param donnees Payload JSON décodé.
+    @return MAC validée et normalisée, ou None si la cohérence est invalide.
     """
 
-    return mysql.connector.connect(
-        host=MYSQL_HOST,
-        port=MYSQL_PORT,
-        database=MYSQL_DATABASE,
-        user=MYSQL_USER,
-        password=MYSQL_PASSWORD
-    )
+    mac_topic = extraire_mac_topic_status(topic)
+    mac_payload = donnees.get("mac")
+
+    if mac_topic is None:
+        return None
+
+    if not mac_payload:
+        print("[ERREUR] Status sans adresse MAC dans le payload")
+        return None
+
+    mac_payload = normaliser_mac(mac_payload)
+
+    if not mac_valide(mac_payload):
+        print(f"[ERREUR] Adresse MAC invalide dans le payload : {mac_payload}")
+        return None
+
+    if mac_topic != mac_payload:
+        print(f"[ERREUR] Incohérence MAC topic/payload : topic={mac_topic}, payload={mac_payload}")
+        return None
+
+    return mac_payload
 
 
-def mettre_a_jour_boitier(donnees: dict) -> None:
+def mettre_a_jour_boitier(donnees: dict, topic: str) -> None:
     """
     @brief Met à jour l'état d'un boîtier QAI dans MariaDB.
 
     @details
-    Champs exploités :
-    - mac ;
-    - hostname ;
-    - ip ;
-    - status_mesure ;
-    - baseline_eco2 ;
-    - baseline_tvoc ;
-    - etat_etalonnage_detail ;
-    - progression_etalonnage ;
-    - temps_restant_etalonnage_s.
-
-    Le champ active n'est pas traité ici, car l'état actif/inactif appartient à
-    la table campagne_mesure et non à la table boitier_qai.
+    La MAC est validée à partir du topic MQTT et du payload JSON. La mise à jour
+    ne touche pas etat_appairage afin d'éviter qu'un boîtier puisse modifier son
+    propre état d'appairage.
 
     @param donnees Payload MQTT décodé sous forme de dictionnaire.
+    @param topic Topic MQTT sur lequel le message a été reçu.
     """
 
-    mac = donnees.get("mac")
+    mac = verifier_coherence_topic_payload(topic, donnees)
 
-    if not mac:
-        print("[ERREUR] Status sans adresse MAC")
+    if mac is None:
         return
 
-    mac = normaliser_mac(mac)
+    hostname = nettoyer_hostname(donnees.get("hostname"))
+    ip = nettoyer_ip(donnees.get("ip"))
+    status_mesure = nettoyer_texte(donnees.get("status_mesure"), "stop", 32)
+    etat_etalonnage = nettoyer_texte(donnees.get("etat_etalonnage_detail"), "aucun", 64)
 
-    hostname = donnees.get("hostname")
-    ip = donnees.get("ip")
-    status_mesure = donnees.get("status_mesure", "stop")
+    status_mesure = verifier_valeur_autorisee(status_mesure, STATUTS_MESURE_AUTORISES, "stop", "status_mesure")
+    etat_etalonnage = verifier_valeur_autorisee(etat_etalonnage, ETATS_ETALONNAGE_AUTORISES, "aucun", "etat_etalonnage_detail")
+
     baseline_eco2 = convertir_entier_ou_none(donnees.get("baseline_eco2"))
     baseline_tvoc = convertir_entier_ou_none(donnees.get("baseline_tvoc"))
-    etat_etalonnage = donnees.get("etat_etalonnage_detail", "aucun")
-    progression_etalonnage = convertir_entier_ou_none(donnees.get("progression_etalonnage"))
-    temps_restant_etalonnage_s = convertir_entier_ou_none(donnees.get("temps_restant_etalonnage_s"))
+    progression_etalonnage = borner_entier(donnees.get("progression_etalonnage"), 0, 100, 0)
+    temps_restant_etalonnage_s = borner_entier(donnees.get("temps_restant_etalonnage_s"), 0, 86400, 0)
 
-    if progression_etalonnage is None:
-        progression_etalonnage = 0
-
-    if temps_restant_etalonnage_s is None:
-        temps_restant_etalonnage_s = 0
+    requete = """
+        UPDATE boitier_qai
+        SET
+            hostname = COALESCE(%s, hostname),
+            ip = COALESCE(%s, ip),
+            status_mesure = %s,
+            baseline_eco2 = COALESCE(%s, baseline_eco2),
+            baseline_tvoc = COALESCE(%s, baseline_tvoc),
+            etat_connexion = %s,
+            date_dernier_contact = NOW(),
+            etat_etalonnage = %s,
+            progression_etalonnage = %s,
+            temps_restant_etalonnage_s = %s
+        WHERE mac_wifi = %s
+    """
 
     connexion = connecter_bdd()
     curseur = connexion.cursor()
 
     try:
-        requete = """
-            UPDATE boitier_qai
-            SET
-                hostname = COALESCE(%s, hostname),
-                ip = %s,
-                status_mesure = %s,
-                baseline_eco2 = COALESCE(%s, baseline_eco2),
-                baseline_tvoc = COALESCE(%s, baseline_tvoc),
-                etat_connexion = %s,
-                date_dernier_contact = NOW(),
-                etat_etalonnage = %s,
-                progression_etalonnage = %s,
-                temps_restant_etalonnage_s = %s
-            WHERE mac_wifi = %s
-        """
-
         curseur.execute(
             requete,
             (
@@ -278,7 +192,7 @@ def mettre_a_jour_boitier(donnees: dict) -> None:
 
 def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
     """
-    @brief Callback appelée lors de la connexion MQTT.
+    @brief Callback appelée lors de la connexion au broker MQTT.
 
     @param client Client MQTT.
     @param userdata Données utilisateur.
@@ -289,7 +203,7 @@ def on_connect(client, userdata, flags, reason_code, properties=None) -> None:
 
     if reason_code == 0:
         print("[MQTT] Connexion réussie")
-        client.subscribe(MQTT_TOPIC_STATUS, qos=1)
+        client.subscribe(MQTT_TOPIC_STATUS, qos=MQTT_QOS)
         print(f"[MQTT] Abonnement au topic : {MQTT_TOPIC_STATUS}")
     else:
         print(f"[MQTT] Erreur de connexion : {reason_code}")
@@ -311,7 +225,7 @@ def on_disconnect(client, userdata, disconnect_flags, reason_code, properties=No
 
 def on_message(client, userdata, msg) -> None:
     """
-    @brief Callback appelée à la réception d'un message MQTT.
+    @brief Callback appelée à la réception d'un message MQTT status.
 
     @param client Client MQTT.
     @param userdata Données utilisateur.
@@ -319,16 +233,15 @@ def on_message(client, userdata, msg) -> None:
     """
 
     try:
-        payload = msg.payload.decode("utf-8")
-        donnees = json.loads(payload)
+        donnees = decoder_payload_json(msg.payload, TAILLE_MAX_PAYLOAD)
+
+        if donnees is None:
+            return
 
         print(f"[MQTT] Status reçu sur {msg.topic}")
-        print(json.dumps(donnees, indent=4, ensure_ascii=False))
+        print(f"[MQTT] Payload status reçu pour mac={donnees.get('mac')}")
 
-        mettre_a_jour_boitier(donnees)
-
-    except json.JSONDecodeError:
-        print("[ERREUR] Message MQTT non valide : JSON incorrect")
+        mettre_a_jour_boitier(donnees, msg.topic)
 
     except mysql.connector.Error as erreur:
         print(f"[ERREUR BDD] {erreur}")
@@ -342,29 +255,15 @@ def main() -> None:
     @brief Point d'entrée principal du service reception_status_boitier.
 
     @details
-    Initialise la vérification de configuration, le client MQTT, TLS, les
-    callbacks et la boucle MQTT bloquante.
+    Crée le client MQTT TLS avec la configuration commune, associe les callbacks,
+    se connecte au broker puis démarre l'écoute permanente des statuts boîtiers.
     """
 
-    verifier_configuration()
-
-    client = mqtt.Client(
-        callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
-        client_id="qaimonitor-status-boitiers",
-        protocol=mqtt.MQTTv311
-    )
-
-    client.username_pw_set(MQTT_USER, MQTT_PASSWORD)
-    client.tls_set(ca_certs=MQTT_CERT)
+    client = creer_client_mqtt(MQTT_CLIENT_ID_STATUS)
 
     client.on_connect = on_connect
     client.on_disconnect = on_disconnect
     client.on_message = on_message
-
-    client.reconnect_delay_set(
-        min_delay=MQTT_RECONNECT_MIN_DELAY,
-        max_delay=MQTT_RECONNECT_MAX_DELAY
-    )
 
     print("[DEMARRAGE] Service réception status boîtiers QAI")
     print(f"[CONFIG] Fichier .env : {FICHIER_ENV}")
@@ -373,7 +272,7 @@ def main() -> None:
     print(f"[CONFIG] Certificat MQTT : {MQTT_CERT}")
     print(f"[CONFIG] Base MariaDB : {MYSQL_DATABASE}")
 
-    client.connect(MQTT_BROKER, MQTT_PORT, MQTT_KEEPALIVE)
+    connecter_client_mqtt(client)
     client.loop_forever()
 
 

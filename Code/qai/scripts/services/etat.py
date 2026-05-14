@@ -17,6 +17,48 @@ Les erreurs actives représentent uniquement les défauts présents au moment du
 snapshot. Aucun historique n'est conservé dans ce module. L'historique reste
 dans les logs Python.
 
+
+Gestion des erreurs : 
+| Code                | Couleur / vitesse                      | Signification métier                                      |
+| ------------------- | -------------------------------------- | --------------------------------------------------------- |
+| `INIT`              | Vert clignotant moyen, 2 Hz            | Démarrage du boîtier                                      |
+| `MESURE_OK`         | Vert fixe                              | Mesure active, air correct                                |
+| `AIR_MOYEN`         | Orange fixe                            | Mesure active, CO2 entre seuil bas et seuil haut          |
+| `AIR_DEGRADE`       | Rouge fixe                             | Mesure active, CO2 au-dessus du seuil haut                |
+| `NON_APPAIRE`       | Orange clignotant lent, 1 Hz           | Boîtier fonctionnel mais non associé à une pièce/campagne |
+| `CAMPAGNE_INACTIVE` | Orange clignotant moyen, 2 Hz          | Boîtier appairé mais campagne arrêtée                     |
+| `ETALONNAGE`        | Vert + orange alternés lentement       | Étalonnage en cours                                       |
+| `ETALONNAGE_ERR`    | Rouge + orange alternés rapidement     | Étalonnage échoué ou interrompu                           |
+| `WIFI_ERR`          | Orange clignotant rapide, 4 Hz         | Réseau Wi-Fi indisponible                                 |
+| `MQTT_ERR`          | Rouge clignotant lent, 1 Hz            | Serveur MQTT inaccessible                                 |
+| `TLS_ERR`           | Rouge clignotant moyen, 2 Hz           | Certificat TLS absent ou invalide                         |
+| `CONFIG_ERR`        | Rouge clignotant moyen, 2 Hz           | Configuration locale ou distante invalide                 |
+| `CAPTEUR_ERR`       | Rouge clignotant rapide, 4 Hz          | Capteur SGP30 absent ou lecture impossible                |
+| `SYSTEM_ERR`        | Rouge fixe + extinction courte répétée | Erreur interne non classée                                |
+
+
+
+| Priorité | État affiché                           |
+| -------- | -------------------------------------- |
+| 1        | Erreur critique : capteur, config, TLS |
+| 2        | Erreur communication : Wi-Fi, MQTT     |
+| 3        | Étalonnage                             |
+| 4        | Non appairé / campagne inactive        |
+| 5        | Qualité d’air CO2                      |
+
+Couleur = domaine métier
+Vert = fonctionnement normal
+Orange = attente / intervention technicien
+Rouge = défaut
+
+Vitesse = gravité
+Fixe = état stable
+Lent = attente
+Moyen = action nécessaire
+Rapide = critique
+
+
+
 Chaque erreur active alimente trois éléments :
 - le journal Python avec print() ;
 - la liste des erreurs actives publiée en MQTT ;
