@@ -91,3 +91,18 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+
+
+
+root@vmmonitoring:/home/adminmonitor# systemctl list-units --type=service --all | grep -i qai
+  qaimonitor-annonces.service                                                               loaded    active     running      Service reception annonces boitiers QAI
+  qaimonitor-mesures.service                                                                loaded    active     running      Service reception mesures QAI
+  qaimonitor-status.service                                                                 loaded    active     running      Service réception status boîtiers QAI
+  qaimonitor-surveillance-mesures.service                                                   loaded    active     running      QAI - Surveillance automatique des mesures
+
+
+root@qai:/home/adminmonitor#  systemctl list-units --type=service --all | grep -i qai
+  qai.service                                                 loaded    active   running Service boîtier QAI - mesures capteur et MQTT
+root@qai:/home/adminmonitor#
+

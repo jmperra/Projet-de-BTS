@@ -16,9 +16,12 @@ Principe :
 - rechercher les campagnes actives ;
 - rechercher les pièces associées à un boîtier ;
 - lire la fréquence d'échantillonnage de la campagne ;
+- lire les seuils CO2 de la campagne ;
 - calculer le délai maximal autorisé sans mesure ;
-- si la dernière mesure est trop ancienne, publier une commande START ;
-- journaliser la relance automatique dans journal_technicien.
+- si la dernière mesure est absente ou trop ancienne :
+  - publier la configuration complète vers le boîtier ;
+  - publier une commande START ;
+  - journaliser la relance automatique.
 
 Le délai maximal autorisé est calculé ainsi :
 
@@ -79,31 +82,72 @@ def lire_variable_env(nom: str) -> str:
     return valeur.strip()
 
 
+def lire_variable_env_int(nom: str, minimum: int = 0) -> int:
+    """
+    @brief Lit une variable d'environnement entière obligatoire.
+
+    @param nom Nom de la variable attendue.
+    @param minimum Valeur minimale autorisée.
+    @return Valeur entière.
+    @throw RuntimeError Si la variable est absente, vide ou invalide.
+    """
+
+    valeur = lire_variable_env(nom)
+
+    try:
+        entier = int(valeur)
+
+    except ValueError as erreur:
+        raise RuntimeError(
+            f"Variable entière invalide dans le .env : {nom}={valeur}"
+        ) from erreur
+
+    if entier < minimum:
+        raise RuntimeError(
+            f"Variable trop petite dans le .env : {nom}={entier}"
+        )
+
+    return entier
+
+
 MQTT_BROKER = lire_variable_env("MQTT_BROKER")
-MQTT_PORT = int(lire_variable_env("MQTT_PORT"))
+MQTT_PORT = lire_variable_env_int("MQTT_PORT", 1)
 MQTT_USER = lire_variable_env("MQTT_USER")
 MQTT_PASSWORD = lire_variable_env("MQTT_PASSWORD")
 MQTT_CERT = lire_variable_env("MQTT_CERT")
-MQTT_KEEPALIVE = int(lire_variable_env("MQTT_KEEPALIVE"))
-MQTT_RECONNECT_MIN_DELAY = int(lire_variable_env("MQTT_RECONNECT_MIN_DELAY"))
-MQTT_RECONNECT_MAX_DELAY = int(lire_variable_env("MQTT_RECONNECT_MAX_DELAY"))
+MQTT_KEEPALIVE = lire_variable_env_int("MQTT_KEEPALIVE", 10)
+MQTT_RECONNECT_MIN_DELAY = lire_variable_env_int(
+    "MQTT_RECONNECT_MIN_DELAY",
+    1
+)
+MQTT_RECONNECT_MAX_DELAY = lire_variable_env_int(
+    "MQTT_RECONNECT_MAX_DELAY",
+    MQTT_RECONNECT_MIN_DELAY
+)
 
 MYSQL_HOST = lire_variable_env("MYSQL_HOST")
-MYSQL_PORT = int(lire_variable_env("MYSQL_PORT"))
+MYSQL_PORT = lire_variable_env_int("MYSQL_PORT", 1)
 MYSQL_DATABASE = lire_variable_env("MYSQL_DATABASE")
 MYSQL_USER = lire_variable_env("MYSQL_USER")
 MYSQL_PASSWORD = lire_variable_env("MYSQL_PASSWORD")
 
-QAI_RELANCE_MULTIPLICATEUR_ECHANTILLONNAGE = int(
-    lire_variable_env("QAI_RELANCE_MULTIPLICATEUR_ECHANTILLONNAGE")
+QAI_RELANCE_MULTIPLICATEUR_ECHANTILLONNAGE = lire_variable_env_int(
+    "QAI_RELANCE_MULTIPLICATEUR_ECHANTILLONNAGE",
+    1
 )
 
-QAI_INTERVALLE_SURVEILLANCE_RELANCE = int(
-    lire_variable_env("QAI_INTERVALLE_SURVEILLANCE_RELANCE")
+QAI_INTERVALLE_SURVEILLANCE_RELANCE = lire_variable_env_int(
+    "QAI_INTERVALLE_SURVEILLANCE_RELANCE",
+    1
 )
 
-QAI_ID_TECHNICIEN_SYSTEME = int(
-    lire_variable_env("QAI_ID_TECHNICIEN_SYSTEME")
+QAI_ID_TECHNICIEN_SYSTEME = lire_variable_env_int(
+    "QAI_ID_TECHNICIEN_SYSTEME",
+    1
+)
+
+QAI_DELAI_ENTRE_CONFIG_ET_START = int(
+    os.getenv("QAI_DELAI_ENTRE_CONFIG_ET_START", "1")
 )
 
 
@@ -116,7 +160,7 @@ def verifier_configuration() -> None:
     @brief Vérifie les éléments externes nécessaires au service.
 
     @details
-    Vérifie l'existence du certificat MQTT TLS.
+    Vérifie notamment l'existence du certificat MQTT TLS.
 
     @throw RuntimeError Si le certificat MQTT est introuvable.
     """
@@ -157,6 +201,19 @@ def construire_topic_commande(mac_wifi: str) -> str:
     mac_topic = normaliser_mac_topic(mac_wifi)
 
     return f"qai/boitiers/{mac_topic}/cmd"
+
+
+def construire_topic_config(mac_wifi: str) -> str:
+    """
+    @brief Construit le topic MQTT de configuration d'un boîtier.
+
+    @param mac_wifi Adresse MAC Wi-Fi du boîtier.
+    @return Topic MQTT de configuration.
+    """
+
+    mac_topic = normaliser_mac_topic(mac_wifi)
+
+    return f"qai/boitiers/{mac_topic}/config"
 
 
 # ============================================================================
@@ -204,11 +261,15 @@ def recuperer_boiters_a_surveiller(connexion) -> list[dict]:
             b.etat_connexion,
             b.date_dernier_contact,
             b.date_derniere_mesure,
+
             p.id_piece,
             p.nom AS nom_piece,
+
             c.id_campagne,
             c.nom AS nom_campagne,
-            c.frequence_echantillonnage
+            c.frequence_echantillonnage,
+            c.seuil_bas_co2,
+            c.seuil_haut_co2
         FROM piece p
         INNER JOIN boitier_qai b
             ON p.mac_wifi_boitier = b.mac_wifi
@@ -238,7 +299,7 @@ def journaliser_relance(
 
     @details
     La table journal_technicien impose un id_technicien non nul. Le service
-    utilise donc QAI_ID_TECHNICIEN_SYSTEME, qui doit correspondre à un compte
+    utilise QAI_ID_TECHNICIEN_SYSTEME, qui doit correspondre à un compte
     technique existant dans la table technicien.
 
     @param connexion Connexion MariaDB ouverte.
@@ -291,8 +352,9 @@ def connecter_mqtt() -> mqtt.Client:
     @brief Initialise et connecte le client MQTT TLS.
 
     @details
-    Le client MQTT est utilisé uniquement pour publier les commandes START
-    vers les boîtiers qui ne publient plus de mesures.
+    Le client MQTT est utilisé pour publier :
+    - la configuration complète vers un boîtier ;
+    - la commande START vers un boîtier.
 
     @return Client MQTT connecté.
     """
@@ -322,15 +384,103 @@ def connecter_mqtt() -> mqtt.Client:
     return client
 
 
+def publier_json(
+    client_mqtt: mqtt.Client,
+    topic: str,
+    payload: dict,
+    attendre_ack: bool = True
+) -> bool:
+    """
+    @brief Publie un payload JSON sur un topic MQTT.
+
+    @param client_mqtt Client MQTT connecté.
+    @param topic Topic MQTT.
+    @param payload Dictionnaire à publier en JSON.
+    @param attendre_ack True pour attendre la fin de publication.
+    @return True si la publication est acceptée.
+    """
+
+    info = client_mqtt.publish(
+        topic,
+        json.dumps(payload),
+        qos=1
+    )
+
+    if info.rc != mqtt.MQTT_ERR_SUCCESS:
+        print(f"[MQTT] Publication refusée sur {topic}, rc={info.rc}")
+        return False
+
+    if attendre_ack:
+        info.wait_for_publish(timeout=5)
+
+        if not info.is_published():
+            print(f"[MQTT] Publication non confirmée : {topic}")
+            return False
+
+    return True
+
+
+def publier_configuration_boitier(
+    client_mqtt: mqtt.Client,
+    boitier: dict
+) -> bool:
+    """
+    @brief Publie la configuration complète vers un boîtier.
+
+    @details
+    Cette configuration est envoyée avant START afin que le boîtier mette à
+    jour son fichier config_boitier.json et connaisse :
+    - la campagne active ;
+    - la fréquence d'échantillonnage ;
+    - les seuils CO2.
+
+    @param client_mqtt Client MQTT connecté.
+    @param boitier Dictionnaire issu de la requête SQL.
+    @return True si la publication est confirmée.
+    """
+
+    topic = construire_topic_config(
+        boitier["mac_wifi"]
+    )
+
+    payload = {
+        "campagne_id": boitier["id_campagne"],
+        "active": True,
+        "frequence_echantillonnage": int(
+            boitier["frequence_echantillonnage"]
+        ),
+        "seuil_bas_co2": int(
+            boitier["seuil_bas_co2"]
+        ),
+        "seuil_haut_co2": int(
+            boitier["seuil_haut_co2"]
+        )
+    }
+
+    ok = publier_json(
+        client_mqtt,
+        topic,
+        payload,
+        attendre_ack=True
+    )
+
+    if ok:
+        print(f"[MQTT] CONFIG publiée sur {topic}")
+        print(json.dumps(payload, ensure_ascii=False))
+
+    return ok
+
+
 def publier_commande_start(
     client_mqtt: mqtt.Client,
     mac_wifi: str
-) -> None:
+) -> bool:
     """
     @brief Publie une commande START vers un boîtier.
 
     @param client_mqtt Client MQTT connecté.
     @param mac_wifi Adresse MAC Wi-Fi du boîtier.
+    @return True si la publication est confirmée.
     """
 
     topic = construire_topic_commande(mac_wifi)
@@ -341,13 +491,17 @@ def publier_commande_start(
         "date": datetime.now().isoformat(timespec="seconds")
     }
 
-    client_mqtt.publish(
+    ok = publier_json(
+        client_mqtt,
         topic,
-        json.dumps(payload),
-        qos=1
+        payload,
+        attendre_ack=True
     )
 
-    print(f"[MQTT] START publié sur {topic}")
+    if ok:
+        print(f"[MQTT] START publié sur {topic}")
+
+    return ok
 
 
 # ============================================================================
@@ -373,7 +527,7 @@ def boitier_doit_etre_relance(boitier: dict) -> tuple[bool, str, int]:
     @brief Détermine si un boîtier doit être relancé.
 
     @details
-    Un boîtier est relancé si la campagne associée est active et si :
+    Un boîtier est relancé si :
     - aucune mesure n'a encore été reçue ;
     - ou la dernière mesure est plus ancienne que le délai maximal autorisé.
 
@@ -412,6 +566,42 @@ def boitier_doit_etre_relance(boitier: dict) -> tuple[bool, str, int]:
     )
 
 
+def relancer_boitier(
+    client_mqtt: mqtt.Client,
+    boitier: dict
+) -> bool:
+    """
+    @brief Relance un boîtier en envoyant config puis START.
+
+    @details
+    L'ordre est important :
+    - la configuration est envoyée en premier ;
+    - le boîtier la sauvegarde localement ;
+    - START est envoyé ensuite.
+
+    @param client_mqtt Client MQTT connecté.
+    @param boitier Dictionnaire décrivant le boîtier et la campagne.
+    @return True si config et START ont été publiés.
+    """
+
+    config_ok = publier_configuration_boitier(
+        client_mqtt,
+        boitier
+    )
+
+    if not config_ok:
+        return False
+
+    time.sleep(QAI_DELAI_ENTRE_CONFIG_ET_START)
+
+    start_ok = publier_commande_start(
+        client_mqtt,
+        boitier["mac_wifi"]
+    )
+
+    return start_ok
+
+
 def surveiller_une_fois(
     connexion,
     client_mqtt: mqtt.Client
@@ -423,6 +613,7 @@ def surveiller_une_fois(
     Pour chaque boîtier associé à une campagne active :
     - calcule le délai maximal autorisé sans mesure ;
     - vérifie date_derniere_mesure ;
+    - publie la configuration complète si nécessaire ;
     - publie START si nécessaire ;
     - journalise l'action.
 
@@ -433,18 +624,26 @@ def surveiller_une_fois(
     boitiers = recuperer_boiters_a_surveiller(connexion)
 
     for boitier in boitiers:
-        doit_relancer, raison, delai_max = boitier_doit_etre_relance(boitier)
+
+        doit_relancer, raison, delai_max = boitier_doit_etre_relance(
+            boitier
+        )
 
         if not doit_relancer:
             continue
 
-        mac_wifi = boitier["mac_wifi"]
-        id_campagne = boitier["id_campagne"]
-
-        publier_commande_start(
+        relance_ok = relancer_boitier(
             client_mqtt,
-            mac_wifi
+            boitier
         )
+
+        id_campagne = boitier["id_campagne"]
+        mac_wifi = boitier["mac_wifi"]
+
+        if relance_ok:
+            resultat = "succès"
+        else:
+            resultat = "échec"
 
         detail = (
             f"Relance automatique du boîtier {mac_wifi} "
@@ -454,9 +653,12 @@ def surveiller_une_fois(
             f"Raison : {raison}. "
             f"Fréquence échantillonnage : "
             f"{boitier['frequence_echantillonnage']} s. "
+            f"Seuil bas CO2 : {boitier['seuil_bas_co2']} ppm. "
+            f"Seuil haut CO2 : {boitier['seuil_haut_co2']} ppm. "
             f"Multiplicateur : "
             f"{QAI_RELANCE_MULTIPLICATEUR_ECHANTILLONNAGE}. "
-            f"Délai maximal : {delai_max} s."
+            f"Délai maximal : {delai_max} s. "
+            f"Résultat publication MQTT : {resultat}."
         )
 
         journaliser_relance(
@@ -494,6 +696,10 @@ def boucle_principale() -> None:
     print(
         "[CONFIG] Intervalle surveillance : "
         f"{QAI_INTERVALLE_SURVEILLANCE_RELANCE} s"
+    )
+    print(
+        "[CONFIG] Délai entre config et START : "
+        f"{QAI_DELAI_ENTRE_CONFIG_ET_START} s"
     )
 
     while True:
