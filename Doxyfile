@@ -13,8 +13,8 @@ OUTPUT_LANGUAGE        = French
 # Dossiers
 # ============================================================
 
-INPUT = Code README.md
-OUTPUT_DIRECTORY = docs/Doxygen
+INPUT                  = Code README.md
+OUTPUT_DIRECTORY       = docs/Doxygen
 
 RECURSIVE              = YES
 CREATE_SUBDIRS         = NO
@@ -66,17 +66,14 @@ FILE_PATTERNS          = *.py \
                          Dockerfile \
                          docker-compose.yml \
                          docker-compose.yaml \
-                         *.env \
                          *.env.example \
                          *.txt
 
 EXTENSION_MAPPING      = yml=md \
-                         yaml=md \
-                         env=md
+                         yaml=md
 
 INPUT_ENCODING         = UTF-8
 MARKDOWN_SUPPORT       = YES
-MARKDOWN_STRICT        = NO
 TOC_INCLUDE_HEADINGS   = 6
 
 # ============================================================
@@ -95,7 +92,9 @@ EXCLUDE_PATTERNS       = */__pycache__/* \
                          */html/* \
                          */latex/* \
                          */.pytest_cache/* \
-                         */.mypy_cache/*
+                         */.mypy_cache/* \
+                         */docs/Doxygen/* \
+                         */public/*
 
 EXCLUDE_SYMLINKS       = YES
 
@@ -121,7 +120,6 @@ HTML_FILE_EXTENSION    = .html
 HTML_COLORSTYLE        = AUTO_LIGHT
 GENERATE_TREEVIEW      = YES
 FULL_SIDEBAR           = YES
-PAGE_OUTLINE_PANEL     = YES
 SEARCHENGINE           = YES
 
 GENERATE_LATEX         = NO
@@ -159,7 +157,7 @@ GENERATE_DEPRECATEDLIST= YES
 # ============================================================
 
 FULL_PATH_NAMES        = YES
-STRIP_FROM_PATH        = "C:/Users/jeanm/Documents/CNED/Projet E6/e6mqa/Code"
+STRIP_FROM_PATH        = Code
 
 SORT_MEMBER_DOCS       = NO
 SORT_BRIEF_DOCS        = NO
@@ -175,7 +173,7 @@ SHOW_USED_FILES        = YES
 # Graphes
 # ============================================================
 
-HAVE_DOT               = NO
+HAVE_DOT               = YES
 CLASS_GRAPH            = YES
 COLLABORATION_GRAPH    = NO
 CALL_GRAPH             = NO
@@ -197,8 +195,6 @@ SKIP_FUNCTION_MACROS   = YES
 
 PLANTUML_JAR_PATH      =
 PLANTUML_INCLUDE_PATH  =
-MERMAID_RENDER_MODE    = CLIENT_SIDE
-MERMAID_JS_URL         = https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs
 
 # ============================================================
 # Divers

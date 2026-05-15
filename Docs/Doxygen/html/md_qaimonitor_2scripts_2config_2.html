@@ -1,0 +1,320 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: =============================================================================</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md_qaimonitor_2scripts_2config_2.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">============================================================================= </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md40"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+CONFIGURATION MQTT</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+Adresse DNS ou IP du broker Mosquitto utilisé par les services serveur.</h1>
+<p>MQTT_BROKER=vmmonitoring.eryann.lan</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+Port MQTT sécurisé TLS.</h1>
+<p>MQTT_PORT=8883</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+Compte MQTT utilisé par les services Python du serveur QAI Monitor.</h1>
+<p>MQTT_USER=serveur_qai</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+Mot de passe du compte MQTT.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+À remplacer si le fichier a été partagé ou exposé.</h1>
+<p>MQTT_PASSWORD='JuwLJ%;_4UDr'</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+Certificat CA ou certificat serveur utilisé pour vérifier le broker MQTT TLS.</h1>
+<p>MQTT_CERT=/etc/mosquitto/certs/server.crt</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+Durée maximale sans échange MQTT avant envoi d'un keepalive.</h1>
+<p>MQTT_KEEPALIVE=60</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+Délai minimal avant tentative de reconnexion MQTT.</h1>
+<p>MQTT_RECONNECT_MIN_DELAY=5</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+Délai maximal entre deux tentatives de reconnexion MQTT.</h1>
+<p>MQTT_RECONNECT_MAX_DELAY=60</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+Niveau QoS utilisé pour les abonnements et publications MQTT.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+0 = au plus une fois, 1 = au moins une fois, 2 = exactement une fois.</h1>
+<p>MQTT_QOS=1</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+Temps maximal d'attente de confirmation d'une publication MQTT.</h1>
+<p>MQTT_PUBLISH_TIMEOUT=5</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+TOPICS MQTT</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
+Topic unique sur lequel les boîtiers annoncent leur présence.</h1>
+<p>MQTT_TOPIC_ANNONCE=qai/boitiers/annonce</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
+Topic de réception des statuts boîtiers.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
+Le + représente la MAC du boîtier au format AA-BB-CC-DD-EE-FF.</h1>
+<p>MQTT_TOPIC_STATUS=qai/boitiers/+/status</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
+Topic de réception des mesures QAI.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
+Le + représente la MAC du boîtier au format AA-BB-CC-DD-EE-FF.</h1>
+<p>MQTT_TOPIC_MESURES=qai/mesures/+</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+Template du topic de commande envoyé vers un boîtier.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+{mac} est remplacé par la MAC au format AA-BB-CC-DD-EE-FF.</h1>
+<p>MQTT_TOPIC_CMD_TEMPLATE=qai/boitiers/{mac}/cmd</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
+Template du topic de configuration envoyé vers un boîtier.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
+{mac} est remplacé par la MAC au format AA-BB-CC-DD-EE-FF.</h1>
+<p>MQTT_TOPIC_CONFIG_TEMPLATE=qai/boitiers/{mac}/config</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
+IDENTIFIANTS MQTT DES SERVICES</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+Client ID du service de réception des annonces.</h1>
+<p>MQTT_CLIENT_ID_ANNONCE=qaimonitor-reception-annonces</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+Client ID du service de réception des statuts.</h1>
+<p>MQTT_CLIENT_ID_STATUS=qaimonitor-status-boitiers</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+Client ID du service de réception des mesures.</h1>
+<p>MQTT_CLIENT_ID_MESURES=qaimonitor-reception-mesures</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
+Client ID du service de surveillance et relance automatique.</h1>
+<p>MQTT_CLIENT_ID_SURVEILLANCE=qaimonitor-surveillance-mesures</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+CONFIGURATION MARIADB / MYSQL</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+Adresse du serveur MariaDB.</h1>
+<p>MYSQL_HOST=localhost</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+Port TCP MariaDB.</h1>
+<p>MYSQL_PORT=3306</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+Nom de la base de données du projet QAI.</h1>
+<p>MYSQL_DATABASE=qai_db</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+Compte applicatif utilisé par les scripts Python.</h1>
+<p>MYSQL_USER=qai_app</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+Mot de passe du compte applicatif MariaDB.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+À remplacer si le fichier a été partagé ou exposé.</h1>
+<p>MYSQL_PASSWORD='&amp;E,pFsQk_2CL2'</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
+VALIDATION DES PAYLOADS MQTT</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
+Taille maximale d'un payload d'annonce reçu depuis un boîtier.</h1>
+<p>QAI_TAILLE_MAX_PAYLOAD_ANNONCE=2048</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
+Taille maximale d'un payload de mesure reçu depuis un boîtier.</h1>
+<p>QAI_TAILLE_MAX_PAYLOAD_MESURE=2048</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
+Taille maximale d'un payload de statut reçu depuis un boîtier.</h1>
+<p>QAI_TAILLE_MAX_PAYLOAD_STATUS=4096</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
+Taille maximale d'un payload publié par le serveur vers un boîtier.</h1>
+<p>QAI_TAILLE_MAX_PAYLOAD_SORTANT=2048</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+BORNES DES VALEURS QAI</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+Valeur minimale acceptée pour une mesure ou un seuil CO2, en ppm.</h1>
+<p>QAI_CO2_MIN=0</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+Valeur maximale acceptée pour une mesure ou un seuil CO2, en ppm.</h1>
+<p>QAI_CO2_MAX=60000</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+Valeur minimale acceptée pour une mesure TVOC, en ppb.</h1>
+<p>QAI_TVOC_MIN=0</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+Valeur maximale acceptée pour une mesure TVOC, en ppb.</h1>
+<p>QAI_TVOC_MAX=60000</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+Fréquence minimale d'échantillonnage autorisée pour une campagne, en secondes.</h1>
+<p>QAI_FREQUENCE_ECHANTILLONNAGE_MIN=1</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+Fréquence maximale d'échantillonnage autorisée pour une campagne, en secondes.</h1>
+<p>QAI_FREQUENCE_ECHANTILLONNAGE_MAX=86400</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+SURVEILLANCE AUTOMATIQUE DES MESURES</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+=============================================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
+Multiplicateur appliqué à la fréquence d'échantillonnage pour calculer</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+le délai maximal sans mesure avant relance.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+Exemple : fréquence 10 s et multiplicateur 3 =&gt; relance après 30 s sans mesure.</h1>
+<p>QAI_RELANCE_MULTIPLICATEUR_ECHANTILLONNAGE=3</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+Intervalle entre deux cycles de surveillance automatique, en secondes.</h1>
+<p>QAI_INTERVALLE_SURVEILLANCE_RELANCE=30</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
+Identifiant du technicien système utilisé dans journal_technicien.</h1>
+<p>QAI_ID_TECHNICIEN_SYSTEME=1</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+Délai réel entre l'envoi d'une configuration et l'envoi de START, en secondes.</h1>
+<p>QAI_DELAI_ENTRE_CONFIG_ET_START=1</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+Valeur par défaut utilisée si le délai précédent n'est pas défini.</h1>
+<p>QAI_DELAI_ENTRE_CONFIG_ET_START_DEFAUT=1</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+Valeur maximale autorisée pour le délai entre CONFIG et START.</h1>
+<p>QAI_DELAI_ENTRE_CONFIG_ET_START_MAX=30</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
+Délai minimal entre deux relances automatiques d'un même boîtier.</h1>
+<p>QAI_DELAI_MIN_ENTRE_RELANCES=300 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
