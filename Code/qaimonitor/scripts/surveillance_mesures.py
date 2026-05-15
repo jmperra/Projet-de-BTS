@@ -196,7 +196,6 @@ def recuperer_boitiers_a_surveiller(connexion) -> list[dict]:
 
     requete = """
         SELECT
-            b.id_boitier,
             b.mac_wifi,
             b.hostname,
             b.ip,
@@ -253,13 +252,13 @@ def marquer_boitier_deconnecte(connexion, boitier: dict) -> None:
     requete = """
         UPDATE boitier_qai
         SET etat_connexion = 'deconnecte'
-        WHERE id_boitier = %s
+        WHERE mac_wifi = %s
     """
 
     curseur = connexion.cursor()
 
     try:
-        curseur.execute(requete, (boitier["id_boitier"],))
+        curseur.execute(requete, (boitier["mac_wifi"],))
         print(f"[BDD] Boîtier {boitier['mac_wifi']} marqué comme déconnecté")
     finally:
         curseur.close()
