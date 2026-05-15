@@ -123,6 +123,14 @@ class Parametres:
         "QAI_ETALONNAGE_DUREE_DEFAUT_S",
         60
     )
+    QAI_ETALONNAGE_DUREE_MIN_S = lire_variable_env_int(
+        "QAI_ETALONNAGE_DUREE_MIN_S",
+        30
+    )
+    QAI_ETALONNAGE_DUREE_MAX_S = lire_variable_env_int(
+        "QAI_ETALONNAGE_DUREE_MAX_S",
+        QAI_ETALONNAGE_DUREE_DEFAUT_S
+    )
     QAI_ETALONNAGE_INTERVALLE_LECTURE = lire_variable_env_int(
         "QAI_ETALONNAGE_INTERVALLE_LECTURE",
         1
@@ -131,7 +139,11 @@ class Parametres:
         "QAI_ETALONNAGE_INTERVALLE_SAUVEGARDE",
         1
     )
-
+    QAI_ETALONNAGE_DUREE_MIN_S = lire_variable_env_int("QAI_ETALONNAGE_DUREE_MIN_S", 1)
+    QAI_ETALONNAGE_DUREE_MAX_S = lire_variable_env_int(
+        "QAI_ETALONNAGE_DUREE_MAX_S",
+        QAI_ETALONNAGE_DUREE_MIN_S
+    )
 
 parametres = Parametres()
 

@@ -401,6 +401,16 @@ def on_disconnect(client_mqtt, userdata, disconnect_flags, reason_code, properti
     """
     @brief Callback appelée lors d'une déconnexion MQTT.
 
+    @details
+    La déconnexion volontaire du client MQTT, par exemple pendant l'arrêt du
+    service ou d'un test matériel, ne doit pas être considérée comme une erreur.
+    Seules les pertes anormales de connexion sont signalées dans l'état global.
+
+    @param client_mqtt Client MQTT concerné.
+    @param userdata Données utilisateur associées au client.
+    @param disconnect_flags Drapeaux de déconnexion fournis par Paho MQTT.
+    @param reason_code Code ou raison de déconnexion.
+    @param properties Propriétés MQTT v5 éventuelles.
     @return Aucun retour.
     """
 
@@ -409,9 +419,17 @@ def on_disconnect(client_mqtt, userdata, disconnect_flags, reason_code, properti
     with LOCK_ETAT:
         etat.MQTT_CONNECTE = False
 
+    raison = str(reason_code)
+
+    if raison == "Normal disconnection" or raison == "0":
+        resoudre_erreur("MQTT_ERR")
+        afficher_codes_actifs()
+        print(f"[MQTT] Déconnexion normale : {reason_code}")
+        return
+
     signaler_erreur("MQTT_ERR", f"Déconnexion MQTT : {reason_code}")
     afficher_codes_actifs()
-    print(f"[MQTT] Déconnexion : {reason_code}")
+    print(f"[MQTT] Déconnexion anormale : {reason_code}")
 
 
 def on_message(client_mqtt, userdata, msg):

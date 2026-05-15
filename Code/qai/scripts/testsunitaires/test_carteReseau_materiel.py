@@ -30,11 +30,11 @@ REPERTOIRE_SCRIPT = Path(__file__).resolve().parent
 REPERTOIRE_PROJET = REPERTOIRE_SCRIPT.parent
 REPERTOIRE_MODULES = REPERTOIRE_PROJET / "modules"
 
-if str(REPERTOIRE_MODULES) not in sys.path:
-    sys.path.insert(0, str(REPERTOIRE_MODULES))
+for chemin in (REPERTOIRE_PROJET, REPERTOIRE_MODULES):
+    if str(chemin) not in sys.path:
+        sys.path.insert(0, str(chemin))
 
 from carteReseau import CarteReseau
-
 
 def afficher_titre(titre: str) -> None:
     """
@@ -257,10 +257,12 @@ def main() -> None:
         print()
         print(f"[ERREUR CRITIQUE] {erreur}")
         print("Le projet QAI nécessite une interface Wi-Fi avec une adresse MAC valide.")
+        sys.exit(1)
 
     except Exception as erreur:
         print()
         print(f"[ERREUR] Test interrompu : {erreur}")
+        sys.exit(1)
 
     print()
     print("[FIN] Test matériel CarteReseau terminé.")

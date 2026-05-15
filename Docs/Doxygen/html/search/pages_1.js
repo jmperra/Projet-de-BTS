@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['1_20au_20moins_20une_20fois_202_20exactement_20une_20fois_0',['0 = au plus une fois, 1 = au moins une fois, 2 = exactement une fois.',['../md_qaimonitor_2scripts_2config_2.html#autotoc_md53',1,'']]],
-  ['10_20s_20et_20multiplicateur_203_20relance_20après_2030_20s_20sans_20mesure_1',['Exemple : fréquence 10 s et multiplicateur 3 =&amp;gt; relance après 30 s sans mesure.',['../md_qaimonitor_2scripts_2config_2.html#autotoc_md104',1,'']]]
+  ['base_20de_20données_0',['Base de données',['../index.html#autotoc_md25',1,'']]],
+  ['boîtier_20de_20mesure_20raspberry_20pi_1',['Boîtier de mesure Raspberry Pi',['../index.html#autotoc_md7',1,'']]],
+  ['boîtiers_2',['boîtiers',['../index.html#autotoc_md19',1,'Annonce des boîtiers'],['../index.html#autotoc_md22',1,'Commandes envoyées aux boîtiers'],['../index.html#autotoc_md21',1,'Configuration des boîtiers'],['../index.html#autotoc_md20',1,'Statut des boîtiers']]],
+  ['bonnes_20pratiques_20utilisées_3',['Bonnes pratiques utilisées',['../index.html#autotoc_md64',1,'']]]
 ];

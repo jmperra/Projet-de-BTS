@@ -57,6 +57,7 @@ def afficher_titre(titre: str) -> None:
     @brief Affiche un titre de section.
 
     @param titre Titre à afficher.
+    @return Aucun retour.
     """
 
     print()
@@ -70,7 +71,8 @@ def afficher_appel(fonction: str, attributs: dict | None = None) -> None:
     @brief Affiche une fonction appelée et ses informations.
 
     @param fonction Nom de la fonction appelée.
-    @param attributs Paramètres, retours ou attributs.
+    @param attributs Paramètres, retours ou attributs à afficher.
+    @return Aucun retour.
     """
 
     print()
@@ -86,6 +88,7 @@ def afficher_etat_global(contexte: str) -> None:
     @brief Affiche le snapshot de l'état global.
 
     @param contexte Moment de l'affichage.
+    @return Aucun retour.
     """
 
     snapshot = etat.snapshot_etat()
@@ -112,6 +115,7 @@ def afficher_contexte(contexte: dict, titre: str) -> None:
 
     @param contexte Contexte matériel du boîtier.
     @param titre Moment de l'affichage.
+    @return Aucun retour.
     """
 
     carte = contexte.get("carte")
@@ -146,6 +150,7 @@ def afficher_config(config: dict, titre: str) -> None:
 
     @param config Configuration boîtier.
     @param titre Moment de l'affichage.
+    @return Aucun retour.
     """
 
     afficher_appel(
@@ -165,6 +170,7 @@ def afficher_mqtt_service(titre: str) -> None:
     @brief Affiche les variables globales du service MQTT.
 
     @param titre Moment de l'affichage.
+    @return Aucun retour.
     """
 
     afficher_appel(
@@ -183,6 +189,8 @@ def afficher_mqtt_service(titre: str) -> None:
 def reinitialiser_etat_global() -> None:
     """
     @brief Réinitialise l'état global avant le test.
+
+    @return Aucun retour.
     """
 
     afficher_titre("Réinitialisation état global")
@@ -204,7 +212,7 @@ def tester_initialisation_application():
     """
     @brief Teste main.initialiser_application().
 
-    @return Tuple client MQTT, contexte matériel, configuration.
+    @return Tuple contenant le client MQTT, le contexte matériel et la configuration.
     """
 
     afficher_titre("Test main.initialiser_application()")
@@ -237,6 +245,7 @@ def tester_afficher_erreurs_actives(contexte: dict) -> None:
     @brief Teste main.afficher_erreurs_actives().
 
     @param contexte Contexte matériel.
+    @return Aucun retour.
     """
 
     afficher_titre("Test main.afficher_erreurs_actives()")
@@ -264,8 +273,8 @@ def preparer_config_test(config: dict) -> dict:
     @brief Prépare une configuration courte pour le test.
 
     @details
-    Le fichier config_boitier.json n'est pas modifié. Seule la copie mémoire est
-    adaptée pour éviter d'attendre trop longtemps pendant les cycles.
+    Le fichier config_boitier.json n'est pas modifié. Une copie mémoire est
+    créée pour éviter d'altérer la configuration réelle du boîtier.
 
     @param config Configuration chargée par main.
     @return Configuration de test.
@@ -273,7 +282,7 @@ def preparer_config_test(config: dict) -> dict:
 
     afficher_titre("Préparation configuration de test")
 
-    config_test = config
+    config_test = dict(config)
     config_test["active"] = True
     config_test["frequence_echantillonnage"] = FREQUENCE_TEST_S
 
@@ -282,13 +291,18 @@ def preparer_config_test(config: dict) -> dict:
     return config_test
 
 
-def tester_cycles_manuels(client_mqtt, contexte: dict, config: dict) -> None:
+def tester_cycles_manuels(contexte: dict, config: dict) -> None:
     """
     @brief Exécute quelques cycles de mesure sans lancer la boucle infinie.
 
-    @param client_mqtt Client MQTT.
+    @details
+    La fonction mesure_service.executer_cycle_mesure() utilise le client MQTT
+    global du module mqtt_service. Le test n'a donc pas besoin de lui passer un
+    client MQTT en paramètre.
+
     @param contexte Contexte matériel.
     @param config Configuration de test.
+    @return Aucun retour.
     """
 
     afficher_titre("Test cycles manuels executer_cycle_mesure()")
@@ -298,7 +312,6 @@ def tester_cycles_manuels(client_mqtt, contexte: dict, config: dict) -> None:
     afficher_appel("résultat activer_mesure", {"retour": retour})
 
     dernier_status = 0
-    derniere_sauvegarde_baseline = time.time()
 
     for numero in range(1, NB_CYCLES_TEST + 1):
         afficher_titre(f"Cycle de mesure manuel {numero}/{NB_CYCLES_TEST}")
@@ -307,38 +320,29 @@ def tester_cycles_manuels(client_mqtt, contexte: dict, config: dict) -> None:
         afficher_contexte(contexte, "contexte avant cycle")
 
         afficher_appel(
-            "mesure_service.executer_cycle_mesure(...)",
+            "mesure_service.executer_cycle_mesure(contexte, config, dernier_status)",
             {
                 "dernier_status": dernier_status,
-                "derniere_sauvegarde_baseline": derniere_sauvegarde_baseline,
                 "config.active": config.get("active"),
                 "config.frequence_echantillonnage": config.get("frequence_echantillonnage")
             }
         )
 
-        dernier_status, derniere_sauvegarde_baseline = mesure_service.executer_cycle_mesure(
-            client_mqtt=client_mqtt,
-            contexte=contexte,
-            config=config,
-            dernier_status=dernier_status,
-            derniere_sauvegarde_baseline=derniere_sauvegarde_baseline
-        )
+        dernier_status = mesure_service.executer_cycle_mesure(contexte, config, dernier_status)
 
-        afficher_appel(
-            "résultat executer_cycle_mesure",
-            {
-                "dernier_status": dernier_status,
-                "derniere_sauvegarde_baseline": derniere_sauvegarde_baseline
-            }
-        )
-
+        afficher_appel("résultat executer_cycle_mesure", {"dernier_status": dernier_status})
         afficher_contexte(contexte, "contexte après cycle")
         afficher_etat_global("etat après cycle")
+
+        if numero < NB_CYCLES_TEST:
+            time.sleep(FREQUENCE_TEST_S)
 
 
 def tester_sauvegarde_baseline_periodique() -> None:
     """
     @brief Teste la sauvegarde périodique appelée normalement par boucle_principale().
+
+    @return Aucun retour.
     """
 
     afficher_titre("Test sauvegarde_baseline_periodique() appelée par main")
@@ -357,6 +361,7 @@ def arreter_mqtt(client_mqtt) -> None:
     @brief Arrête proprement le client MQTT.
 
     @param client_mqtt Client MQTT.
+    @return Aucun retour.
     """
 
     if client_mqtt is None:
@@ -380,6 +385,7 @@ def eteindre_leds(contexte: dict | None) -> None:
     @brief Éteint les LEDs.
 
     @param contexte Contexte matériel.
+    @return Aucun retour.
     """
 
     if contexte is None:
@@ -395,6 +401,8 @@ def eteindre_leds(contexte: dict | None) -> None:
 def main() -> None:
     """
     @brief Lance le test d'intégration de main.py.
+
+    @return Aucun retour.
     """
 
     global CLIENT_MQTT, CONTEXTE
@@ -419,7 +427,12 @@ def main() -> None:
         config_test = preparer_config_test(config)
 
         tester_sauvegarde_baseline_periodique()
-        tester_cycles_manuels(CLIENT_MQTT, CONTEXTE, config_test)
+        tester_cycles_manuels(CONTEXTE, config_test)
+
+    except Exception as erreur:
+        print()
+        print(f"[ERREUR] Test intégration main.py interrompu : {erreur}")
+        sys.exit(1)
 
     finally:
         afficher_titre("Nettoyage final")

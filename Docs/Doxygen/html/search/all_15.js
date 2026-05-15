@@ -1,13 +1,19 @@
 var searchData=
 [
-  ['on_5fconnect_0',['on_connect',['../namespaceservices_1_1mqtt__service.html#a949893d11d541c2355849d230bbc3317',1,'services.mqtt_service.on_connect()'],['../namespacereception__annonce__boitier.html#ac147cd9d49f19989e4bb3af8974c2493',1,'reception_annonce_boitier.on_connect()'],['../namespacereception__mesures.html#ac147cd9d49f19989e4bb3af8974c2493',1,'reception_mesures.on_connect()'],['../namespacereception__status__boitier.html#ac147cd9d49f19989e4bb3af8974c2493',1,'reception_status_boitier.on_connect()']]],
-  ['on_5fdisconnect_1',['on_disconnect',['../namespaceservices_1_1mqtt__service.html#ab31f1722bb0183ff266d5c8bfbf0fe73',1,'services.mqtt_service.on_disconnect()'],['../namespacereception__status__boitier.html#af37cd92370413f3631c058c8f730e6d1',1,'reception_status_boitier.on_disconnect()']]],
-  ['on_5fmessage_2',['on_message',['../namespaceservices_1_1mqtt__service.html#ae1878ea18e9593aafcf8ab923dd5916a',1,'services.mqtt_service.on_message()'],['../namespacereception__annonce__boitier.html#ab264f37ccb291efb9c7d60f24d7e1892',1,'reception_annonce_boitier.on_message()'],['../namespacereception__mesures.html#ab264f37ccb291efb9c7d60f24d7e1892',1,'reception_mesures.on_message()'],['../namespacereception__status__boitier.html#ab264f37ccb291efb9c7d60f24d7e1892',1,'reception_status_boitier.on_message()']]],
-  ['opérationnelles_3',['Fonctionnalités opérationnelles',['../index.html#autotoc_md177',1,'']]],
-  ['ou_20adresse_20ip_20du_20serveur_20mqtt_20mosquitto_4',['Nom DNS ou adresse IP du serveur MQTT Mosquitto.',['../md_qai_2scripts_2config_2.html#autotoc_md3',1,'']]],
-  ['ou_20certificat_20serveur_20utilisé_20pour_20vérifier_20le_20broker_20mqtt_20tls_5',['Certificat CA ou certificat serveur utilisé pour vérifier le broker MQTT TLS.',['../md_qaimonitor_2scripts_2config_2.html#autotoc_md48',1,'']]],
-  ['ou_20d_20erreur_6',['Temps d&apos;attente, en secondes, utilisé dans les états d&apos;attente ou d&apos;erreur.',['../md_qai_2scripts_2config_2.html#autotoc_md22',1,'']]],
-  ['ou_20exposé_7',['ou exposé',['../md_qaimonitor_2scripts_2config_2.html#autotoc_md47',1,'À remplacer si le fichier a été partagé ou exposé.'],['../md_qaimonitor_2scripts_2config_2.html#autotoc_md82',1,'À remplacer si le fichier a été partagé ou exposé.']]],
-  ['ou_20ip_20du_20broker_20mosquitto_20utilisé_20par_20les_20services_20serveur_8',['Adresse DNS ou IP du broker Mosquitto utilisé par les services serveur.',['../md_qaimonitor_2scripts_2config_2.html#autotoc_md43',1,'']]],
-  ['ou_20un_20seuil_20co2_20en_20ppm_9',['ou un seuil CO2 en ppm',['../md_qaimonitor_2scripts_2config_2.html#autotoc_md94',1,'Valeur maximale acceptée pour une mesure ou un seuil CO2, en ppm.'],['../md_qaimonitor_2scripts_2config_2.html#autotoc_md93',1,'Valeur minimale acceptée pour une mesure ou un seuil CO2, en ppm.']]]
+  ['vérifier_20le_20statut_0',['Vérifier le statut',['../index.html#autotoc_md40',1,'']]],
+  ['vérifier_20un_20service_1',['Vérifier un service',['../index.html#autotoc_md45',1,'']]],
+  ['valeur_5fdans_5fplage_2',['valeur_dans_plage',['../namespacereception__mesures.html#af990221a45e7cfcaa9a32e753858e598',1,'reception_mesures']]],
+  ['validation_2epy_3',['validation.py',['../scripts_2qai__common_2validation_8py.html',1,'(Espace de nommage global)'],['../onitor_2scripts_2qai__common_2validation_8py.html',1,'(Espace de nommage global)']]],
+  ['valider_5fconfig_5fboitier_4',['valider_config_boitier',['../namespaceservices_1_1configuration.html#a2033057f0565890f77e44d383638b521',1,'services::configuration']]],
+  ['valider_5fconfig_5fleds_5',['valider_config_leds',['../namespaceservices_1_1configuration.html#a5ffac00530d0c30bba37768243e9d302',1,'services::configuration']]],
+  ['valider_5fetat_5fetalonnage_6',['valider_etat_etalonnage',['../namespaceservices_1_1etalonnage__service.html#a08c7160d89572006d3956daf4e7d5c61',1,'services::etalonnage_service']]],
+  ['verifier_5fcertificat_5fmqtt_7',['verifier_certificat_mqtt',['../namespaceqai__common_1_1mqtt__client.html#ab6ac08c28cbb750ba479eb1d95e6d9a8',1,'qai_common::mqtt_client']]],
+  ['verifier_5fcertificat_5ftls_8',['verifier_certificat_tls',['../namespaceservices_1_1configuration.html#ac064cc24f4ffaab0b3d1605fd7ba73a7',1,'services::configuration']]],
+  ['verifier_5fcoherence_5fmac_5ftopic_9',['verifier_coherence_mac_topic',['../namespaceqai__common_1_1validation.html#a9cba259b946b71f33e657c588fcce055',1,'qai_common::validation']]],
+  ['verifier_5fcoherence_5ftopic_5fpayload_10',['verifier_coherence_topic_payload',['../namespacereception__mesures.html#ae676a540cba31dfafa2d787c0c2eff1c',1,'reception_mesures.verifier_coherence_topic_payload()'],['../namespacereception__status__boitier.html#ae676a540cba31dfafa2d787c0c2eff1c',1,'reception_status_boitier.verifier_coherence_topic_payload()']]],
+  ['verifier_5ffichiers_5fobligatoires_11',['verifier_fichiers_obligatoires',['../namespaceservices_1_1configuration.html#ae6373e66782f78833326ad239fd30edc',1,'services::configuration']]],
+  ['verifier_5freseau_12',['verifier_reseau',['../namespaceservices_1_1mesure__service.html#ada849071e69622127776d5793cb41734',1,'services::mesure_service']]],
+  ['verifier_5fvaleur_5fautorisee_13',['verifier_valeur_autorisee',['../namespaceqai__common_1_1validation.html#a38486f9cc5b1ab7aa33d2f9da8f6498e',1,'qai_common::validation']]],
+  ['verifier_5fwifi_5fobligatoire_14',['verifier_wifi_obligatoire',['../classcarte_reseau_1_1_carte_reseau.html#aca6869506ed29154fddfd6cc6e7a218c',1,'carteReseau::CarteReseau']]],
+  ['virtuel_15',['Création d’un environnement virtuel',['../index.html#autotoc_md32',1,'']]]
 ];

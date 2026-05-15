@@ -216,7 +216,7 @@ def recuperer_boitiers_a_surveiller(connexion) -> list[dict]:
         INNER JOIN campagne_mesure c ON p.id_campagne = c.id_campagne
         WHERE c.active = 1
           AND p.mac_wifi_boitier IS NOT NULL
-          AND b.etat_appairage = 'appaire'
+          AND b.status_mesure = 'start'
     """
 
     curseur = connexion.cursor(dictionary=True)

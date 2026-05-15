@@ -54,6 +54,7 @@ def afficher_titre(titre: str) -> None:
     @brief Affiche un titre de section.
 
     @param titre Titre à afficher.
+    @return Aucun retour.
     """
 
     print()
@@ -68,6 +69,7 @@ def afficher_appel(fonction: str, attributs: dict | None = None) -> None:
 
     @param fonction Nom de la fonction appelée.
     @param attributs Paramètres, retours ou attributs à afficher.
+    @return Aucun retour.
     """
 
     print()
@@ -83,6 +85,7 @@ def afficher_etat_global(contexte: str) -> None:
     @brief Affiche l'état global du boîtier.
 
     @param contexte Moment de l'affichage.
+    @return Aucun retour.
     """
 
     snapshot = etat.snapshot_etat()
@@ -106,6 +109,8 @@ def afficher_etat_global(contexte: str) -> None:
 def reinitialiser_etat_global() -> None:
     """
     @brief Réinitialise l'état global avant le test.
+
+    @return Aucun retour.
     """
 
     afficher_titre("Réinitialisation état global")
@@ -129,6 +134,7 @@ def afficher_contexte(contexte: dict, titre: str) -> None:
 
     @param contexte Contexte matériel du boîtier.
     @param titre Texte décrivant le moment de l'affichage.
+    @return Aucun retour.
     """
 
     capteur = contexte.get("capteur")
@@ -207,6 +213,7 @@ def tester_determiner_code_qualite_air(config: dict) -> None:
     @brief Teste la fonction determiner_code_qualite_air().
 
     @param config Configuration contenant les seuils CO2.
+    @return Aucun retour.
     """
 
     afficher_titre("Test determiner_code_qualite_air()")
@@ -233,13 +240,7 @@ def tester_determiner_code_qualite_air(config: dict) -> None:
         )
 
         retour = mesure_service.determiner_code_qualite_air(co2, seuil_bas, seuil_haut)
-
-        afficher_appel(
-            "résultat determiner_code_qualite_air",
-            {
-                "retour": retour
-            }
-        )
+        afficher_appel("résultat determiner_code_qualite_air", {"retour": retour})
 
 
 def initialiser_materiel_test() -> dict:
@@ -313,6 +314,7 @@ def tester_reseau(contexte: dict) -> None:
     @brief Teste verifier_reseau().
 
     @param contexte Contexte matériel.
+    @return Aucun retour.
     """
 
     afficher_titre("Test verifier_reseau()")
@@ -330,6 +332,8 @@ def tester_reseau(contexte: dict) -> None:
 def tester_activation_desactivation() -> None:
     """
     @brief Teste activer_mesure() et desactiver_mesure().
+
+    @return Aucun retour.
     """
 
     afficher_titre("Test activer_mesure() / desactiver_mesure()")
@@ -352,6 +356,7 @@ def tester_affichage_codes(contexte: dict) -> None:
     @brief Teste definir_et_afficher_codes() et afficher_codes_actifs().
 
     @param contexte Contexte matériel.
+    @return Aucun retour.
     """
 
     afficher_titre("Test affichage codes LED via mesure_service")
@@ -375,13 +380,13 @@ def tester_affichage_codes(contexte: dict) -> None:
     afficher_appel("résultat afficher_codes_actifs", {"retour": retour})
 
 
-def tester_cycle_inactif(client_mqtt, contexte: dict, config: dict) -> None:
+def tester_cycle_inactif(contexte: dict, config: dict) -> None:
     """
     @brief Teste un cycle lorsque la mesure est désactivée.
 
-    @param client_mqtt Client MQTT.
     @param contexte Contexte matériel.
     @param config Configuration de test.
+    @return Aucun retour.
     """
 
     afficher_titre("Test cycle mesure inactive")
@@ -390,92 +395,27 @@ def tester_cycle_inactif(client_mqtt, contexte: dict, config: dict) -> None:
     afficher_etat_global("etat avant cycle inactif")
 
     afficher_appel(
-        "mesure_service.executer_cycle_mesure(...)",
+        "mesure_service.executer_cycle_mesure(contexte, config, 0)",
         {
             "dernier_status": 0,
-            "derniere_sauvegarde_baseline": time.time(),
             "config.active": config.get("active"),
             "config.frequence_echantillonnage": config.get("frequence_echantillonnage")
         }
     )
 
-    dernier_status, derniere_sauvegarde = mesure_service.executer_cycle_mesure(
-        client_mqtt=client_mqtt,
-        contexte=contexte,
-        config=config,
-        dernier_status=0,
-        derniere_sauvegarde_baseline=time.time()
-    )
+    dernier_status = mesure_service.executer_cycle_mesure(contexte, config, 0)
 
-    afficher_appel(
-        "résultat executer_cycle_mesure inactive",
-        {
-            "dernier_status": dernier_status,
-            "derniere_sauvegarde_baseline": derniere_sauvegarde
-        }
-    )
-
+    afficher_appel("résultat executer_cycle_mesure inactive", {"dernier_status": dernier_status})
     afficher_etat_global("etat après cycle inactif")
 
 
-def tester_cycle_actif(client_mqtt, contexte: dict, config: dict) -> None:
-    """
-    @brief Teste un cycle complet avec mesure active.
-
-    @details
-    Ce test doit lire le capteur, mettre à jour les LEDs, publier le status et
-    publier une mesure MQTT si le réseau est disponible.
-
-    @param client_mqtt Client MQTT.
-    @param contexte Contexte matériel.
-    @param config Configuration de test.
-    """
-
-    afficher_titre("Test cycle mesure active avec publication MQTT")
-
-    mesure_service.activer_mesure()
-    afficher_etat_global("etat avant cycle actif")
-    afficher_contexte(contexte, "contexte avant cycle actif")
-
-    afficher_appel(
-        "mesure_service.executer_cycle_mesure(...)",
-        {
-            "dernier_status": 0,
-            "derniere_sauvegarde_baseline": time.time(),
-            "config.active": config.get("active"),
-            "config.frequence_echantillonnage": config.get("frequence_echantillonnage"),
-            "config.seuil_bas_co2": config.get("seuil_bas_co2"),
-            "config.seuil_haut_co2": config.get("seuil_haut_co2")
-        }
-    )
-
-    dernier_status, derniere_sauvegarde = mesure_service.executer_cycle_mesure(
-        client_mqtt=client_mqtt,
-        contexte=contexte,
-        config=config,
-        dernier_status=0,
-        derniere_sauvegarde_baseline=time.time()
-    )
-
-    afficher_appel(
-        "résultat executer_cycle_mesure actif",
-        {
-            "dernier_status": dernier_status,
-            "derniere_sauvegarde_baseline": derniere_sauvegarde
-        }
-    )
-
-    afficher_contexte(contexte, "contexte après cycle actif")
-    afficher_etat_global("etat après cycle actif")
-
-
-def tester_cycle_config_inactive(client_mqtt, contexte: dict, config: dict) -> None:
+def tester_cycle_config_inactive(contexte: dict, config: dict) -> None:
     """
     @brief Teste un cycle avec mesure active mais campagne inactive.
 
-    @param client_mqtt Client MQTT.
     @param contexte Contexte matériel.
     @param config Configuration de test.
+    @return Aucun retour.
     """
 
     afficher_titre("Test cycle campagne inactive")
@@ -486,29 +426,55 @@ def tester_cycle_config_inactive(client_mqtt, contexte: dict, config: dict) -> N
     mesure_service.activer_mesure()
 
     afficher_appel(
-        "mesure_service.executer_cycle_mesure(...) avec config.active=False",
+        "mesure_service.executer_cycle_mesure(contexte, config_inactive, 0)",
         {
-            "config.active": config_inactive.get("active")
+            "dernier_status": 0,
+            "config.active": config_inactive.get("active"),
+            "config.frequence_echantillonnage": config_inactive.get("frequence_echantillonnage")
         }
     )
 
-    dernier_status, derniere_sauvegarde = mesure_service.executer_cycle_mesure(
-        client_mqtt=client_mqtt,
-        contexte=contexte,
-        config=config_inactive,
-        dernier_status=0,
-        derniere_sauvegarde_baseline=time.time()
-    )
+    dernier_status = mesure_service.executer_cycle_mesure(contexte, config_inactive, 0)
+
+    afficher_appel("résultat executer_cycle_mesure campagne inactive", {"dernier_status": dernier_status})
+    afficher_etat_global("etat après cycle campagne inactive")
+
+
+def tester_cycle_actif(contexte: dict, config: dict) -> None:
+    """
+    @brief Teste un cycle complet avec mesure active.
+
+    @details
+    Ce test doit lire le capteur, mettre à jour les LEDs, publier le status et
+    publier une mesure MQTT si le réseau est disponible.
+
+    @param contexte Contexte matériel.
+    @param config Configuration de test.
+    @return Aucun retour.
+    """
+
+    afficher_titre("Test cycle mesure active avec publication MQTT")
+
+    mesure_service.activer_mesure()
+    afficher_etat_global("etat avant cycle actif")
+    afficher_contexte(contexte, "contexte avant cycle actif")
 
     afficher_appel(
-        "résultat executer_cycle_mesure campagne inactive",
+        "mesure_service.executer_cycle_mesure(contexte, config, 0)",
         {
-            "dernier_status": dernier_status,
-            "derniere_sauvegarde_baseline": derniere_sauvegarde
+            "dernier_status": 0,
+            "config.active": config.get("active"),
+            "config.frequence_echantillonnage": config.get("frequence_echantillonnage"),
+            "config.seuil_bas_co2": config.get("seuil_bas_co2"),
+            "config.seuil_haut_co2": config.get("seuil_haut_co2")
         }
     )
 
-    afficher_etat_global("etat après cycle campagne inactive")
+    dernier_status = mesure_service.executer_cycle_mesure(contexte, config, 0)
+
+    afficher_appel("résultat executer_cycle_mesure actif", {"dernier_status": dernier_status})
+    afficher_contexte(contexte, "contexte après cycle actif")
+    afficher_etat_global("etat après cycle actif")
 
 
 def arreter_mqtt(client_mqtt) -> None:
@@ -516,6 +482,7 @@ def arreter_mqtt(client_mqtt) -> None:
     @brief Arrête proprement le client MQTT.
 
     @param client_mqtt Client MQTT.
+    @return Aucun retour.
     """
 
     if client_mqtt is None:
@@ -539,6 +506,7 @@ def eteindre_leds(contexte: dict | None) -> None:
     @brief Éteint les LEDs si l'afficheur existe.
 
     @param contexte Contexte matériel.
+    @return Aucun retour.
     """
 
     if contexte is None:
@@ -553,6 +521,8 @@ def eteindre_leds(contexte: dict | None) -> None:
 def main() -> None:
     """
     @brief Lance tous les tests matériels de mesure_service.py.
+
+    @return Aucun retour.
     """
 
     global CLIENT_MQTT
@@ -581,17 +551,25 @@ def main() -> None:
         tester_activation_desactivation()
         tester_affichage_codes(contexte)
 
-        tester_cycle_inactif(CLIENT_MQTT, contexte, config)
-        tester_cycle_config_inactive(CLIENT_MQTT, contexte, config)
-        tester_cycle_actif(CLIENT_MQTT, contexte, config)
+        tester_cycle_inactif(contexte, config)
+        tester_cycle_config_inactive(contexte, config)
+        tester_cycle_actif(contexte, config)
+
+    except Exception as erreur:
+        print()
+        print(f"[ERREUR] Test mesure_service.py interrompu : {erreur}")
+        sys.exit(1)
 
     finally:
         afficher_titre("Nettoyage final")
 
-        mesure_service.desactiver_mesure()
+        try:
+            mesure_service.desactiver_mesure()
+        except Exception:
+            pass
+
         eteindre_leds(contexte)
         arreter_mqtt(CLIENT_MQTT)
-
         reinitialiser_etat_global()
 
     print()

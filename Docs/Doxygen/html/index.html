@@ -118,11 +118,11 @@ document.addEventListener('DOMContentLoaded', () => {
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__c_1_2_users_2jeanm_2_documents_2_c_n_e_d_2_projet_01_e6_2e6mqa_2_r_e_a_d_m_e"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Système de mesure de la qualité de l’air intérieur (QAI)</h1>
 <p>Projet BTS CIEL option IR — Session 2026</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Présentation du projet</h1>
 <p>Ce projet a pour objectif de développer un système complet de mesure de la qualité de l’air intérieur permettant :</p>
 <ul>
@@ -135,9 +135,13 @@ Présentation du projet</h1>
 </ul>
 <p>L’architecture repose sur un boîtier Raspberry Pi équipé d’un capteur Grove SGP30 communiquant avec un serveur central via MQTT sécurisé (TLS).</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Documentation technique</h1>
+<p>La documentation Doxygen du projet est publiée avec GitLab Pages :</p>
+<p><a href="https://e6mqa-e0e3d3.gitlab.io/">https://e6mqa-e0e3d3.gitlab.io/</a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Fonctionnalités principales</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Boîtier de mesure Raspberry Pi</h2>
 <p>Le boîtier permet :</p>
 <ul>
@@ -149,7 +153,7 @@ Boîtier de mesure Raspberry Pi</h2>
 <li>la calibration du capteur ;</li>
 <li>la communication sécurisée MQTT.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Serveur de supervision</h2>
 <p>Le serveur assure :</p>
 <ul>
@@ -163,7 +167,7 @@ Serveur de supervision</h2>
 <li>la surveillance des mesures.</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Architecture du projet</h1>
 <div class="fragment"><div class="line">Raspberry Pi QAI</div>
 <div class="line">│</div>
@@ -182,16 +186,16 @@ Architecture du projet</h1>
 <div class="line">▼</div>
 <div class="line">Dashboard de supervision</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Technologies utilisées</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Matériel</h2>
 <ul>
 <li>Raspberry Pi</li>
 <li>Capteur Grove SGP30</li>
 <li>LEDs de signalisation</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Logiciels</h2>
 <ul>
 <li>Python 3.15</li>
@@ -204,7 +208,7 @@ Logiciels</h2>
 <li>Doxygen</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Structure du projet</h1>
 <div class="fragment"><div class="line">e6mqa/</div>
 <div class="line">│</div>
@@ -231,29 +235,29 @@ Structure du projet</h1>
 <div class="line">│</div>
 <div class="line">└── README.md</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 Topics MQTT utilisés</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Annonce des boîtiers</h2>
 <div class="fragment"><div class="line">qai/boitiers/annonce</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Statut des boîtiers</h2>
 <div class="fragment"><div class="line">qai/boitiers/&lt;mac&gt;/status</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Configuration des boîtiers</h2>
 <div class="fragment"><div class="line">qai/boitiers/&lt;mac&gt;/config</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Commandes envoyées aux boîtiers</h2>
 <div class="fragment"><div class="line">qai/boitiers/&lt;mac&gt;/cmd</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 Publication des mesures</h2>
 <div class="fragment"><div class="line">qai/mesures/&lt;mac&gt;</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 Base de données</h1>
 <p>Base utilisée :</p>
 <div class="fragment"><div class="line">qai_db</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 Tables principales</h2>
 <ul>
 <li>technicien</li>
@@ -264,28 +268,28 @@ Tables principales</h2>
 <li>journal_technicien</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
 Installation du projet</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 Clonage du dépôt</h2>
 <div class="fragment"><div class="line">git clone https://gitlab.com/jeanmichel.perra/e6mqa.git</div>
 <div class="line">cd e6mqa</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Installation des dépendances Python</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md142"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Création d’un environnement virtuel</h2>
 <div class="fragment"><div class="line">python3 -m venv /opt/venv</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md143"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Activation</h2>
 <div class="fragment"><div class="line">source /opt/venv/bin/activate</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md144"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 Installation des dépendances</h2>
 <div class="fragment"><div class="line">pip install -r requirements.txt</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md146"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 Services systemd</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 Services du Raspberry Pi</h2>
 <p>Commande utilisée :</p>
 <div class="fragment"><div class="line">systemctl list-units --type=service --all | grep -i qai</div>
@@ -293,19 +297,19 @@ Services du Raspberry Pi</h2>
 <div class="fragment"><div class="line">qai.service</div>
 </div><!-- fragment --><p>Description :</p>
 <div class="fragment"><div class="line">Service boîtier QAI - mesures capteur et MQTT</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 Commandes utiles</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 Démarrer le service</h3>
 <div class="fragment"><div class="line">sudo systemctl start qai.service</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 Vérifier le statut</h3>
 <div class="fragment"><div class="line">systemctl status qai.service</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
 Lire les logs</h3>
 <div class="fragment"><div class="line">journalctl -u qai.service -f</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
 Services du serveur de monitoring</h2>
 <p>Commande utilisée :</p>
 <div class="fragment"><div class="line">systemctl list-units --type=service --all | grep -i qai</div>
@@ -319,41 +323,41 @@ Services du serveur de monitoring</h2>
 <div class="line">Service reception mesures QAI</div>
 <div class="line">Service réception status boîtiers QAI</div>
 <div class="line">QAI - Surveillance automatique des mesures</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md154"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Commandes utiles</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md155"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 Vérifier un service</h3>
 <div class="fragment"><div class="line">systemctl status qaimonitor-mesures.service</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md156"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
 Lire les logs</h3>
 <div class="fragment"><div class="line">journalctl -u qaimonitor-mesures.service -f</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md157"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
 Redémarrer un service</h3>
 <div class="fragment"><div class="line">sudo systemctl restart qaimonitor-mesures.service</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md159"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
 Tests MQTT</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md160"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
 Écoute des mesures</h2>
 <div class="fragment"><div class="line">mosquitto_sub -h &lt;serveur_mqtt&gt; -p 8883 -t &quot;qai/mesures/#&quot;</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md161"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
 Écoute des annonces</h2>
 <div class="fragment"><div class="line">mosquitto_sub -h &lt;serveur_mqtt&gt; -p 8883 -t &quot;qai/boitiers/annonce&quot;</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md162"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
 Écoute des statuts</h2>
 <div class="fragment"><div class="line">mosquitto_sub -h &lt;serveur_mqtt&gt; -p 8883 -t &quot;qai/boitiers/+/status&quot;</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md163"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
 Envoi d’une commande START</h2>
 <div class="fragment"><div class="line">mosquitto_pub -h &lt;serveur_mqtt&gt; -p 8883 \</div>
 <div class="line">-t &quot;qai/boitiers/&lt;mac&gt;/cmd&quot; \</div>
 <div class="line">-m &#39;{&quot;cmd&quot;:&quot;START&quot;}&#39;</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md164"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 Envoi d’une commande STOP</h2>
 <div class="fragment"><div class="line">mosquitto_pub -h &lt;serveur_mqtt&gt; -p 8883 \</div>
 <div class="line">-t &quot;qai/boitiers/&lt;mac&gt;/cmd&quot; \</div>
 <div class="line">-m &#39;{&quot;cmd&quot;:&quot;STOP&quot;}&#39;</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md166"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 Sécurité</h1>
 <p>Le projet intègre plusieurs mécanismes de sécurité :</p>
 <ul>
@@ -370,24 +374,24 @@ Sécurité</h1>
 <li>analyse SAST GitLab.</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md168"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 Documentation</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md169"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Documentation Doxygen</h2>
 <p>La documentation technique est générée avec :</p>
 <div class="fragment"><div class="line">doxygen Doxyfile</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md170"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Documentation SysML</h2>
 <p>Les diagrammes SysML sont disponibles dans :</p>
 <div class="fragment"><div class="line">docs/SysML</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md171"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 Journaux de projet</h2>
 <p>Les journaux quotidiens sont disponibles dans :</p>
 <div class="fragment"><div class="line">docs/journaux</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md173"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
 Développement</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md174"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
 Bonnes pratiques utilisées</h2>
 <ul>
 <li>architecture modulaire ;</li>
@@ -401,9 +405,9 @@ Bonnes pratiques utilisées</h2>
 <li>tests unitaires matériels.</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md176"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
 État actuel du projet</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md177"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
 Fonctionnalités opérationnelles</h2>
 <ul>
 <li>communication Raspberry ↔ serveur ;</li>
@@ -418,7 +422,7 @@ Fonctionnalités opérationnelles</h2>
 <li>sécurisation des échanges MQTT ;</li>
 <li>surveillance automatique des mesures.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md178"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
 Fonctionnalités en cours</h2>
 <ul>
 <li>amélioration du dashboard ;</li>
@@ -428,7 +432,7 @@ Fonctionnalités en cours</h2>
 <li>finalisation de la documentation.</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md180"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
 GitLab CI/CD</h1>
 <p>Le projet utilise les fonctionnalités GitLab :</p>
 <ul>
@@ -439,12 +443,12 @@ GitLab CI/CD</h1>
 <li>CI/CD GitLab.</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md182"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 Auteur</h1>
 <p>Jean-Michel Perra <br  />
  BTS CIEL option IR — 2026</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md184"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 Licence</h1>
 <p>Projet pédagogique réalisé dans le cadre du BTS CIEL. </p>
 </div></div><!-- PageDoc -->
