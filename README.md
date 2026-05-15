@@ -20,6 +20,12 @@ Ce projet a pour objectif de développer un système complet de mesure de la qua
 L’architecture repose sur un boîtier Raspberry Pi équipé d’un capteur Grove SGP30 communiquant avec un serveur central via MQTT sécurisé (TLS).
 
 ---
+# Documentation technique
+
+La documentation Doxygen du projet est publiée avec GitLab Pages :
+
+https://e6mqa-e0e3d3.gitlab.io/
+
 
 # Fonctionnalités principales
 
