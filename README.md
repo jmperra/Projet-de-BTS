@@ -457,16 +457,3 @@ BTS CIEL option IR — 2026
 # Licence
 
 Projet pédagogique réalisé dans le cadre du BTS CIEL.
-
-
-
-
-ecout sur vmmonitor :
-mosquitto_sub \
--h vmmonitoring.eryann.lan \
--p 8883 \
--u NomUtilisateur \
--P 'MotdePasse' \
---cafile /etc/mosquitto/certs/server.crt \
--t "qai/boitiers/annonce" \
--v
