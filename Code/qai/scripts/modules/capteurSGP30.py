@@ -16,7 +16,7 @@ conserver une seule définition des chemins du projet.
 
 import json
 import time
-from datetime import datetime
+from qai_common.temps import horodatage_utc_iso, horodatage_utc_mariadb
 
 import board
 import busio
@@ -190,7 +190,7 @@ class CapteurSGP30:
             donnees = {
                 "baselineEco2": self.baseline_eco2,
                 "baselineTvoc": self.baseline_tvoc,
-                "dateSauvegarde": datetime.now().isoformat(timespec="seconds")
+                "dateSauvegarde": horodatage_utc_iso()
             }
 
             self.fichier_baseline.parent.mkdir(parents=True, exist_ok=True)
@@ -260,7 +260,7 @@ class CapteurSGP30:
         print("=" * 80)
         print("ÉTALONNAGE LONG DU CAPTEUR SGP30")
         print("=" * 80)
-        print(f"Début              : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"Début              : {horodatage_utc_mariadb()}")
         print(f"Durée prévue       : {duree_heures} heure(s)")
         print(f"Lecture toutes les : {intervalle_lecture} seconde(s)")
         print(f"Sauvegarde toutes  : {intervalle_sauvegarde} seconde(s)")
@@ -271,7 +271,7 @@ class CapteurSGP30:
         try:
             while time.time() - debut < duree_totale:
                 maintenant = time.time()
-                horodatage = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                horodatage = horodatage_utc_mariadb()
                 temps_ecoule = int(maintenant - debut)
                 temps_restant = max(0, duree_totale - temps_ecoule)
                 progression = min(99, max(0, int((temps_ecoule / duree_totale) * 100)))
@@ -303,13 +303,13 @@ class CapteurSGP30:
                 if time.time() - derniere_sauvegarde >= intervalle_sauvegarde:
                     derniere_sauvegarde = time.time()
                     message = "Baseline sauvegardée." if self.sauvegarder_baseline() else "Baseline non sauvegardée."
-                    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {message}", flush=True)
+                    print(f"[{horodatage_utc_mariadb()}] {message}", flush=True)
 
                 time.sleep(intervalle_lecture)
 
         except KeyboardInterrupt:
             print()
-            print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Arrêt manuel demandé.")
+            print(f"[{horodatage_utc_mariadb()}] Arrêt manuel demandé.")
             print("Étalonnage interrompu avant la fin.")
             return False
 
@@ -323,11 +323,11 @@ class CapteurSGP30:
             callback_progression(100, 0, self.eco2, self.tvoc, self.baseline_eco2, self.baseline_tvoc)
 
         if sauvegarde_finale:
-            print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Baseline finale sauvegardée.")
+            print(f"[{horodatage_utc_mariadb()}] Baseline finale sauvegardée.")
             print("Étalonnage terminé avec succès.")
             return True
 
-        print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Échec sauvegarde baseline finale.")
+        print(f"[{horodatage_utc_mariadb()}] Échec sauvegarde baseline finale.")
         print("Étalonnage terminé avec erreur.")
         return False
 

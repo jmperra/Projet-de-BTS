@@ -16,7 +16,7 @@ from pathlib import Path
 
 import paho.mqtt.client as mqtt
 
-from qai_common.config import lire_env, lire_env_int
+from Code.qai.scripts.qai_common.config import lire_env, lire_env_int
 
 
 MQTT_BROKER = lire_env("MQTT_BROKER")

@@ -19,7 +19,6 @@ La configuration, la connexion MariaDB, le client MQTT TLS, la validation MAC et
 le décodage JSON MQTT sont factorisés dans le module commun qai_common.
 """
 
-from datetime import datetime, timezone
 
 import mysql.connector
 
@@ -28,6 +27,7 @@ from qai_common.config import FICHIER_ENV, lire_env, lire_env_int
 from qai_common.json_mqtt import decoder_payload_json
 from qai_common.mqtt_client import MQTT_BROKER, MQTT_PORT, MQTT_QOS, connecter_client_mqtt, creer_client_mqtt
 from qai_common.validation import borner_entier, mac_valide, nettoyer_hostname, nettoyer_ip, nettoyer_texte, normaliser_mac, verifier_valeur_autorisee
+from qai_common.temps import convertir_timestamp_mqtt_mariadb
 
 
 MQTT_TOPIC_ANNONCE = lire_env("MQTT_TOPIC_ANNONCE")
@@ -36,32 +36,6 @@ TAILLE_MAX_PAYLOAD = lire_env_int("QAI_TAILLE_MAX_PAYLOAD_ANNONCE", 1)
 
 ETATS_CONNEXION_AUTORISES = ["connecte_mqtt", "deconnecte", "inconnu"]
 ETATS_ETALONNAGE_AUTORISES = ["non_verifie", "aucun", "demande", "etalonnage_en_cours", "etalonnage_termine", "etalonnage_erreur"]
-
-
-def convertir_timestamp_mqtt(valeur) -> str:
-    """
-    @brief Convertit le timestamp MQTT du boîtier en date MariaDB.
-
-    @details
-    Le timestamp reçu permet de dater le dernier contact avec l'heure d'émission
-    du boîtier. Si le champ est absent ou invalide, l'heure de réception côté VM
-    est utilisée comme valeur de secours.
-
-    @param valeur Timestamp reçu dans le payload MQTT.
-    @return Date au format YYYY-MM-DD HH:MM:SS pour MariaDB.
-    """
-
-    if valeur:
-        try:
-            texte = str(valeur).strip().replace("Z", "+00:00")
-            date = datetime.fromisoformat(texte)
-            if date.tzinfo is None:
-                date = date.replace(tzinfo=timezone.utc)
-            return date.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-        except ValueError:
-            print(f"[AVERTISSEMENT] Timestamp MQTT invalide ignoré : {valeur}")
-
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def convertir_qualite_signal_wifi(valeur) -> int | None:
@@ -122,7 +96,7 @@ def enregistrer_ou_mettre_a_jour_boitier(donnees: dict) -> None:
     etat_etalonnage = verifier_valeur_autorisee(etat_etalonnage, ETATS_ETALONNAGE_AUTORISES, "non_verifie", "etat_etalonnage")
     etat_connexion = verifier_valeur_autorisee(etat_connexion, ETATS_CONNEXION_AUTORISES, "connecte_mqtt", "etat_connexion")
     qualite_signal_wifi = convertir_qualite_signal_wifi(donnees.get("qualite_signal_wifi"))
-    timestamp_contact = convertir_timestamp_mqtt(donnees.get("timestamp"))
+    timestamp_contact = convertir_timestamp_mqtt_mariadb(donnees.get("timestamp"))
 
     requete = """
         INSERT INTO boitier_qai

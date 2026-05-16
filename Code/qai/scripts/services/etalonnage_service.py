@@ -17,7 +17,7 @@ le status MQTT et l'affichage LED prioritaire.
 
 import json
 import threading
-from datetime import datetime
+from qai_common.temps import horodatage_utc_iso
 
 from services.configuration import FICHIER_BASELINE, FICHIER_ETAT_ETALONNAGE, parametres
 from services.etat import LOCK_ETAT, ajouter_code_led, retirer_code_led, signaler_erreur, resoudre_erreur
@@ -167,7 +167,7 @@ def marquer_etalonnage_demarre(duree_s: int) -> None:
 
     sauvegarder_etat_etalonnage({
         "en_cours": True,
-        "date_debut": datetime.now().isoformat(timespec="seconds"),
+        "date_debut": horodatage_utc_iso(),
         "date_fin": None,
         "duree_s": duree_s,
         "resultat": "en_cours"
@@ -187,7 +187,7 @@ def marquer_etalonnage_termine(resultat: str) -> None:
     sauvegarder_etat_etalonnage({
         "en_cours": False,
         "date_debut": etat.get("date_debut"),
-        "date_fin": datetime.now().isoformat(timespec="seconds"),
+        "date_fin": horodatage_utc_iso(),
         "duree_s": etat.get("duree_s"),
         "resultat": resultat
     })

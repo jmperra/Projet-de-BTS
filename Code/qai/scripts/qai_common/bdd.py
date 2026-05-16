@@ -13,7 +13,7 @@ métier et ne répètent plus les paramètres host, port, database, user et pass
 
 import mysql.connector
 
-from qai_common.config import lire_env, lire_env_int
+from Code.qai.scripts.qai_common.config import lire_env, lire_env_int
 
 
 MYSQL_HOST = lire_env("MYSQL_HOST")

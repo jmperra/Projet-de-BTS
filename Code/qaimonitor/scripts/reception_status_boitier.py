@@ -16,8 +16,6 @@ Le boîtier ne modifie pas etat_appairage. Cet état reste piloté côté serveu
 interface technicien.
 """
 
-from datetime import datetime, timezone
-
 import mysql.connector
 
 from qai_common.bdd import MYSQL_DATABASE, connecter_bdd
@@ -25,6 +23,7 @@ from qai_common.config import FICHIER_ENV, lire_env, lire_env_int
 from qai_common.json_mqtt import decoder_payload_json
 from qai_common.mqtt_client import MQTT_BROKER, MQTT_CERT, MQTT_PORT, MQTT_QOS, connecter_client_mqtt, creer_client_mqtt
 from qai_common.validation import borner_entier, convertir_entier_ou_none, mac_valide, nettoyer_hostname, nettoyer_ip, nettoyer_texte, normaliser_mac, verifier_valeur_autorisee
+from qai_common.temps import convertir_timestamp_mqtt_mariadb
 
 
 MQTT_TOPIC_STATUS = lire_env("MQTT_TOPIC_STATUS")
@@ -44,30 +43,7 @@ ETATS_ETALONNAGE_AUTORISES = [
 ]
 
 
-def convertir_timestamp_mqtt(valeur) -> str:
-    """
-    @brief Convertit le timestamp MQTT du boîtier en date MariaDB.
 
-    @details
-    Le timestamp reçu permet de dater le dernier contact avec l'heure d'émission
-    du status. Si le champ est absent ou invalide, l'heure de réception côté VM
-    est utilisée comme valeur de secours.
-
-    @param valeur Timestamp reçu dans le payload MQTT.
-    @return Date au format YYYY-MM-DD HH:MM:SS pour MariaDB.
-    """
-
-    if valeur:
-        try:
-            texte = str(valeur).strip().replace("Z", "+00:00")
-            date = datetime.fromisoformat(texte)
-            if date.tzinfo is None:
-                date = date.replace(tzinfo=timezone.utc)
-            return date.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-        except ValueError:
-            print(f"[AVERTISSEMENT] Timestamp MQTT invalide ignoré : {valeur}")
-
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def extraire_mac_topic_status(topic: str) -> str | None:
@@ -159,7 +135,7 @@ def mettre_a_jour_boitier(donnees: dict, topic: str) -> None:
     baseline_tvoc = convertir_entier_ou_none(donnees.get("baseline_tvoc"))
     progression_etalonnage = borner_entier(donnees.get("progression_etalonnage"), 0, 100, 0)
     temps_restant_etalonnage_s = borner_entier(donnees.get("temps_restant_etalonnage_s"), 0, 86400, 0)
-    timestamp_contact = convertir_timestamp_mqtt(donnees.get("timestamp"))
+    timestamp_contact = convertir_timestamp_mqtt_mariadb(donnees.get("timestamp"))
 
     requete = """
         UPDATE boitier_qai

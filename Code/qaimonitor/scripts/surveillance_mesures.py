@@ -16,7 +16,7 @@ boucle un même boîtier en cas de panne capteur, réseau ou MQTT persistante.
 """
 
 import time
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 import mysql.connector
 import paho.mqtt.client as mqtt
@@ -25,7 +25,7 @@ from qai_common.bdd import MYSQL_DATABASE, connecter_bdd
 from qai_common.config import FICHIER_ENV, lire_env, lire_env_int, lire_env_int_optionnelle
 from qai_common.mqtt_client import MQTT_BROKER, MQTT_PORT, connecter_client_mqtt, creer_client_mqtt, publier_json
 from qai_common.validation import borner_entier, normaliser_mac_topic
-
+from qai_common.temps import horodatage_utc_iso, horodatage_utc_mariadb, maintenant_utc_naif
 
 QAI_DELAI_ENTRE_CONFIG_ET_START_DEFAUT = lire_env_int("QAI_DELAI_ENTRE_CONFIG_ET_START_DEFAUT", 0)
 QAI_DELAI_ENTRE_CONFIG_ET_START_MAX = lire_env_int("QAI_DELAI_ENTRE_CONFIG_ET_START_MAX", QAI_DELAI_ENTRE_CONFIG_ET_START_DEFAUT)
@@ -287,7 +287,7 @@ def journaliser_relance(connexion, id_campagne: int, detail: str) -> None:
         (
             %s,
             %s,
-            NOW(),
+            %s,
             %s,
             %s
         )
@@ -296,14 +296,17 @@ def journaliser_relance(connexion, id_campagne: int, detail: str) -> None:
     curseur = connexion.cursor()
 
     try:
-        curseur.execute(requete, (QAI_ID_TECHNICIEN_SYSTEME, id_campagne, "RELANCE_AUTOMATIQUE_MESURES", detail[:1024]))
+        curseur.execute(
+            requete,
+            (QAI_ID_TECHNICIEN_SYSTEME, id_campagne, horodatage_utc_mariadb(), "RELANCE_AUTOMATIQUE_MESURES", detail[:1024])
+        )
     finally:
         curseur.close()
 
 
 def mettre_a_jour_date_derniere_relance(connexion, mac_wifi: str) -> None:
     """
-    @brief Met à jour la date de dernière relance automatique d'un boîtier.
+    @brief Met à jour la date UTC de dernière relance automatique d'un boîtier.
 
     @param connexion Connexion MariaDB ouverte.
     @param mac_wifi Adresse MAC Wi-Fi du boîtier relancé.
@@ -312,14 +315,14 @@ def mettre_a_jour_date_derniere_relance(connexion, mac_wifi: str) -> None:
 
     requete = """
         UPDATE boitier_qai
-        SET date_derniere_relance = NOW()
+        SET date_derniere_relance = %s
         WHERE mac_wifi = %s
     """
 
     curseur = connexion.cursor()
 
     try:
-        curseur.execute(requete, (mac_wifi,))
+        curseur.execute(requete, (horodatage_utc_mariadb(), mac_wifi))
     finally:
         curseur.close()
 
@@ -392,7 +395,7 @@ def publier_commande_start(client_mqtt: mqtt.Client, mac_wifi: str) -> bool:
         "mac": mac_wifi,
         "commande": "START",
         "origine": "surveillance_mesures",
-        "date": datetime.now().isoformat(timespec="seconds")
+        "date": horodatage_utc_iso()
     }
 
     ok = publier_json(client_mqtt, topic, payload, QAI_TAILLE_MAX_PAYLOAD_SORTANT, attendre_ack=True)
@@ -434,7 +437,7 @@ def relance_autorisee(boitier: dict) -> tuple[bool, str]:
     if derniere_relance is None:
         return True, "aucune relance précédente"
 
-    age_relance = datetime.now() - derniere_relance
+    age_relance = maintenant_utc_naif() - derniere_relance
 
     if age_relance < timedelta(seconds=QAI_DELAI_MIN_ENTRE_RELANCES):
         reste = timedelta(seconds=QAI_DELAI_MIN_ENTRE_RELANCES) - age_relance
@@ -461,7 +464,7 @@ def boitier_doit_etre_relance(boitier: dict) -> tuple[bool, str, int]:
     if derniere_mesure is None:
         return True, "aucune mesure reçue", delai_max
 
-    age_mesure = datetime.now() - derniere_mesure
+    age_mesure = maintenant_utc_naif() - derniere_mesure
 
     if age_mesure > timedelta(seconds=delai_max):
         return True, f"dernière mesure trop ancienne : {age_mesure}", delai_max

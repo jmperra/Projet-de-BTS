@@ -16,8 +16,6 @@ La configuration, la connexion MariaDB, le client MQTT TLS, la validation MAC et
 le décodage JSON MQTT sont factorisés dans le module commun qai_common.
 """
 
-from datetime import datetime, timezone
-
 import mysql.connector
 
 from qai_common.bdd import MYSQL_DATABASE, connecter_bdd
@@ -25,6 +23,7 @@ from qai_common.config import FICHIER_ENV, lire_env, lire_env_int
 from qai_common.json_mqtt import decoder_payload_json
 from qai_common.mqtt_client import MQTT_BROKER, MQTT_PORT, MQTT_QOS, connecter_client_mqtt, creer_client_mqtt
 from qai_common.validation import convertir_entier_ou_none, mac_valide, normaliser_mac
+from qai_common.temps import convertir_timestamp_mqtt_mariadb
 
 
 MQTT_TOPIC_MESURES = lire_env("MQTT_TOPIC_MESURES")
@@ -35,32 +34,6 @@ CO2_MIN = lire_env_int("QAI_CO2_MIN", 0)
 CO2_MAX = lire_env_int("QAI_CO2_MAX", CO2_MIN)
 TVOC_MIN = lire_env_int("QAI_TVOC_MIN", 0)
 TVOC_MAX = lire_env_int("QAI_TVOC_MAX", TVOC_MIN)
-
-
-def convertir_timestamp_mqtt(valeur) -> str:
-    """
-    @brief Convertit le timestamp MQTT du boîtier en date MariaDB.
-
-    @details
-    Le boîtier publie un timestamp ISO 8601 UTC. La fonction accepte aussi la
-    forme terminée par Z. Si le champ est absent ou invalide, l'heure de
-    réception côté VM est utilisée afin de ne pas perdre le message.
-
-    @param valeur Timestamp reçu dans le payload MQTT.
-    @return Date au format YYYY-MM-DD HH:MM:SS pour MariaDB.
-    """
-
-    if valeur:
-        try:
-            texte = str(valeur).strip().replace("Z", "+00:00")
-            date = datetime.fromisoformat(texte)
-            if date.tzinfo is None:
-                date = date.replace(tzinfo=timezone.utc)
-            return date.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-        except ValueError:
-            print(f"[AVERTISSEMENT] Timestamp MQTT invalide ignoré : {valeur}")
-
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def extraire_mac_topic_mesure(topic: str) -> str | None:
@@ -290,7 +263,7 @@ def inserer_mesure(donnees: dict, topic: str) -> None:
         return
 
     qualite_air = calculer_qualite_air(co2, seuil_bas, seuil_haut)
-    timestamp_mesure = convertir_timestamp_mqtt(donnees.get("timestamp"))
+    timestamp_mesure = convertir_timestamp_mqtt_mariadb(donnees.get("timestamp"))
 
     requete_insert = """
         INSERT INTO mesure

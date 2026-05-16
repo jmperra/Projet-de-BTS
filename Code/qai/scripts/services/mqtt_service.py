@@ -18,7 +18,6 @@ import json
 import socket
 import ssl
 import time
-from datetime import datetime, timezone
 
 import paho.mqtt.client as mqtt
 
@@ -26,7 +25,7 @@ from services.configuration import parametres
 from services.etat import LOCK_ETAT, signaler_erreur, resoudre_erreur, snapshot_etat
 from qai_common.json_mqtt import decoder_payload_json
 from qai_common.validation import nettoyer_hostname, nettoyer_ip, normaliser_mac, normaliser_mac_topic, verifier_coherence_mac_topic
-
+from qai_common.temps import horodatage_utc_iso
 
 CLIENT_MQTT = None
 
@@ -38,19 +37,6 @@ TOPIC_MESURES = None
 CONTEXTE = None
 CONFIG = None
 
-
-def horodatage_utc() -> str:
-    """
-    @brief Génère un horodatage UTC au format ISO 8601.
-
-    @details
-    Cet horodatage est ajouté aux messages MQTT émis par le boîtier afin de
-    dater les annonces, les statuts et les mesures côté serveur.
-
-    @return Timestamp UTC au format ISO 8601.
-    """
-
-    return datetime.now(timezone.utc).isoformat()
 
 
 def afficher_codes_actifs() -> None:
@@ -161,7 +147,7 @@ def publier_annonce() -> bool:
     etat = snapshot_etat()
 
     payload = {
-        "timestamp": horodatage_utc(),
+        "timestamp": horodatage_utc_iso(),
         "mac": CONTEXTE["mac"],
         "mac_topic": CONTEXTE["mac_topic"],
         "hostname": nettoyer_hostname(socket.gethostname()),
@@ -210,7 +196,7 @@ def publier_status() -> bool:
         signaler_erreur("CAPTEUR_ERR", f"Lecture baseline impossible : {erreur}")
 
     payload = {
-        "timestamp": horodatage_utc(),
+        "timestamp": horodatage_utc_iso(),
         "mac": CONTEXTE["mac"],
         "mac_topic": CONTEXTE["mac_topic"],
         "hostname": nettoyer_hostname(socket.gethostname()),
@@ -248,7 +234,7 @@ def publier_mesure(co2: int, tvoc: int) -> bool:
     """
 
     payload = {
-        "timestamp": horodatage_utc(),
+        "timestamp": horodatage_utc_iso(),
         "mac": CONTEXTE["mac"],
         "mac_topic": CONTEXTE["mac_topic"],
         "campagne_id": CONFIG.get("campagne_id") if CONFIG else None,
