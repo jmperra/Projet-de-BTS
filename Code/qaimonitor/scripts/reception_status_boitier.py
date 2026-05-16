@@ -30,7 +30,7 @@ MQTT_TOPIC_STATUS = lire_env("MQTT_TOPIC_STATUS")
 MQTT_CLIENT_ID_STATUS = lire_env("MQTT_CLIENT_ID_STATUS")
 TAILLE_MAX_PAYLOAD = lire_env_int("QAI_TAILLE_MAX_PAYLOAD_STATUS", 1)
 
-STATUTS_MESURE_AUTORISES = ["stop", "mesure", "etalonnage"]
+STATUTS_MESURE_AUTORISES = ["stop", "start", "mesure", "etalonnage"]
 ETATS_ETALONNAGE_AUTORISES = [
     "aucun",
     "demande",
@@ -43,8 +43,84 @@ ETATS_ETALONNAGE_AUTORISES = [
 ]
 
 
+def journaliser_evenement_etalonnage(mac: str, etat_etalonnage: str, baseline_eco2: int | None, baseline_tvoc: int | None) -> None:
+    """
+    @brief Journalise un événement d'étalonnage avec anti-rebond.
 
+    @details
+    Cette fonction journalise les fins, erreurs et interruptions d'étalonnage
+    remontées dans les status MQTT du boîtier. Un anti-rebond de 30 secondes
+    évite de créer une ligne à chaque publication de status.
 
+    @param mac Adresse MAC du boîtier concerné.
+    @param etat_etalonnage État d'étalonnage reçu du boîtier.
+    @param baseline_eco2 Baseline eCO2 connue.
+    @param baseline_tvoc Baseline TVOC connue.
+    """
+
+    correspondance = {
+        "etalonnage_termine": (
+            "ETALONNAGE_TERMINE",
+            f"Étalonnage terminé pour le boîtier {mac}. Baseline eCO2={baseline_eco2}, baseline TVOC={baseline_tvoc}."
+        ),
+        "etalonnage_erreur": (
+            "ETALONNAGE_ERREUR",
+            f"Erreur d'étalonnage pour le boîtier {mac}. Baseline eCO2={baseline_eco2}, baseline TVOC={baseline_tvoc}."
+        ),
+        "etalonnage_interrompu": (
+            "ETALONNAGE_INTERROMPU",
+            f"Étalonnage interrompu pour le boîtier {mac}. Baseline eCO2={baseline_eco2}, baseline TVOC={baseline_tvoc}."
+        ),
+        "erreur_reset_baseline": (
+            "ERREUR_RESET_BASELINE",
+            f"Erreur de réinitialisation baseline pour le boîtier {mac}. Baseline eCO2={baseline_eco2}, baseline TVOC={baseline_tvoc}."
+        ),
+        "baseline_reset": (
+            "BASELINE_RESET",
+            f"Baseline réinitialisée pour le boîtier {mac}. Baseline eCO2={baseline_eco2}, baseline TVOC={baseline_tvoc}."
+        )
+    }
+
+    if etat_etalonnage not in correspondance:
+        return
+
+    action, detail = correspondance[etat_etalonnage]
+
+    connexion = connecter_bdd()
+    curseur = connexion.cursor()
+
+    try:
+        curseur.execute(
+            """
+            SELECT id_journal
+            FROM journal_technicien
+            WHERE action = %s
+              AND detail LIKE %s
+              AND timestamp_action >= UTC_TIMESTAMP() - INTERVAL 30 SECOND
+            LIMIT 1
+            """,
+            (action, f"%{mac}%")
+        )
+
+        if curseur.fetchone():
+            print(f"[JOURNAL] {action} déjà journalisé récemment pour {mac}")
+            return
+
+        curseur.execute(
+            """
+            INSERT INTO journal_technicien
+            (id_technicien, id_campagne, action, detail, timestamp_action)
+            VALUES (1, NULL, %s, %s, UTC_TIMESTAMP())
+            """,
+            (action, detail)
+        )
+
+        connexion.commit()
+        print(f"[JOURNAL] {action} journalisé pour {mac}")
+
+    finally:
+        curseur.close()
+        connexion.close()
 
 def extraire_mac_topic_status(topic: str) -> str | None:
     """
@@ -176,6 +252,15 @@ def mettre_a_jour_boitier(donnees: dict, topic: str) -> None:
 
         connexion.commit()
 
+        if etat_etalonnage in [
+            "etalonnage_termine",
+            "etalonnage_erreur",
+            "etalonnage_interrompu",
+            "baseline_reset",
+            "erreur_reset_baseline"
+        ]:
+            journaliser_evenement_etalonnage(mac, etat_etalonnage, baseline_eco2, baseline_tvoc)
+
         if curseur.rowcount == 0:
             print(f"[AVERTISSEMENT] Boîtier inconnu en base : {mac}")
         else:
@@ -281,6 +366,7 @@ def main() -> None:
 
     connecter_client_mqtt(client)
     client.loop_forever()
+
 
 
 if __name__ == "__main__":
