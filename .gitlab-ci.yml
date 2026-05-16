@@ -129,6 +129,43 @@ check_sensitive_files:
       fi
 
       echo "Aucun fichier sensible interdit détecté."
+      
+check_nodered_credentials:
+  stage: security
+  image: alpine:latest
+  script:
+    - |
+      echo "Contrôle spécifique Node-RED..."
+
+      if find . -type f \( -name "*.json" -o -name "flows_cred.json" \) \
+        -exec grep -HInE "(password|credentials|mot_de_passe|mqtt_password|mysql_password)" {} \; | grep -q .; then
+        echo "Erreur : mot de passe ou credentials Node-RED détectés dans un JSON."
+        find . -type f \( -name "*.json" -o -name "flows_cred.json" \) \
+          -exec grep -HInE "(password|credentials|mot_de_passe|mqtt_password|mysql_password)" {} \;
+        exit 1
+      fi
+
+      echo "Aucun credential Node-RED détecté."
+check_secrets_in_files:
+  stage: security
+  image: alpine:latest
+  script:
+    - |
+      echo "Recherche de secrets dans les fichiers texte..."
+
+      if grep -RInE \
+        --exclude-dir=.git \
+        --exclude-dir=node_modules \
+        --exclude="*.md" \
+        --exclude=".gitlab-ci.yml" \
+        "(password|passwd|mot_de_passe|mqtt_password|mysql_password|secret|token|api_key)[\"'= :]+[^\"' ]{4,}" \
+        .; then
+        echo "Erreur : secret potentiel détecté dans un fichier."
+        exit 1
+      fi
+
+      echo "Aucun secret évident détecté dans le contenu des fichiers."
+
 
 # ============================================================
 # Documentation Doxygen publiée avec GitLab Pages
