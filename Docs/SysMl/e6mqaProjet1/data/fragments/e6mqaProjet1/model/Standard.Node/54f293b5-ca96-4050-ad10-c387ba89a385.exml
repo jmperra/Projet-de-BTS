@@ -1,0 +1,16 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Node" version="4">
+  <OBJECT>
+    <ID name="Node" mc="Standard.Node" uid="54f293b5-ca96-4050-ad10-c387ba89a385"/>
+    <PID name="BoitierQAI" mc="Standard.Node" uid="d26f1811-bb08-4022-8a64-f0535beb3c1f"/>
+    <ATTRIBUTES>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Node]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES></DEPENDENCIES>
+  </OBJECT>
+</EXT>

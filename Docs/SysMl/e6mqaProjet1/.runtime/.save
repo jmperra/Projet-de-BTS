@@ -1,0 +1,11 @@
+#Mon May 18 22:11:02 CEST 2026
+org.modelio.app.module.propertytab.GModule\ [id\='SysMLArchitect',\ version\='5.4.00',\ type\='MODULE',\ definitionScope\='LOCAL',\ state\='MOUNTED']\ runtime\ module_SysMLPropertyPage.org.modelio.diagram.perspective.parentId=app.ui.ext_com.partstack.right
+org.modelio.app.module.propertytab.GModule\ [id\='SysMLArchitect',\ version\='5.4.00',\ type\='MODULE',\ definitionScope\='LOCAL',\ state\='MOUNTED']\ runtime\ module_SysMLPropertyPage.org.modelio.full.perspective.parentId=app.ui.ext_com.partstack.bottom
+org.modelio.app.diagram.editor.OpenedDiagrams0='Diagramme de cas d'utilisation e6mqaprojet1' {22245978-0fd8-4195-b28f-273a229b62dd} Standard.UseCaseDiagram
+org.modelio.app.module.propertytab.GModule\ [id\='SysMLArchitect',\ version\='5.4.00',\ type\='MODULE',\ definitionScope\='LOCAL',\ state\='MOUNTED']\ runtime\ module_SysMLPropertyPage.org.modelio.app.ui.model.perspective.parentId=org.modelio.app.bottom.parts
+org.modelio.app.diagram.editor.OpenedDiagrams3='Diagramme de d\u00E9ploiement e6mqaprojet1 (1)' {8b276dce-61df-496f-96c9-a2ef93801de8} Standard.DeploymentDiagram
+org.modelio.app.model.search.ui.SearchHistory1=qai
+org.modelio.app.diagram.editor.OpenedDiagrams4='Diagramme de classe e6mqaprojet1' {1abde9b1-ffa9-4262-a540-16f6c3e0a162} Standard.ClassDiagram
+org.modelio.app.diagram.editor.OpenedDiagrams1='Diagramme de d\u00E9ploiement e6mqaprojet1' {eef55c35-1ce5-4403-90d9-54c93a45d678} Standard.DeploymentDiagram
+org.modelio.app.diagram.editor.OpenedDiagrams2='e6mqaprojet1 Diagramme de d\u00E9finition de blocs' {a03ab67f-e012-46d9-bd21-8c16b0a0a663} Standard.StaticDiagram
+org.modelio.app.module.propertytab.GModule\ [id\='SysMLArchitect',\ version\='5.4.00',\ type\='MODULE',\ definitionScope\='LOCAL',\ state\='MOUNTED']\ runtime\ module_SysMLPropertyPage.org.modelio.development.perspective.parentId=app.ui.ext_com.partstack.bottom

@@ -1,0 +1,97 @@
+#!/usr/sbin/nft -f
+
+# NFTABLE : /etc/nftables.conf
+
+
+flush ruleset
+
+define LAN = 192.168.40.0/24
+define IOT = 192.168.70.0/24
+define ADMIN = 192.168.72.0/30
+define CLIENTS = 192.168.73.0/24
+
+define PROXMOX = 192.168.40.178
+define VM_MONITORING = 192.168.71.10
+define VM_REPLICATION = 192.168.40.179
+
+table inet filter {
+    chain input {
+        type filter hook input priority 0;
+        policy drop;
+
+        iif "lo" accept
+        ct state established,related accept
+        ip protocol icmp accept
+
+        # DHCP / DNS sur Proxmox pour les réseaux Wi-Fi
+        udp dport { 67, 68 } accept
+        udp dport 53 accept
+        tcp dport 53 accept
+
+        # Administration Proxmox
+        ip saddr $ADMIN ip daddr $PROXMOX tcp dport { 22, 8006 } accept
+        ip saddr $LAN ip daddr $PROXMOX tcp dport { 22, 8006 } accept
+    }
+
+    chain forward {
+        type filter hook forward priority 0;
+        policy drop;
+
+        ct state established,related accept
+        ip protocol icmp accept
+
+        # IoT -> vmMonitoring : MQTT, DNS, NTP
+        ip saddr $IOT ip daddr $VM_MONITORING tcp dport 8883 accept
+        ip saddr $IOT ip daddr $VM_MONITORING tcp dport 53 accept
+        ip saddr $IOT ip daddr $VM_MONITORING udp dport { 53, 123 } accept
+
+        # IoT -> Internet : mises à jour, DNS, NTP
+        ip saddr $IOT oif "vmbr0" tcp dport { 53, 80, 443 } accept
+        ip saddr $IOT oif "vmbr0" udp dport { 53, 123 } accept
+
+        # vmMonitoring -> IoT : MQTT
+        ip saddr $VM_MONITORING ip daddr $IOT tcp dport 8883 accept
+
+        # vmMonitoring -> vmReplication : tunnel SSH
+        ip saddr $VM_MONITORING ip daddr $VM_REPLICATION tcp dport 22 accept
+
+        # vmMonitoring -> Internet : mises à jour, DNS, NTP
+        ip saddr $VM_MONITORING oif "vmbr0" tcp dport { 53, 80, 443 } accept
+        ip saddr $VM_MONITORING oif "vmbr0" udp dport { 53, 123 } accept
+
+        # Admin -> IoT : SSH, MQTT
+        ip saddr $ADMIN ip daddr $IOT tcp dport { 22, 8883 } accept
+
+        # Admin -> vmMonitoring : SSH, DNS, HTTP, HTTPS, MQTT, NTP
+        ip saddr $ADMIN ip daddr $VM_MONITORING tcp dport { 22, 53, 80, 443, 8883 } accept
+        ip saddr $ADMIN ip daddr $VM_MONITORING udp dport { 53, 123 } accept
+
+        # Admin -> Proxmox et vmReplication
+        ip saddr $ADMIN ip daddr $PROXMOX tcp dport { 22, 8006 } accept
+        ip saddr $ADMIN ip daddr $VM_REPLICATION tcp dport 22 accept
+
+        # Admin -> Internet : HTTP/HTTPS, DNS, NTP
+        ip saddr $ADMIN oif "vmbr0" tcp dport { 53, 80, 443 } accept
+        ip saddr $ADMIN oif "vmbr0" udp dport { 53, 123 } accept
+
+        # Clients -> vmMonitoring : dashboard public + DNS
+        ip saddr $CLIENTS ip daddr $VM_MONITORING tcp dport { 53, 80, 443 } accept
+        ip saddr $CLIENTS ip daddr $VM_MONITORING udp dport 53 accept
+
+        # Blocages explicites clients
+        ip saddr $CLIENTS ip daddr $IOT drop
+        ip saddr $CLIENTS ip daddr $ADMIN drop
+        ip saddr $CLIENTS ip daddr $LAN drop
+        ip saddr $CLIENTS oif "vmbr0" drop
+    }
+}
+
+table ip nat {
+    chain postrouting {
+        type nat hook postrouting priority 100;
+
+        ip saddr $IOT oif "vmbr0" masquerade
+        ip saddr $VM_MONITORING oif "vmbr0" masquerade
+        ip saddr $ADMIN oif "vmbr0" masquerade
+    }
+}

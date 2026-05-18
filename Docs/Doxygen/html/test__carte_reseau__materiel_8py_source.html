@@ -149,11 +149,11 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="namespacetest__carte_reseau__materiel.html#ad6efe1b1500e2ca96c7c42ccda8e7c1c">   30</a></span>REPERTOIRE_PROJET = REPERTOIRE_SCRIPT.parent</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="namespacetest__carte_reseau__materiel.html#a069c3865be0fefc1a4f7460c2416aec4">   31</a></span>REPERTOIRE_MODULES = REPERTOIRE_PROJET / <span class="stringliteral">&quot;modules&quot;</span></div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keywordflow">if</span> str(REPERTOIRE_MODULES) <span class="keywordflow">not</span> <span class="keywordflow">in</span> sys.path:</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    sys.path.insert(0, str(REPERTOIRE_MODULES))</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">from</span> carteReseau <span class="keyword">import</span> CarteReseau</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keywordflow">for</span> chemin <span class="keywordflow">in</span> (REPERTOIRE_PROJET, REPERTOIRE_MODULES):</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">if</span> str(chemin) <span class="keywordflow">not</span> <span class="keywordflow">in</span> sys.path:</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        sys.path.insert(0, str(chemin))</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">from</span> carteReseau <span class="keyword">import</span> CarteReseau</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
 <div class="foldopen" id="foldopen00039" data-start="" data-end="">
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="namespacetest__carte_reseau__materiel.html#a499f25ed9e8922d9b82a1f69afc2782b">   39</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacetest__carte_reseau__materiel.html#a499f25ed9e8922d9b82a1f69afc2782b">afficher_titre</a>(titre: str) -&gt; <span class="keywordtype">None</span>:</div>
@@ -397,18 +397,20 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        print()</div>
 <div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        print(f<span class="stringliteral">&quot;[ERREUR CRITIQUE] {erreur}&quot;</span>)</div>
 <div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        print(<span class="stringliteral">&quot;Le projet QAI nécessite une interface Wi-Fi avec une adresse MAC valide.&quot;</span>)</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keywordflow">except</span> Exception <span class="keyword">as</span> erreur:</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        print()</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        print(f<span class="stringliteral">&quot;[ERREUR] Test interrompu : {erreur}&quot;</span>)</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span> </div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    print()</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    print(<span class="stringliteral">&quot;[FIN] Test matériel CarteReseau terminé.&quot;</span>)</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span> </div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        sys.exit(1)</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keywordflow">except</span> Exception <span class="keyword">as</span> erreur:</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        print()</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        print(f<span class="stringliteral">&quot;[ERREUR] Test interrompu : {erreur}&quot;</span>)</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        sys.exit(1)</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span> </div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    print()</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    print(<span class="stringliteral">&quot;[FIN] Test matériel CarteReseau terminé.&quot;</span>)</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
 </div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <a class="code hl_namespace" href="namespacemain.html">main</a>()</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <a class="code hl_namespace" href="namespacemain.html">main</a>()</div>
 <div class="ttc" id="aclasscarte_reseau_1_1_carte_reseau_html"><div class="ttname"><a href="classcarte_reseau_1_1_carte_reseau.html">carteReseau.CarteReseau</a></div><div class="ttdef"><b>Definition</b> <a href="carte_reseau_8py_source.html#l00026">carteReseau.py:26</a></div></div>
 <div class="ttc" id="anamespacemain_html"><div class="ttname"><a href="namespacemain.html">main</a></div><div class="ttdef"><b>Definition</b> <a href="main_8py_source.html#l00001">main.py:1</a></div></div>
 <div class="ttc" id="anamespacetest__carte_reseau__materiel_html_a1e2a5541cdeb525143a07b71b463124f"><div class="ttname"><a href="namespacetest__carte_reseau__materiel.html#a1e2a5541cdeb525143a07b71b463124f">test_carteReseau_materiel.tester_wifi_obligatoire</a></div><div class="ttdeci">None tester_wifi_obligatoire(CarteReseau carte)</div><div class="ttdef"><b>Definition</b> <a href="#l00195">test_carteReseau_materiel.py:195</a></div></div>

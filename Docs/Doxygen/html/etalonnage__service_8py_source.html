@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">import</span> json</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">import</span> threading</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">from</span> datetime <span class="keyword">import</span> datetime</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespaceqai__common_1_1temps.html">qai_common.temps</a> <span class="keyword">import</span> horodatage_utc_iso</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespaceservices_1_1configuration.html">services.configuration</a> <span class="keyword">import</span> FICHIER_BASELINE, FICHIER_ETAT_ETALONNAGE, parametres</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespaceservices_1_1etat.html">services.etat</a> <span class="keyword">import</span> LOCK_ETAT, ajouter_code_led, retirer_code_led, signaler_erreur, resoudre_erreur</div>
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <a class="code hl_function" href="namespaceservices_1_1etalonnage__service.html#a8c6db56db87a766a200c8f46fa8deffb">sauvegarder_etat_etalonnage</a>({</div>
 <div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        <span class="stringliteral">&quot;en_cours&quot;</span>: <span class="keyword">True</span>,</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        <span class="stringliteral">&quot;date_debut&quot;</span>: datetime.now().isoformat(timespec=<span class="stringliteral">&quot;seconds&quot;</span>),</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        <span class="stringliteral">&quot;date_debut&quot;</span>: horodatage_utc_iso(),</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <span class="stringliteral">&quot;date_fin&quot;</span>: <span class="keywordtype">None</span>,</div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        <span class="stringliteral">&quot;duree_s&quot;</span>: duree_s,</div>
 <div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="stringliteral">&quot;resultat&quot;</span>: <span class="stringliteral">&quot;en_cours&quot;</span></div>
@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    <a class="code hl_function" href="namespaceservices_1_1etalonnage__service.html#a8c6db56db87a766a200c8f46fa8deffb">sauvegarder_etat_etalonnage</a>({</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        <span class="stringliteral">&quot;en_cours&quot;</span>: <span class="keyword">False</span>,</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        <span class="stringliteral">&quot;date_debut&quot;</span>: etat.get(<span class="stringliteral">&quot;date_debut&quot;</span>),</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        <span class="stringliteral">&quot;date_fin&quot;</span>: datetime.now().isoformat(timespec=<span class="stringliteral">&quot;seconds&quot;</span>),</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        <span class="stringliteral">&quot;date_fin&quot;</span>: horodatage_utc_iso(),</div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        <span class="stringliteral">&quot;duree_s&quot;</span>: etat.get(<span class="stringliteral">&quot;duree_s&quot;</span>),</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        <span class="stringliteral">&quot;resultat&quot;</span>: resultat</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    })</div>
@@ -589,6 +589,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>    thread = threading.Thread(target=thread_etalonnage, args=(duree_s,), daemon=<span class="keyword">True</span>)</div>
 <div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>    thread.start()</div>
 </div>
+<div class="ttc" id="anamespaceqai__common_1_1temps_html"><div class="ttname"><a href="namespaceqai__common_1_1temps.html">qai_common.temps</a></div><div class="ttdef"><b>Definition</b> <a href="scripts_2qai__common_2temps_8py_source.html#l00001">temps.py:1</a></div></div>
 <div class="ttc" id="anamespaceservices_1_1configuration_html"><div class="ttname"><a href="namespaceservices_1_1configuration.html">services.configuration</a></div><div class="ttdef"><b>Definition</b> <a href="configuration_8py_source.html#l00001">configuration.py:1</a></div></div>
 <div class="ttc" id="anamespaceservices_1_1etalonnage__service_html_a08c7160d89572006d3956daf4e7d5c61"><div class="ttname"><a href="namespaceservices_1_1etalonnage__service.html#a08c7160d89572006d3956daf4e7d5c61">services.etalonnage_service.valider_etat_etalonnage</a></div><div class="ttdeci">bool valider_etat_etalonnage(dict etat)</div><div class="ttdef"><b>Definition</b> <a href="#l00085">etalonnage_service.py:85</a></div></div>
 <div class="ttc" id="anamespaceservices_1_1etalonnage__service_html_a0b6171a6a07e30b6cd906a518c2cebfc"><div class="ttname"><a href="namespaceservices_1_1etalonnage__service.html#a0b6171a6a07e30b6cd906a518c2cebfc">services.etalonnage_service.detecter_etalonnage_interrompu</a></div><div class="ttdeci">None detecter_etalonnage_interrompu()</div><div class="ttdef"><b>Definition</b> <a href="#l00196">etalonnage_service.py:196</a></div></div>

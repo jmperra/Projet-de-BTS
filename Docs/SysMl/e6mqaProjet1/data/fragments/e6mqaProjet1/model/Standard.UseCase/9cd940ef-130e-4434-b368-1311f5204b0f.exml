@@ -1,15 +1,15 @@
 <?xml version="1.0" ?>
-<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Mémoriser le niveau de puloution" version="4">
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Mémoriser le niveau de pulution" version="4">
   <OBJECT>
-    <ID name="Mémoriser le niveau de puloution" mc="Standard.UseCase" uid="9cd940ef-130e-4434-b368-1311f5204b0f"/>
-    <PID name="Appli Mesures" mc="Standard.Package" uid="4543ccbc-5d80-467f-84b3-587a3e9d3f45"/>
+    <ID name="Mémoriser le niveau de pulution" mc="Standard.UseCase" uid="9cd940ef-130e-4434-b368-1311f5204b0f"/>
+    <PID name="QAI Appli Mesures" mc="Standard.Package" uid="4543ccbc-5d80-467f-84b3-587a3e9d3f45"/>
     <ATTRIBUTES>
       <ATT name="IsElementary">false</ATT>
       <ATT name="IsAbstract">false</ATT>
       <ATT name="IsLeaf">false</ATT>
       <ATT name="IsRoot">false</ATT>
       <ATT name="Visibility">Public</ATT>
-      <ATT name="Name"><![CDATA[Mémoriser le niveau de puloution]]></ATT>
+      <ATT name="Name"><![CDATA[Mémoriser le niveau de pulution]]></ATT>
       <ATT name="status">1970354901745664</ATT>
     </ATTRIBUTES>
     <DEPENDENCIES>

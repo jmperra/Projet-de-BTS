@@ -62,7 +62,7 @@ apt install -y \
   acct
 
 # ============================================================================
-# Mises à jour automatiques
+# Mises à jour automatiques dans la page horaire de 3 à 6h
 # ============================================================================
 
 echo "[+] Configuration unattended-upgrades"
@@ -74,6 +74,97 @@ APT::Periodic::AutocleanInterval "7";
 EOF
 
 systemctl enable unattended-upgrades || true
+
+
+
+
+
+
+
+mkdir -p /etc/systemd/system/apt-daily.timer.d
+mkdir -p /etc/systemd/system/apt-daily-upgrade.timer.d
+
+cat > /etc/systemd/system/apt-daily.timer.d/override.conf <<'EOF'
+[Timer]
+OnCalendar=
+OnCalendar=03:00
+RandomizedDelaySec=3h
+Persistent=true
+EOF
+
+cat > /etc/systemd/system/apt-daily-upgrade.timer.d/override.conf <<'EOF'
+[Timer]
+OnCalendar=
+OnCalendar=03:30
+RandomizedDelaySec=2h30m
+Persistent=true
+EOF
+
+systemctl daemon-reload
+systemctl restart apt-daily.timer apt-daily-upgrade.timer
+
+
+
+
+echo "[+] Limitation des mises à jour automatiques aux correctifs de sécurité"
+
+if [ "$EUID" -ne 0 ]; then
+  echo "Erreur : lancer ce script en root."
+  exit 1
+fi
+
+FICHIER="/etc/apt/apt.conf.d/50unattended-upgrades"
+SAUVEGARDE="/root/50unattended-upgrades.bak.$(date +%F-%H%M%S)"
+
+cp "$FICHIER" "$SAUVEGARDE"
+echo "[+] Sauvegarde créée : $SAUVEGARDE"
+
+python3 <<'PY'
+from pathlib import Path
+
+chemin = Path("/etc/apt/apt.conf.d/50unattended-upgrades")
+texte = chemin.read_text()
+
+debut = texte.find("Unattended-Upgrade::Origins-Pattern {")
+if debut == -1:
+    raise SystemExit("Bloc Origins-Pattern introuvable.")
+
+fin = texte.find("};", debut)
+if fin == -1:
+    raise SystemExit("Fin du bloc Origins-Pattern introuvable.")
+
+fin += 2
+
+nouveau_bloc = """Unattended-Upgrade::Origins-Pattern {
+        "origin=Debian,codename=${distro_codename},label=Debian-Security";
+        "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+};"""
+
+texte = texte[:debut] + nouveau_bloc + texte[fin:]
+chemin.write_text(texte)
+PY
+
+echo "[+] Configuration appliquée"
+echo
+echo "[+] Bloc Origins-Pattern actuel :"
+grep -A5 "Unattended-Upgrade::Origins-Pattern" "$FICHIER"
+
+echo
+echo "[+] Test à blanc unattended-upgrade :"
+unattended-upgrade --dry-run --debug || true
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # ============================================================================
 # Configuration SSH
@@ -196,6 +287,7 @@ bantime = 1h
 findtime = 10m
 maxretry = 5
 backend = systemd
+banaction = nftables-multiport
 
 # ---------------------------------------------------------------------------
 # SSH
@@ -212,32 +304,29 @@ port = ssh
 enabled = true
 port = 1883,8883
 filter = mosquitto
-logpath = /var/log/mosquitto/mosquitto.log
 maxretry = 5
 
 # ---------------------------------------------------------------------------
 # Node-RED HTTP non chiffré : 1880
-# Node-RED HTTPS chiffré : 1881 
+# Node-RED public / HTTPS selon configuration : 1881
 # ---------------------------------------------------------------------------
 [nodered]
 enabled = true
 port = 1880,1881
 filter = nodered
-logpath = /var/log/nodered/nodered.log
 maxretry = 5
 
 # ---------------------------------------------------------------------------
 # MySQL / MariaDB
 # Port classique : 3306
-# Le TLS MySQL utilise généralement le même port 3306
 # ---------------------------------------------------------------------------
 [mysqld-auth]
 enabled = true
 port = 3306
 filter = mysqld-auth
-logpath = /var/log/mysql/error.log
 maxretry = 5
 EOF
+
 
 # ============================================================================
 # Filtres Fail2ban personnalisés
@@ -248,9 +337,9 @@ echo "[+] Création filtres Fail2ban Mosquitto / Node-RED"
 cat > /etc/fail2ban/filter.d/mosquitto.conf <<EOF
 [Definition]
 failregex = ^.*New connection from <HOST>:.*$
-            ^.*Client .* disconnected, not authorised.*$
-            ^.*Client .* disconnected: Not authorized.*$
             ^.*Bad username or password from <HOST>.*$
+            ^.*Client .* disconnected: Not authorized.*<HOST>.*$
+            ^.*Client .* disconnected, not authorised.*<HOST>.*$
             ^.*Socket error on client .* <HOST>.*$
 ignoreregex =
 EOF
@@ -263,8 +352,16 @@ failregex = ^.*<HOST>.*401.*$
             ^.*Forbidden.*<HOST>.*$
 ignoreregex =
 EOF
+
+echo "[+] Test configuration Fail2ban"
+fail2ban-server -t
+
+echo "[+] Activation et redémarrage Fail2ban"
 systemctl enable fail2ban
 systemctl restart fail2ban
+systemctl status fail2ban --no-pager -l
+
+
 
 # ============================================================================
 # Sysctl
@@ -411,6 +508,7 @@ echo "[+] Désactivation services inutiles"
 for service in \
   avahi-daemon \
   cups \
+  
   bluetooth
 do
   if systemctl list-unit-files | grep -q "^$service"; then
@@ -454,6 +552,7 @@ cat > /etc/audit/rules.d/e6-hardening.rules <<EOF
 -w /var/log/auth.log -p wa -k authlog
 EOF
 
+# charge les rêgle auditd
 augenrules --load || true
 
 # ============================================================================
@@ -510,6 +609,12 @@ echo "[+] Initialisation RKHunter"
 rkhunter --update || true
 rkhunter --propupd || true
 
+# controle hebdomadaire à 00h
+cat > /etc/cron.d/rkhunter-e6 <<'EOF'
+0 0 * * * root /usr/bin/rkhunter --check --sk --rwo >> /var/log/rkhunter-cron.log 2>&1
+EOF
+
+chmod 644 /etc/cron.d/rkhunter-e6
 
 
 

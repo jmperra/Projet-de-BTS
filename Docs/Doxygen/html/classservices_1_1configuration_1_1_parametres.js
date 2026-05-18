@@ -18,6 +18,8 @@ var classservices_1_1configuration_1_1_parametres =
     [ "QAI_CO2_MAX_PPM", "classservices_1_1configuration_1_1_parametres.html#a96d33982c897b6b15c70637373ef962a", null ],
     [ "QAI_INTERVALLE_SAUVEGARDE_BASELINE", "classservices_1_1configuration_1_1_parametres.html#a13476ebc359dcf2a296372cbbee2cff3", null ],
     [ "QAI_ETALONNAGE_DUREE_DEFAUT_S", "classservices_1_1configuration_1_1_parametres.html#a35759463f725d2e3e9a68126da174525", null ],
+    [ "QAI_ETALONNAGE_DUREE_MIN_S", "classservices_1_1configuration_1_1_parametres.html#aed00a8f02f5af88a8132ebd9d2dfd8df", null ],
+    [ "QAI_ETALONNAGE_DUREE_MAX_S", "classservices_1_1configuration_1_1_parametres.html#a2073510c69008b05d3812e1eb165ceb3", null ],
     [ "QAI_ETALONNAGE_INTERVALLE_LECTURE", "classservices_1_1configuration_1_1_parametres.html#a37a27c37b3b622ed18cc188d82a38a41", null ],
     [ "QAI_ETALONNAGE_INTERVALLE_SAUVEGARDE", "classservices_1_1configuration_1_1_parametres.html#a8511ed811831aa3aa314a293f1064d81", null ]
 ];

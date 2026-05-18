@@ -1,0 +1,5 @@
+[project]
+name = "qai-common"
+version = "0.1.0"
+description = "Bibliothèque commune du projet QAI"
+requires-python = ">=3.11"

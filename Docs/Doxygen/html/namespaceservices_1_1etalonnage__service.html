@@ -479,7 +479,7 @@ le défaut est corrigé immédiatement par le service.
 <div class="line"><span class="lineno">  167</span> </div>
 <div class="line"><span class="lineno">  168</span>    sauvegarder_etat_etalonnage({</div>
 <div class="line"><span class="lineno">  169</span>        <span class="stringliteral">&quot;en_cours&quot;</span>: <span class="keyword">True</span>,</div>
-<div class="line"><span class="lineno">  170</span>        <span class="stringliteral">&quot;date_debut&quot;</span>: datetime.now().isoformat(timespec=<span class="stringliteral">&quot;seconds&quot;</span>),</div>
+<div class="line"><span class="lineno">  170</span>        <span class="stringliteral">&quot;date_debut&quot;</span>: horodatage_utc_iso(),</div>
 <div class="line"><span class="lineno">  171</span>        <span class="stringliteral">&quot;date_fin&quot;</span>: <span class="keywordtype">None</span>,</div>
 <div class="line"><span class="lineno">  172</span>        <span class="stringliteral">&quot;duree_s&quot;</span>: duree_s,</div>
 <div class="line"><span class="lineno">  173</span>        <span class="stringliteral">&quot;resultat&quot;</span>: <span class="stringliteral">&quot;en_cours&quot;</span></div>
@@ -526,7 +526,7 @@ le défaut est corrigé immédiatement par le service.
 <div class="line"><span class="lineno">  187</span>    sauvegarder_etat_etalonnage({</div>
 <div class="line"><span class="lineno">  188</span>        <span class="stringliteral">&quot;en_cours&quot;</span>: <span class="keyword">False</span>,</div>
 <div class="line"><span class="lineno">  189</span>        <span class="stringliteral">&quot;date_debut&quot;</span>: etat.get(<span class="stringliteral">&quot;date_debut&quot;</span>),</div>
-<div class="line"><span class="lineno">  190</span>        <span class="stringliteral">&quot;date_fin&quot;</span>: datetime.now().isoformat(timespec=<span class="stringliteral">&quot;seconds&quot;</span>),</div>
+<div class="line"><span class="lineno">  190</span>        <span class="stringliteral">&quot;date_fin&quot;</span>: horodatage_utc_iso(),</div>
 <div class="line"><span class="lineno">  191</span>        <span class="stringliteral">&quot;duree_s&quot;</span>: etat.get(<span class="stringliteral">&quot;duree_s&quot;</span>),</div>
 <div class="line"><span class="lineno">  192</span>        <span class="stringliteral">&quot;resultat&quot;</span>: resultat</div>
 <div class="line"><span class="lineno">  193</span>    })</div>

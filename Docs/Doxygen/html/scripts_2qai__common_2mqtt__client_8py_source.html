@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">import</span> paho.mqtt.client <span class="keyword">as</span> mqtt</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespaceqai__common_1_1config.html">qai_common.config</a> <span class="keyword">import</span> lire_env, lire_env_int</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">from</span> Code.qai.scripts.qai_common.config <span class="keyword">import</span> lire_env, lire_env_int</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1mqtt__client.html#a1507252f4b1eb4ef513a2577b797201b">   22</a></span>MQTT_BROKER = lire_env(<span class="stringliteral">&quot;MQTT_BROKER&quot;</span>)</div>
@@ -242,7 +242,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordflow">return</span> <span class="keyword">True</span></div>
 </div>
-<div class="ttc" id="anamespaceqai__common_1_1config_html"><div class="ttname"><a href="namespaceqai__common_1_1config.html">qai_common.config</a></div><div class="ttdef"><b>Definition</b> <a href="scripts_2qai__common_2config_8py_source.html#l00001">config.py:1</a></div></div>
 <div class="ttc" id="anamespaceqai__common_1_1mqtt__client_html_a19b840c2aa348ce7ea0b3f420254ca2f"><div class="ttname"><a href="namespaceqai__common_1_1mqtt__client.html#a19b840c2aa348ce7ea0b3f420254ca2f">qai_common.mqtt_client.connecter_client_mqtt</a></div><div class="ttdeci">None connecter_client_mqtt(mqtt.Client client)</div><div class="ttdef"><b>Definition</b> <a href="#l00061">mqtt_client.py:61</a></div></div>
 <div class="ttc" id="anamespaceqai__common_1_1mqtt__client_html_a34218f88e368930b03905e40315844db"><div class="ttname"><a href="namespaceqai__common_1_1mqtt__client.html#a34218f88e368930b03905e40315844db">qai_common.mqtt_client.creer_client_mqtt</a></div><div class="ttdeci">mqtt.Client creer_client_mqtt(str client_id)</div><div class="ttdef"><b>Definition</b> <a href="#l00045">mqtt_client.py:45</a></div></div>
 <div class="ttc" id="anamespaceqai__common_1_1mqtt__client_html_a58ac6d9472e824b0ac889fcbac61e143"><div class="ttname"><a href="namespaceqai__common_1_1mqtt__client.html#a58ac6d9472e824b0ac889fcbac61e143">qai_common.mqtt_client.publier_json</a></div><div class="ttdeci">bool publier_json(mqtt.Client client, str topic, dict payload, int|None taille_max=None, bool attendre_ack=True)</div><div class="ttdef"><b>Definition</b> <a href="#l00072">mqtt_client.py:72</a></div></div>

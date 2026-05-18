@@ -2,7 +2,7 @@
 <!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Visualiser le niveau de polution immédiat" version="4">
   <OBJECT>
     <ID name="Visualiser le niveau de polution immédiat" mc="Standard.UseCase" uid="57a369cd-e767-4604-b363-cf776713a322"/>
-    <PID name="Appli Mesures" mc="Standard.Package" uid="4543ccbc-5d80-467f-84b3-587a3e9d3f45"/>
+    <PID name="QAI Appli Mesures" mc="Standard.Package" uid="4543ccbc-5d80-467f-84b3-587a3e9d3f45"/>
     <ATTRIBUTES>
       <ATT name="IsElementary">false</ATT>
       <ATT name="IsAbstract">false</ATT>

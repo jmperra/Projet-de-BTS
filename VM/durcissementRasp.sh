@@ -1,211 +1,401 @@
 #!/bin/bash
-set -e
+# durcissementRaspE6.sh
+# Durcissement propre et prudent Raspberry Pi - Projet E6 QAI
+#
+# Objectifs :
+# - securiser le Raspberry sans casser le service QAI, le Wi-Fi, l'I2C, le GPIO ou l'acces SSH ;
+# - conserver une configuration lisible et justifiable pour le dossier E6 ;
+# - eviter les durcissements risques pour un Raspberry de terrain.
+#
+# Commandes :
+# chmod +x durcissementRaspE6.sh
+# sudo ./durcissementRaspE6.sh | tee durcissementRaspE6_$(date +%Y%m%d_%H%M%S).log
+#
+# IMPORTANT :
+# - lancer depuis une session SSH deja ouverte ou une console locale ;
+# - tester une nouvelle connexion SSH AVANT de fermer la session courante ;
+# - ce script ne desactive pas NetworkManager, wpa_supplicant, I2C, GPIO, USB, Bluetooth ni le service qai.service.
 
-echo "[+] Durcissement safe Raspberry Pi - Projet E6"
+set -euo pipefail
+
+# ============================================================================
+# Parametres projet
+# ============================================================================
+
+UTILISATEUR_ADMIN="adminmonitor"
+RESEAU_ADMIN="192.168.72.0/30"
+RESEAU_IOT="192.168.70.0/24"
+
+# Pour eviter de se bloquer pendant les tests :
+# - no  : cle SSH obligatoire, plus securise ;
+# - yes : mot de passe autorise, plus pratique temporairement.
+SSH_PASSWORD_AUTH="no"
+
+# Exim4 n'est generalement pas necessaire sur le boitier QAI.
+PURGER_EXIM4="yes"
+
+# AIDE est utile mais peut etre long et ecrire beaucoup sur carte SD.
+INSTALLER_AIDE="no"
+
+DATE="$(date +%F-%H%M%S)"
+DOSSIER_BACKUP="/root/hardening-backups-rasp-$DATE"
+
+# ============================================================================
+# Fonctions utilitaires
+# ============================================================================
+
+info() { echo "[+] $1"; }
+warn() { echo "[!] $1"; }
+
+backup_fichier() {
+    fichier="$1"
+    if [ -f "$fichier" ]; then
+        mkdir -p "$DOSSIER_BACKUP$(dirname "$fichier")"
+        cp -a "$fichier" "$DOSSIER_BACKUP$fichier"
+    fi
+}
+
+backup_dossier() {
+    dossier="$1"
+    if [ -d "$dossier" ]; then
+        mkdir -p "$DOSSIER_BACKUP$(dirname "$dossier")"
+        cp -a "$dossier" "$DOSSIER_BACKUP$dossier"
+    fi
+}
+
+service_present() {
+    systemctl list-unit-files "$1" --no-pager --no-legend 2>/dev/null | grep -q "$1"
+}
+
+# ============================================================================
+# Verification root
+# ============================================================================
 
 if [ "$EUID" -ne 0 ]; then
-  echo "Lance ce script en root : sudo ./durcissement-rpi-e6.sh"
-  exit 1
+    echo "Erreur : lance ce script en root avec sudo."
+    exit 1
 fi
 
-echo "[+] Mise à jour du système"
+info "Durcissement Raspberry Pi - Projet E6 QAI"
+info "Sauvegardes dans : $DOSSIER_BACKUP"
+mkdir -p "$DOSSIER_BACKUP"
+
+# ============================================================================
+# Sauvegardes prealables
+# ============================================================================
+
+info "Sauvegarde des fichiers sensibles avant modification"
+
+backup_fichier /etc/ssh/sshd_config
+backup_dossier /etc/ssh/sshd_config.d
+backup_fichier /etc/fail2ban/jail.local
+backup_dossier /etc/fail2ban/jail.d
+backup_dossier /etc/fail2ban/filter.d
+backup_fichier /etc/apt/apt.conf.d/20auto-upgrades
+backup_fichier /etc/apt/apt.conf.d/50unattended-upgrades
+backup_fichier /etc/security/pwquality.conf
+backup_fichier /etc/login.defs
+backup_fichier /etc/sysctl.conf
+backup_dossier /etc/sysctl.d
+backup_fichier /etc/ufw/user.rules
+backup_fichier /etc/ufw/user6.rules
+backup_fichier /etc/rsyslog.conf
+backup_dossier /etc/audit/rules.d
+backup_fichier /etc/issue
+backup_fichier /etc/issue.net
+backup_fichier /etc/default/sysstat
+backup_fichier /etc/default/debsums
+backup_dossier /etc/NetworkManager/system-connections
+backup_fichier /etc/wpa_supplicant/wpa_supplicant.conf
+backup_fichier /etc/systemd/system/qai.service
+
+# ============================================================================
+# Mise a jour systeme
+# ============================================================================
+
+info "Mise a jour du systeme"
 apt update
 apt -y upgrade
 
-echo "[+] Installation des paquets utiles"
-apt install -y \
-  ufw \
-  fail2ban \
-  unattended-upgrades \
-  apt-listchanges \
-  apt-listbugs \
-  needrestart \
-  rsyslog \
-  logrotate \
-  sudo \
-  curl \
-  vim \
-  lynis \
-  libpam-pwquality \
-  libpam-tmpdir \
-  auditd \
-  audispd-plugins \
-  sysstat \
-  debsums \
-  apt-show-versions \
-  rkhunter
+# ============================================================================
+# Installation paquets utiles
+# ============================================================================
 
-echo "[+] Mises à jour automatiques"
-cat > /etc/apt/apt.conf.d/20auto-upgrades <<EOF
+info "Installation des paquets utiles"
+
+apt install -y \
+    sudo \
+    curl \
+    vim \
+    ufw \
+    fail2ban \
+    unattended-upgrades \
+    apt-listchanges \
+    apt-listbugs \
+    needrestart \
+    rsyslog \
+    logrotate \
+    lynis \
+    libpam-pwquality \
+    libpam-tmpdir \
+    auditd \
+    audispd-plugins \
+    sysstat \
+    debsums \
+    apt-show-versions \
+    rkhunter \
+    acct
+
+if [ "$INSTALLER_AIDE" = "yes" ]; then
+    info "Installation AIDE demandee"
+    apt install -y aide
+else
+    warn "AIDE non installe par defaut pour limiter les ecritures et le temps de traitement sur carte SD"
+fi
+
+# ============================================================================
+# Mises a jour automatiques
+# ============================================================================
+
+info "Configuration unattended-upgrades"
+
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOC'
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
-EOF
+EOC
 
+mkdir -p /etc/systemd/system/apt-daily.timer.d
+mkdir -p /etc/systemd/system/apt-daily-upgrade.timer.d
+
+cat > /etc/systemd/system/apt-daily.timer.d/override.conf <<'EOC'
+[Timer]
+OnCalendar=
+OnCalendar=03:00
+RandomizedDelaySec=2h
+Persistent=true
+EOC
+
+cat > /etc/systemd/system/apt-daily-upgrade.timer.d/override.conf <<'EOC'
+[Timer]
+OnCalendar=
+OnCalendar=03:30
+RandomizedDelaySec=2h
+Persistent=true
+EOC
+
+if [ -f /etc/apt/apt.conf.d/50unattended-upgrades ]; then
+    cp -a /etc/apt/apt.conf.d/50unattended-upgrades "/etc/apt/apt.conf.d/50unattended-upgrades.bak.$DATE"
+
+    python3 <<'PY'
+from pathlib import Path
+path = Path('/etc/apt/apt.conf.d/50unattended-upgrades')
+txt = path.read_text()
+debut = txt.find('Unattended-Upgrade::Origins-Pattern {')
+if debut != -1:
+    fin = txt.find('};', debut)
+    if fin != -1:
+        fin += 2
+        bloc = '''Unattended-Upgrade::Origins-Pattern {
+        "origin=Debian,codename=${distro_codename},label=Debian-Security";
+        "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+        "origin=Raspberry Pi Foundation,codename=${distro_codename},label=Raspberry Pi Foundation";
+        "origin=Raspberry Pi Foundation,codename=stable,label=Raspberry Pi Foundation";
+};'''
+        txt = txt[:debut] + bloc + txt[fin:]
+        path.write_text(txt)
+PY
+fi
+
+systemctl daemon-reload
 systemctl enable unattended-upgrades || true
+systemctl restart apt-daily.timer apt-daily-upgrade.timer || true
+unattended-upgrade --dry-run --debug >/root/unattended-upgrade-dry-run-$DATE.log 2>&1 || true
 
-echo "[+] Durcissement SSH prudent"
+# ============================================================================
+# SSH
+# ============================================================================
+
+info "Durcissement SSH prudent"
 
 mkdir -p /etc/ssh/sshd_config.d
-cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak.$(date +%F-%H%M%S)
 
-cat > /etc/ssh/sshd_config.d/99-rpi-e6-hardening.conf <<EOF
-# Durcissement SSH prudent Raspberry Pi E6
+cat > /etc/ssh/sshd_config.d/99-e6-rasp-hardening.conf <<EOC
+# ============================================================================
+# SSH HARDENING RASPBERRY PI - PROJET E6 QAI
+# ============================================================================
+
 PermitRootLogin no
+
+# Authentification
 PubkeyAuthentication yes
+PasswordAuthentication $SSH_PASSWORD_AUTH
 PermitEmptyPasswords no
 KbdInteractiveAuthentication no
-X11Forwarding no
+ChallengeResponseAuthentication no
+
+# Sessions
 MaxAuthTries 3
 MaxSessions 2
+LoginGraceTime 30
+
+# Timeouts
 ClientAliveInterval 300
 ClientAliveCountMax 2
-LoginGraceTime 30
 TCPKeepAlive no
+
+# Restrictions
+X11Forwarding no
 AllowAgentForwarding no
+
+# Conserve pour VSCode Remote, scp et tunnels de maintenance si besoin.
+AllowTcpForwarding yes
+
+# Logs detailles pour Fail2Ban et audit.
 LogLevel VERBOSE
 
-PasswordAuthentication no
+# Utilisateur autorise
+AllowUsers $UTILISATEUR_ADMIN
 
-# Conservé pour éviter de casser VSCode Remote / tunnels de maintenance.
-AllowTcpForwarding yes
-EOF
+# Banniere
+Banner /etc/issue.net
+EOC
+
+cat > /etc/issue <<'EOC'
+###############################################
+Acces reserve aux utilisateurs autorises.
+Toute activite peut etre journalisee.
+###############################################
+EOC
+
+cat > /etc/issue.net <<'EOC'
+###############################################
+Acces reserve aux utilisateurs autorises.
+Toute activite peut etre journalisee.
+###############################################
+EOC
 
 sshd -t
 systemctl reload ssh || systemctl restart ssh
 
-echo "[+] Configuration UFW compatible Raspberry / projet E6"
+# ============================================================================
+# UFW
+# ============================================================================
+
+info "Configuration UFW compatible boitier QAI"
 
 ufw default deny incoming
 ufw default allow outgoing
-
-ufw allow 22/tcp comment "SSH"
-
-
-
-# Optionnel si installés sur le Raspberry
-# ufw allow 3000/tcp comment "Grafana"
-# ufw allow 8086/tcp comment "InfluxDB"
-
+ufw allow from "$RESEAU_ADMIN" to any port 22 proto tcp comment "SSH admin E6"
+ufw allow from "$RESEAU_IOT" to any port 22 proto tcp comment "SSH reseau IoT E6"
 ufw --force enable
 
-echo "[+] Configuration Fail2ban"
+# ============================================================================
+# Fail2Ban
+# ============================================================================
 
-cat > /etc/fail2ban/jail.local <<EOF
+info "Configuration Fail2Ban SSH uniquement sur Raspberry"
+
+cat > /etc/fail2ban/jail.local <<EOC
 [DEFAULT]
-bantime = 1h
+bantime = 10m
 findtime = 10m
 maxretry = 5
 backend = systemd
+ignoreip = 127.0.0.1/8 ::1 $RESEAU_ADMIN
 
 [sshd]
 enabled = true
 port = ssh
-EOF
+maxretry = 5
+EOC
 
+fail2ban-server -t
 systemctl enable fail2ban
 systemctl restart fail2ban
 
-echo "[+] Sysctl prudent compatible Raspberry/AP/Docker"
+# ============================================================================
+# Sysctl prudent Raspberry
+# ============================================================================
 
-cat > /etc/sysctl.d/99-rpi-e6-hardening.conf <<EOF
-# Anti-spoofing
+info "Durcissement noyau prudent"
+
+cat > /etc/sysctl.d/99-e6-rasp-hardening.conf <<'EOC'
+# ============================================================================
+# Durcissement reseau prudent - Raspberry Pi QAI
+# ============================================================================
+
 net.ipv4.conf.all.rp_filter = 1
 net.ipv4.conf.default.rp_filter = 1
-
-# Redirections ICMP désactivées
 net.ipv4.conf.all.accept_redirects = 0
 net.ipv4.conf.default.accept_redirects = 0
 net.ipv6.conf.all.accept_redirects = 0
 net.ipv6.conf.default.accept_redirects = 0
-
 net.ipv4.conf.all.send_redirects = 0
 net.ipv4.conf.default.send_redirects = 0
-
-# Source routing désactivé
 net.ipv4.conf.all.accept_source_route = 0
 net.ipv4.conf.default.accept_source_route = 0
 net.ipv6.conf.all.accept_source_route = 0
 net.ipv6.conf.default.accept_source_route = 0
-
-# Paquets suspects
 net.ipv4.conf.all.log_martians = 1
 net.ipv4.conf.default.log_martians = 1
-
-# Protection SYN flood
 net.ipv4.tcp_syncookies = 1
-
-# Durcissement mémoire
 kernel.randomize_va_space = 2
 kernel.kptr_restrict = 2
 kernel.dmesg_restrict = 1
 kernel.yama.ptrace_scope = 1
 kernel.sysrq = 0
-
-# BPF
 kernel.unprivileged_bpf_disabled = 1
 net.core.bpf_jit_harden = 2
-
-# Liens symboliques / hardlinks
 fs.protected_hardlinks = 1
 fs.protected_symlinks = 1
 fs.protected_fifos = 2
 fs.protected_regular = 2
+dev.tty.ldisc_autoload = 0
 
-# Non activé volontairement :
-# kernel.modules_disabled = 1
-# dev.tty.ldisc_autoload = 0
-# net.ipv4.ip_forward = 1
-EOF
+# Non force volontairement :
+# net.ipv4.ip_forward : le boitier QAI n'est pas routeur.
+# kernel.modules_disabled : trop risque sur Raspberry en phase projet.
+EOC
 
 sysctl --system
 
-echo "[+] Politique de mot de passe"
+# ============================================================================
+# Politique de mots de passe et login.defs
+# ============================================================================
 
-cp /etc/security/pwquality.conf /etc/security/pwquality.conf.bak.$(date +%F-%H%M%S) 2>/dev/null || true
+info "Politique de mots de passe"
 
-cat > /etc/security/pwquality.conf <<EOF
+cat > /etc/security/pwquality.conf <<'EOC'
 minlen = 12
 dcredit = -1
 ucredit = -1
 lcredit = -1
 ocredit = -1
 retry = 3
-EOF
+EOC
 
-if grep -q "^UMASK" /etc/login.defs; then
-  sed -i 's/^UMASK.*/UMASK           027/' /etc/login.defs
-else
-  echo "UMASK           027" >> /etc/login.defs
-fi
+if grep -q "^UMASK" /etc/login.defs; then sed -i 's/^UMASK.*/UMASK           027/' /etc/login.defs; else echo "UMASK           027" >> /etc/login.defs; fi
+if grep -q "^PASS_MAX_DAYS" /etc/login.defs; then sed -i 's/^PASS_MAX_DAYS.*/PASS_MAX_DAYS   365/' /etc/login.defs; else echo "PASS_MAX_DAYS   365" >> /etc/login.defs; fi
+if grep -q "^PASS_MIN_DAYS" /etc/login.defs; then sed -i 's/^PASS_MIN_DAYS.*/PASS_MIN_DAYS   1/' /etc/login.defs; else echo "PASS_MIN_DAYS   1" >> /etc/login.defs; fi
+if grep -q "^PASS_WARN_AGE" /etc/login.defs; then sed -i 's/^PASS_WARN_AGE.*/PASS_WARN_AGE   14/' /etc/login.defs; else echo "PASS_WARN_AGE   14" >> /etc/login.defs; fi
+sed -i 's/^#*FAILLOG_ENAB.*/FAILLOG_ENAB yes/' /etc/login.defs || true
+sed -i 's/^#*SHA_CRYPT_MIN_ROUNDS.*/SHA_CRYPT_MIN_ROUNDS 5000/' /etc/login.defs || true
+sed -i 's/^#*SHA_CRYPT_MAX_ROUNDS.*/SHA_CRYPT_MAX_ROUNDS 10000/' /etc/login.defs || true
 
-if grep -q "^PASS_MAX_DAYS" /etc/login.defs; then
-  sed -i 's/^PASS_MAX_DAYS.*/PASS_MAX_DAYS   365/' /etc/login.defs
-else
-  echo "PASS_MAX_DAYS   365" >> /etc/login.defs
-fi
+# ============================================================================
+# Permissions sensibles
+# ============================================================================
 
-if grep -q "^PASS_MIN_DAYS" /etc/login.defs; then
-  sed -i 's/^PASS_MIN_DAYS.*/PASS_MIN_DAYS   1/' /etc/login.defs
-else
-  echo "PASS_MIN_DAYS   1" >> /etc/login.defs
-fi
-
-if grep -q "^PASS_WARN_AGE" /etc/login.defs; then
-  sed -i 's/^PASS_WARN_AGE.*/PASS_WARN_AGE   14/' /etc/login.defs
-else
-  echo "PASS_WARN_AGE   14" >> /etc/login.defs
-fi
-
-echo "[+] Permissions sensibles"
+info "Permissions sensibles"
 
 chmod 700 /root
 chmod 600 /etc/shadow
 chmod 644 /etc/passwd
 chmod 600 /etc/ssh/sshd_config
+chmod 600 /etc/ssh/sshd_config.d/*.conf 2>/dev/null || true
 chmod 750 /etc/sudoers.d
 chmod 440 /etc/sudoers.d/* 2>/dev/null || true
-
 chmod 600 /etc/crontab 2>/dev/null || true
 chmod 700 /etc/cron.d 2>/dev/null || true
 chmod 700 /etc/cron.daily 2>/dev/null || true
@@ -213,194 +403,179 @@ chmod 700 /etc/cron.hourly 2>/dev/null || true
 chmod 700 /etc/cron.weekly 2>/dev/null || true
 chmod 700 /etc/cron.monthly 2>/dev/null || true
 
-echo "[+] Désactivation prudente des services inutiles"
+# ============================================================================
+# Services inutiles : prudence Raspberry
+# ============================================================================
 
-# On ne désactive PAS bluetooth ni usb-storage sur Raspberry.
+info "Desactivation prudente des services inutiles"
+
 for service in cups avahi-daemon; do
-  if systemctl list-unit-files | grep -q "^$service"; then
-    systemctl disable --now "$service" || true
-  fi
+    if service_present "$service.service"; then
+        systemctl disable --now "$service" || true
+    fi
 done
 
-echo "[+] Activation rsyslog"
+if [ "$PURGER_EXIM4" = "yes" ]; then
+    info "Suppression Exim4 si present et inutile"
+    systemctl disable --now exim4 2>/dev/null || true
+    apt purge -y 'exim4*' || true
+    apt autoremove --purge -y || true
+else
+    warn "Exim4 conserve"
+fi
 
+# ============================================================================
+# Protocoles reseau rarement necessaires
+# ============================================================================
+
+info "Desactivation des protocoles reseau rarement necessaires"
+
+cat > /etc/modprobe.d/disable-rare-net-protocols.conf <<'EOC'
+install dccp /bin/false
+install sctp /bin/false
+install rds /bin/false
+install tipc /bin/false
+EOC
+
+# ============================================================================
+# Journalisation
+# ============================================================================
+
+info "Activation rsyslog"
 systemctl enable rsyslog
 systemctl restart rsyslog
 
-echo "[+] Activation auditd"
-
+info "Activation auditd"
 systemctl enable auditd
 systemctl restart auditd
 
-cat > /etc/audit/rules.d/e6-hardening.rules <<EOF
+cat > /etc/audit/rules.d/e6-rasp-hardening.rules <<'EOC'
 -w /etc/passwd -p wa -k identity
 -w /etc/shadow -p wa -k identity
 -w /etc/group -p wa -k identity
 -w /etc/sudoers -p wa -k sudoers
 -w /etc/ssh/sshd_config -p wa -k sshd
+-w /etc/ssh/sshd_config.d -p wa -k sshd
+-w /etc/fail2ban/jail.local -p wa -k fail2ban
+-w /etc/systemd/system/qai.service -p wa -k qai-service
+-w /opt/qai -p wa -k qai-code
 -w /var/log/auth.log -p wa -k authlog
-EOF
+EOC
 
 augenrules --load || true
 
-echo "[+] Activation sysstat"
+# ============================================================================
+# Sysstat
+# ============================================================================
+
+info "Activation sysstat"
 
 if [ -f /etc/default/sysstat ]; then
-  sed -i 's/^ENABLED="false"/ENABLED="true"/' /etc/default/sysstat || true
-  sed -i 's/^ENABLED=false/ENABLED=true/' /etc/default/sysstat || true
+    sed -i 's/^ENABLED="false"/ENABLED="true"/' /etc/default/sysstat || true
+    sed -i 's/^ENABLED=false/ENABLED=true/' /etc/default/sysstat || true
 fi
 
 systemctl enable sysstat
 systemctl restart sysstat || true
 
-echo "[+] Activation debsums hebdomadaire"
+# ============================================================================
+# Debsums
+# ============================================================================
+
+info "Activation debsums hebdomadaire"
 
 if [ -f /etc/default/debsums ]; then
-  if grep -q "^CRON_CHECK=" /etc/default/debsums; then
-    sed -i 's/^CRON_CHECK=.*/CRON_CHECK=weekly/' /etc/default/debsums
-  else
-    echo "CRON_CHECK=weekly" >> /etc/default/debsums
-  fi
+    if grep -q "^CRON_CHECK=" /etc/default/debsums; then
+        sed -i 's/^CRON_CHECK=.*/CRON_CHECK=weekly/' /etc/default/debsums
+    else
+        echo "CRON_CHECK=weekly" >> /etc/default/debsums
+    fi
 fi
 
-echo "[+] Initialisation rkhunter"
+# ============================================================================
+# RKHunter
+# ============================================================================
+
+info "Initialisation RKHunter"
 
 rkhunter --update || true
 rkhunter --propupd || true
 
-echo "[+] Bannière légale simple"
+cat > /etc/cron.d/rkhunter-e6 <<'EOC'
+0 0 * * * root /usr/bin/rkhunter --check --sk --rwo >> /var/log/rkhunter-cron.log 2>&1
+EOC
 
-cat > /etc/issue <<EOF
-Accès réservé aux utilisateurs autorisés.
-Toute activité peut être journalisée.
-EOF
+chmod 644 /etc/cron.d/rkhunter-e6
 
-cat > /etc/issue.net <<EOF
-Accès réservé aux utilisateurs autorisés.
-Toute activité peut être journalisée.
-EOF
+# ============================================================================
+# AIDE optionnel
+# ============================================================================
 
-echo "[+] Vérifications finales"
+if [ "$INSTALLER_AIDE" = "yes" ]; then
+    info "Initialisation AIDE"
+    aideinit || true
+    if [ -f /var/lib/aide/aide.db.new ]; then
+        cp /var/lib/aide/aide.db.new /var/lib/aide/aide.db
+    fi
+fi
 
-sshd -t && echo "SSH OK"
-ufw status verbose
-fail2ban-client status sshd || true
-systemctl status auditd --no-pager || true
-systemctl status sysstat --no-pager || true
+# ============================================================================
+# Verifications finales
+# ============================================================================
+
+info "Verifications finales"
 
 echo
-echo "[+] Durcissement Raspberry Pi E6 terminé."
+echo "[SSH]"
+sshd -t && echo "Configuration SSH OK"
+systemctl status ssh --no-pager -l || true
+
+echo
+echo "[UFW]"
+ufw status verbose || true
+
+echo
+echo "[FAIL2BAN]"
+fail2ban-client status || true
+fail2ban-client status sshd || true
+
+echo
+echo "[QAI SERVICE]"
+systemctl status qai.service --no-pager -l || true
+
+echo
+echo "[RESEAU]"
+ip -brief address || true
+ip route || true
+
+echo
+echo "[I2C / GPIO]"
+if [ -e /dev/i2c-1 ]; then
+    echo "I2C OK : /dev/i2c-1 detecte"
+else
+    echo "I2C : /dev/i2c-1 non detecte"
+fi
+ls -l /dev/gpiochip* 2>/dev/null || true
+
+echo
+echo "[AUDITD]"
+systemctl status auditd --no-pager -l || true
+
+echo
+echo "[SYSSTAT]"
+systemctl status sysstat --no-pager -l || true
+
+echo
+echo "[SAUVEGARDES]"
+echo "$DOSSIER_BACKUP"
+
+echo
+info "Durcissement Raspberry Pi E6 termine"
+
 echo
 echo "IMPORTANT :"
-echo "1. Teste une nouvelle connexion SSH avant de fermer cette session."
-echo "2. Quand ta clé SSH fonctionne, passe PasswordAuthentication à no."
-echo "3. Si tu actives le mode point d'accès avec NAT, il faudra activer ip_forward séparément."
-echo "4. Relance : lynis audit system"
-
-
-#!/bin/bash
-set -e
-
-echo "[+] Durcissement complémentaire Raspberry E6"
-
-if [ "$EUID" -ne 0 ]; then
-  echo "Lance ce script en root : sudo ./complement-hardening-rpi.sh"
-  exit 1
-fi
-
-echo "[+] Suppression Exim4 si inutile"
-apt purge -y 'exim4*' || true
-apt autoremove --purge -y || true
-
-echo "[+] Suppression Avahi si inutile"
-systemctl disable --now avahi-daemon 2>/dev/null || true
-apt purge -y avahi-daemon || true
-apt autoremove --purge -y || true
-
-echo "[+] Désactivation des protocoles réseau rarement nécessaires"
-cat > /etc/modprobe.d/disable-rare-net-protocols.conf <<EOF
-install dccp /bin/false
-install sctp /bin/false
-install rds /bin/false
-install tipc /bin/false
-EOF
-
-echo "[+] Activation AppArmor si présent"
-if command -v aa-status >/dev/null 2>&1; then
-  systemctl enable --now apparmor || true
-  aa-status || true
-fi
-
-echo "[+] Installation AIDE"
-apt install -y aide
-
-echo "[+] Initialisation AIDE"
-aideinit || true
-
-if [ -f /var/lib/aide/aide.db.new ]; then
-  cp /var/lib/aide/aide.db.new /var/lib/aide/aide.db
-fi
-
-echo "[+] Bannière SSH"
-cat > /etc/issue.net <<EOF
-Accès réservé aux utilisateurs autorisés.
-Toutes les connexions sont journalisées.
-EOF
-
-cat > /etc/issue <<EOF
-Accès réservé aux utilisateurs autorisés.
-Toutes les connexions sont journalisées.
-EOF
-
-echo "[+] Activation de la bannière dans SSH"
-cat > /etc/ssh/sshd_config.d/98-banner.conf <<EOF
-Banner /etc/issue.net
-EOF
-
-sshd -t
-systemctl reload ssh || systemctl restart ssh
-
-echo "[+] Vérifications"
-systemctl status ssh --no-pager || true
-systemctl status apparmor --no-pager || true
-aa-status 2>/dev/null || true
-
-
-set -e
-
-echo "[+] Ajout du dépôt Raspberry Pi aux unattended-upgrades"
-
-if [ "$EUID" -ne 0 ]; then
-  echo "Lance ce script en root : sudo ./add-rpi-unattended.sh"
-  exit 1
-fi
-
-FILE="/etc/apt/apt.conf.d/50unattended-upgrades"
-
-if [ ! -f "$FILE" ]; then
-  echo "Erreur : $FILE introuvable."
-  exit 1
-fi
-
-cp "$FILE" "$FILE.bak.$(date +%F-%H%M%S)"
-
-if grep -q 'Raspberry Pi Foundation:stable' "$FILE"; then
-  echo "[=] Dépôt Raspberry Pi déjà présent."
-else
-  sed -i '/Allowed-Origins\s*{/a\        "Raspberry Pi Foundation:stable";' "$FILE"
-  echo "[+] Dépôt Raspberry Pi ajouté."
-fi
-
-echo "[+] Test dry-run unattended-upgrades"
-unattended-upgrade --dry-run --debug | grep -E "Allowed origins|Raspberry|No packages|Packages" || true
-
-echo
-echo "[+] Terminé."
-echo "Vérifie avec : sudo unattended-upgrade --dry-run --debug"
-
-
-
-echo
-echo "[+] Complément terminé."
-echo "Redémarrage conseillé : sudo reboot"
-echo "Puis relance : sudo lynis audit system"
+echo "1. Teste immediatement une nouvelle connexion SSH."
+echo "2. Ne ferme PAS cette session tant que le test SSH n'est pas valide."
+echo "3. Verifie le service QAI : sudo systemctl status qai.service"
+echo "4. Relance ensuite : sudo lynis audit system"
+echo "5. Redemarrage conseille : sudo reboot"

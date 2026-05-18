@@ -1,10 +1,16 @@
-@echo off
-echo Deploiement QAI vers vmmonitoring...
+@e@echo off
+echo Deploiement QAI...
 
-scp -r .\qaimonitor\. adminmonitor@192.168.71.10:/opt/qaimonitor/
+echo.
+echo Deploiement vers vmmonitoring...
+scp -r .\qai_common\* adminmonitor@192.168.71.10:/opt/qai_common/
+scp -r .\qaimonitor\* adminmonitor@192.168.71.10:/opt/qaimonitor/
 if errorlevel 1 goto erreur
 
-scp -r .\qai\. adminmonitor@192.168.70.13:/opt/qai/
+echo.
+echo Deploiement vers Raspberry...
+scp -r .\qai_common\* adminmonitor@192.168.70.13:/opt/qai_common/
+scp -r .\qai\* adminmonitor@192.168.70.13:/opt/qai/
 if errorlevel 1 goto erreur
 
 echo.

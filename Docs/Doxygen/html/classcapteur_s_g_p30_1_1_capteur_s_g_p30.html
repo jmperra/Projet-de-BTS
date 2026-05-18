@@ -517,7 +517,7 @@ bibliothèque SGP30 puis enregistrées avec une date de sauvegarde.
 <div class="line"><span class="lineno">  190</span>            donnees = {</div>
 <div class="line"><span class="lineno">  191</span>                <span class="stringliteral">&quot;baselineEco2&quot;</span>: self.baseline_eco2,</div>
 <div class="line"><span class="lineno">  192</span>                <span class="stringliteral">&quot;baselineTvoc&quot;</span>: self.baseline_tvoc,</div>
-<div class="line"><span class="lineno">  193</span>                <span class="stringliteral">&quot;dateSauvegarde&quot;</span>: datetime.now().isoformat(timespec=<span class="stringliteral">&quot;seconds&quot;</span>)</div>
+<div class="line"><span class="lineno">  193</span>                <span class="stringliteral">&quot;dateSauvegarde&quot;</span>: horodatage_utc_iso()</div>
 <div class="line"><span class="lineno">  194</span>            }</div>
 <div class="line"><span class="lineno">  195</span> </div>
 <div class="line"><span class="lineno">  196</span>            self.fichier_baseline.parent.mkdir(parents=<span class="keyword">True</span>, exist_ok=<span class="keyword">True</span>)</div>
@@ -683,7 +683,7 @@ la baseline à intervalle régulier.
 <div class="line"><span class="lineno">  260</span>        print(<span class="stringliteral">&quot;=&quot;</span> * 80)</div>
 <div class="line"><span class="lineno">  261</span>        print(<span class="stringliteral">&quot;ÉTALONNAGE LONG DU CAPTEUR SGP30&quot;</span>)</div>
 <div class="line"><span class="lineno">  262</span>        print(<span class="stringliteral">&quot;=&quot;</span> * 80)</div>
-<div class="line"><span class="lineno">  263</span>        print(f<span class="stringliteral">&quot;Début              : {datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}&quot;</span>)</div>
+<div class="line"><span class="lineno">  263</span>        print(f<span class="stringliteral">&quot;Début              : {horodatage_utc_mariadb()}&quot;</span>)</div>
 <div class="line"><span class="lineno">  264</span>        print(f<span class="stringliteral">&quot;Durée prévue       : {duree_heures} heure(s)&quot;</span>)</div>
 <div class="line"><span class="lineno">  265</span>        print(f<span class="stringliteral">&quot;Lecture toutes les : {intervalle_lecture} seconde(s)&quot;</span>)</div>
 <div class="line"><span class="lineno">  266</span>        print(f<span class="stringliteral">&quot;Sauvegarde toutes  : {intervalle_sauvegarde} seconde(s)&quot;</span>)</div>
@@ -694,7 +694,7 @@ la baseline à intervalle régulier.
 <div class="line"><span class="lineno">  271</span>        <span class="keywordflow">try</span>:</div>
 <div class="line"><span class="lineno">  272</span>            <span class="keywordflow">while</span> time.time() - debut &lt; duree_totale:</div>
 <div class="line"><span class="lineno">  273</span>                maintenant = time.time()</div>
-<div class="line"><span class="lineno">  274</span>                horodatage = datetime.now().strftime(<span class="stringliteral">&quot;%Y-%m-%d %H:%M:%S&quot;</span>)</div>
+<div class="line"><span class="lineno">  274</span>                horodatage = horodatage_utc_mariadb()</div>
 <div class="line"><span class="lineno">  275</span>                temps_ecoule = int(maintenant - debut)</div>
 <div class="line"><span class="lineno">  276</span>                temps_restant = max(0, duree_totale - temps_ecoule)</div>
 <div class="line"><span class="lineno">  277</span>                progression = min(99, max(0, int((temps_ecoule / duree_totale) * 100)))</div>
@@ -726,13 +726,13 @@ la baseline à intervalle régulier.
 <div class="line"><span class="lineno">  303</span>                <span class="keywordflow">if</span> time.time() - derniere_sauvegarde &gt;= intervalle_sauvegarde:</div>
 <div class="line"><span class="lineno">  304</span>                    derniere_sauvegarde = time.time()</div>
 <div class="line"><span class="lineno">  305</span>                    message = <span class="stringliteral">&quot;Baseline sauvegardée.&quot;</span> <span class="keywordflow">if</span> self.sauvegarder_baseline() <span class="keywordflow">else</span> <span class="stringliteral">&quot;Baseline non sauvegardée.&quot;</span></div>
-<div class="line"><span class="lineno">  306</span>                    print(f<span class="stringliteral">&quot;[{datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}] {message}&quot;</span>, flush=<span class="keyword">True</span>)</div>
+<div class="line"><span class="lineno">  306</span>                    print(f<span class="stringliteral">&quot;[{horodatage_utc_mariadb()}] {message}&quot;</span>, flush=<span class="keyword">True</span>)</div>
 <div class="line"><span class="lineno">  307</span> </div>
 <div class="line"><span class="lineno">  308</span>                time.sleep(intervalle_lecture)</div>
 <div class="line"><span class="lineno">  309</span> </div>
 <div class="line"><span class="lineno">  310</span>        <span class="keywordflow">except</span> KeyboardInterrupt:</div>
 <div class="line"><span class="lineno">  311</span>            print()</div>
-<div class="line"><span class="lineno">  312</span>            print(f<span class="stringliteral">&quot;[{datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}] Arrêt manuel demandé.&quot;</span>)</div>
+<div class="line"><span class="lineno">  312</span>            print(f<span class="stringliteral">&quot;[{horodatage_utc_mariadb()}] Arrêt manuel demandé.&quot;</span>)</div>
 <div class="line"><span class="lineno">  313</span>            print(<span class="stringliteral">&quot;Étalonnage interrompu avant la fin.&quot;</span>)</div>
 <div class="line"><span class="lineno">  314</span>            <span class="keywordflow">return</span> <span class="keyword">False</span></div>
 <div class="line"><span class="lineno">  315</span> </div>
@@ -746,11 +746,11 @@ la baseline à intervalle régulier.
 <div class="line"><span class="lineno">  323</span>            callback_progression(100, 0, self.eco2, self.tvoc, self.baseline_eco2, self.baseline_tvoc)</div>
 <div class="line"><span class="lineno">  324</span> </div>
 <div class="line"><span class="lineno">  325</span>        <span class="keywordflow">if</span> sauvegarde_finale:</div>
-<div class="line"><span class="lineno">  326</span>            print(f<span class="stringliteral">&quot;[{datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}] Baseline finale sauvegardée.&quot;</span>)</div>
+<div class="line"><span class="lineno">  326</span>            print(f<span class="stringliteral">&quot;[{horodatage_utc_mariadb()}] Baseline finale sauvegardée.&quot;</span>)</div>
 <div class="line"><span class="lineno">  327</span>            print(<span class="stringliteral">&quot;Étalonnage terminé avec succès.&quot;</span>)</div>
 <div class="line"><span class="lineno">  328</span>            <span class="keywordflow">return</span> <span class="keyword">True</span></div>
 <div class="line"><span class="lineno">  329</span> </div>
-<div class="line"><span class="lineno">  330</span>        print(f<span class="stringliteral">&quot;[{datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}] Échec sauvegarde baseline finale.&quot;</span>)</div>
+<div class="line"><span class="lineno">  330</span>        print(f<span class="stringliteral">&quot;[{horodatage_utc_mariadb()}] Échec sauvegarde baseline finale.&quot;</span>)</div>
 <div class="line"><span class="lineno">  331</span>        print(<span class="stringliteral">&quot;Étalonnage terminé avec erreur.&quot;</span>)</div>
 <div class="line"><span class="lineno">  332</span>        <span class="keywordflow">return</span> <span class="keyword">False</span></div>
 <div class="line"><span class="lineno">  333</span> </div>

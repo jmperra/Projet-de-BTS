@@ -35,6 +35,14 @@ var namespaceqai__common =
       [ "MQTT_RECONNECT_MIN_DELAY", "namespaceqai__common_1_1mqtt__client.html#ac9417773e414e40ad4fd67626709a080", null ],
       [ "MQTT_RECONNECT_MAX_DELAY", "namespaceqai__common_1_1mqtt__client.html#ad06399cfdfac734bfc43e5985b3dd068", null ]
     ] ],
+    [ "temps", "namespaceqai__common_1_1temps.html", [
+      [ "maintenant_utc", "namespaceqai__common_1_1temps.html#ae1d95e9c07345a0917ce100ace50ef86", null ],
+      [ "maintenant_utc_naif", "namespaceqai__common_1_1temps.html#a944904bf8c441217ea14e9cae35abdc3", null ],
+      [ "horodatage_utc_iso", "namespaceqai__common_1_1temps.html#afd9c7508a1f0a3551c8fe338e6b7434e", null ],
+      [ "horodatage_utc_mariadb", "namespaceqai__common_1_1temps.html#a4b31b1fa9a4bb657240de0cee8b6df79", null ],
+      [ "convertir_timestamp_mqtt_mariadb", "namespaceqai__common_1_1temps.html#a0341d9da2c134fbe533c82e499d5922a", null ],
+      [ "FORMAT_MARIADB", "namespaceqai__common_1_1temps.html#ab2e1ad133a07cf052c9a62a27d2fa2cd", null ]
+    ] ],
     [ "validation", "namespaceqai__common_1_1validation.html", [
       [ "normaliser_mac", "namespaceqai__common_1_1validation.html#a15394bf454dff898ad76c90fd35de4be", null ],
       [ "mac_valide", "namespaceqai__common_1_1validation.html#a46e707ff134a80eaf15ba70a7e9dc729", null ],

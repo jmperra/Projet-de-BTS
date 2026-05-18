@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">import</span> json</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">import</span> time</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">from</span> datetime <span class="keyword">import</span> datetime</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespaceqai__common_1_1temps.html">qai_common.temps</a> <span class="keyword">import</span> horodatage_utc_iso, horodatage_utc_mariadb</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">import</span> board</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">import</span> busio</div>
@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            donnees = {</div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                <span class="stringliteral">&quot;baselineEco2&quot;</span>: self.<a class="code hl_variable" href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#a29cd315051147dfc905cfd1076f2c444">baseline_eco2</a>,</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                <span class="stringliteral">&quot;baselineTvoc&quot;</span>: self.<a class="code hl_variable" href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#a0c4aa5c96825f64c0d4db37bd2336320">baseline_tvoc</a>,</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>                <span class="stringliteral">&quot;dateSauvegarde&quot;</span>: datetime.now().isoformat(timespec=<span class="stringliteral">&quot;seconds&quot;</span>)</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>                <span class="stringliteral">&quot;dateSauvegarde&quot;</span>: horodatage_utc_iso()</div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            }</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>            self.<a class="code hl_variable" href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#a1c6cb7c8e3cdf1af1bca348c5c1891ce">fichier_baseline</a>.parent.mkdir(parents=<span class="keyword">True</span>, exist_ok=<span class="keyword">True</span>)</div>
@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        print(<span class="stringliteral">&quot;=&quot;</span> * 80)</div>
 <div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        print(<span class="stringliteral">&quot;ÉTALONNAGE LONG DU CAPTEUR SGP30&quot;</span>)</div>
 <div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        print(<span class="stringliteral">&quot;=&quot;</span> * 80)</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        print(f<span class="stringliteral">&quot;Début              : {datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}&quot;</span>)</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        print(f<span class="stringliteral">&quot;Début              : {horodatage_utc_mariadb()}&quot;</span>)</div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        print(f<span class="stringliteral">&quot;Durée prévue       : {duree_heures} heure(s)&quot;</span>)</div>
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        print(f<span class="stringliteral">&quot;Lecture toutes les : {intervalle_lecture} seconde(s)&quot;</span>)</div>
 <div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        print(f<span class="stringliteral">&quot;Sauvegarde toutes  : {intervalle_sauvegarde} seconde(s)&quot;</span>)</div>
@@ -412,7 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="keywordflow">try</span>:</div>
 <div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>            <span class="keywordflow">while</span> time.time() - debut &lt; duree_totale:</div>
 <div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>                maintenant = time.time()</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>                horodatage = datetime.now().strftime(<span class="stringliteral">&quot;%Y-%m-%d %H:%M:%S&quot;</span>)</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>                horodatage = horodatage_utc_mariadb()</div>
 <div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>                temps_ecoule = int(maintenant - debut)</div>
 <div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>                temps_restant = max(0, duree_totale - temps_ecoule)</div>
 <div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>                progression = min(99, max(0, int((temps_ecoule / duree_totale) * 100)))</div>
@@ -444,13 +444,13 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>                <span class="keywordflow">if</span> time.time() - derniere_sauvegarde &gt;= intervalle_sauvegarde:</div>
 <div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>                    derniere_sauvegarde = time.time()</div>
 <div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>                    message = <span class="stringliteral">&quot;Baseline sauvegardée.&quot;</span> <span class="keywordflow">if</span> self.<a class="code hl_function" href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#a664c94eda49e8a1fa7b0ba5f8d44a686">sauvegarder_baseline</a>() <span class="keywordflow">else</span> <span class="stringliteral">&quot;Baseline non sauvegardée.&quot;</span></div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>                    print(f<span class="stringliteral">&quot;[{datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}] {message}&quot;</span>, flush=<span class="keyword">True</span>)</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>                    print(f<span class="stringliteral">&quot;[{horodatage_utc_mariadb()}] {message}&quot;</span>, flush=<span class="keyword">True</span>)</div>
 <div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
 <div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>                time.sleep(intervalle_lecture)</div>
 <div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span> </div>
 <div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>        <span class="keywordflow">except</span> KeyboardInterrupt:</div>
 <div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>            print()</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>            print(f<span class="stringliteral">&quot;[{datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}] Arrêt manuel demandé.&quot;</span>)</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>            print(f<span class="stringliteral">&quot;[{horodatage_utc_mariadb()}] Arrêt manuel demandé.&quot;</span>)</div>
 <div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>            print(<span class="stringliteral">&quot;Étalonnage interrompu avant la fin.&quot;</span>)</div>
 <div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>            <span class="keywordflow">return</span> <span class="keyword">False</span></div>
 <div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
@@ -464,11 +464,11 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>            callback_progression(100, 0, self.<a class="code hl_variable" href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#ab8b59978e6f3ad4d69793b2f2d2aa1ff">eco2</a>, self.<a class="code hl_variable" href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#a091d2d325ea596c4adb5e08e951855b2">tvoc</a>, self.<a class="code hl_variable" href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#a29cd315051147dfc905cfd1076f2c444">baseline_eco2</a>, self.<a class="code hl_variable" href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#a0c4aa5c96825f64c0d4db37bd2336320">baseline_tvoc</a>)</div>
 <div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> </div>
 <div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        <span class="keywordflow">if</span> sauvegarde_finale:</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>            print(f<span class="stringliteral">&quot;[{datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}] Baseline finale sauvegardée.&quot;</span>)</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>            print(f<span class="stringliteral">&quot;[{horodatage_utc_mariadb()}] Baseline finale sauvegardée.&quot;</span>)</div>
 <div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>            print(<span class="stringliteral">&quot;Étalonnage terminé avec succès.&quot;</span>)</div>
 <div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>            <span class="keywordflow">return</span> <span class="keyword">True</span></div>
 <div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span> </div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>        print(f<span class="stringliteral">&quot;[{datetime.now().strftime(&#39;%Y-%m-%d %H:%M:%S&#39;)}] Échec sauvegarde baseline finale.&quot;</span>)</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>        print(f<span class="stringliteral">&quot;[{horodatage_utc_mariadb()}] Échec sauvegarde baseline finale.&quot;</span>)</div>
 <div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>        print(<span class="stringliteral">&quot;Étalonnage terminé avec erreur.&quot;</span>)</div>
 <div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        <span class="keywordflow">return</span> <span class="keyword">False</span></div>
 <div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
@@ -526,6 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="ttc" id="aclasscapteur_s_g_p30_1_1_capteur_s_g_p30_html_adccfac918d95b72dc3e14a1942e0dde4"><div class="ttname"><a href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#adccfac918d95b72dc3e14a1942e0dde4">capteurSGP30.CapteurSGP30.getBaselineTvoc</a></div><div class="ttdeci">getBaselineTvoc(self)</div><div class="ttdef"><b>Definition</b> <a href="#l00216">capteurSGP30.py:216</a></div></div>
 <div class="ttc" id="aclasscapteur_s_g_p30_1_1_capteur_s_g_p30_html_adfb6aa96d37489219e11b6f45b62fbef"><div class="ttname"><a href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#adfb6aa96d37489219e11b6f45b62fbef">capteurSGP30.CapteurSGP30.initialiser</a></div><div class="ttdeci">bool initialiser(self)</div><div class="ttdef"><b>Definition</b> <a href="#l00053">capteurSGP30.py:53</a></div></div>
 <div class="ttc" id="aclasscapteur_s_g_p30_1_1_capteur_s_g_p30_html_ae9de7aa66c179ba71a55eff90cede906"><div class="ttname"><a href="classcapteur_s_g_p30_1_1_capteur_s_g_p30.html#ae9de7aa66c179ba71a55eff90cede906">capteurSGP30.CapteurSGP30.getCO2</a></div><div class="ttdeci">int getCO2(self)</div><div class="ttdef"><b>Definition</b> <a href="#l00101">capteurSGP30.py:101</a></div></div>
+<div class="ttc" id="anamespaceqai__common_1_1temps_html"><div class="ttname"><a href="namespaceqai__common_1_1temps.html">qai_common.temps</a></div><div class="ttdef"><b>Definition</b> <a href="scripts_2qai__common_2temps_8py_source.html#l00001">temps.py:1</a></div></div>
 <div class="ttc" id="anamespaceservices_1_1configuration_html"><div class="ttname"><a href="namespaceservices_1_1configuration.html">services.configuration</a></div><div class="ttdef"><b>Definition</b> <a href="configuration_8py_source.html#l00001">configuration.py:1</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

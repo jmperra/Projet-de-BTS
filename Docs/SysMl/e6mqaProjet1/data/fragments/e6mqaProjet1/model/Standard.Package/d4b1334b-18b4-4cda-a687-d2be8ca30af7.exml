@@ -23,13 +23,11 @@
         <COMPID name="Appli de monitoring" mc="Standard.Package" uid="b0a8e696-961c-4122-9bd9-6a9d49b6a641"/>
         <COMPID name="Agent Qualité de l'air" mc="Standard.Actor" uid="dd5ba077-74b8-4c82-88ca-5236b1c83626"/>
         <COMPID name="Usager" mc="Standard.Actor" uid="1bbc6125-edb5-4022-9a44-3f8c035e38d1"/>
-        <COMPID name="BDD locale" mc="Standard.Actor" uid="44e05f37-90fa-4f5b-81fc-dbdb659c2941"/>
         <COMPID name="Actor" mc="Standard.Actor" uid="01d30e08-c460-4e91-b970-8b8e0ba41084"/>
         <COMPID name="Actor1" mc="Standard.Actor" uid="39f4c60c-1cbb-4b47-ba44-0e8c271e8b10"/>
         <COMPID name="afficheurLED" mc="Standard.Class" uid="0dfe87bb-ad34-4a43-82c7-14d726b29bb9"/>
         <COMPID name="void" mc="Standard.DataType" uid="619435f4-05a8-47e0-972c-8fb973fb2961"/>
         <COMPID name="carteReseau" mc="Standard.Class" uid="93bab1a4-05a6-4351-aac9-dbe52beb2733"/>
-        <COMPID name="boitierQAI" mc="Standard.Class" uid="5d52fbda-def1-4b24-9666-4fe648ade6d9"/>
         <COMPID name="capteurSGP30" mc="Standard.Class" uid="a8edded6-76ec-441a-8eae-0e4fecbc334f"/>
         <COMPID name="I2C" mc="Standard.DataType" uid="ea905be8-dc23-443c-a4a2-8030f59676c8"/>
         <COMPID name="AdafuitSGP30" mc="Standard.DataType" uid="363ecf2d-a46e-47b1-8574-56218b8c1611"/>
@@ -43,6 +41,9 @@
         <COMPID name="baseDeDonnees" mc="Standard.Class" uid="642c393d-66dc-4647-b265-5783b0e1070f"/>
         <COMPID name="list" mc="Standard.DataType" uid="ecb60727-0e44-4956-ba38-30b6483d3e1d"/>
         <COMPID name="led" mc="Standard.Class" uid="b5d1d60f-772f-48b7-acef-bd8f659459d1"/>
+        <COMPID name="BDD locale" mc="Standard.Actor" uid="44e05f37-90fa-4f5b-81fc-dbdb659c2941"/>
+        <COMPID name="Administrateur système" mc="Standard.Actor" uid="74a87191-8f26-4fe7-b864-4f76e03992c3"/>
+        <COMPID name="Boitier QAI" mc="Standard.Actor" uid="6a9fd793-ebc6-40dd-a120-08656d59be04"/>
       </COMP>
       <COMP relation="Product">
         <COMPID name="Diagramme de cas d'utilisation e6mqaprojet1" mc="Standard.UseCaseDiagram" uid="22245978-0fd8-4195-b28f-273a229b62dd"/>
