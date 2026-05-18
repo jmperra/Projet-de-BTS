@@ -137,15 +137,23 @@ check_nodered_credentials:
     - |
       echo "Contrôle spécifique Node-RED..."
 
-      if find . -type f \( -name "*.json" -o -name "flows_cred.json" \) \
-        -exec grep -HInE "(password|credentials|mot_de_passe|mqtt_password|mysql_password)" {} \; | grep -q .; then
-        echo "Erreur : mot de passe ou credentials Node-RED détectés dans un JSON."
-        find . -type f \( -name "*.json" -o -name "flows_cred.json" \) \
-          -exec grep -HInE "(password|credentials|mot_de_passe|mqtt_password|mysql_password)" {} \;
+      if find . -type f -name "flows_cred.json" | grep -q .; then
+        echo "Erreur : fichier flows_cred.json détecté."
+        find . -type f -name "flows_cred.json"
         exit 1
       fi
 
-      echo "Aucun credential Node-RED détecté."
+      if grep -RInE \
+        --exclude-dir=.git \
+        --exclude-dir=node_modules \
+        --include="*.json" \
+        '"(mqtt_password|mysql_password|password|passwd|credentials|secret|token|api_key)"[[:space:]]*:[[:space:]]*"[^"]{4,}"' \
+        .; then
+        echo "Erreur : secret réel détecté dans un fichier JSON."
+        exit 1
+      fi
+
+      echo "Aucun credential Node-RED réel détecté."
 check_secrets_in_files:
   stage: security
   image: alpine:latest
