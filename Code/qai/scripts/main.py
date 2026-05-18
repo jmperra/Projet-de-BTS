@@ -22,7 +22,7 @@ import time
 
 from services.configuration import verifier_fichiers_obligatoires, charger_config_boitier, charger_config_leds, parametres
 from services.etat import signaler_erreur, resoudre_erreur, snapshot_etat
-from services.mesure_service import initialiser_materiel, executer_cycle_mesure
+from services.mesure_service import initialiser_materiel, executer_cycle_mesure, activer_mesure
 from services.mqtt_service import initialiser_mqtt
 from services.etalonnage_service import initialiser_etalonnage, detecter_etalonnage_interrompu, sauvegarder_baseline_periodique
 
@@ -62,6 +62,9 @@ def initialiser_application() -> tuple:
     initialiser_etalonnage(contexte)
 
     client_mqtt = initialiser_mqtt(contexte=contexte, config=config)
+    if config.get("active") is True and config.get("campagne_id") is not None:
+        activer_mesure()
+        print("[REPRISE] Campagne active détectée : reprise automatique des mesures après démarrage")
 
     detecter_etalonnage_interrompu()
 
