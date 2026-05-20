@@ -226,7 +226,7 @@ class CapteurSGP30:
         self,
         duree_heures: float = 12,
         intervalle_lecture: int = 1,
-        intervalle_sauvegarde: int = 1800,
+        intervalle_sauvegarde: int = 30,
         callback_progression=None
     ) -> bool:
         """

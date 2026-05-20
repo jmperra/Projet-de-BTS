@@ -1,0 +1,11 @@
+RESUME TESTS MATERIELS QAI
+================================================================================
+OK | code=0 | test_afficheurLED_materiel.py | /opt/qai/scripts/testsunitaires/resultats_tests/test_afficheurLED_materiel_20260515_154830.log
+OK | code=0 | test_capteurSGP30_materiel.py | /opt/qai/scripts/testsunitaires/resultats_tests/test_capteurSGP30_materiel_20260515_155000.log
+OK | code=0 | test_carteReseau_materiel.py | /opt/qai/scripts/testsunitaires/resultats_tests/test_carteReseau_materiel_20260515_155021.log
+OK | code=0 | test_configuration_materiel.py | /opt/qai/scripts/testsunitaires/resultats_tests/test_configuration_materiel_20260515_155021.log
+OK | code=0 | test_etat_materiel.py | /opt/qai/scripts/testsunitaires/resultats_tests/test_etat_materiel_20260515_155022.log
+OK | code=0 | test_etalonnage_service_materiel.py | /opt/qai/scripts/testsunitaires/resultats_tests/test_etalonnage_service_materiel_20260515_155023.log
+OK | code=0 | test_mesure_service_materiel.py | /opt/qai/scripts/testsunitaires/resultats_tests/test_mesure_service_materiel_20260515_155100.log
+OK | code=0 | test_mqtt_service_materiel.py | /opt/qai/scripts/testsunitaires/resultats_tests/test_mqtt_service_materiel_20260515_155127.log
+OK | code=0 | test_main_integration_materiel.py | /opt/qai/scripts/testsunitaires/resultats_tests/test_main_integration_materiel_20260515_155145.log
