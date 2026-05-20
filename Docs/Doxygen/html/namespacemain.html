@@ -211,12 +211,15 @@ configuration partagée du boîtier.
 <div class="line"><span class="lineno">   62</span>    initialiser_etalonnage(contexte)</div>
 <div class="line"><span class="lineno">   63</span> </div>
 <div class="line"><span class="lineno">   64</span>    client_mqtt = initialiser_mqtt(contexte=contexte, config=config)</div>
-<div class="line"><span class="lineno">   65</span> </div>
-<div class="line"><span class="lineno">   66</span>    detecter_etalonnage_interrompu()</div>
-<div class="line"><span class="lineno">   67</span> </div>
-<div class="line"><span class="lineno">   68</span>    <span class="keywordflow">return</span> client_mqtt, contexte, config</div>
-<div class="line"><span class="lineno">   69</span> </div>
+<div class="line"><span class="lineno">   65</span>    <span class="keywordflow">if</span> config.get(<span class="stringliteral">&quot;active&quot;</span>) <span class="keywordflow">is</span> <span class="keyword">True</span> <span class="keywordflow">and</span> config.get(<span class="stringliteral">&quot;campagne_id&quot;</span>) <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">   66</span>        activer_mesure()</div>
+<div class="line"><span class="lineno">   67</span>        print(<span class="stringliteral">&quot;[REPRISE] Campagne active détectée : reprise automatique des mesures après démarrage&quot;</span>)</div>
+<div class="line"><span class="lineno">   68</span> </div>
+<div class="line"><span class="lineno">   69</span>    detecter_etalonnage_interrompu()</div>
 <div class="line"><span class="lineno">   70</span> </div>
+<div class="line"><span class="lineno">   71</span>    <span class="keywordflow">return</span> client_mqtt, contexte, config</div>
+<div class="line"><span class="lineno">   72</span> </div>
+<div class="line"><span class="lineno">   73</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -244,27 +247,27 @@ internes de priorité.
 @param contexte Contexte matériel contenant l'objet afficheur.
 @return Aucun retour.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00071">71</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   71</span><span class="keyword">def </span>afficher_erreurs_actives(contexte: dict) -&gt; <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">   72</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   73</span><span class="stringliteral">    @brief Met à jour l&#39;affichage LED à partir des erreurs actives.</span></div>
-<div class="line"><span class="lineno">   74</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">   75</span><span class="stringliteral">    @details</span></div>
-<div class="line"><span class="lineno">   76</span><span class="stringliteral">    L&#39;état global du boîtier contient la liste des codes LED actifs. Cette</span></div>
-<div class="line"><span class="lineno">   77</span><span class="stringliteral">    fonction transmet cette liste à l&#39;afficheur, qui applique ensuite ses règles</span></div>
-<div class="line"><span class="lineno">   78</span><span class="stringliteral">    internes de priorité.</span></div>
-<div class="line"><span class="lineno">   79</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">   80</span><span class="stringliteral">    @param contexte Contexte matériel contenant l&#39;objet afficheur.</span></div>
-<div class="line"><span class="lineno">   81</span><span class="stringliteral">    @return Aucun retour.</span></div>
-<div class="line"><span class="lineno">   82</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   83</span> </div>
-<div class="line"><span class="lineno">   84</span>    afficheur = contexte.get(<span class="stringliteral">&quot;afficheur&quot;</span>)</div>
-<div class="line"><span class="lineno">   85</span>    <span class="keywordflow">if</span> afficheur:</div>
-<div class="line"><span class="lineno">   86</span>        afficheur.afficherCodePrioritaire(snapshot_etat()[<span class="stringliteral">&quot;codes_led_actifs&quot;</span>])</div>
-<div class="line"><span class="lineno">   87</span> </div>
-<div class="line"><span class="lineno">   88</span> </div>
+<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00074">74</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   74</span><span class="keyword">def </span>afficher_erreurs_actives(contexte: dict) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">   75</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   76</span><span class="stringliteral">    @brief Met à jour l&#39;affichage LED à partir des erreurs actives.</span></div>
+<div class="line"><span class="lineno">   77</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">   78</span><span class="stringliteral">    @details</span></div>
+<div class="line"><span class="lineno">   79</span><span class="stringliteral">    L&#39;état global du boîtier contient la liste des codes LED actifs. Cette</span></div>
+<div class="line"><span class="lineno">   80</span><span class="stringliteral">    fonction transmet cette liste à l&#39;afficheur, qui applique ensuite ses règles</span></div>
+<div class="line"><span class="lineno">   81</span><span class="stringliteral">    internes de priorité.</span></div>
+<div class="line"><span class="lineno">   82</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">   83</span><span class="stringliteral">    @param contexte Contexte matériel contenant l&#39;objet afficheur.</span></div>
+<div class="line"><span class="lineno">   84</span><span class="stringliteral">    @return Aucun retour.</span></div>
+<div class="line"><span class="lineno">   85</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   86</span> </div>
+<div class="line"><span class="lineno">   87</span>    afficheur = contexte.get(<span class="stringliteral">&quot;afficheur&quot;</span>)</div>
+<div class="line"><span class="lineno">   88</span>    <span class="keywordflow">if</span> afficheur:</div>
+<div class="line"><span class="lineno">   89</span>        afficheur.afficherCodePrioritaire(snapshot_etat()[<span class="stringliteral">&quot;codes_led_actifs&quot;</span>])</div>
+<div class="line"><span class="lineno">   90</span> </div>
+<div class="line"><span class="lineno">   91</span> </div>
 </div><!-- fragment -->
-<p class="reference">Référencé par <a class="el" href="main_8py_source.html#l00089">boucle_principale()</a>.</p>
+<p class="reference">Référencé par <a class="el" href="main_8py_source.html#l00092">boucle_principale()</a>.</p>
 
 </div>
 </div>
@@ -310,60 +313,60 @@ utilisées ici sans recharger le fichier de configuration.
 @param config Configuration courante du boîtier.
 @return Aucun retour.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00089">89</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   89</span><span class="keyword">def </span>boucle_principale(client_mqtt, contexte: dict, config: dict) -&gt; <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">   90</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   91</span><span class="stringliteral">    @brief Exécute la boucle principale du boîtier QAI.</span></div>
-<div class="line"><span class="lineno">   92</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">   93</span><span class="stringliteral">    @details</span></div>
-<div class="line"><span class="lineno">   94</span><span class="stringliteral">    La boucle principale réalise les traitements périodiques :</span></div>
-<div class="line"><span class="lineno">   95</span><span class="stringliteral">    - maintien du client MQTT actif ;</span></div>
-<div class="line"><span class="lineno">   96</span><span class="stringliteral">    - sauvegarde régulière de la baseline du capteur ;</span></div>
-<div class="line"><span class="lineno">   97</span><span class="stringliteral">    - exécution d&#39;un cycle de mesure ;</span></div>
-<div class="line"><span class="lineno">   98</span><span class="stringliteral">    - publication des mesures et statuts par les services spécialisés ;</span></div>
-<div class="line"><span class="lineno">   99</span><span class="stringliteral">    - gestion des erreurs non bloquantes.</span></div>
-<div class="line"><span class="lineno">  100</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  101</span><span class="stringliteral">    Le dictionnaire config est conservé comme objet partagé. Si mqtt_service le</span></div>
-<div class="line"><span class="lineno">  102</span><span class="stringliteral">    modifie avec clear() puis update(), les nouvelles valeurs sont directement</span></div>
-<div class="line"><span class="lineno">  103</span><span class="stringliteral">    utilisées ici sans recharger le fichier de configuration.</span></div>
-<div class="line"><span class="lineno">  104</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  105</span><span class="stringliteral">    @param client_mqtt Client MQTT initialisé.</span></div>
-<div class="line"><span class="lineno">  106</span><span class="stringliteral">    @param contexte Contexte matériel du boîtier.</span></div>
-<div class="line"><span class="lineno">  107</span><span class="stringliteral">    @param config Configuration courante du boîtier.</span></div>
-<div class="line"><span class="lineno">  108</span><span class="stringliteral">    @return Aucun retour.</span></div>
-<div class="line"><span class="lineno">  109</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  110</span> </div>
-<div class="line"><span class="lineno">  111</span>    dernier_status = 0</div>
-<div class="line"><span class="lineno">  112</span>    derniere_sauvegarde_baseline = time.time()</div>
+<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00092">92</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   92</span><span class="keyword">def </span>boucle_principale(client_mqtt, contexte: dict, config: dict) -&gt; <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">   93</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   94</span><span class="stringliteral">    @brief Exécute la boucle principale du boîtier QAI.</span></div>
+<div class="line"><span class="lineno">   95</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">   96</span><span class="stringliteral">    @details</span></div>
+<div class="line"><span class="lineno">   97</span><span class="stringliteral">    La boucle principale réalise les traitements périodiques :</span></div>
+<div class="line"><span class="lineno">   98</span><span class="stringliteral">    - maintien du client MQTT actif ;</span></div>
+<div class="line"><span class="lineno">   99</span><span class="stringliteral">    - sauvegarde régulière de la baseline du capteur ;</span></div>
+<div class="line"><span class="lineno">  100</span><span class="stringliteral">    - exécution d&#39;un cycle de mesure ;</span></div>
+<div class="line"><span class="lineno">  101</span><span class="stringliteral">    - publication des mesures et statuts par les services spécialisés ;</span></div>
+<div class="line"><span class="lineno">  102</span><span class="stringliteral">    - gestion des erreurs non bloquantes.</span></div>
+<div class="line"><span class="lineno">  103</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  104</span><span class="stringliteral">    Le dictionnaire config est conservé comme objet partagé. Si mqtt_service le</span></div>
+<div class="line"><span class="lineno">  105</span><span class="stringliteral">    modifie avec clear() puis update(), les nouvelles valeurs sont directement</span></div>
+<div class="line"><span class="lineno">  106</span><span class="stringliteral">    utilisées ici sans recharger le fichier de configuration.</span></div>
+<div class="line"><span class="lineno">  107</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  108</span><span class="stringliteral">    @param client_mqtt Client MQTT initialisé.</span></div>
+<div class="line"><span class="lineno">  109</span><span class="stringliteral">    @param contexte Contexte matériel du boîtier.</span></div>
+<div class="line"><span class="lineno">  110</span><span class="stringliteral">    @param config Configuration courante du boîtier.</span></div>
+<div class="line"><span class="lineno">  111</span><span class="stringliteral">    @return Aucun retour.</span></div>
+<div class="line"><span class="lineno">  112</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
 <div class="line"><span class="lineno">  113</span> </div>
-<div class="line"><span class="lineno">  114</span>    <span class="keywordflow">while</span> <span class="keyword">True</span>:</div>
-<div class="line"><span class="lineno">  115</span>        <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">  116</span>            maintenant = time.time()</div>
-<div class="line"><span class="lineno">  117</span> </div>
-<div class="line"><span class="lineno">  118</span>            <span class="keywordflow">if</span> client_mqtt:</div>
-<div class="line"><span class="lineno">  119</span>                client_mqtt.loop(timeout=0.1)</div>
+<div class="line"><span class="lineno">  114</span>    dernier_status = 0</div>
+<div class="line"><span class="lineno">  115</span>    derniere_sauvegarde_baseline = time.time()</div>
+<div class="line"><span class="lineno">  116</span> </div>
+<div class="line"><span class="lineno">  117</span>    <span class="keywordflow">while</span> <span class="keyword">True</span>:</div>
+<div class="line"><span class="lineno">  118</span>        <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  119</span>            maintenant = time.time()</div>
 <div class="line"><span class="lineno">  120</span> </div>
-<div class="line"><span class="lineno">  121</span>            <span class="keywordflow">if</span> maintenant - derniere_sauvegarde_baseline &gt;= parametres.QAI_INTERVALLE_SAUVEGARDE_BASELINE:</div>
-<div class="line"><span class="lineno">  122</span>                sauvegarder_baseline_periodique()</div>
-<div class="line"><span class="lineno">  123</span>                derniere_sauvegarde_baseline = maintenant</div>
-<div class="line"><span class="lineno">  124</span> </div>
-<div class="line"><span class="lineno">  125</span>            dernier_status = executer_cycle_mesure(contexte, config, dernier_status)</div>
-<div class="line"><span class="lineno">  126</span> </div>
-<div class="line"><span class="lineno">  127</span>            resoudre_erreur(<span class="stringliteral">&quot;SYSTEM_ERR&quot;</span>)</div>
-<div class="line"><span class="lineno">  128</span> </div>
-<div class="line"><span class="lineno">  129</span>        <span class="keywordflow">except</span> Exception <span class="keyword">as</span> erreur:</div>
-<div class="line"><span class="lineno">  130</span>            signaler_erreur(<span class="stringliteral">&quot;SYSTEM_ERR&quot;</span>, f<span class="stringliteral">&quot;Erreur non bloquante boucle principale : {erreur}&quot;</span>)</div>
+<div class="line"><span class="lineno">  121</span>            <span class="keywordflow">if</span> client_mqtt:</div>
+<div class="line"><span class="lineno">  122</span>                client_mqtt.loop(timeout=0.1)</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>            <span class="keywordflow">if</span> maintenant - derniere_sauvegarde_baseline &gt;= parametres.QAI_INTERVALLE_SAUVEGARDE_BASELINE:</div>
+<div class="line"><span class="lineno">  125</span>                sauvegarder_baseline_periodique()</div>
+<div class="line"><span class="lineno">  126</span>                derniere_sauvegarde_baseline = maintenant</div>
+<div class="line"><span class="lineno">  127</span> </div>
+<div class="line"><span class="lineno">  128</span>            dernier_status = executer_cycle_mesure(contexte, config, dernier_status)</div>
+<div class="line"><span class="lineno">  129</span> </div>
+<div class="line"><span class="lineno">  130</span>            resoudre_erreur(<span class="stringliteral">&quot;SYSTEM_ERR&quot;</span>)</div>
 <div class="line"><span class="lineno">  131</span> </div>
-<div class="line"><span class="lineno">  132</span>            <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">  133</span>                afficher_erreurs_actives(contexte)</div>
-<div class="line"><span class="lineno">  134</span>            <span class="keywordflow">except</span> Exception:</div>
-<div class="line"><span class="lineno">  135</span>                <span class="keywordflow">pass</span></div>
-<div class="line"><span class="lineno">  136</span> </div>
-<div class="line"><span class="lineno">  137</span>            time.sleep(parametres.QAI_INTERVALLE_ATTENTE)</div>
-<div class="line"><span class="lineno">  138</span> </div>
+<div class="line"><span class="lineno">  132</span>        <span class="keywordflow">except</span> Exception <span class="keyword">as</span> erreur:</div>
+<div class="line"><span class="lineno">  133</span>            signaler_erreur(<span class="stringliteral">&quot;SYSTEM_ERR&quot;</span>, f<span class="stringliteral">&quot;Erreur non bloquante boucle principale : {erreur}&quot;</span>)</div>
+<div class="line"><span class="lineno">  134</span> </div>
+<div class="line"><span class="lineno">  135</span>            <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  136</span>                afficher_erreurs_actives(contexte)</div>
+<div class="line"><span class="lineno">  137</span>            <span class="keywordflow">except</span> Exception:</div>
+<div class="line"><span class="lineno">  138</span>                <span class="keywordflow">pass</span></div>
 <div class="line"><span class="lineno">  139</span> </div>
+<div class="line"><span class="lineno">  140</span>            time.sleep(parametres.QAI_INTERVALLE_ATTENTE)</div>
+<div class="line"><span class="lineno">  141</span> </div>
+<div class="line"><span class="lineno">  142</span> </div>
 </div><!-- fragment -->
-<p class="reference">Références <a class="el" href="main_8py_source.html#l00071">afficher_erreurs_actives()</a>.</p>
+<p class="reference">Références <a class="el" href="main_8py_source.html#l00074">afficher_erreurs_actives()</a>.</p>
 
 </div>
 </div>
@@ -380,7 +383,7 @@ utilisées ici sans recharger le fichier de configuration.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00142">142</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00145">145</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
 
 </div>
 </div>
@@ -396,7 +399,7 @@ utilisées ici sans recharger le fichier de configuration.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00142">142</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00145">145</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
 
 </div>
 </div>
@@ -412,7 +415,7 @@ utilisées ici sans recharger le fichier de configuration.
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00142">142</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="main_8py_source.html#l00145">145</a> du fichier <a class="el" href="main_8py_source.html">main.py</a>.</p>
 
 </div>
 </div>

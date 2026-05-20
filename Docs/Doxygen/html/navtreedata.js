@@ -25,74 +25,6 @@
 var NAVTREE =
 [
   [ "e6mqa", "index.html", [
-    [ "Système de mesure de la qualité de l’air intérieur (QAI)", "index.html#autotoc_md1", null ],
-    [ "Présentation du projet", "index.html#autotoc_md3", null ],
-    [ "Documentation technique", "index.html#autotoc_md5", null ],
-    [ "Fonctionnalités principales", "index.html#autotoc_md6", [
-      [ "Boîtier de mesure Raspberry Pi", "index.html#autotoc_md7", null ],
-      [ "Serveur de supervision", "index.html#autotoc_md8", null ]
-    ] ],
-    [ "Architecture du projet", "index.html#autotoc_md10", null ],
-    [ "Technologies utilisées", "index.html#autotoc_md12", [
-      [ "Matériel", "index.html#autotoc_md13", null ],
-      [ "Logiciels", "index.html#autotoc_md14", null ]
-    ] ],
-    [ "Structure du projet", "index.html#autotoc_md16", null ],
-    [ "Topics MQTT utilisés", "index.html#autotoc_md18", [
-      [ "Annonce des boîtiers", "index.html#autotoc_md19", null ],
-      [ "Statut des boîtiers", "index.html#autotoc_md20", null ],
-      [ "Configuration des boîtiers", "index.html#autotoc_md21", null ],
-      [ "Commandes envoyées aux boîtiers", "index.html#autotoc_md22", null ],
-      [ "Publication des mesures", "index.html#autotoc_md23", null ]
-    ] ],
-    [ "Base de données", "index.html#autotoc_md25", [
-      [ "Tables principales", "index.html#autotoc_md26", null ]
-    ] ],
-    [ "Installation du projet", "index.html#autotoc_md28", [
-      [ "Clonage du dépôt", "index.html#autotoc_md29", null ]
-    ] ],
-    [ "Installation des dépendances Python", "index.html#autotoc_md31", [
-      [ "Création d’un environnement virtuel", "index.html#autotoc_md32", null ],
-      [ "Activation", "index.html#autotoc_md33", null ],
-      [ "Installation des dépendances", "index.html#autotoc_md34", null ]
-    ] ],
-    [ "Services systemd", "index.html#autotoc_md36", [
-      [ "Services du Raspberry Pi", "index.html#autotoc_md37", null ],
-      [ "Commandes utiles", "index.html#autotoc_md38", [
-        [ "Démarrer le service", "index.html#autotoc_md39", null ],
-        [ "Vérifier le statut", "index.html#autotoc_md40", null ],
-        [ "Lire les logs", "index.html#autotoc_md41", null ]
-      ] ],
-      [ "Services du serveur de monitoring", "index.html#autotoc_md43", null ],
-      [ "Commandes utiles", "index.html#autotoc_md44", [
-        [ "Vérifier un service", "index.html#autotoc_md45", null ],
-        [ "Lire les logs", "index.html#autotoc_md46", null ],
-        [ "Redémarrer un service", "index.html#autotoc_md47", null ]
-      ] ]
-    ] ],
-    [ "Tests MQTT", "index.html#autotoc_md49", [
-      [ "Écoute des mesures", "index.html#autotoc_md50", null ],
-      [ "Écoute des annonces", "index.html#autotoc_md51", null ],
-      [ "Écoute des statuts", "index.html#autotoc_md52", null ],
-      [ "Envoi d’une commande START", "index.html#autotoc_md53", null ],
-      [ "Envoi d’une commande STOP", "index.html#autotoc_md54", null ]
-    ] ],
-    [ "Sécurité", "index.html#autotoc_md56", null ],
-    [ "Documentation", "index.html#autotoc_md58", [
-      [ "Documentation Doxygen", "index.html#autotoc_md59", null ],
-      [ "Documentation SysML", "index.html#autotoc_md60", null ],
-      [ "Journaux de projet", "index.html#autotoc_md61", null ]
-    ] ],
-    [ "Développement", "index.html#autotoc_md63", [
-      [ "Bonnes pratiques utilisées", "index.html#autotoc_md64", null ]
-    ] ],
-    [ "État actuel du projet", "index.html#autotoc_md66", [
-      [ "Fonctionnalités opérationnelles", "index.html#autotoc_md67", null ],
-      [ "Fonctionnalités en cours", "index.html#autotoc_md68", null ]
-    ] ],
-    [ "GitLab CI/CD", "index.html#autotoc_md70", null ],
-    [ "Auteur", "index.html#autotoc_md72", null ],
-    [ "Licence", "index.html#autotoc_md74", null ],
     [ "tests", "md_qai_2scripts_2testsunitaires_2tests.html", null ],
     [ "Espaces de nommage", "namespaces.html", [
       [ "Liste des espaces de nommage", "namespaces.html", "namespaces_dup" ],
@@ -120,9 +52,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "afficheur_l_e_d_8py.html",
-"index.html#autotoc_md50",
-"namespaceservices_1_1etat.html#a3daeaea337c5da8a4b01deae77584f55",
-"namespacetest__mesure__service__materiel.html#afe8005cf0f27ad3150bd24495fd403b4"
+"namespacemembers_f.html",
+"namespacesurveillance__mesures.html#a46570d8bbe3734ee265d8fee33566126",
+"test__main__integration__materiel_8py_source.html"
 ];
 
 const SYNCONMSG = 'cliquez pour désactiver la synchronisation du panel';

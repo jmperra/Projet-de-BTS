@@ -197,7 +197,7 @@ def extraire_erreurs_actives(donnees: dict) -> dict:
 def lire_etat_boitier(curseur, mac: str) -> dict | None:
     curseur.execute(
         """
-        SELECT status_mesure, etat_etalonnage, baseline_eco2, baseline_tvoc
+        SELECT status_mesure, etat_etalonnage_detail, baseline_eco2, baseline_tvoc
         FROM boitier_qai
         WHERE mac_wifi = %s
         LIMIT 1
@@ -422,8 +422,13 @@ def mettre_a_jour_boitier(donnees: dict, topic: str) -> None:
             etat_connexion = %s,
             date_dernier_contact = %s,
             etat_etalonnage = %s,
+            etat_etalonnage_detail = %s,
             progression_etalonnage = %s,
-            temps_restant_etalonnage_s = %s
+            temps_restant_etalonnage_s = %s,
+            date_dernier_etalonnage = CASE
+                WHEN %s = 'etalonnage_termine' THEN UTC_TIMESTAMP()
+                ELSE date_dernier_etalonnage
+            END
         WHERE mac_wifi = %s
     """
 
@@ -448,11 +453,13 @@ def mettre_a_jour_boitier(donnees: dict, topic: str) -> None:
                 "connecte_mqtt",
                 timestamp_contact,
                 etat_etalonnage,
+                etat_etalonnage,
                 progression_etalonnage,
                 temps_restant_etalonnage_s,
+                etat_etalonnage,
                 mac
             )
-        )
+)
 
         journaliser_changement_status_mesure(
             curseur,

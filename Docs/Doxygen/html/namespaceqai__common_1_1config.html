@@ -120,37 +120,102 @@ document.addEventListener('DOMContentLoaded', () => {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Fonctions</h2></td></tr>
-<tr class="memitem:a743475451aa3a9c31792c7567718a591" id="r_a743475451aa3a9c31792c7567718a591"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a743475451aa3a9c31792c7567718a591">lire_env</a> (str nom)</td></tr>
-<tr class="memitem:a2487dbe6816c117337dfbacf8a938ece" id="r_a2487dbe6816c117337dfbacf8a938ece"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a2487dbe6816c117337dfbacf8a938ece">lire_env_optionnelle</a> (str nom, str defaut)</td></tr>
-<tr class="memitem:a799a9344824f44812017e523752e0daf" id="r_a799a9344824f44812017e523752e0daf"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a799a9344824f44812017e523752e0daf">lire_env_int</a> (str nom, int|None minimum=None)</td></tr>
-<tr class="memitem:a9bd358c2b57a7e58b552263bf10ee367" id="r_a9bd358c2b57a7e58b552263bf10ee367"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9bd358c2b57a7e58b552263bf10ee367">lire_env_int_optionnelle</a> (str nom, int defaut, int|None minimum=None)</td></tr>
+<tr class="memitem:a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb" id="r_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb"><td class="memItemLeft">Path&#160;</td><td class="memItemRight"><a class="el" href="#a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb">trouver_fichier_env</a> ()</td></tr>
+<tr class="memitem:a6129ca22648b1f9e405af64f1bea8303" id="r_a6129ca22648b1f9e405af64f1bea8303"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a6129ca22648b1f9e405af64f1bea8303">lire_env</a> (str nom)</td></tr>
+<tr class="memitem:a3463948b1e6c9de5d07f2af343dd31c9" id="r_a3463948b1e6c9de5d07f2af343dd31c9"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a3463948b1e6c9de5d07f2af343dd31c9">lire_env_optionnelle</a> (str nom, str defaut)</td></tr>
+<tr class="memitem:a784aaa983a7b41ac84f413b2291b9755" id="r_a784aaa983a7b41ac84f413b2291b9755"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a784aaa983a7b41ac84f413b2291b9755">lire_env_int</a> (str nom, int|None minimum=None)</td></tr>
+<tr class="memitem:af106b962aa2c205c6760b68149b46992" id="r_af106b962aa2c205c6760b68149b46992"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af106b962aa2c205c6760b68149b46992">lire_env_int_optionnelle</a> (str nom, int defaut, int|None minimum=None)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:aed8098d214e844adabb105438c7dff1e" id="r_aed8098d214e844adabb105438c7dff1e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aed8098d214e844adabb105438c7dff1e">REPERTOIRE_SCRIPT</a> = Path(__file__).resolve().parents[1]</td></tr>
-<tr class="memitem:afd79cad368d6a806a57e14a961c839cd" id="r_afd79cad368d6a806a57e14a961c839cd"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#afd79cad368d6a806a57e14a961c839cd">FICHIER_ENV</a> = <a class="el" href="#aed8098d214e844adabb105438c7dff1e">REPERTOIRE_SCRIPT</a> / &quot;config&quot; / &quot;.env&quot;</td></tr>
+<tr class="memitem:a81cd0edd93ffd00ad6ece8225c9aecea" id="r_a81cd0edd93ffd00ad6ece8225c9aecea"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a81cd0edd93ffd00ad6ece8225c9aecea">VARIABLE_ENV_CHEMIN</a> = &quot;QAI_ENV_FILE&quot;</td></tr>
+<tr class="memitem:a7324d08d4df85d6d9484b4f27584a5e8" id="r_a7324d08d4df85d6d9484b4f27584a5e8"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#a7324d08d4df85d6d9484b4f27584a5e8">CHEMINS_ENV_DEFAUT</a></td></tr>
+<tr class="memitem:a5fd5a09008a678fdd49dc13e7de3a546" id="r_a5fd5a09008a678fdd49dc13e7de3a546"><td class="memItemLeft">Path&#160;</td><td class="memItemRight"><a class="el" href="#a5fd5a09008a678fdd49dc13e7de3a546">FICHIER_ENV</a> = <a class="el" href="#a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb">trouver_fichier_env</a>()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
 <div class="textblock"><pre class="fragment">@file config.py
-@brief Lecture centralisée de la configuration QAI Monitor.
+@brief Lecture centralisée de la configuration du projet QAI.
 
 @details
-Ce module charge le fichier config/.env placé à côté des scripts du serveur
-QAI Monitor. Il fournit des fonctions simples pour lire des variables
-obligatoires ou optionnelles, sous forme de chaîne ou d'entier.
+Ce module charge le fichier .env utilisé par les services Python du projet QAI.
+Le chemin du fichier .env n'est pas imposé par la bibliothèque, car la même
+bibliothèque est utilisée par le boîtier Raspberry Pi et par le serveur de
+monitoring.
 
-L'objectif est d'éviter de répéter la même logique de lecture du .env dans les
-services reception_annonce_boitier.py, reception_status_boitier.py,
-reception_mesures.py et surveillance_mesures.py.
+Le chemin attendu est fourni par la variable d'environnement QAI_ENV_FILE.
+Si cette variable n'est pas définie, le module tente une recherche de secours
+dans les emplacements historiques du projet :
+- /opt/qai/scripts/config/.env pour le boîtier ;
+- /opt/qaimonitor/scripts/config/.env pour le serveur.
+
+L'objectif est d'éviter de dupliquer la logique de lecture de configuration dans
+les différents scripts applicatifs tout en gardant une bibliothèque commune
+indépendante de l'arborescence de chaque application.
 </pre> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
-<a id="a743475451aa3a9c31792c7567718a591" name="a743475451aa3a9c31792c7567718a591"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a743475451aa3a9c31792c7567718a591">&#9670;&#160;</a></span>lire_env()</h2>
+<a id="a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb" name="a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb">&#9670;&#160;</a></span>trouver_fichier_env()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">str lire_env </td>
+          <td class="memname"> Path trouver_fichier_env </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">@brief Détermine le fichier .env à charger.
+
+@details
+La fonction utilise en priorité la variable d'environnement QAI_ENV_FILE.
+Si elle n'est pas définie, elle cherche le premier fichier existant parmi les
+chemins historiques connus du projet.
+
+@return Chemin du fichier .env retenu.
+@throws RuntimeError Si aucun fichier .env valide n'est trouvé.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="config_8py_source.html#l00037">37</a> du fichier <a class="el" href="config_8py_source.html">config.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   37</span><span class="keyword">def </span>trouver_fichier_env() -&gt; Path:</div>
+<div class="line"><span class="lineno">   38</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   39</span><span class="stringliteral">    @brief Détermine le fichier .env à charger.</span></div>
+<div class="line"><span class="lineno">   40</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">   41</span><span class="stringliteral">    @details</span></div>
+<div class="line"><span class="lineno">   42</span><span class="stringliteral">    La fonction utilise en priorité la variable d&#39;environnement QAI_ENV_FILE.</span></div>
+<div class="line"><span class="lineno">   43</span><span class="stringliteral">    Si elle n&#39;est pas définie, elle cherche le premier fichier existant parmi les</span></div>
+<div class="line"><span class="lineno">   44</span><span class="stringliteral">    chemins historiques connus du projet.</span></div>
+<div class="line"><span class="lineno">   45</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">   46</span><span class="stringliteral">    @return Chemin du fichier .env retenu.</span></div>
+<div class="line"><span class="lineno">   47</span><span class="stringliteral">    @throws RuntimeError Si aucun fichier .env valide n&#39;est trouvé.</span></div>
+<div class="line"><span class="lineno">   48</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   49</span> </div>
+<div class="line"><span class="lineno">   50</span>    chemin_configure = os.getenv(VARIABLE_ENV_CHEMIN)</div>
+<div class="line"><span class="lineno">   51</span>    <span class="keywordflow">if</span> chemin_configure <span class="keywordflow">and</span> chemin_configure.strip():</div>
+<div class="line"><span class="lineno">   52</span>        fichier_env = Path(chemin_configure.strip()).expanduser()</div>
+<div class="line"><span class="lineno">   53</span>        <span class="keywordflow">if</span> fichier_env.exists():</div>
+<div class="line"><span class="lineno">   54</span>            <span class="keywordflow">return</span> fichier_env</div>
+<div class="line"><span class="lineno">   55</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Fichier .env introuvable : {fichier_env}&quot;</span>)</div>
+<div class="line"><span class="lineno">   56</span> </div>
+<div class="line"><span class="lineno">   57</span>    <span class="keywordflow">for</span> fichier_env <span class="keywordflow">in</span> CHEMINS_ENV_DEFAUT:</div>
+<div class="line"><span class="lineno">   58</span>        <span class="keywordflow">if</span> fichier_env.exists():</div>
+<div class="line"><span class="lineno">   59</span>            <span class="keywordflow">return</span> fichier_env</div>
+<div class="line"><span class="lineno">   60</span> </div>
+<div class="line"><span class="lineno">   61</span>    chemins = <span class="stringliteral">&quot;, &quot;</span>.join(str(chemin) <span class="keywordflow">for</span> chemin <span class="keywordflow">in</span> CHEMINS_ENV_DEFAUT)</div>
+<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Fichier .env introuvable. Définir {VARIABLE_ENV_CHEMIN} ou créer un fichier parmi : {chemins}&quot;</span>)</div>
+<div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span> </div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a6129ca22648b1f9e405af64f1bea8303" name="a6129ca22648b1f9e405af64f1bea8303"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6129ca22648b1f9e405af64f1bea8303">&#9670;&#160;</a></span>lire_env()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> str lire_env </td>
           <td>(</td>
           <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>nom</em></span></td><td>)</td>
           <td></td>
@@ -159,39 +224,41 @@ reception_mesures.py et surveillance_mesures.py.
 </div><div class="memdoc">
 <pre class="fragment">@brief Lit une variable d'environnement obligatoire.
 
-@param nom Nom de la variable attendue dans le fichier .env.
+@param nom Nom de la variable attendue dans le fichier .env ou dans
+l'environnement du service.
 @return Valeur nettoyée de la variable.
 @throws RuntimeError Si la variable est absente ou vide.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00033">33</a> du fichier <a class="el" href="scripts_2qai__common_2config_8py_source.html">config.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   33</span><span class="keyword">def </span>lire_env(nom: str) -&gt; str:</div>
-<div class="line"><span class="lineno">   34</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   35</span><span class="stringliteral">    @brief Lit une variable d&#39;environnement obligatoire.</span></div>
-<div class="line"><span class="lineno">   36</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">   37</span><span class="stringliteral">    @param nom Nom de la variable attendue dans le fichier .env.</span></div>
-<div class="line"><span class="lineno">   38</span><span class="stringliteral">    @return Valeur nettoyée de la variable.</span></div>
-<div class="line"><span class="lineno">   39</span><span class="stringliteral">    @throws RuntimeError Si la variable est absente ou vide.</span></div>
-<div class="line"><span class="lineno">   40</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   41</span> </div>
-<div class="line"><span class="lineno">   42</span>    valeur = os.getenv(nom)</div>
-<div class="line"><span class="lineno">   43</span>    <span class="keywordflow">if</span> valeur <span class="keywordflow">is</span> <span class="keywordtype">None</span> <span class="keywordflow">or</span> valeur.strip() == <span class="stringliteral">&quot;&quot;</span>:</div>
-<div class="line"><span class="lineno">   44</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable absente dans le .env : {nom}&quot;</span>)</div>
-<div class="line"><span class="lineno">   45</span>    <span class="keywordflow">return</span> valeur.strip()</div>
-<div class="line"><span class="lineno">   46</span> </div>
-<div class="line"><span class="lineno">   47</span> </div>
+<p class="definition">Définition à la ligne <a class="el" href="config_8py_source.html#l00069">69</a> du fichier <a class="el" href="config_8py_source.html">config.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   69</span><span class="keyword">def </span>lire_env(nom: str) -&gt; str:</div>
+<div class="line"><span class="lineno">   70</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   71</span><span class="stringliteral">    @brief Lit une variable d&#39;environnement obligatoire.</span></div>
+<div class="line"><span class="lineno">   72</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">   73</span><span class="stringliteral">    @param nom Nom de la variable attendue dans le fichier .env ou dans</span></div>
+<div class="line"><span class="lineno">   74</span><span class="stringliteral">    l&#39;environnement du service.</span></div>
+<div class="line"><span class="lineno">   75</span><span class="stringliteral">    @return Valeur nettoyée de la variable.</span></div>
+<div class="line"><span class="lineno">   76</span><span class="stringliteral">    @throws RuntimeError Si la variable est absente ou vide.</span></div>
+<div class="line"><span class="lineno">   77</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   78</span> </div>
+<div class="line"><span class="lineno">   79</span>    valeur = os.getenv(nom)</div>
+<div class="line"><span class="lineno">   80</span>    <span class="keywordflow">if</span> valeur <span class="keywordflow">is</span> <span class="keywordtype">None</span> <span class="keywordflow">or</span> valeur.strip() == <span class="stringliteral">&quot;&quot;</span>:</div>
+<div class="line"><span class="lineno">   81</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable absente dans le .env : {nom}&quot;</span>)</div>
+<div class="line"><span class="lineno">   82</span>    <span class="keywordflow">return</span> valeur.strip()</div>
+<div class="line"><span class="lineno">   83</span> </div>
+<div class="line"><span class="lineno">   84</span> </div>
 </div><!-- fragment -->
-<p class="reference">Référencé par <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00063">lire_env_int()</a>.</p>
+<p class="reference">Référencé par <a class="el" href="config_8py_source.html#l00100">lire_env_int()</a>.</p>
 
 </div>
 </div>
-<a id="a2487dbe6816c117337dfbacf8a938ece" name="a2487dbe6816c117337dfbacf8a938ece"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2487dbe6816c117337dfbacf8a938ece">&#9670;&#160;</a></span>lire_env_optionnelle()</h2>
+<a id="a3463948b1e6c9de5d07f2af343dd31c9" name="a3463948b1e6c9de5d07f2af343dd31c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3463948b1e6c9de5d07f2af343dd31c9">&#9670;&#160;</a></span>lire_env_optionnelle()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">str lire_env_optionnelle </td>
+          <td class="memname"> str lire_env_optionnelle </td>
           <td>(</td>
           <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>nom</em></span>, </td>
         </tr>
@@ -208,35 +275,35 @@ reception_mesures.py et surveillance_mesures.py.
 @param defaut Valeur utilisée si la variable est absente ou vide.
 @return Valeur lue ou valeur par défaut.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00048">48</a> du fichier <a class="el" href="scripts_2qai__common_2config_8py_source.html">config.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   48</span><span class="keyword">def </span>lire_env_optionnelle(nom: str, defaut: str) -&gt; str:</div>
-<div class="line"><span class="lineno">   49</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   50</span><span class="stringliteral">    @brief Lit une variable optionnelle avec une valeur par défaut.</span></div>
-<div class="line"><span class="lineno">   51</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">   52</span><span class="stringliteral">    @param nom Nom de la variable recherchée.</span></div>
-<div class="line"><span class="lineno">   53</span><span class="stringliteral">    @param defaut Valeur utilisée si la variable est absente ou vide.</span></div>
-<div class="line"><span class="lineno">   54</span><span class="stringliteral">    @return Valeur lue ou valeur par défaut.</span></div>
-<div class="line"><span class="lineno">   55</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   56</span> </div>
-<div class="line"><span class="lineno">   57</span>    valeur = os.getenv(nom)</div>
-<div class="line"><span class="lineno">   58</span>    <span class="keywordflow">if</span> valeur <span class="keywordflow">is</span> <span class="keywordtype">None</span> <span class="keywordflow">or</span> valeur.strip() == <span class="stringliteral">&quot;&quot;</span>:</div>
-<div class="line"><span class="lineno">   59</span>        <span class="keywordflow">return</span> defaut</div>
-<div class="line"><span class="lineno">   60</span>    <span class="keywordflow">return</span> valeur.strip()</div>
-<div class="line"><span class="lineno">   61</span> </div>
-<div class="line"><span class="lineno">   62</span> </div>
+<p class="definition">Définition à la ligne <a class="el" href="config_8py_source.html#l00085">85</a> du fichier <a class="el" href="config_8py_source.html">config.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   85</span><span class="keyword">def </span>lire_env_optionnelle(nom: str, defaut: str) -&gt; str:</div>
+<div class="line"><span class="lineno">   86</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   87</span><span class="stringliteral">    @brief Lit une variable optionnelle avec une valeur par défaut.</span></div>
+<div class="line"><span class="lineno">   88</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">   89</span><span class="stringliteral">    @param nom Nom de la variable recherchée.</span></div>
+<div class="line"><span class="lineno">   90</span><span class="stringliteral">    @param defaut Valeur utilisée si la variable est absente ou vide.</span></div>
+<div class="line"><span class="lineno">   91</span><span class="stringliteral">    @return Valeur lue ou valeur par défaut.</span></div>
+<div class="line"><span class="lineno">   92</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">   93</span> </div>
+<div class="line"><span class="lineno">   94</span>    valeur = os.getenv(nom)</div>
+<div class="line"><span class="lineno">   95</span>    <span class="keywordflow">if</span> valeur <span class="keywordflow">is</span> <span class="keywordtype">None</span> <span class="keywordflow">or</span> valeur.strip() == <span class="stringliteral">&quot;&quot;</span>:</div>
+<div class="line"><span class="lineno">   96</span>        <span class="keywordflow">return</span> defaut</div>
+<div class="line"><span class="lineno">   97</span>    <span class="keywordflow">return</span> valeur.strip()</div>
+<div class="line"><span class="lineno">   98</span> </div>
+<div class="line"><span class="lineno">   99</span> </div>
 </div><!-- fragment -->
-<p class="reference">Référencé par <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00084">lire_env_int_optionnelle()</a>.</p>
+<p class="reference">Référencé par <a class="el" href="config_8py_source.html#l00121">lire_env_int_optionnelle()</a>.</p>
 
 </div>
 </div>
-<a id="a799a9344824f44812017e523752e0daf" name="a799a9344824f44812017e523752e0daf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a799a9344824f44812017e523752e0daf">&#9670;&#160;</a></span>lire_env_int()</h2>
+<a id="a784aaa983a7b41ac84f413b2291b9755" name="a784aaa983a7b41ac84f413b2291b9755"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a784aaa983a7b41ac84f413b2291b9755">&#9670;&#160;</a></span>lire_env_int()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int lire_env_int </td>
+          <td class="memname"> int lire_env_int </td>
           <td>(</td>
           <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>nom</em></span>, </td>
         </tr>
@@ -254,41 +321,41 @@ reception_mesures.py et surveillance_mesures.py.
 @return Valeur entière.
 @throws RuntimeError Si la variable est absente, vide, invalide ou trop petite.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00063">63</a> du fichier <a class="el" href="scripts_2qai__common_2config_8py_source.html">config.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   63</span><span class="keyword">def </span>lire_env_int(nom: str, minimum: int | <span class="keywordtype">None</span> = <span class="keywordtype">None</span>) -&gt; int:</div>
-<div class="line"><span class="lineno">   64</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   65</span><span class="stringliteral">    @brief Lit une variable d&#39;environnement entière obligatoire.</span></div>
-<div class="line"><span class="lineno">   66</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">   67</span><span class="stringliteral">    @param nom Nom de la variable attendue.</span></div>
-<div class="line"><span class="lineno">   68</span><span class="stringliteral">    @param minimum Valeur minimale acceptée, ou None si aucun minimum n&#39;est imposé.</span></div>
-<div class="line"><span class="lineno">   69</span><span class="stringliteral">    @return Valeur entière.</span></div>
-<div class="line"><span class="lineno">   70</span><span class="stringliteral">    @throws RuntimeError Si la variable est absente, vide, invalide ou trop petite.</span></div>
-<div class="line"><span class="lineno">   71</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   72</span> </div>
-<div class="line"><span class="lineno">   73</span>    valeur = lire_env(nom)</div>
-<div class="line"><span class="lineno">   74</span>    <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">   75</span>        entier = int(valeur)</div>
-<div class="line"><span class="lineno">   76</span>    <span class="keywordflow">except</span> ValueError <span class="keyword">as</span> erreur:</div>
-<div class="line"><span class="lineno">   77</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable entière invalide dans le .env : {nom}={valeur}&quot;</span>) <span class="keyword">from</span> erreur</div>
-<div class="line"><span class="lineno">   78</span> </div>
-<div class="line"><span class="lineno">   79</span>    <span class="keywordflow">if</span> minimum <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> entier &lt; minimum:</div>
-<div class="line"><span class="lineno">   80</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable trop petite dans le .env : {nom}={entier}&quot;</span>)</div>
-<div class="line"><span class="lineno">   81</span>    <span class="keywordflow">return</span> entier</div>
-<div class="line"><span class="lineno">   82</span> </div>
-<div class="line"><span class="lineno">   83</span> </div>
+<p class="definition">Définition à la ligne <a class="el" href="config_8py_source.html#l00100">100</a> du fichier <a class="el" href="config_8py_source.html">config.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  100</span><span class="keyword">def </span>lire_env_int(nom: str, minimum: int | <span class="keywordtype">None</span> = <span class="keywordtype">None</span>) -&gt; int:</div>
+<div class="line"><span class="lineno">  101</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  102</span><span class="stringliteral">    @brief Lit une variable d&#39;environnement entière obligatoire.</span></div>
+<div class="line"><span class="lineno">  103</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  104</span><span class="stringliteral">    @param nom Nom de la variable attendue.</span></div>
+<div class="line"><span class="lineno">  105</span><span class="stringliteral">    @param minimum Valeur minimale acceptée, ou None si aucun minimum n&#39;est imposé.</span></div>
+<div class="line"><span class="lineno">  106</span><span class="stringliteral">    @return Valeur entière.</span></div>
+<div class="line"><span class="lineno">  107</span><span class="stringliteral">    @throws RuntimeError Si la variable est absente, vide, invalide ou trop petite.</span></div>
+<div class="line"><span class="lineno">  108</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  109</span> </div>
+<div class="line"><span class="lineno">  110</span>    valeur = lire_env(nom)</div>
+<div class="line"><span class="lineno">  111</span>    <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  112</span>        entier = int(valeur)</div>
+<div class="line"><span class="lineno">  113</span>    <span class="keywordflow">except</span> ValueError <span class="keyword">as</span> erreur:</div>
+<div class="line"><span class="lineno">  114</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable entière invalide dans le .env : {nom}={valeur}&quot;</span>) <span class="keyword">from</span> erreur</div>
+<div class="line"><span class="lineno">  115</span> </div>
+<div class="line"><span class="lineno">  116</span>    <span class="keywordflow">if</span> minimum <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> entier &lt; minimum:</div>
+<div class="line"><span class="lineno">  117</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable trop petite dans le .env : {nom}={entier}&quot;</span>)</div>
+<div class="line"><span class="lineno">  118</span>    <span class="keywordflow">return</span> entier</div>
+<div class="line"><span class="lineno">  119</span> </div>
+<div class="line"><span class="lineno">  120</span> </div>
 </div><!-- fragment -->
-<p class="reference">Références <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00033">lire_env()</a>.</p>
+<p class="reference">Références <a class="el" href="config_8py_source.html#l00069">lire_env()</a>.</p>
 
 </div>
 </div>
-<a id="a9bd358c2b57a7e58b552263bf10ee367" name="a9bd358c2b57a7e58b552263bf10ee367"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9bd358c2b57a7e58b552263bf10ee367">&#9670;&#160;</a></span>lire_env_int_optionnelle()</h2>
+<a id="af106b962aa2c205c6760b68149b46992" name="af106b962aa2c205c6760b68149b46992"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af106b962aa2c205c6760b68149b46992">&#9670;&#160;</a></span>lire_env_int_optionnelle()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int lire_env_int_optionnelle </td>
+          <td class="memname"> int lire_env_int_optionnelle </td>
           <td>(</td>
           <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>nom</em></span>, </td>
         </tr>
@@ -312,62 +379,82 @@ reception_mesures.py et surveillance_mesures.py.
 @return Entier lu ou valeur par défaut.
 @throws RuntimeError Si la valeur présente dans le .env n'est pas valide.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00084">84</a> du fichier <a class="el" href="scripts_2qai__common_2config_8py_source.html">config.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   84</span><span class="keyword">def </span>lire_env_int_optionnelle(nom: str, defaut: int, minimum: int | <span class="keywordtype">None</span> = <span class="keywordtype">None</span>) -&gt; int:</div>
-<div class="line"><span class="lineno">   85</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   86</span><span class="stringliteral">    @brief Lit une variable entière optionnelle avec valeur par défaut.</span></div>
-<div class="line"><span class="lineno">   87</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">   88</span><span class="stringliteral">    @param nom Nom de la variable recherchée.</span></div>
-<div class="line"><span class="lineno">   89</span><span class="stringliteral">    @param defaut Valeur utilisée si la variable est absente ou vide.</span></div>
-<div class="line"><span class="lineno">   90</span><span class="stringliteral">    @param minimum Valeur minimale acceptée, ou None si aucun minimum n&#39;est imposé.</span></div>
-<div class="line"><span class="lineno">   91</span><span class="stringliteral">    @return Entier lu ou valeur par défaut.</span></div>
-<div class="line"><span class="lineno">   92</span><span class="stringliteral">    @throws RuntimeError Si la valeur présente dans le .env n&#39;est pas valide.</span></div>
-<div class="line"><span class="lineno">   93</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">   94</span> </div>
-<div class="line"><span class="lineno">   95</span>    valeur = lire_env_optionnelle(nom, str(defaut))</div>
-<div class="line"><span class="lineno">   96</span>    <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">   97</span>        entier = int(valeur)</div>
-<div class="line"><span class="lineno">   98</span>    <span class="keywordflow">except</span> ValueError <span class="keyword">as</span> erreur:</div>
-<div class="line"><span class="lineno">   99</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable entière invalide dans le .env : {nom}={valeur}&quot;</span>) <span class="keyword">from</span> erreur</div>
-<div class="line"><span class="lineno">  100</span> </div>
-<div class="line"><span class="lineno">  101</span>    <span class="keywordflow">if</span> minimum <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> entier &lt; minimum:</div>
-<div class="line"><span class="lineno">  102</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable trop petite dans le .env : {nom}={entier}&quot;</span>)</div>
-<div class="line"><span class="lineno">  103</span>    <span class="keywordflow">return</span> entier</div>
+<p class="definition">Définition à la ligne <a class="el" href="config_8py_source.html#l00121">121</a> du fichier <a class="el" href="config_8py_source.html">config.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  121</span><span class="keyword">def </span>lire_env_int_optionnelle(nom: str, defaut: int, minimum: int | <span class="keywordtype">None</span> = <span class="keywordtype">None</span>) -&gt; int:</div>
+<div class="line"><span class="lineno">  122</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  123</span><span class="stringliteral">    @brief Lit une variable entière optionnelle avec valeur par défaut.</span></div>
+<div class="line"><span class="lineno">  124</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  125</span><span class="stringliteral">    @param nom Nom de la variable recherchée.</span></div>
+<div class="line"><span class="lineno">  126</span><span class="stringliteral">    @param defaut Valeur utilisée si la variable est absente ou vide.</span></div>
+<div class="line"><span class="lineno">  127</span><span class="stringliteral">    @param minimum Valeur minimale acceptée, ou None si aucun minimum n&#39;est imposé.</span></div>
+<div class="line"><span class="lineno">  128</span><span class="stringliteral">    @return Entier lu ou valeur par défaut.</span></div>
+<div class="line"><span class="lineno">  129</span><span class="stringliteral">    @throws RuntimeError Si la valeur présente dans le .env n&#39;est pas valide.</span></div>
+<div class="line"><span class="lineno">  130</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  131</span> </div>
+<div class="line"><span class="lineno">  132</span>    valeur = lire_env_optionnelle(nom, str(defaut))</div>
+<div class="line"><span class="lineno">  133</span>    <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  134</span>        entier = int(valeur)</div>
+<div class="line"><span class="lineno">  135</span>    <span class="keywordflow">except</span> ValueError <span class="keyword">as</span> erreur:</div>
+<div class="line"><span class="lineno">  136</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable entière invalide dans le .env : {nom}={valeur}&quot;</span>) <span class="keyword">from</span> erreur</div>
+<div class="line"><span class="lineno">  137</span> </div>
+<div class="line"><span class="lineno">  138</span>    <span class="keywordflow">if</span> minimum <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> entier &lt; minimum:</div>
+<div class="line"><span class="lineno">  139</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable trop petite dans le .env : {nom}={entier}&quot;</span>)</div>
+<div class="line"><span class="lineno">  140</span>    <span class="keywordflow">return</span> entier</div>
 </div><!-- fragment -->
-<p class="reference">Références <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00048">lire_env_optionnelle()</a>.</p>
+<p class="reference">Références <a class="el" href="config_8py_source.html#l00085">lire_env_optionnelle()</a>.</p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
-<a id="aed8098d214e844adabb105438c7dff1e" name="aed8098d214e844adabb105438c7dff1e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aed8098d214e844adabb105438c7dff1e">&#9670;&#160;</a></span>REPERTOIRE_SCRIPT</h2>
+<a id="a81cd0edd93ffd00ad6ece8225c9aecea" name="a81cd0edd93ffd00ad6ece8225c9aecea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81cd0edd93ffd00ad6ece8225c9aecea">&#9670;&#160;</a></span>VARIABLE_ENV_CHEMIN</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">qai_common.config.REPERTOIRE_SCRIPT = Path(__file__).resolve().parents[1]</td>
+          <td class="memname">str qai_common.config.VARIABLE_ENV_CHEMIN = &quot;QAI_ENV_FILE&quot;</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00023">23</a> du fichier <a class="el" href="scripts_2qai__common_2config_8py_source.html">config.py</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="config_8py_source.html#l00030">30</a> du fichier <a class="el" href="config_8py_source.html">config.py</a>.</p>
 
 </div>
 </div>
-<a id="afd79cad368d6a806a57e14a961c839cd" name="afd79cad368d6a806a57e14a961c839cd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afd79cad368d6a806a57e14a961c839cd">&#9670;&#160;</a></span>FICHIER_ENV</h2>
+<a id="a7324d08d4df85d6d9484b4f27584a5e8" name="a7324d08d4df85d6d9484b4f27584a5e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7324d08d4df85d6d9484b4f27584a5e8">&#9670;&#160;</a></span>CHEMINS_ENV_DEFAUT</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">str FICHIER_ENV = <a class="el" href="#aed8098d214e844adabb105438c7dff1e">REPERTOIRE_SCRIPT</a> / &quot;config&quot; / &quot;.env&quot;</td>
+          <td class="memname">list qai_common.config.CHEMINS_ENV_DEFAUT</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  [</div>
+<div class="line">    Path(<span class="stringliteral">&quot;/opt/qai/scripts/config/.env&quot;</span>),</div>
+<div class="line">    Path(<span class="stringliteral">&quot;/opt/qaimonitor/scripts/config/.env&quot;</span>),</div>
+<div class="line">]</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="config_8py_source.html#l00031">31</a> du fichier <a class="el" href="config_8py_source.html">config.py</a>.</p>
+
+</div>
+</div>
+<a id="a5fd5a09008a678fdd49dc13e7de3a546" name="a5fd5a09008a678fdd49dc13e7de3a546"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fd5a09008a678fdd49dc13e7de3a546">&#9670;&#160;</a></span>FICHIER_ENV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Path qai_common.config.FICHIER_ENV = <a class="el" href="#a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb">trouver_fichier_env</a>()</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="scripts_2qai__common_2config_8py_source.html#l00024">24</a> du fichier <a class="el" href="scripts_2qai__common_2config_8py_source.html">config.py</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="config_8py_source.html#l00065">65</a> du fichier <a class="el" href="config_8py_source.html">config.py</a>.</p>
 
 </div>
 </div>

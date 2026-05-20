@@ -117,9 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="headertitle"><div class="title">Référence de l'espace de nommage reception_status_boitier</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>copy  
-<a href="#details">Plus de détails...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Fonctions</h2></td></tr>
@@ -152,20 +149,7 @@ Variables</h2></td></tr>
 <tr class="memitem:a5cacb198d233dc5e7eb1f8ea8e1f8897" id="r_a5cacb198d233dc5e7eb1f8ea8e1f8897"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#a5cacb198d233dc5e7eb1f8ea8e1f8897">CODES_LED_ERREUR</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
-<div class="textblock"><p>copy </p>
-<pre class="fragment">@file reception_status_boitier.py
-@brief Réception MQTT des états des boîtiers QAI.
-
-@details
-Ce service écoute les messages MQTT de status publiés par les boîtiers QAI. Il
-contrôle le payload JSON, vérifie la cohérence entre la MAC du topic MQTT et la
-MAC du JSON, valide les champs réseau, puis met à jour dans MariaDB l'état de
-connexion, l'état de mesure, les baselines du capteur, l'avancement de
-l'étalonnage et la date du dernier contact.
-
-Le boîtier ne modifie pas etat_appairage. Cet état reste piloté côté serveur ou
-interface technicien.
-</pre><pre class="fragment">@file reception_status_boitier.py
+<div class="textblock"><pre class="fragment">@file reception_status_boitier.py
 @brief Réception MQTT des états des boîtiers QAI.
 
 @details
@@ -449,7 +433,7 @@ si le détail n'est pas présent dans erreurs_actives.
 <div class="fragment"><div class="line"><span class="lineno">  197</span><span class="keyword">def </span>lire_etat_boitier(curseur, mac: str) -&gt; dict | <span class="keywordtype">None</span>:</div>
 <div class="line"><span class="lineno">  198</span>    curseur.execute(</div>
 <div class="line"><span class="lineno">  199</span>        <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  200</span><span class="stringliteral">        SELECT status_mesure, etat_etalonnage, baseline_eco2, baseline_tvoc</span></div>
+<div class="line"><span class="lineno">  200</span><span class="stringliteral">        SELECT status_mesure, etat_etalonnage_detail, baseline_eco2, baseline_tvoc</span></div>
 <div class="line"><span class="lineno">  201</span><span class="stringliteral">        FROM boitier_qai</span></div>
 <div class="line"><span class="lineno">  202</span><span class="stringliteral">        WHERE mac_wifi = %s</span></div>
 <div class="line"><span class="lineno">  203</span><span class="stringliteral">        LIMIT 1</span></div>
@@ -921,83 +905,90 @@ Après mise à jour, le service journalise :
 <div class="line"><span class="lineno">  422</span><span class="stringliteral">            etat_connexion = %s,</span></div>
 <div class="line"><span class="lineno">  423</span><span class="stringliteral">            date_dernier_contact = %s,</span></div>
 <div class="line"><span class="lineno">  424</span><span class="stringliteral">            etat_etalonnage = %s,</span></div>
-<div class="line"><span class="lineno">  425</span><span class="stringliteral">            progression_etalonnage = %s,</span></div>
-<div class="line"><span class="lineno">  426</span><span class="stringliteral">            temps_restant_etalonnage_s = %s</span></div>
-<div class="line"><span class="lineno">  427</span><span class="stringliteral">        WHERE mac_wifi = %s</span></div>
-<div class="line"><span class="lineno">  428</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  429</span> </div>
-<div class="line"><span class="lineno">  430</span>    connexion = connecter_bdd()</div>
-<div class="line"><span class="lineno">  431</span>    curseur = connexion.cursor()</div>
-<div class="line"><span class="lineno">  432</span> </div>
-<div class="line"><span class="lineno">  433</span>    <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">  434</span>        ancien_etat = lire_etat_boitier(curseur, mac)</div>
-<div class="line"><span class="lineno">  435</span> </div>
-<div class="line"><span class="lineno">  436</span>        <span class="keywordflow">if</span> ancien_etat <span class="keywordflow">is</span> <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  437</span>            print(f<span class="stringliteral">&quot;[AVERTISSEMENT] Boîtier inconnu en base : {mac}&quot;</span>)</div>
-<div class="line"><span class="lineno">  438</span>            <span class="keywordflow">return</span></div>
-<div class="line"><span class="lineno">  439</span> </div>
-<div class="line"><span class="lineno">  440</span>        curseur.execute(</div>
-<div class="line"><span class="lineno">  441</span>            requete,</div>
-<div class="line"><span class="lineno">  442</span>            (</div>
-<div class="line"><span class="lineno">  443</span>                hostname,</div>
-<div class="line"><span class="lineno">  444</span>                ip,</div>
-<div class="line"><span class="lineno">  445</span>                status_mesure,</div>
-<div class="line"><span class="lineno">  446</span>                baseline_eco2,</div>
-<div class="line"><span class="lineno">  447</span>                baseline_tvoc,</div>
-<div class="line"><span class="lineno">  448</span>                <span class="stringliteral">&quot;connecte_mqtt&quot;</span>,</div>
-<div class="line"><span class="lineno">  449</span>                timestamp_contact,</div>
-<div class="line"><span class="lineno">  450</span>                etat_etalonnage,</div>
-<div class="line"><span class="lineno">  451</span>                progression_etalonnage,</div>
-<div class="line"><span class="lineno">  452</span>                temps_restant_etalonnage_s,</div>
-<div class="line"><span class="lineno">  453</span>                mac</div>
-<div class="line"><span class="lineno">  454</span>            )</div>
-<div class="line"><span class="lineno">  455</span>        )</div>
-<div class="line"><span class="lineno">  456</span> </div>
-<div class="line"><span class="lineno">  457</span>        journaliser_changement_status_mesure(</div>
-<div class="line"><span class="lineno">  458</span>            curseur,</div>
-<div class="line"><span class="lineno">  459</span>            mac,</div>
-<div class="line"><span class="lineno">  460</span>            ancien_etat.get(<span class="stringliteral">&quot;status_mesure&quot;</span>),</div>
-<div class="line"><span class="lineno">  461</span>            status_mesure,</div>
-<div class="line"><span class="lineno">  462</span>            id_campagne</div>
-<div class="line"><span class="lineno">  463</span>        )</div>
-<div class="line"><span class="lineno">  464</span> </div>
-<div class="line"><span class="lineno">  465</span>        journaliser_changement_etalonnage(</div>
-<div class="line"><span class="lineno">  466</span>            curseur,</div>
-<div class="line"><span class="lineno">  467</span>            mac,</div>
-<div class="line"><span class="lineno">  468</span>            ancien_etat.get(<span class="stringliteral">&quot;etat_etalonnage&quot;</span>),</div>
-<div class="line"><span class="lineno">  469</span>            etat_etalonnage,</div>
-<div class="line"><span class="lineno">  470</span>            baseline_eco2,</div>
-<div class="line"><span class="lineno">  471</span>            baseline_tvoc,</div>
-<div class="line"><span class="lineno">  472</span>            id_campagne</div>
-<div class="line"><span class="lineno">  473</span>        )</div>
-<div class="line"><span class="lineno">  474</span> </div>
-<div class="line"><span class="lineno">  475</span>        journaliser_erreurs_actives(curseur, mac, erreurs_actives, id_campagne)</div>
-<div class="line"><span class="lineno">  476</span> </div>
-<div class="line"><span class="lineno">  477</span>        connexion.commit()</div>
-<div class="line"><span class="lineno">  478</span> </div>
-<div class="line"><span class="lineno">  479</span>        print(</div>
-<div class="line"><span class="lineno">  480</span>            f<span class="stringliteral">&quot;[STATUS] {mac} | &quot;</span></div>
-<div class="line"><span class="lineno">  481</span>            f<span class="stringliteral">&quot;hostname={hostname} | &quot;</span></div>
-<div class="line"><span class="lineno">  482</span>            f<span class="stringliteral">&quot;ip={ip} | &quot;</span></div>
-<div class="line"><span class="lineno">  483</span>            f<span class="stringliteral">&quot;status={status_mesure} | &quot;</span></div>
-<div class="line"><span class="lineno">  484</span>            f<span class="stringliteral">&quot;baseline_eco2={baseline_eco2} | &quot;</span></div>
-<div class="line"><span class="lineno">  485</span>            f<span class="stringliteral">&quot;baseline_tvoc={baseline_tvoc} | &quot;</span></div>
-<div class="line"><span class="lineno">  486</span>            f<span class="stringliteral">&quot;etalonnage={etat_etalonnage} | &quot;</span></div>
-<div class="line"><span class="lineno">  487</span>            f<span class="stringliteral">&quot;progression={progression_etalonnage}% | &quot;</span></div>
-<div class="line"><span class="lineno">  488</span>            f<span class="stringliteral">&quot;reste={temps_restant_etalonnage_s}s | &quot;</span></div>
-<div class="line"><span class="lineno">  489</span>            f<span class="stringliteral">&quot;erreurs={json.dumps(erreurs_actives, ensure_ascii=False)} | &quot;</span></div>
-<div class="line"><span class="lineno">  490</span>            f<span class="stringliteral">&quot;contact={timestamp_contact}&quot;</span></div>
-<div class="line"><span class="lineno">  491</span>        )</div>
-<div class="line"><span class="lineno">  492</span> </div>
-<div class="line"><span class="lineno">  493</span>    <span class="keywordflow">finally</span>:</div>
-<div class="line"><span class="lineno">  494</span>        curseur.close()</div>
-<div class="line"><span class="lineno">  495</span>        connexion.close()</div>
-<div class="line"><span class="lineno">  496</span> </div>
-<div class="line"><span class="lineno">  497</span> </div>
+<div class="line"><span class="lineno">  425</span><span class="stringliteral">            etat_etalonnage_detail = %s,</span></div>
+<div class="line"><span class="lineno">  426</span><span class="stringliteral">            progression_etalonnage = %s,</span></div>
+<div class="line"><span class="lineno">  427</span><span class="stringliteral">            temps_restant_etalonnage_s = %s,</span></div>
+<div class="line"><span class="lineno">  428</span><span class="stringliteral">            date_dernier_etalonnage = CASE</span></div>
+<div class="line"><span class="lineno">  429</span><span class="stringliteral">                WHEN %s = &#39;etalonnage_termine&#39; THEN UTC_TIMESTAMP()</span></div>
+<div class="line"><span class="lineno">  430</span><span class="stringliteral">                ELSE date_dernier_etalonnage</span></div>
+<div class="line"><span class="lineno">  431</span><span class="stringliteral">            END</span></div>
+<div class="line"><span class="lineno">  432</span><span class="stringliteral">        WHERE mac_wifi = %s</span></div>
+<div class="line"><span class="lineno">  433</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  434</span> </div>
+<div class="line"><span class="lineno">  435</span>    connexion = connecter_bdd()</div>
+<div class="line"><span class="lineno">  436</span>    curseur = connexion.cursor()</div>
+<div class="line"><span class="lineno">  437</span> </div>
+<div class="line"><span class="lineno">  438</span>    <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  439</span>        ancien_etat = lire_etat_boitier(curseur, mac)</div>
+<div class="line"><span class="lineno">  440</span> </div>
+<div class="line"><span class="lineno">  441</span>        <span class="keywordflow">if</span> ancien_etat <span class="keywordflow">is</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  442</span>            print(f<span class="stringliteral">&quot;[AVERTISSEMENT] Boîtier inconnu en base : {mac}&quot;</span>)</div>
+<div class="line"><span class="lineno">  443</span>            <span class="keywordflow">return</span></div>
+<div class="line"><span class="lineno">  444</span> </div>
+<div class="line"><span class="lineno">  445</span>        curseur.execute(</div>
+<div class="line"><span class="lineno">  446</span>            requete,</div>
+<div class="line"><span class="lineno">  447</span>            (</div>
+<div class="line"><span class="lineno">  448</span>                hostname,</div>
+<div class="line"><span class="lineno">  449</span>                ip,</div>
+<div class="line"><span class="lineno">  450</span>                status_mesure,</div>
+<div class="line"><span class="lineno">  451</span>                baseline_eco2,</div>
+<div class="line"><span class="lineno">  452</span>                baseline_tvoc,</div>
+<div class="line"><span class="lineno">  453</span>                <span class="stringliteral">&quot;connecte_mqtt&quot;</span>,</div>
+<div class="line"><span class="lineno">  454</span>                timestamp_contact,</div>
+<div class="line"><span class="lineno">  455</span>                etat_etalonnage,</div>
+<div class="line"><span class="lineno">  456</span>                etat_etalonnage,</div>
+<div class="line"><span class="lineno">  457</span>                progression_etalonnage,</div>
+<div class="line"><span class="lineno">  458</span>                temps_restant_etalonnage_s,</div>
+<div class="line"><span class="lineno">  459</span>                etat_etalonnage,</div>
+<div class="line"><span class="lineno">  460</span>                mac</div>
+<div class="line"><span class="lineno">  461</span>            )</div>
+<div class="line"><span class="lineno">  462</span>)</div>
+<div class="line"><span class="lineno">  463</span> </div>
+<div class="line"><span class="lineno">  464</span>        journaliser_changement_status_mesure(</div>
+<div class="line"><span class="lineno">  465</span>            curseur,</div>
+<div class="line"><span class="lineno">  466</span>            mac,</div>
+<div class="line"><span class="lineno">  467</span>            ancien_etat.get(<span class="stringliteral">&quot;status_mesure&quot;</span>),</div>
+<div class="line"><span class="lineno">  468</span>            status_mesure,</div>
+<div class="line"><span class="lineno">  469</span>            id_campagne</div>
+<div class="line"><span class="lineno">  470</span>        )</div>
+<div class="line"><span class="lineno">  471</span> </div>
+<div class="line"><span class="lineno">  472</span>        journaliser_changement_etalonnage(</div>
+<div class="line"><span class="lineno">  473</span>            curseur,</div>
+<div class="line"><span class="lineno">  474</span>            mac,</div>
+<div class="line"><span class="lineno">  475</span>            ancien_etat.get(<span class="stringliteral">&quot;etat_etalonnage&quot;</span>),</div>
+<div class="line"><span class="lineno">  476</span>            etat_etalonnage,</div>
+<div class="line"><span class="lineno">  477</span>            baseline_eco2,</div>
+<div class="line"><span class="lineno">  478</span>            baseline_tvoc,</div>
+<div class="line"><span class="lineno">  479</span>            id_campagne</div>
+<div class="line"><span class="lineno">  480</span>        )</div>
+<div class="line"><span class="lineno">  481</span> </div>
+<div class="line"><span class="lineno">  482</span>        journaliser_erreurs_actives(curseur, mac, erreurs_actives, id_campagne)</div>
+<div class="line"><span class="lineno">  483</span> </div>
+<div class="line"><span class="lineno">  484</span>        connexion.commit()</div>
+<div class="line"><span class="lineno">  485</span> </div>
+<div class="line"><span class="lineno">  486</span>        print(</div>
+<div class="line"><span class="lineno">  487</span>            f<span class="stringliteral">&quot;[STATUS] {mac} | &quot;</span></div>
+<div class="line"><span class="lineno">  488</span>            f<span class="stringliteral">&quot;hostname={hostname} | &quot;</span></div>
+<div class="line"><span class="lineno">  489</span>            f<span class="stringliteral">&quot;ip={ip} | &quot;</span></div>
+<div class="line"><span class="lineno">  490</span>            f<span class="stringliteral">&quot;status={status_mesure} | &quot;</span></div>
+<div class="line"><span class="lineno">  491</span>            f<span class="stringliteral">&quot;baseline_eco2={baseline_eco2} | &quot;</span></div>
+<div class="line"><span class="lineno">  492</span>            f<span class="stringliteral">&quot;baseline_tvoc={baseline_tvoc} | &quot;</span></div>
+<div class="line"><span class="lineno">  493</span>            f<span class="stringliteral">&quot;etalonnage={etat_etalonnage} | &quot;</span></div>
+<div class="line"><span class="lineno">  494</span>            f<span class="stringliteral">&quot;progression={progression_etalonnage}% | &quot;</span></div>
+<div class="line"><span class="lineno">  495</span>            f<span class="stringliteral">&quot;reste={temps_restant_etalonnage_s}s | &quot;</span></div>
+<div class="line"><span class="lineno">  496</span>            f<span class="stringliteral">&quot;erreurs={json.dumps(erreurs_actives, ensure_ascii=False)} | &quot;</span></div>
+<div class="line"><span class="lineno">  497</span>            f<span class="stringliteral">&quot;contact={timestamp_contact}&quot;</span></div>
+<div class="line"><span class="lineno">  498</span>        )</div>
+<div class="line"><span class="lineno">  499</span> </div>
+<div class="line"><span class="lineno">  500</span>    <span class="keywordflow">finally</span>:</div>
+<div class="line"><span class="lineno">  501</span>        curseur.close()</div>
+<div class="line"><span class="lineno">  502</span>        connexion.close()</div>
+<div class="line"><span class="lineno">  503</span> </div>
+<div class="line"><span class="lineno">  504</span> </div>
 </div><!-- fragment -->
 <p class="reference">Références <a class="el" href="reception__status__boitier_8py_source.html#l00166">extraire_erreurs_actives()</a>, <a class="el" href="reception__status__boitier_8py_source.html#l00321">journaliser_changement_etalonnage()</a>, <a class="el" href="reception__status__boitier_8py_source.html#l00288">journaliser_changement_status_mesure()</a>, <a class="el" href="reception__status__boitier_8py_source.html#l00355">journaliser_erreurs_actives()</a>, <a class="el" href="reception__status__boitier_8py_source.html#l00197">lire_etat_boitier()</a>, et <a class="el" href="reception__status__boitier_8py_source.html#l00113">verifier_coherence_topic_payload()</a>.</p>
 
-<p class="reference">Référencé par <a class="el" href="reception__status__boitier_8py_source.html#l00531">on_message()</a>.</p>
+<p class="reference">Référencé par <a class="el" href="reception__status__boitier_8py_source.html#l00538">on_message()</a>.</p>
 
 </div>
 </div>
@@ -1042,26 +1033,26 @@ Après mise à jour, le service journalise :
 @param reason_code Code de retour MQTT.
 @param properties Propriétés MQTT optionnelles.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="reception__status__boitier_8py_source.html#l00498">498</a> du fichier <a class="el" href="reception__status__boitier_8py_source.html">reception_status_boitier.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  498</span><span class="keyword">def </span>on_connect(client, userdata, flags, reason_code, properties=None) -&gt; None:</div>
-<div class="line"><span class="lineno">  499</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  500</span><span class="stringliteral">    @brief Callback appelée lors de la connexion au broker MQTT.</span></div>
-<div class="line"><span class="lineno">  501</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  502</span><span class="stringliteral">    @param client Client MQTT.</span></div>
-<div class="line"><span class="lineno">  503</span><span class="stringliteral">    @param userdata Données utilisateur.</span></div>
-<div class="line"><span class="lineno">  504</span><span class="stringliteral">    @param flags Drapeaux MQTT.</span></div>
-<div class="line"><span class="lineno">  505</span><span class="stringliteral">    @param reason_code Code de retour MQTT.</span></div>
-<div class="line"><span class="lineno">  506</span><span class="stringliteral">    @param properties Propriétés MQTT optionnelles.</span></div>
-<div class="line"><span class="lineno">  507</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  508</span> </div>
-<div class="line"><span class="lineno">  509</span>    <span class="keywordflow">if</span> reason_code == 0:</div>
-<div class="line"><span class="lineno">  510</span>        print(<span class="stringliteral">&quot;[MQTT] Connexion réussie&quot;</span>)</div>
-<div class="line"><span class="lineno">  511</span>        client.subscribe(MQTT_TOPIC_STATUS, qos=MQTT_QOS)</div>
-<div class="line"><span class="lineno">  512</span>        print(f<span class="stringliteral">&quot;[MQTT] Abonnement au topic : {MQTT_TOPIC_STATUS}&quot;</span>)</div>
-<div class="line"><span class="lineno">  513</span>    <span class="keywordflow">else</span>:</div>
-<div class="line"><span class="lineno">  514</span>        print(f<span class="stringliteral">&quot;[MQTT] Erreur de connexion : {reason_code}&quot;</span>)</div>
+<p class="definition">Définition à la ligne <a class="el" href="reception__status__boitier_8py_source.html#l00505">505</a> du fichier <a class="el" href="reception__status__boitier_8py_source.html">reception_status_boitier.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  505</span><span class="keyword">def </span>on_connect(client, userdata, flags, reason_code, properties=None) -&gt; None:</div>
+<div class="line"><span class="lineno">  506</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  507</span><span class="stringliteral">    @brief Callback appelée lors de la connexion au broker MQTT.</span></div>
+<div class="line"><span class="lineno">  508</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  509</span><span class="stringliteral">    @param client Client MQTT.</span></div>
+<div class="line"><span class="lineno">  510</span><span class="stringliteral">    @param userdata Données utilisateur.</span></div>
+<div class="line"><span class="lineno">  511</span><span class="stringliteral">    @param flags Drapeaux MQTT.</span></div>
+<div class="line"><span class="lineno">  512</span><span class="stringliteral">    @param reason_code Code de retour MQTT.</span></div>
+<div class="line"><span class="lineno">  513</span><span class="stringliteral">    @param properties Propriétés MQTT optionnelles.</span></div>
+<div class="line"><span class="lineno">  514</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
 <div class="line"><span class="lineno">  515</span> </div>
-<div class="line"><span class="lineno">  516</span> </div>
+<div class="line"><span class="lineno">  516</span>    <span class="keywordflow">if</span> reason_code == 0:</div>
+<div class="line"><span class="lineno">  517</span>        print(<span class="stringliteral">&quot;[MQTT] Connexion réussie&quot;</span>)</div>
+<div class="line"><span class="lineno">  518</span>        client.subscribe(MQTT_TOPIC_STATUS, qos=MQTT_QOS)</div>
+<div class="line"><span class="lineno">  519</span>        print(f<span class="stringliteral">&quot;[MQTT] Abonnement au topic : {MQTT_TOPIC_STATUS}&quot;</span>)</div>
+<div class="line"><span class="lineno">  520</span>    <span class="keywordflow">else</span>:</div>
+<div class="line"><span class="lineno">  521</span>        print(f<span class="stringliteral">&quot;[MQTT] Erreur de connexion : {reason_code}&quot;</span>)</div>
+<div class="line"><span class="lineno">  522</span> </div>
+<div class="line"><span class="lineno">  523</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1106,21 +1097,21 @@ Après mise à jour, le service journalise :
 @param reason_code Code de déconnexion.
 @param properties Propriétés MQTT optionnelles.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="reception__status__boitier_8py_source.html#l00517">517</a> du fichier <a class="el" href="reception__status__boitier_8py_source.html">reception_status_boitier.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  517</span><span class="keyword">def </span>on_disconnect(client, userdata, disconnect_flags, reason_code, properties=None) -&gt; None:</div>
-<div class="line"><span class="lineno">  518</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  519</span><span class="stringliteral">    @brief Callback appelée lors d&#39;une déconnexion MQTT.</span></div>
-<div class="line"><span class="lineno">  520</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  521</span><span class="stringliteral">    @param client Client MQTT.</span></div>
-<div class="line"><span class="lineno">  522</span><span class="stringliteral">    @param userdata Données utilisateur.</span></div>
-<div class="line"><span class="lineno">  523</span><span class="stringliteral">    @param disconnect_flags Drapeaux de déconnexion.</span></div>
-<div class="line"><span class="lineno">  524</span><span class="stringliteral">    @param reason_code Code de déconnexion.</span></div>
-<div class="line"><span class="lineno">  525</span><span class="stringliteral">    @param properties Propriétés MQTT optionnelles.</span></div>
-<div class="line"><span class="lineno">  526</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  527</span> </div>
-<div class="line"><span class="lineno">  528</span>    print(f<span class="stringliteral">&quot;[MQTT] Déconnexion : {reason_code}&quot;</span>)</div>
-<div class="line"><span class="lineno">  529</span> </div>
-<div class="line"><span class="lineno">  530</span> </div>
+<p class="definition">Définition à la ligne <a class="el" href="reception__status__boitier_8py_source.html#l00524">524</a> du fichier <a class="el" href="reception__status__boitier_8py_source.html">reception_status_boitier.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  524</span><span class="keyword">def </span>on_disconnect(client, userdata, disconnect_flags, reason_code, properties=None) -&gt; None:</div>
+<div class="line"><span class="lineno">  525</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  526</span><span class="stringliteral">    @brief Callback appelée lors d&#39;une déconnexion MQTT.</span></div>
+<div class="line"><span class="lineno">  527</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  528</span><span class="stringliteral">    @param client Client MQTT.</span></div>
+<div class="line"><span class="lineno">  529</span><span class="stringliteral">    @param userdata Données utilisateur.</span></div>
+<div class="line"><span class="lineno">  530</span><span class="stringliteral">    @param disconnect_flags Drapeaux de déconnexion.</span></div>
+<div class="line"><span class="lineno">  531</span><span class="stringliteral">    @param reason_code Code de déconnexion.</span></div>
+<div class="line"><span class="lineno">  532</span><span class="stringliteral">    @param properties Propriétés MQTT optionnelles.</span></div>
+<div class="line"><span class="lineno">  533</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  534</span> </div>
+<div class="line"><span class="lineno">  535</span>    print(f<span class="stringliteral">&quot;[MQTT] Déconnexion : {reason_code}&quot;</span>)</div>
+<div class="line"><span class="lineno">  536</span> </div>
+<div class="line"><span class="lineno">  537</span> </div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1153,34 +1144,34 @@ Après mise à jour, le service journalise :
 @param userdata Données utilisateur.
 @param msg Message MQTT reçu.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="reception__status__boitier_8py_source.html#l00531">531</a> du fichier <a class="el" href="reception__status__boitier_8py_source.html">reception_status_boitier.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  531</span><span class="keyword">def </span>on_message(client, userdata, msg) -&gt; None:</div>
-<div class="line"><span class="lineno">  532</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  533</span><span class="stringliteral">    @brief Callback appelée à la réception d&#39;un message MQTT status.</span></div>
-<div class="line"><span class="lineno">  534</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  535</span><span class="stringliteral">    @param client Client MQTT.</span></div>
-<div class="line"><span class="lineno">  536</span><span class="stringliteral">    @param userdata Données utilisateur.</span></div>
-<div class="line"><span class="lineno">  537</span><span class="stringliteral">    @param msg Message MQTT reçu.</span></div>
-<div class="line"><span class="lineno">  538</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  539</span> </div>
-<div class="line"><span class="lineno">  540</span>    <span class="keywordflow">try</span>:</div>
-<div class="line"><span class="lineno">  541</span>        donnees = decoder_payload_json(msg.payload, TAILLE_MAX_PAYLOAD)</div>
-<div class="line"><span class="lineno">  542</span> </div>
-<div class="line"><span class="lineno">  543</span>        <span class="keywordflow">if</span> donnees <span class="keywordflow">is</span> <span class="keywordtype">None</span>:</div>
-<div class="line"><span class="lineno">  544</span>            <span class="keywordflow">return</span></div>
-<div class="line"><span class="lineno">  545</span> </div>
-<div class="line"><span class="lineno">  546</span>        print(f<span class="stringliteral">&quot;[MQTT] Status reçu sur {msg.topic}&quot;</span>)</div>
-<div class="line"><span class="lineno">  547</span>        print(f<span class="stringliteral">&quot;[MQTT] Payload status reçu pour mac={donnees.get(&#39;mac&#39;)}&quot;</span>)</div>
-<div class="line"><span class="lineno">  548</span> </div>
-<div class="line"><span class="lineno">  549</span>        mettre_a_jour_boitier(donnees, msg.topic)</div>
-<div class="line"><span class="lineno">  550</span> </div>
-<div class="line"><span class="lineno">  551</span>    <span class="keywordflow">except</span> mysql.connector.Error <span class="keyword">as</span> erreur:</div>
-<div class="line"><span class="lineno">  552</span>        print(f<span class="stringliteral">&quot;[ERREUR BDD] {erreur}&quot;</span>)</div>
-<div class="line"><span class="lineno">  553</span> </div>
-<div class="line"><span class="lineno">  554</span>    <span class="keywordflow">except</span> Exception <span class="keyword">as</span> erreur:</div>
-<div class="line"><span class="lineno">  555</span>        print(f<span class="stringliteral">&quot;[ERREUR] {erreur}&quot;</span>)</div>
-<div class="line"><span class="lineno">  556</span> </div>
+<p class="definition">Définition à la ligne <a class="el" href="reception__status__boitier_8py_source.html#l00538">538</a> du fichier <a class="el" href="reception__status__boitier_8py_source.html">reception_status_boitier.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  538</span><span class="keyword">def </span>on_message(client, userdata, msg) -&gt; None:</div>
+<div class="line"><span class="lineno">  539</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  540</span><span class="stringliteral">    @brief Callback appelée à la réception d&#39;un message MQTT status.</span></div>
+<div class="line"><span class="lineno">  541</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  542</span><span class="stringliteral">    @param client Client MQTT.</span></div>
+<div class="line"><span class="lineno">  543</span><span class="stringliteral">    @param userdata Données utilisateur.</span></div>
+<div class="line"><span class="lineno">  544</span><span class="stringliteral">    @param msg Message MQTT reçu.</span></div>
+<div class="line"><span class="lineno">  545</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  546</span> </div>
+<div class="line"><span class="lineno">  547</span>    <span class="keywordflow">try</span>:</div>
+<div class="line"><span class="lineno">  548</span>        donnees = decoder_payload_json(msg.payload, TAILLE_MAX_PAYLOAD)</div>
+<div class="line"><span class="lineno">  549</span> </div>
+<div class="line"><span class="lineno">  550</span>        <span class="keywordflow">if</span> donnees <span class="keywordflow">is</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><span class="lineno">  551</span>            <span class="keywordflow">return</span></div>
+<div class="line"><span class="lineno">  552</span> </div>
+<div class="line"><span class="lineno">  553</span>        print(f<span class="stringliteral">&quot;[MQTT] Status reçu sur {msg.topic}&quot;</span>)</div>
+<div class="line"><span class="lineno">  554</span>        print(f<span class="stringliteral">&quot;[MQTT] Payload status reçu pour mac={donnees.get(&#39;mac&#39;)}&quot;</span>)</div>
+<div class="line"><span class="lineno">  555</span> </div>
+<div class="line"><span class="lineno">  556</span>        mettre_a_jour_boitier(donnees, msg.topic)</div>
 <div class="line"><span class="lineno">  557</span> </div>
+<div class="line"><span class="lineno">  558</span>    <span class="keywordflow">except</span> mysql.connector.Error <span class="keyword">as</span> erreur:</div>
+<div class="line"><span class="lineno">  559</span>        print(f<span class="stringliteral">&quot;[ERREUR BDD] {erreur}&quot;</span>)</div>
+<div class="line"><span class="lineno">  560</span> </div>
+<div class="line"><span class="lineno">  561</span>    <span class="keywordflow">except</span> Exception <span class="keyword">as</span> erreur:</div>
+<div class="line"><span class="lineno">  562</span>        print(f<span class="stringliteral">&quot;[ERREUR] {erreur}&quot;</span>)</div>
+<div class="line"><span class="lineno">  563</span> </div>
+<div class="line"><span class="lineno">  564</span> </div>
 </div><!-- fragment -->
 <p class="reference">Références <a class="el" href="reception__status__boitier_8py_source.html#l00375">mettre_a_jour_boitier()</a>.</p>
 
@@ -1206,34 +1197,34 @@ Après mise à jour, le service journalise :
 Crée le client MQTT TLS avec la configuration commune, associe les callbacks,
 se connecte au broker puis démarre l'écoute permanente des statuts boîtiers.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="reception__status__boitier_8py_source.html#l00558">558</a> du fichier <a class="el" href="reception__status__boitier_8py_source.html">reception_status_boitier.py</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  558</span><span class="keyword">def </span><a class="code hl_namespace" href="namespacemain.html">main</a>() -&gt; None:</div>
-<div class="line"><span class="lineno">  559</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  560</span><span class="stringliteral">    @brief Point d&#39;entrée principal du service reception_status_boitier.</span></div>
-<div class="line"><span class="lineno">  561</span><span class="stringliteral"></span> </div>
-<div class="line"><span class="lineno">  562</span><span class="stringliteral">    @details</span></div>
-<div class="line"><span class="lineno">  563</span><span class="stringliteral">    Crée le client MQTT TLS avec la configuration commune, associe les callbacks,</span></div>
-<div class="line"><span class="lineno">  564</span><span class="stringliteral">    se connecte au broker puis démarre l&#39;écoute permanente des statuts boîtiers.</span></div>
-<div class="line"><span class="lineno">  565</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><span class="lineno">  566</span> </div>
-<div class="line"><span class="lineno">  567</span>    client = creer_client_mqtt(MQTT_CLIENT_ID_STATUS)</div>
-<div class="line"><span class="lineno">  568</span> </div>
-<div class="line"><span class="lineno">  569</span>    client.on_connect = on_connect</div>
-<div class="line"><span class="lineno">  570</span>    client.on_disconnect = on_disconnect</div>
-<div class="line"><span class="lineno">  571</span>    client.on_message = on_message</div>
-<div class="line"><span class="lineno">  572</span> </div>
-<div class="line"><span class="lineno">  573</span>    print(<span class="stringliteral">&quot;[DEMARRAGE] Service réception status boîtiers QAI&quot;</span>)</div>
-<div class="line"><span class="lineno">  574</span>    print(f<span class="stringliteral">&quot;[CONFIG] Fichier .env : {FICHIER_ENV}&quot;</span>)</div>
-<div class="line"><span class="lineno">  575</span>    print(f<span class="stringliteral">&quot;[CONFIG] Broker MQTT : {MQTT_BROKER}:{MQTT_PORT}&quot;</span>)</div>
-<div class="line"><span class="lineno">  576</span>    print(f<span class="stringliteral">&quot;[CONFIG] Topic status : {MQTT_TOPIC_STATUS}&quot;</span>)</div>
-<div class="line"><span class="lineno">  577</span>    print(f<span class="stringliteral">&quot;[CONFIG] Certificat MQTT : {MQTT_CERT}&quot;</span>)</div>
-<div class="line"><span class="lineno">  578</span>    print(f<span class="stringliteral">&quot;[CONFIG] Base MariaDB : {MYSQL_DATABASE}&quot;</span>)</div>
-<div class="line"><span class="lineno">  579</span>    print(f<span class="stringliteral">&quot;[CONFIG] Anti-rebond erreurs : {DELAI_ANTIREBOND_ERREUR_S}s&quot;</span>)</div>
-<div class="line"><span class="lineno">  580</span> </div>
-<div class="line"><span class="lineno">  581</span>    connecter_client_mqtt(client)</div>
-<div class="line"><span class="lineno">  582</span>    client.loop_forever()</div>
-<div class="line"><span class="lineno">  583</span> </div>
-<div class="line"><span class="lineno">  584</span> </div>
+<p class="definition">Définition à la ligne <a class="el" href="reception__status__boitier_8py_source.html#l00565">565</a> du fichier <a class="el" href="reception__status__boitier_8py_source.html">reception_status_boitier.py</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  565</span><span class="keyword">def </span><a class="code hl_namespace" href="namespacemain.html">main</a>() -&gt; None:</div>
+<div class="line"><span class="lineno">  566</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  567</span><span class="stringliteral">    @brief Point d&#39;entrée principal du service reception_status_boitier.</span></div>
+<div class="line"><span class="lineno">  568</span><span class="stringliteral"></span> </div>
+<div class="line"><span class="lineno">  569</span><span class="stringliteral">    @details</span></div>
+<div class="line"><span class="lineno">  570</span><span class="stringliteral">    Crée le client MQTT TLS avec la configuration commune, associe les callbacks,</span></div>
+<div class="line"><span class="lineno">  571</span><span class="stringliteral">    se connecte au broker puis démarre l&#39;écoute permanente des statuts boîtiers.</span></div>
+<div class="line"><span class="lineno">  572</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><span class="lineno">  573</span> </div>
+<div class="line"><span class="lineno">  574</span>    client = creer_client_mqtt(MQTT_CLIENT_ID_STATUS)</div>
+<div class="line"><span class="lineno">  575</span> </div>
+<div class="line"><span class="lineno">  576</span>    client.on_connect = on_connect</div>
+<div class="line"><span class="lineno">  577</span>    client.on_disconnect = on_disconnect</div>
+<div class="line"><span class="lineno">  578</span>    client.on_message = on_message</div>
+<div class="line"><span class="lineno">  579</span> </div>
+<div class="line"><span class="lineno">  580</span>    print(<span class="stringliteral">&quot;[DEMARRAGE] Service réception status boîtiers QAI&quot;</span>)</div>
+<div class="line"><span class="lineno">  581</span>    print(f<span class="stringliteral">&quot;[CONFIG] Fichier .env : {FICHIER_ENV}&quot;</span>)</div>
+<div class="line"><span class="lineno">  582</span>    print(f<span class="stringliteral">&quot;[CONFIG] Broker MQTT : {MQTT_BROKER}:{MQTT_PORT}&quot;</span>)</div>
+<div class="line"><span class="lineno">  583</span>    print(f<span class="stringliteral">&quot;[CONFIG] Topic status : {MQTT_TOPIC_STATUS}&quot;</span>)</div>
+<div class="line"><span class="lineno">  584</span>    print(f<span class="stringliteral">&quot;[CONFIG] Certificat MQTT : {MQTT_CERT}&quot;</span>)</div>
+<div class="line"><span class="lineno">  585</span>    print(f<span class="stringliteral">&quot;[CONFIG] Base MariaDB : {MYSQL_DATABASE}&quot;</span>)</div>
+<div class="line"><span class="lineno">  586</span>    print(f<span class="stringliteral">&quot;[CONFIG] Anti-rebond erreurs : {DELAI_ANTIREBOND_ERREUR_S}s&quot;</span>)</div>
+<div class="line"><span class="lineno">  587</span> </div>
+<div class="line"><span class="lineno">  588</span>    connecter_client_mqtt(client)</div>
+<div class="line"><span class="lineno">  589</span>    client.loop_forever()</div>
+<div class="line"><span class="lineno">  590</span> </div>
+<div class="line"><span class="lineno">  591</span> </div>
 <div class="ttc" id="anamespacemain_html"><div class="ttname"><a href="namespacemain.html">main</a></div><div class="ttdef"><b>Definition</b> <a href="main_8py_source.html#l00001">main.py:1</a></div></div>
 </div><!-- fragment -->
 </div>

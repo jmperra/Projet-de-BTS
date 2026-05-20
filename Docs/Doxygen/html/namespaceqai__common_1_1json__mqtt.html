@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Fonctions</h2></td></tr>
-<tr class="memitem:a43c8aebaa7f9d99755c1878fa56fd706" id="r_a43c8aebaa7f9d99755c1878fa56fd706"><td class="memItemLeft">dict|None&#160;</td><td class="memItemRight"><a class="el" href="#a43c8aebaa7f9d99755c1878fa56fd706">decoder_payload_json</a> (bytes payload_bytes, int taille_max)</td></tr>
+<tr class="memitem:a9b0d563cdd17f8b69abf724647ae9ed6" id="r_a9b0d563cdd17f8b69abf724647ae9ed6"><td class="memItemLeft">dict|None&#160;</td><td class="memItemRight"><a class="el" href="#a9b0d563cdd17f8b69abf724647ae9ed6">decoder_payload_json</a> (bytes payload_bytes, int taille_max)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
 <div class="textblock"><pre class="fragment">@file json_mqtt.py
@@ -131,14 +131,14 @@ Ce module évite de répéter dans chaque callback MQTT les mêmes contrôles :
 décodage UTF-8, limite de taille, décodage JSON et vérification que le payload
 correspond bien à un objet JSON.
 </pre> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
-<a id="a43c8aebaa7f9d99755c1878fa56fd706" name="a43c8aebaa7f9d99755c1878fa56fd706"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a43c8aebaa7f9d99755c1878fa56fd706">&#9670;&#160;</a></span>decoder_payload_json()</h2>
+<a id="a9b0d563cdd17f8b69abf724647ae9ed6" name="a9b0d563cdd17f8b69abf724647ae9ed6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b0d563cdd17f8b69abf724647ae9ed6">&#9670;&#160;</a></span>decoder_payload_json()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">dict None decoder_payload_json </td>
+          <td class="memname"> dict | None decoder_payload_json </td>
           <td>(</td>
           <td class="paramtype">bytes</td>          <td class="paramname"><span class="paramname"><em>payload_bytes</em></span>, </td>
         </tr>
@@ -155,7 +155,7 @@ correspond bien à un objet JSON.
 @param taille_max Taille maximale autorisée en caractères après décodage UTF-8.
 @return Dictionnaire décodé, ou None si le payload est invalide.
 </pre> 
-<p class="definition">Définition à la ligne <a class="el" href="scripts_2qai__common_2json__mqtt_8py_source.html#l00017">17</a> du fichier <a class="el" href="scripts_2qai__common_2json__mqtt_8py_source.html">json_mqtt.py</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="json__mqtt_8py_source.html#l00017">17</a> du fichier <a class="el" href="json__mqtt_8py_source.html">json_mqtt.py</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   17</span><span class="keyword">def </span>decoder_payload_json(payload_bytes: bytes, taille_max: int) -&gt; dict | <span class="keywordtype">None</span>:</div>
 <div class="line"><span class="lineno">   18</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
 <div class="line"><span class="lineno">   19</span><span class="stringliteral">    @brief Décode un payload MQTT JSON en dictionnaire Python.</span></div>

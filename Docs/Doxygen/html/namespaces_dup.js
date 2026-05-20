@@ -70,23 +70,6 @@ var namespaces_dup =
       [ "ACTIONS_ETALONNAGE", "namespacereception__status__boitier.html#a3aa8dfe452e04bd5802a95d64f59e886", null ],
       [ "CODES_LED_ERREUR", "namespacereception__status__boitier.html#a5cacb198d233dc5e7eb1f8ea8e1f8897", null ]
     ] ],
-    [ "reception_status_boitier copy", "namespacereception__status__boitier_01copy.html", [
-      [ "journaliser_evenement_status", "namespacereception__status__boitier_01copy.html#a0ff93cf6fa855be01bb43ee10e5468e4", null ],
-      [ "traiter_evenement_etalonnage", "namespacereception__status__boitier_01copy.html#a29d330beaadfabfb1307a51b76bbeb68", null ],
-      [ "journaliser_evenement_etalonnage", "namespacereception__status__boitier_01copy.html#a5cba70ac679549bdca8a5a8b8935e97c", null ],
-      [ "extraire_mac_topic_status", "namespacereception__status__boitier_01copy.html#aaa79332a17907e18a212402027b15345", null ],
-      [ "verifier_coherence_topic_payload", "namespacereception__status__boitier_01copy.html#ae676a540cba31dfafa2d787c0c2eff1c", null ],
-      [ "mettre_a_jour_boitier", "namespacereception__status__boitier_01copy.html#a0be640ed28daa461cf0f2237206ba7ba", null ],
-      [ "on_connect", "namespacereception__status__boitier_01copy.html#ac147cd9d49f19989e4bb3af8974c2493", null ],
-      [ "on_disconnect", "namespacereception__status__boitier_01copy.html#af37cd92370413f3631c058c8f730e6d1", null ],
-      [ "on_message", "namespacereception__status__boitier_01copy.html#ab264f37ccb291efb9c7d60f24d7e1892", null ],
-      [ "main", "namespacereception__status__boitier_01copy.html#a7ef7e0ba4dbb24a9678021d2cf41cfc6", null ],
-      [ "MQTT_TOPIC_STATUS", "namespacereception__status__boitier_01copy.html#a81cc11b1b9cc4c085f6ce36ed6617c63", null ],
-      [ "MQTT_CLIENT_ID_STATUS", "namespacereception__status__boitier_01copy.html#addc05cd6b9f38d9934bfd813f1864493", null ],
-      [ "TAILLE_MAX_PAYLOAD", "namespacereception__status__boitier_01copy.html#a661044fc6f1343355289c8f0e4d468cb", null ],
-      [ "STATUTS_MESURE_AUTORISES", "namespacereception__status__boitier_01copy.html#a9b9fc1f2f6b94464abb881ce8b745273", null ],
-      [ "ETATS_ETALONNAGE_AUTORISES", "namespacereception__status__boitier_01copy.html#a4f6b7eabf76d793dd8519f6f69ca8877", null ]
-    ] ],
     [ "run_all_tests_materiel", "namespacerun__all__tests__materiel.html", [
       [ "horodatage", "namespacerun__all__tests__materiel.html#aa170a58f81dbca1b62933dca34dfb46b", null ],
       [ "lancer_test", "namespacerun__all__tests__materiel.html#aa21c2d3d5d26aefd54d5909f1dbeb489", null ],
