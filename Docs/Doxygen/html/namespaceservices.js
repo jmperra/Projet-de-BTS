@@ -38,18 +38,7 @@ var namespaceservices =
       [ "CODES_LED_ACTIFS", "namespaceservices_1_1etat.html#ab0865ca9476ad4a66ac4b0f971bfb7a1", null ],
       [ "LOCK_ETAT", "namespaceservices_1_1etat.html#ad64b1ebf3e487f7365deca8483735963", null ]
     ] ],
-    [ "mesure_service", "namespaceservices_1_1mesure__service.html", [
-      [ "afficher_codes_actifs", "namespaceservices_1_1mesure__service.html#a63e54e7f215f838c818017fecbb9d39e", null ],
-      [ "definir_et_afficher_codes", "namespaceservices_1_1mesure__service.html#a7c9c4ca17e566df6af04ea5c3b2b8a99", null ],
-      [ "verifier_reseau", "namespaceservices_1_1mesure__service.html#ada849071e69622127776d5793cb41734", null ],
-      [ "determiner_code_qualite_air", "namespaceservices_1_1mesure__service.html#ace166d77723a78ccca098261215d2e40", null ],
-      [ "activer_mesure", "namespaceservices_1_1mesure__service.html#a20990ba0dd0575a2d6d364a12d897505", null ],
-      [ "desactiver_mesure", "namespaceservices_1_1mesure__service.html#a3ad780e1ccc29daad07dfce148209506", null ],
-      [ "initialiser_materiel", "namespaceservices_1_1mesure__service.html#a913d2ef5e17dc75ae5f8e391be2f50b4", null ],
-      [ "executer_cycle_mesure", "namespaceservices_1_1mesure__service.html#aed0b5e70386cc4b4b5e101476ad5c15a", null ],
-      [ "REPERTOIRE_MODULES", "namespaceservices_1_1mesure__service.html#a672b2521a98fcb3fa960e5f517a94bc3", null ],
-      [ "CONTEXTE_MATERIEL", "namespaceservices_1_1mesure__service.html#a3c95da86d94c510a0ccabc92015955ef", null ]
-    ] ],
+    [ "mesure_service", "namespaceservices_1_1mesure__service.html", null ],
     [ "mqtt_service", "namespaceservices_1_1mqtt__service.html", [
       [ "afficher_codes_actifs", "namespaceservices_1_1mqtt__service.html#a8d5eecf3881630368de87d9c9b820494", null ],
       [ "format_hms", "namespaceservices_1_1mqtt__service.html#a871d96be09a5aa356e9804df0e222ddd", null ],

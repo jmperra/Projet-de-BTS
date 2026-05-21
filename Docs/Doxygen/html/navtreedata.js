@@ -44,7 +44,11 @@ var NAVTREE =
       ] ]
     ] ],
     [ "Fichiers", "files.html", [
-      [ "Liste des fichiers", "files.html", "files_dup" ]
+      [ "Liste des fichiers", "files.html", "files_dup" ],
+      [ "Membres de fichier", "globals.html", [
+        [ "Tout", "globals.html", null ],
+        [ "Variables", "globals_vars.html", null ]
+      ] ]
     ] ]
   ] ]
 ];
@@ -52,9 +56,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "afficheur_l_e_d_8py.html",
-"namespacemembers_f.html",
-"namespacesurveillance__mesures.html#a46570d8bbe3734ee265d8fee33566126",
-"test__main__integration__materiel_8py_source.html"
+"namespacemembers_b.html",
+"namespacesurveillance__mesures.html#a749eaa02d1b3e99243c0a166c77a96fb",
+"validation_8py_source.html"
 ];
 
 const SYNCONMSG = 'cliquez pour désactiver la synchronisation du panel';
