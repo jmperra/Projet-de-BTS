@@ -1,0 +1,37 @@
+Structure du dossier pour le volume OS
+
+C:.
+├───Capteur  : Datasheet du capteur
+├───Code	 :Scripts du syteme de mesure
+│   ├───qai	: Script du boitier QAI
+│   │   └───scripts
+│   │       ├───config	: .env a mettre à jour avec les credentials de MMosquitto pour les boitiers
+│   │       ├───modules
+│   │       ├───services
+│   │       └───testsunitaires
+│   ├───qaimonitor	: Script de la vm Monitoring
+│   │   └───scripts
+│   │       ├───config   : .env a mettre à jour avec les credentials de MMosquitto pour les boitiers + Mariadb
+│   │      
+│   └───qai_common 	: bibliothèque commune a déployer sur les deux systèmes
+│       └───qai_common
+├───Docs
+│   ├───Doxygen		: documentation du code générée automatiquement
+│   │   └───html
+│   │  
+│   ├───Manuel d'installation	: Manuel d'installation macro
+│   ├───Manuels d utilisation	: Manuel d'utilisation pour admin et technnicien
+│   │   
+│   └───SysML	: archive Modelio + draw io
+├───NodeRed		: json node red des dexu instances
+├───Réseau		: fichier de configuration NFTABLE de proxmox
+├───SQL			: dump de la structure de la base de données
+├───Tests		: Résultats des tests unitaires
+│   ├───backend vmMonitoring
+│   ├───boitierQAI
+│   └───NodeRed
+├───Trello		: export Trello
+└───VM			: J'ai essayé de vous mettre les différents fichiers de configurations. Ils comporte
+    ├───script durcissement	: 
+    ├───scripts pour nodered
+    └───_Archive_ configuration des VM avec credentials.7z   Mot de passe dans le mail

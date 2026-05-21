@@ -34,6 +34,7 @@ pip-wheel-metadata/
 .pytest_cache/
 .coverage
 htmlcov/
+*.bat
 
 # -----------------------------------------------------
 # 4. Node.js / JavaScript

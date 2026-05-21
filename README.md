@@ -103,30 +103,44 @@ Dashboard de supervision
 # Structure du projet
 
 ```text
-e6mqa/
-│
-├── Code/
-│   ├── qai/
-│   │   ├── scripts/
-│   │   ├── modules/
-│   │   ├── services/
-│   │   └── tests/
-│   │
-│   ├── qaimonitor/
-│   │   ├── scripts/
-│   │   ├── services/
-│   │   └── surveillance/
-│   │
-│   └── nodered/
-│
-├── docs/
-│   ├── SysML/
-│   ├── Doxygen/
-│   └── journaux/
-│
-├── Trello/
-│
-└── README.md
+Structure du dossier pour le volume OS
+
+C:.
+├───Capteur  : Datasheet du capteur
+├───Code	 :Scripts du syteme de mesure
+│   ├───qai	: Script du boitier QAI
+│   │   └───scripts
+│   │       ├───config	: .env a mettre à jour avec les credentials de MMosquitto pour les boitiers
+│   │       ├───modules
+│   │       ├───services
+│   │       └───testsunitaires
+│   ├───qaimonitor	: Script de la vm Monitoring
+│   │   └───scripts
+│   │       ├───config   : .env a mettre à jour avec les credentials de MMosquitto pour les boitiers + Mariadb
+│   │      
+│   └───qai_common 	: bibliothèque commune a déployer sur les deux systèmes
+│       └───qai_common
+├───Docs
+│   ├───Doxygen		: documentation du code générée automatiquement
+│   │   └───html
+│   │  
+│   ├───Manuel d'installation	: Manuel d'installation macro
+│   ├───Manuels d utilisation	: Manuel d'utilisation pour admin et technnicien
+│   │   
+│   └───SysML	: archive Modelio + draw io
+├───NodeRed		: json node red des dexu instances
+├───Réseau		: fichier de configuration NFTABLE de proxmox
+├───SQL			: dump de la structure de la base de données
+├───Tests		: Résultats des tests unitaires
+│   ├───backend vmMonitoring
+│   ├───boitierQAI
+│   └───NodeRed
+├───Trello		: export Trello
+└───VM			: J'ai essayé de vous mettre les différents fichiers de configurations. Ils comporte
+    ├───script durcissement	: 
+    ├───scripts pour nodered
+    └───_Archive_ configuration des VM avec credentials.7z   Mot de passe dans le mail
+
 ```
 
 ---
@@ -383,69 +397,8 @@ Les diagrammes SysML sont disponibles dans :
 docs/SysML
 ```
 
-## Journaux de projet
-
-Les journaux quotidiens sont disponibles dans :
-
-```text
-docs/journaux
-```
-
 ---
 
-# Développement
-
-## Bonnes pratiques utilisées
-
-- architecture modulaire ;
-- séparation des responsabilités ;
-- supervision systemd ;
-- traitements non bloquants ;
-- gestion des erreurs ;
-- commentaires compatibles Doxygen ;
-- factorisation du code ;
-- validation des données MQTT ;
-- tests unitaires matériels.
-
----
-
-# État actuel du projet
-
-## Fonctionnalités opérationnelles
-
-- communication Raspberry ↔ serveur ;
-- publication MQTT ;
-- réception des mesures ;
-- dashboard Node-RED ;
-- gestion START / STOP ;
-- calibration non bloquante ;
-- enregistrement des mesures ;
-- supervision systemd ;
-- gestion multi-fichiers du code ;
-- sécurisation des échanges MQTT ;
-- surveillance automatique des mesures.
-
-## Fonctionnalités en cours
-
-- amélioration du dashboard ;
-- gestion avancée multi-boîtiers ;
-- export avancé des données ;
-- amélioration de la calibration ;
-- finalisation de la documentation.
-
----
-
-# GitLab CI/CD
-
-Le projet utilise les fonctionnalités GitLab :
-
-- détection de secrets ;
-- analyse SAST ;
-- gestion Git ;
-- historique des commits ;
-- CI/CD GitLab.
-
----
 
 # Auteur
 
