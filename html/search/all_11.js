@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['sécurité_0',['Sécurité',['../md__r_e_a_d_m_e.html#autotoc_md56',1,'Sécurité'],['../dir_5368c8ec6a6b9ff29887bb19b23bf2fe.html#autotoc_md96',1,'Sécurité']]],
+  ['sauvegarde_1',['Sauvegarde',['../dir_5368c8ec6a6b9ff29887bb19b23bf2fe.html#autotoc_md94',1,'Sauvegarde'],['../dir_5acd0999974efcf9285444e791ce31d5.html#autotoc_md129',1,'Sauvegarde']]],
+  ['serveur_20de_20monitoring_2',['Services du serveur de monitoring',['../md__r_e_a_d_m_e.html#autotoc_md43',1,'']]],
+  ['serveur_20de_20supervision_3',['Serveur de supervision',['../md__r_e_a_d_m_e.html#autotoc_md8',1,'']]],
+  ['service_4',['service',['../md__r_e_a_d_m_e.html#autotoc_md39',1,'Démarrer le service'],['../md__r_e_a_d_m_e.html#autotoc_md47',1,'Redémarrer un service'],['../md__r_e_a_d_m_e.html#autotoc_md45',1,'Vérifier un service']]],
+  ['services_20du_20raspberry_20pi_5',['Services du Raspberry Pi',['../md__r_e_a_d_m_e.html#autotoc_md37',1,'']]],
+  ['services_20du_20serveur_20de_20monitoring_6',['Services du serveur de monitoring',['../md__r_e_a_d_m_e.html#autotoc_md43',1,'']]],
+  ['services_20python_7',['Services Python',['../dir_5acd0999974efcf9285444e791ce31d5.html#autotoc_md132',1,'']]],
+  ['services_20systemd_8',['Services systemd',['../md__r_e_a_d_m_e.html#autotoc_md36',1,'']]],
+  ['sql_9',['structure_complete_qai_db.sql',['../dir_5acd0999974efcf9285444e791ce31d5.html#autotoc_md107',1,'']]],
+  ['start_10',['Envoi d’une commande START',['../md__r_e_a_d_m_e.html#autotoc_md53',1,'']]],
+  ['statut_11',['Vérifier le statut',['../md__r_e_a_d_m_e.html#autotoc_md40',1,'']]],
+  ['statut_20des_20boîtiers_12',['Statut des boîtiers',['../md__r_e_a_d_m_e.html#autotoc_md20',1,'']]],
+  ['statuts_13',['Écoute des statuts',['../md__r_e_a_d_m_e.html#autotoc_md52',1,'']]],
+  ['stop_14',['Envoi d’une commande STOP',['../md__r_e_a_d_m_e.html#autotoc_md54',1,'']]],
+  ['structure_20de_20la_20base_20de_20données_20qai_15',['Structure de la base de données QAI',['../dir_5acd0999974efcf9285444e791ce31d5.html#autotoc_md101',1,'']]],
+  ['structure_20du_20projet_16',['Structure du projet',['../md__r_e_a_d_m_e.html#autotoc_md16',1,'']]],
+  ['structure_5fcomplete_5fqai_5fdb_20sql_17',['structure_complete_qai_db.sql',['../dir_5acd0999974efcf9285444e791ce31d5.html#autotoc_md107',1,'']]],
+  ['supervision_18',['Serveur de supervision',['../md__r_e_a_d_m_e.html#autotoc_md8',1,'']]],
+  ['sur_20vmmonitoring_19',['Déploiement sur vmmonitoring',['../dir_5368c8ec6a6b9ff29887bb19b23bf2fe.html#autotoc_md81',1,'']]],
+  ['sysml_20',['Documentation SysML',['../md__r_e_a_d_m_e.html#autotoc_md62',1,'']]],
+  ['système_20de_20mesure_20de_20la_20qualité_20de_20l’air_20intérieur_20qai_21',['Système de mesure de la qualité de l’air intérieur (QAI)',['../md__r_e_a_d_m_e.html#autotoc_md1',1,'']]],
+  ['systemd_22',['Services systemd',['../md__r_e_a_d_m_e.html#autotoc_md36',1,'']]]
+];

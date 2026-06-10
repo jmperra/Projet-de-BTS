@@ -1,0 +1,186 @@
+\doxysection{Docs/\+\+Manuel\+\_\+\+Maintenance Directory Reference}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4}{}\label{dir_db9e71227c1b333622c5c1ba56a823e4}\index{Docs/Manuel\_Maintenance Directory Reference@{Docs/Manuel\_Maintenance Directory Reference}}
+
+
+\doxysubsection{Detailed Description}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md141}{}\doxysubsection{\texorpdfstring{Manuel de maintenance -\/ Projet E6 QAI}{Manuel de maintenance -\/ Projet E6 QAI}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md141}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md142}{}\doxysubsection{\texorpdfstring{Présentation}{Présentation}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md142}
+Ce manuel décrit les procédures d\textquotesingle{}installation, de configuration, de maintenance et de sécurisation de l\textquotesingle{}infrastructure du projet {\bfseries{QAI (Qualité de l\textquotesingle{}Air Intérieur)}}.
+
+L\textquotesingle{}architecture est composée :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}un ou plusieurs boîtiers de mesure QAI basés sur Raspberry Pi ;
+\item d\textquotesingle{}un serveur principal de supervision et de collecte des données ({\bfseries{VM Monitoring}}) ;
+\item d\textquotesingle{}un serveur de réplication de la base de données ({\bfseries{VM Replication}}) ;
+\item d\textquotesingle{}un serveur de services utilisateurs ({\bfseries{VM Home}}) ;
+\item d\textquotesingle{}une infrastructure réseau virtualisée sous {\bfseries{Proxmox}}.
+\end{DoxyItemize}
+
+Les mesures sont transmises via MQTT sécurisé, stockées dans Maria\+DB puis exploitées par les interfaces de supervision et d\textquotesingle{}administration.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md144}{}\doxysubsection{\texorpdfstring{Architecture générale}{Architecture générale}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md144}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ┌────────────────────┐}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ \ \ \ \ \ VM\ Home\ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/│}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ GLPI\ \ \ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ Zabbix\ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ Apache\ Reverse\ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ Proxy\ HTTPS\ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ └─────────┬──────────┘}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ IPsec}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{┌────────────────────┐\ \ \ \ \ \ ┌────────▼─────────┐}
+\DoxyCodeLine{│\ \ \ Boîtier\ QAI\ \ \ \ \ \ │\ \ \ \ \ \ │\ \ VM\ Monitoring\ \ \ │}
+\DoxyCodeLine{│-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/│\ MQTT\ │-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/│}
+\DoxyCodeLine{│\ Raspberry\ Pi\ OS\ \ \ \ ├─────►│\ Mosquitto\ TLS\ \ \ \ │}
+\DoxyCodeLine{│\ Python\ \ \ \ \ \ \ \ \ \ \ \ \ │\ \ \ \ \ \ │\ MariaDB\ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{│\ SGP30\ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ \ \ \ \ \ │\ Node-\/RED\ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{│\ UFW\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ \ \ \ \ \ │\ DNSMasq\ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{│\ Fail2Ban\ \ \ \ \ \ \ \ \ \ \ │\ \ \ \ \ \ │\ Scripts\ Python\ \ \ │}
+\DoxyCodeLine{└────────────────────┘\ \ \ \ \ \ └────────┬─────────┘}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ Réplication}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ MariaDB\ TLS}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ┌─────────▼──────────┐}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ \ VM\ Replication\ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/│}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ MariaDB\ Replica\ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ Tunnel\ SSH\ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\ Sauvegarde\ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ └────────────────────┘}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Hébergé\ sur\ infrastructure}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Proxmox\ VE}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md146}{}\doxysubsection{\texorpdfstring{Organisation de la documentation}{Organisation de la documentation}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md146}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md147}{}\doxysubsubsection{\texorpdfstring{Documentation commune}{Documentation commune}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md147}
+Les procédures du dossier {\bfseries{commun}} doivent être appliquées sur les différentes machines de l\textquotesingle{}infrastructure ainsi que sur les boîtiers QAI lorsque cela est pertinent.\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md148}{}\doxysubsubsubsection{\texorpdfstring{Contenu}{Contenu}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md148}
+
+\begin{DoxyItemize}
+\item Agent Zabbix
+\item AIDE
+\item Auditd
+\item Debsums
+\item GLPI Agent
+\item Politique de mots de passe
+\item RKHunter
+\item Rsyslog
+\item Sysstat
+\item Unattended-\/\+Upgrades
+\item Durcissement complémentaire
+\end{DoxyItemize}
+
+➡ Voir :\+ Documentation commune
+
+\DoxyHorRuler{0}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md150}{}\doxysubsubsection{\texorpdfstring{Boîtier QAI}{Boîtier QAI}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md150}
+Le boîtier QAI réalise l\textquotesingle{}acquisition des mesures environnementales et leur transmission vers le serveur de supervision.\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md151}{}\doxysubsubsubsection{\texorpdfstring{Contenu}{Contenu}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md151}
+
+\begin{DoxyItemize}
+\item Installation Raspberry Pi OS
+\item Configuration réseau
+\item SSH
+\item UFW
+\item Fail2\+Ban
+\item Sysctl
+\item NTP
+\item Mosquitto
+\item Python
+\item Service qai-\/hostname
+\end{DoxyItemize}
+
+➡ Voir :\+ Documentation QAI
+
+\DoxyHorRuler{0}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md153}{}\doxysubsubsection{\texorpdfstring{VM Monitoring}{VM Monitoring}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md153}
+Serveur principal de supervision, de collecte et de stockage des données.\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md154}{}\doxysubsubsubsection{\texorpdfstring{Contenu}{Contenu}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md154}
+
+\begin{DoxyItemize}
+\item DNSMasq
+\item Maria\+DB
+\item Mosquitto
+\item Node-\/\+RED
+\item Python
+\item SSH
+\item UFW
+\item Fail2\+Ban
+\item Sysctl
+\item NTP
+\item IPsec
+\item Tunnel SSH
+\end{DoxyItemize}
+
+➡ Voir :\+ Documentation VM Monitoring
+
+\DoxyHorRuler{0}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md156}{}\doxysubsubsection{\texorpdfstring{VM Replication}{VM Replication}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md156}
+Serveur assurant la réplication des données et la continuité de service.\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md157}{}\doxysubsubsubsection{\texorpdfstring{Contenu}{Contenu}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md157}
+
+\begin{DoxyItemize}
+\item Maria\+DB Replica
+\item SSH
+\item Tunnel SSH
+\item UFW
+\item Fail2\+Ban
+\item Sysctl
+\end{DoxyItemize}
+
+➡ Voir :\+ Documentation VM Replication
+
+\DoxyHorRuler{0}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md159}{}\doxysubsubsection{\texorpdfstring{VM Home}{VM Home}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md159}
+Serveur hébergeant les services utilisateurs.\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md160}{}\doxysubsubsubsection{\texorpdfstring{Contenu}{Contenu}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md160}
+
+\begin{DoxyItemize}
+\item GLPI
+\item Zabbix
+\item Apache Reverse Proxy HTTPS
+\item IPsec
+\item Rsyslog
+\item Réseau et UFW
+\end{DoxyItemize}
+
+➡ Voir :\+ Documentation VM Home
+
+\DoxyHorRuler{0}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md162}{}\doxysubsubsection{\texorpdfstring{Infrastructure Proxmox}{Infrastructure Proxmox}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md162}
+Documentation relative à l\textquotesingle{}hyperviseur et aux mécanismes de routage.\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md163}{}\doxysubsubsubsection{\texorpdfstring{Contenu}{Contenu}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md163}
+
+\begin{DoxyItemize}
+\item Configuration réseau
+\item Routage
+\item Filtrage
+\end{DoxyItemize}
+
+➡ Voir :\+ Documentation Proxmox
+
+\DoxyHorRuler{0}
+\hypertarget{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md165}{}\doxysubsection{\texorpdfstring{Objectifs de maintenance}{Objectifs de maintenance}}\label{dir_db9e71227c1b333622c5c1ba56a823e4_autotoc_md165}
+Cette documentation permet :\+
+
+
+\begin{DoxyItemize}
+\item l\textquotesingle{}installation complète de l\textquotesingle{}infrastructure ;
+\item la maintenance préventive et corrective ;
+\item la supervision des équipements ;
+\item le maintien en condition de sécurité ;
+\item la sauvegarde et la continuité de service ;
+\item la reprise d\textquotesingle{}exploitation en cas d\textquotesingle{}incident.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+
+
+Auteur :\+ Jean-\/\+Michel Perra Projet BTS CIEL IR 2026 -\/ Système de mesure de la qualité de l\textquotesingle{}air intérieur (QAI) 
