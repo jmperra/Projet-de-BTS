@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Stack logiciel du projet QAI</title>
+  <desc id="desc">Infographie horizontale présentant les outils logiciels utilisés pour le projet QAI.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7fbff"/>
+      <stop offset="1" stop-color="#eef4fb"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f2742" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .font{font-family:Inter,Segoe UI,Arial,sans-serif}.title{font-size:58px;font-weight:800;letter-spacing:2px;fill:#10244f}.subtitle{font-size:25px;fill:#526071}.card-title{font-size:17px;font-weight:800;fill:white;text-transform:uppercase}.tool{font-size:28px;font-weight:750;fill:#14213d}.editor{font-size:15px;font-weight:650}.desc{font-size:16px;fill:#26384c}.small{font-size:14px;fill:#5b6c7e}.footer-title{font-size:25px;font-weight:800;fill:#10244f}.footer-text{font-size:18px;fill:#203654}.line{stroke:#c8d5e6;stroke-width:2}.iconText{font-size:66px;font-weight:900;text-anchor:middle;dominant-baseline:central}.mono{font-family:Consolas,Menlo,monospace}
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="166" cy="130" r="5" fill="none" stroke="#1267c5" stroke-width="3"/><line x1="45" y1="130" x2="158" y2="130" stroke="#1267c5" stroke-width="3"/>
+  <circle cx="1754" cy="130" r="5" fill="none" stroke="#1267c5" stroke-width="3"/><line x1="1762" y1="130" x2="1875" y2="130" stroke="#1267c5" stroke-width="3"/>
+  <text x="960" y="115" text-anchor="middle" class="font title">STACK LOGICIEL DU PROJET</text>
+  <text x="960" y="165" text-anchor="middle" class="font subtitle">Outils et technologies utilisés pour le développement, le déploiement et le suivi</text>
+
+  <!-- Card component: x positions 55 + n*181, w 160 -->
+  <g filter="url(#shadow)">
+    <g transform="translate(42,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#1479d1"/><path d="M0 55h165v15H0z" fill="#1479d1"/>
+      <text x="82.5" y="43" text-anchor="middle" class="font card-title">Développement</text><text x="82.5" y="205" class="font iconText" fill="#1479d1">VS</text>
+      <text x="82.5" y="285" text-anchor="middle" class="font tool">Visual Studio</text><text x="82.5" y="320" text-anchor="middle" class="font tool">Code</text><text x="82.5" y="360" text-anchor="middle" class="font editor" fill="#1479d1">Éditeur : Microsoft</text><line x1="45" y1="410" x2="120" y2="410" stroke="#1479d1" stroke-width="4"/>
+      <text x="82.5" y="465" text-anchor="middle" class="font desc">Éditeur de code</text><text x="82.5" y="490" text-anchor="middle" class="font desc">source léger et</text><text x="82.5" y="515" text-anchor="middle" class="font desc">extensible.</text>
+    </g>
+    <g transform="translate(223,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#2ea85b"/><path d="M0 55h165v15H0z" fill="#2ea85b"/>
+      <text x="82.5" y="43" text-anchor="middle" class="font card-title">AGL</text><text x="82.5" y="195" class="font iconText" fill="#2ea85b">UML</text><text x="82.5" y="245" text-anchor="middle" class="font tool">Modelio</text><text x="82.5" y="285" text-anchor="middle" class="font editor" fill="#2ea85b">Éditeur : Modeliosoft</text><line x1="32" y1="325" x2="133" y2="325" stroke="#2ea85b" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="82.5" y="380" text-anchor="middle" class="font tool">diagrams.net</text><text x="82.5" y="420" text-anchor="middle" class="font editor" fill="#2ea85b">Éditeur : JGraph Ltd</text><text x="82.5" y="485" text-anchor="middle" class="font desc">Modélisation UML</text><text x="82.5" y="510" text-anchor="middle" class="font desc">et diagrammes.</text>
+    </g>
+    <g transform="translate(404,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#fc6d26"/><path d="M0 55h165v15H0z" fill="#fc6d26"/>
+      <text x="82.5" y="43" text-anchor="middle" class="font card-title">Forge logicielle</text><text x="82.5" y="205" class="font iconText" fill="#fc6d26">Git</text><text x="82.5" y="285" text-anchor="middle" class="font tool">GitLab</text><text x="82.5" y="325" text-anchor="middle" class="font editor" fill="#fc6d26">Éditeur : GitLab Inc.</text><line x1="45" y1="375" x2="120" y2="375" stroke="#fc6d26" stroke-width="4"/>
+      <text x="82.5" y="450" text-anchor="middle" class="font desc">Gestion du code,</text><text x="82.5" y="475" text-anchor="middle" class="font desc">CI/CD et</text><text x="82.5" y="500" text-anchor="middle" class="font desc">collaboration.</text>
+    </g>
+    <g transform="translate(585,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#00a6a6"/><path d="M0 55h165v15H0z" fill="#00a6a6"/>
+      <text x="82.5" y="43" text-anchor="middle" class="font card-title">Gestion projet</text><text x="82.5" y="205" class="font iconText" fill="#0079bf">▦</text><text x="82.5" y="285" text-anchor="middle" class="font tool">Trello</text><text x="82.5" y="325" text-anchor="middle" class="font editor" fill="#00a6a6">Éditeur : Atlassian</text><line x1="45" y1="375" x2="120" y2="375" stroke="#00a6a6" stroke-width="4"/>
+      <text x="82.5" y="450" text-anchor="middle" class="font desc">Suivi agile des</text><text x="82.5" y="475" text-anchor="middle" class="font desc">tâches et du</text><text x="82.5" y="500" text-anchor="middle" class="font desc">projet.</text>
+    </g>
+    <g transform="translate(766,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#7952b3"/><path d="M0 55h165v15H0z" fill="#7952b3"/>
+      <text x="82.5" y="43" text-anchor="middle" class="font card-title">Virtualisation</text><text x="82.5" y="205" class="font iconText" fill="#e57000">PX</text><text x="82.5" y="285" text-anchor="middle" class="font tool">Proxmox VE</text><text x="82.5" y="325" text-anchor="middle" class="font editor" fill="#7952b3">Éditeur : Proxmox</text><text x="82.5" y="348" text-anchor="middle" class="font editor" fill="#7952b3">Server Solutions</text><line x1="45" y1="395" x2="120" y2="395" stroke="#7952b3" stroke-width="4"/>
+      <text x="82.5" y="455" text-anchor="middle" class="font desc">Plateforme de</text><text x="82.5" y="480" text-anchor="middle" class="font desc">virtualisation sur</text><text x="82.5" y="505" text-anchor="middle" class="font desc">Dell OptiPlex.</text>
+    </g>
+    <g transform="translate(947,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#5c9d3f"/><path d="M0 55h165v15H0z" fill="#5c9d3f"/>
+      <text x="82.5" y="32" text-anchor="middle" class="font card-title">Gestionnaire</text><text x="82.5" y="54" text-anchor="middle" class="font card-title">mots de passe</text><text x="82.5" y="205" class="font iconText" fill="#5c9d3f">🔑</text><text x="82.5" y="285" text-anchor="middle" class="font tool">KeePassXC</text><text x="82.5" y="325" text-anchor="middle" class="font editor" fill="#5c9d3f">Éditeur : KeePassXC</text><text x="82.5" y="348" text-anchor="middle" class="font editor" fill="#5c9d3f">Team</text><line x1="45" y1="395" x2="120" y2="395" stroke="#5c9d3f" stroke-width="4"/>
+      <text x="82.5" y="465" text-anchor="middle" class="font desc">Gestion sécurisée</text><text x="82.5" y="490" text-anchor="middle" class="font desc">des mots de passe.</text>
+    </g>
+    <g transform="translate(1128,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#f6a100"/><path d="M0 55h165v15H0z" fill="#f6a100"/>
+      <text x="82.5" y="32" text-anchor="middle" class="font card-title">Diagramme</text><text x="82.5" y="54" text-anchor="middle" class="font card-title">de Gantt</text><text x="82.5" y="205" class="font iconText" fill="#f6a100">▤</text><text x="82.5" y="285" text-anchor="middle" class="font tool">Trello</text><text x="82.5" y="320" text-anchor="middle" class="font tool">+ Excel</text><text x="82.5" y="360" text-anchor="middle" class="font editor" fill="#f6a100">Éditeurs : Atlassian</text><text x="82.5" y="383" text-anchor="middle" class="font editor" fill="#f6a100">et Microsoft</text><line x1="45" y1="430" x2="120" y2="430" stroke="#f6a100" stroke-width="4"/>
+      <text x="82.5" y="485" text-anchor="middle" class="font desc">Planification et</text><text x="82.5" y="510" text-anchor="middle" class="font desc">suivi temporel.</text>
+    </g>
+    <g transform="translate(1309,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#174a7c"/><path d="M0 55h165v15H0z" fill="#174a7c"/>
+      <text x="82.5" y="32" text-anchor="middle" class="font card-title">Documentation</text><text x="82.5" y="54" text-anchor="middle" class="font card-title">du code</text><text x="82.5" y="205" class="font iconText" fill="#174a7c">D</text><text x="82.5" y="285" text-anchor="middle" class="font tool">Doxygen</text><text x="82.5" y="325" text-anchor="middle" class="font editor" fill="#174a7c">Éditeur : Dimitri</text><text x="82.5" y="348" text-anchor="middle" class="font editor" fill="#174a7c">van Heesch</text><line x1="45" y1="395" x2="120" y2="395" stroke="#174a7c" stroke-width="4"/>
+      <text x="82.5" y="455" text-anchor="middle" class="font desc">Génération de</text><text x="82.5" y="480" text-anchor="middle" class="font desc">documentation à</text><text x="82.5" y="505" text-anchor="middle" class="font desc">partir du code.</text>
+    </g>
+    <g transform="translate(1490,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#d70a53"/><path d="M0 55h165v15H0z" fill="#d70a53"/>
+      <text x="82.5" y="32" text-anchor="middle" class="font card-title">OS pour</text><text x="82.5" y="54" text-anchor="middle" class="font card-title">les VM</text><text x="82.5" y="205" class="font iconText" fill="#d70a53">◎</text><text x="82.5" y="285" text-anchor="middle" class="font tool">Debian 13</text><text x="82.5" y="320" text-anchor="middle" class="font tool">Trixie</text><text x="82.5" y="360" text-anchor="middle" class="font editor" fill="#d70a53">Éditeur : Debian</text><text x="82.5" y="383" text-anchor="middle" class="font editor" fill="#d70a53">Project</text><line x1="45" y1="430" x2="120" y2="430" stroke="#d70a53" stroke-width="4"/>
+      <text x="82.5" y="485" text-anchor="middle" class="font desc">Système</text><text x="82.5" y="510" text-anchor="middle" class="font desc">d’exploitation VM.</text>
+    </g>
+    <g transform="translate(1671,230)">
+      <rect width="165" height="590" rx="15" fill="#fff" stroke="#b5c7df"/><rect width="165" height="70" rx="15" fill="#8f0000"/><path d="M0 55h165v15H0z" fill="#8f0000"/>
+      <text x="82.5" y="32" text-anchor="middle" class="font card-title">Automatisation</text><text x="82.5" y="54" text-anchor="middle" class="font card-title">&amp; IoT</text><text x="82.5" y="205" class="font iconText mono" fill="#8f0000">NR</text><text x="82.5" y="285" text-anchor="middle" class="font tool">Node-RED</text><text x="82.5" y="325" text-anchor="middle" class="font editor" fill="#8f0000">Éditeur : OpenJS</text><text x="82.5" y="348" text-anchor="middle" class="font editor" fill="#8f0000">Foundation</text><line x1="45" y1="395" x2="120" y2="395" stroke="#8f0000" stroke-width="4"/>
+      <text x="82.5" y="455" text-anchor="middle" class="font desc">Programmation</text><text x="82.5" y="480" text-anchor="middle" class="font desc">visuelle, API et</text><text x="82.5" y="505" text-anchor="middle" class="font desc">tableaux de bord.</text>
+    </g>
+  </g>
+
+  <g transform="translate(170,875)">
+    <rect width="1580" height="120" rx="18" fill="#ffffff" stroke="#b5c7df" filter="url(#shadow)"/>
+    <circle cx="68" cy="60" r="38" fill="#10244f"/><text x="68" y="67" text-anchor="middle" class="font" font-size="45" fill="#fff">⚙</text>
+    <text x="130" y="50" class="font footer-title">UNE STACK COMPLÈTE</text><text x="130" y="82" class="font footer-title">ET INTÉGRÉE</text>
+    <line x1="420" y1="25" x2="420" y2="95" class="line"/>
+    <text x="470" y="52" class="font footer-text">Open source</text><text x="470" y="80" class="font footer-text">et fiable</text>
+    <line x1="680" y1="25" x2="680" y2="95" class="line"/>
+    <text x="730" y="52" class="font footer-text">Collaboration</text><text x="730" y="80" class="font footer-text">et productivité</text>
+    <line x1="950" y1="25" x2="950" y2="95" class="line"/>
+    <text x="1000" y="52" class="font footer-text">Virtualisation</text><text x="1000" y="80" class="font footer-text">et déploiement</text>
+    <line x1="1235" y1="25" x2="1235" y2="95" class="line"/>
+    <text x="1285" y="52" class="font footer-text">Sécurité</text><text x="1285" y="80" class="font footer-text">et confidentialité</text>
+  </g>
+</svg>
