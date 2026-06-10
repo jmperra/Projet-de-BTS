@@ -1,0 +1,596 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: T11 — Étalonnage non bloquant et reprise après interruption</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">T11 — Étalonnage non bloquant et reprise après interruption </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md3667"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3668"></a>
+1. Objectif du test</h1>
+<p>Vérifier le fonctionnement complet de l’étalonnage du boîtier QAI.</p>
+<p>Le test doit confirmer que :</p>
+<ul>
+<li>l’étalonnage est lancé via MQTT ;</li>
+<li>le boîtier reste communicant pendant l’étalonnage ;</li>
+<li>le status MQTT continue d’être publié ;</li>
+<li>MariaDB et Node-RED continuent d’être mis à jour ;</li>
+<li>les baselines SGP30 sont sauvegardées ;</li>
+<li>une interruption brutale est détectée correctement ;</li>
+<li>le boîtier redémarre sans blocage après interruption.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3670"></a>
+2. Préconditions</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3671"></a>
+2.1 Services serveur</h1>
+<p>Sur la VM :</p>
+<div class="fragment"><div class="line">systemctl status mosquitto</div>
+<div class="line">systemctl status mariadb</div>
+<div class="line">systemctl status qaimonitor-status.service</div>
+<div class="line">systemctl status qaimonitor-mesures.service</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md3672"></a>
+2.2 Service boîtier</h1>
+<p>Sur le Raspberry Pi :</p>
+<div class="fragment"><div class="line">systemctl status qai.service</div>
+</div><!-- fragment --><p>Observer les logs :</p>
+<div class="fragment"><div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md3673"></a>
+2.3 Variables MQTT</h1>
+<p>Sur la VM :</p>
+<div class="fragment"><div class="line">set -a</div>
+<div class="line">source /opt/qaimonitor/scripts/config/.env</div>
+<div class="line">set +a</div>
+</div><!-- fragment --><p>Si nécessaire :</p>
+<div class="fragment"><div class="line">sudo sed -i &#39;s/\r$//&#39; /opt/qaimonitor/scripts/config/.env</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3675"></a>
+3. Données du test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MAC Wi-Fi  </td><td class="markdownTableBodyNone"><span class="tt">D8:3A:DD:DD:16:44</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">MAC topic  </td><td class="markdownTableBodyNone"><span class="tt">D8-3A-DD-DD-16-44</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Topic commande  </td><td class="markdownTableBodyNone"><span class="tt">qai/boitiers/D8-3A-DD-DD-16-44/cmd</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Topic status  </td><td class="markdownTableBodyNone"><span class="tt">qai/boitiers/D8-3A-DD-DD-16-44/status</span>  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3677"></a>
+4. Procédure de test</h1>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3679"></a>
+Étape 1 — Lancer un étalonnage</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3680"></a>
+Action</h3>
+<p>Envoyer une commande d’étalonnage :</p>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-m &#39;{&quot;commande&quot;:&quot;ETALONNAGE&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;duree_s&quot;:30}&#39;</div>
+</div><!-- fragment --><p>Adapter le nom réel de la commande si nécessaire :</p>
+<div class="fragment"><div class="line">ETALONNAGE</div>
+<div class="line">CALIBRATION</div>
+<div class="line">START_ETALONNAGE</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3682"></a>
+Résultat attendu</h3>
+<p>Le boîtier reçoit la commande et démarre l’étalonnage.</p>
+<p>Logs attendus :</p>
+<div class="fragment"><div class="line">[MQTT] Message : qai/boitiers/D8-3A-DD-DD-16-44/cmd</div>
+<div class="line">[ETALONNAGE] Début 30 seconde(s)</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3684"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">ay 15 22:58:32 qai python[2259]: [MQTT] Message : qai/boitiers/D8-3A-DD-DD-16-44/cmd</div>
+<div class="line">May 15 22:58:32 qai python[2259]: [STATUS] {&quot;timestamp&quot;: &quot;2026-05-15T20:58:32.643817+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;etalonnage&quot;, &quot;campagne_active&quot;: false, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: null, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;demande&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 30, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:30&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;NON_APPAIRE&quot;, &quot;ETALONNAGE&quot;]}</div>
+<div class="line">May 15 22:58:32 qai python[2259]: [STATUS] {&quot;timestamp&quot;: &quot;2026-05-15T20:58:32.645785+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;etalonnage&quot;, &quot;campagne_active&quot;: false, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: null, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;etalonnage_en_cours&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 30, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:30&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;NON_APPAIRE&quot;, &quot;ETALONNAGE&quot;]}</div>
+<div class="line">May 15 22:58:32 qai python[2259]: [ETALONNAGE] Début 30 seconde(s)</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3686"></a>
+Conclusion étape 1</h2>
+<div class="fragment"><div class="line">Etape 1 ok</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3688"></a>
+Étape 2 — Vérifier que l’étalonnage est non bloquant</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3689"></a>
+Action</h3>
+<p>Observer les logs du boîtier :</p>
+<div class="fragment"><div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><p>Observer le status MQTT :</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/status&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3691"></a>
+Résultat attendu</h3>
+<p>Le boîtier continue de fonctionner pendant l’étalonnage :</p>
+<ul>
+<li>MQTT reste connecté ;</li>
+<li>les status continuent ;</li>
+<li>la progression évolue ;</li>
+<li>le programme ne se bloque pas.</li>
+</ul>
+<p>Exemple attendu :</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;mqtt_connecte&quot;: true,</div>
+<div class="line">  &quot;etat_etalonnage_detail&quot;: &quot;en_cours&quot;,</div>
+<div class="line">  &quot;progression_etalonnage&quot;: 25,</div>
+<div class="line">  &quot;temps_restant_etalonnage_s&quot;: 180</div>
+<div class="line">}</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3693"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">root@vmmonitoring:/home/adminmonitor# mosquitto_sub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/status&quot; \</div>
+<div class="line">-v</div>
+<div class="line">qai/boitiers/D8-3A-DD-DD-16-44/status {&quot;timestamp&quot;: &quot;2026-05-15T21:00:14.587566+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;etalonnage&quot;, &quot;campagne_active&quot;: false, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: null, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;etalonnage_en_cours&quot;, &quot;progression_etalonnage&quot;: 30, &quot;temps_restant_etalonnage_s&quot;: 21, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:21&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;ETALONNAGE&quot;]}</div>
+<div class="line">qai/boitiers/D8-3A-DD-DD-16-44/status {&quot;timestamp&quot;: &quot;2026-05-15T21:00:15.714225+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;etalonnage&quot;, &quot;campagne_active&quot;: false, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: null, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;etalonnage_en_cours&quot;, &quot;progression_etalonnage&quot;: 33, &quot;temps_restant_etalonnage_s&quot;: 20, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:20&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;ETALONNAGE&quot;]}</div>
+<div class="line">qai/boitiers/D8-3A-DD-DD-16-44/status {&quot;timestamp&quot;: &quot;2026-05-15T21:00:16.840822+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;etalonnage&quot;, &quot;campagne_active&quot;: false, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: null, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;etalonnage_en_cours&quot;, &quot;progression_etalonnage&quot;: 36, &quot;temps_restant_etalonnage_s&quot;: 19, &quot;te</div>
+<div class="line"> </div>
+<div class="line">La commande étalonnage ne bloque pas les logs</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3695"></a>
+Conclusion étape 2</h2>
+<div class="fragment"><div class="line">Etape 2 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3697"></a>
+Étape 3 — Vérifier la mise à jour MariaDB</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3698"></a>
+Action</h3>
+<p>Dans MariaDB :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    mac_wifi,</div>
+<div class="line">    status_mesure,</div>
+<div class="line">    etat_etalonnage,</div>
+<div class="line">    progression_etalonnage,</div>
+<div class="line">    temps_restant_etalonnage_s,</div>
+<div class="line">    baseline_eco2,</div>
+<div class="line">    baseline_tvoc,</div>
+<div class="line">    date_dernier_contact</div>
+<div class="line"><span class="keyword">FROM</span> boitier_qai</div>
+<div class="line"><span class="keyword">WHERE</span> mac_wifi = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span>;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3700"></a>
+Résultat attendu</h3>
+<p>Les informations d’étalonnage sont mises à jour.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Champ  </th><th class="markdownTableHeadNone">Résultat attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">etat_etalonnage</span>  </td><td class="markdownTableBodyNone">état actif  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">progression_etalonnage</span>  </td><td class="markdownTableBodyNone">progression évolutive  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">temps_restant_etalonnage_s</span>  </td><td class="markdownTableBodyNone">temps restant cohérent  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">date_dernier_contact</span>  </td><td class="markdownTableBodyNone">date récente  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3702"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">MariaDB [qai_db]&gt; SELECT</div>
+<div class="line">    -&gt;     mac_wifi,</div>
+<div class="line">ps_restant_etalo    -&gt;     status_mesure,</div>
+<div class="line">    -&gt;     etat_etalonnage,</div>
+<div class="line">    -&gt;     progression_etalonnage,</div>
+<div class="line">    -&gt;     temps_restant_etalonnage_s,</div>
+<div class="line">    -&gt;     baseline_eco2,</div>
+<div class="line">    -&gt;     baseline_tvoc,</div>
+<div class="line">    -&gt;     date_dernier_contact</div>
+<div class="line">    -&gt; FROM boitier_qai</div>
+<div class="line">    -&gt; WHERE mac_wifi = &#39;D8:3A:DD:DD:16:44&#39;;</div>
+<div class="line">+-------------------+---------------+--------------------+------------------------+----------------------------+---------------+---------------+----------------------+</div>
+<div class="line">| mac_wifi          | status_mesure | etat_etalonnage    | progression_etalonnage | temps_restant_etalonnage_s | baseline_eco2 | baseline_tvoc | date_dernier_contact |</div>
+<div class="line">+-------------------+---------------+--------------------+------------------------+----------------------------+---------------+---------------+----------------------+</div>
+<div class="line">| D8:3A:DD:DD:16:44 | stop          | etalonnage_termine |                    100 |                          0 |         40097 |         40076 | 2026-05-15 21:00:56  |</div>
+<div class="line">+-------------------+---------------+--------------------+------------------------+----------------------------+---------------+---------------+----------------------+</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3704"></a>
+Conclusion étape 3</h2>
+<div class="fragment"><div class="line">Etape 3 ok</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3706"></a>
+Résultat observé</h2>
+<div class="fragment"></div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3708"></a>
+Conclusion étape 4</h2>
+<div class="fragment"></div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3710"></a>
+Étape 5 — Vérifier la fin normale de l’étalonnage</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3711"></a>
+Action</h3>
+<p>Attendre la fin du cycle puis vérifier :</p>
+<div class="fragment"><div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><p>Puis :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    mac_wifi,</div>
+<div class="line">    etat_etalonnage,</div>
+<div class="line">    progression_etalonnage,</div>
+<div class="line">    temps_restant_etalonnage_s,</div>
+<div class="line">    baseline_eco2,</div>
+<div class="line">    baseline_tvoc</div>
+<div class="line"><span class="keyword">FROM</span> boitier_qai</div>
+<div class="line"><span class="keyword">WHERE</span> mac_wifi = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span>;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3713"></a>
+Résultat attendu</h3>
+<p>En fin d’étalonnage :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Champ  </th><th class="markdownTableHeadNone">Résultat attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">etat_etalonnage</span>  </td><td class="markdownTableBodyNone"><span class="tt">aucun</span>, <span class="tt">termine</span> ou équivalent  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">progression_etalonnage</span>  </td><td class="markdownTableBodyNone"><span class="tt">100</span> ou <span class="tt">0</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">temps_restant_etalonnage_s</span>  </td><td class="markdownTableBodyNone"><span class="tt">0</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">baseline_eco2</span>  </td><td class="markdownTableBodyNone">baseline sauvegardée  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">baseline_tvoc</span>  </td><td class="markdownTableBodyNone">baseline sauvegardée  </td></tr>
+</table>
+<p>Le boîtier doit rester fonctionnel.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3715"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">May 15 23:00:34 qai python[2259]: [STATUS] {&quot;timestamp&quot;: &quot;2026-05-15T21:00:34.866389+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;etalonnage&quot;, &quot;campagne_active&quot;: false, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: null, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;etalonnage_en_cours&quot;, &quot;progression_etalonnage&quot;: 96, &quot;temps_restant_etalonnage_s&quot;: 1, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:01&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;ETALONNAGE&quot;]}</div>
+<div class="line">May 15 23:00:34 qai python[2259]: [2026-05-15 23:00:34] T+00:00:29 | progression=96% | reste=1s | lecture=True | CO2=859 ppm | TVOC=700 ppb | baseline_eCO2=40097 | baseline_TVOC=40076</div>
+<div class="line">May 15 23:00:35 qai python[2259]: ================================================================================</div>
+<div class="line">May 15 23:00:35 qai python[2259]: Sauvegarde finale de la baseline</div>
+<div class="line">May 15 23:00:35 qai python[2259]: ================================================================================</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">FROM boitier_qai</div>
+<div class="line">WHERE mac_wifi = &#39;D8    -&gt;     mac_wifi,</div>
+<div class="line">:3A:DD:DD:16:44&#39;    -&gt;     etat_etalonnage,</div>
+<div class="line">    -&gt;     progression_etalonnage,</div>
+<div class="line">    -&gt;     temps_restant_etalonnage_s,</div>
+<div class="line">    -&gt;     baseline_eco2,</div>
+<div class="line">    -&gt;     baseline_tvoc</div>
+<div class="line">    -&gt; FROM boitier_qai</div>
+<div class="line">    -&gt; WHERE mac_wifi = &#39;D8:3A:DD:DD:16:44&#39;;</div>
+<div class="line">+-------------------+--------------------+------------------------+----------------------------+---------------+---------------+</div>
+<div class="line">| mac_wifi          | etat_etalonnage    | progression_etalonnage | temps_restant_etalonnage_s | baseline_eco2 | baseline_tvoc |</div>
+<div class="line">+-------------------+--------------------+------------------------+----------------------------+---------------+---------------+</div>
+<div class="line">| D8:3A:DD:DD:16:44 | etalonnage_termine |                    100 |                          0 |         40097 |         40076 |</div>
+<div class="line">+-------------------+--------------------+------------------------+----------------------------+---------------+---------------+</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3717"></a>
+Conclusion étape 5</h2>
+<div class="fragment"><div class="line">Etape 5 ok</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3719"></a>
+5. Test interruption pendant étalonnage</h1>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3721"></a>
+Étape 6 — Relancer un étalonnage</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3722"></a>
+Action</h3>
+<p>Relancer une nouvelle procédure d’étalonnage.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3724"></a>
+Résultat attendu</h3>
+<p>Le boîtier repasse en état d’étalonnage actif.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3726"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">une relance d&#39;un deuxième étalonnage ne perturbe pas le premier étalonnage lancé.</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3728"></a>
+Conclusion étape 6</h2>
+<div class="fragment"><div class="line">Etape 6 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3730"></a>
+Étape 7 — Redémarrage brutal du boîtier</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3731"></a>
+Action</h3>
+<p>Pendant l’étalonnage :</p>
+<div class="fragment"><div class="line">sudo reboot -f</div>
+</div><!-- fragment --><p>ou coupure électrique contrôlée.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3733"></a>
+Résultat attendu</h3>
+<p>Le Raspberry Pi redémarre brutalement avant la fin du cycle.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3735"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">[sudo] password for adminmonitor:</div>
+<div class="line">Sorry, try again.</div>
+<div class="line">[sudo] password for adminmonitor:</div>
+<div class="line">root@qai:/home/adminmonitor# journalctl -u qai.service -f</div>
+<div class="line">May 15 23:05:22 qai python[987]: [SGP30] Baseline appliquée au capteur</div>
+<div class="line">May 15 23:05:22 qai python[987]: [MQTT] Initialisé</div>
+<div class="line">May 15 23:05:22 qai python[987]: [ETALONNAGE] Interruption détectée</div>
+<div class="line">May 15 23:05:22 qai python[987]: [ERREUR] ETALONNAGE_ERR : Etalonnage interrompu</div>
+<div class="line">May 15 23:05:22 qai python[987]: [ERREUR] MQTT_ERR : Client MQTT non connecté</div>
+<div class="line">May 15 23:05:23 qai python[987]: [INFO] Erreur résolue : MQTT_ERR</div>
+<div class="line">May 15 23:05:23 qai python[987]: [MQTT] Connecté</div>
+<div class="line">May 15 23:05:23 qai python[987]: [ANNONCE] {&quot;timestamp&quot;: &quot;2026-05-15T21:05:23.036049+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;etat&quot;: &quot;stop&quot;, &quot;status_mesure&quot;: &quot;stop&quot;, &quot;etat_etalonnage&quot;: &quot;etalonnage_interrompu&quot;, &quot;etat_connexion&quot;: &quot;connecte_mqtt&quot;, &quot;qualite_signal_wifi&quot;: 100}</div>
+<div class="line">May 15 23:05:23 qai python[987]: [STATUS] {&quot;timestamp&quot;: &quot;2026-05-15T21:05:23.036942+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;stop&quot;, &quot;campagne_active&quot;: false, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: null, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;etalonnage_interrompu&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 0, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {&quot;ETALONNAGE_ERR&quot;: &quot;Etalonnage interrompu&quot;}, &quot;codes_led_actifs&quot;: [&quot;ETALONNAGE_ERR&quot;]}</div>
+<div class="line">May 15 23:05:23 qai python[987]: [STATUS] {&quot;timestamp&quot;: &quot;2026-05-15T21:05:23.242476+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;stop&quot;, &quot;campagne_active&quot;: false, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: null, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;etalonnage_interrompu&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 0, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {&quot;ETALONNAGE_ERR&quot;: &quot;Etalonnage interrompu&quot;}, &quot;codes_led_actifs&quot;: [&quot;ETALONNAGE_ERR&quot;]}</div>
+<div class="line">May 15 23:07:42 qai python[987]: [STATUS] {&quot;timestamp&quot;: &quot;2026-05-15T21:07:42.886</div>
+<div class="line"> </div>
+<div class="line">Le boîtier détecte bien qu’un étalonnage a été interrompu par un redémarrage.</div>
+<div class="line">Le programme ne reste pas bloqué, MQTT se reconnecte automatiquement, l’annonce et le status sont republiés.</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3737"></a>
+Conclusion étape 7</h2>
+<div class="fragment"><div class="line">Etape 7 OK</div>
+</div><!-- fragment --><hr  />
+<hr  />
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3741"></a>
+Étape 8 — Vérifier <span class="tt">etat_etalonnage.json</span></h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3742"></a>
+Action</h3>
+<p>Afficher le fichier :</p>
+<div class="fragment"><div class="line">cat /opt/qai/scripts/config/etat_etalonnage.json</div>
+</div><!-- fragment --><p>Adapter le chemin réel si nécessaire.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3744"></a>
+Résultat attendu</h3>
+<p>Le fichier doit refléter une interruption ou un état réinitialisé cohérent.</p>
+<p>Exemples acceptés :</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;etat&quot;: &quot;interrompu&quot;</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Le boîtier ne doit pas rester bloqué en faux étalonnage actif.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3746"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">adminmonitor@qai:~ $ cat /opt/qai/scripts/config/etat_etalonnage.json</div>
+<div class="line">{</div>
+<div class="line">    &quot;en_cours&quot;: false,</div>
+<div class="line">    &quot;date_debut&quot;: &quot;2026-05-15T23:06:26&quot;,</div>
+<div class="line">    &quot;date_fin&quot;: &quot;2026-05-15T23:05:22&quot;,</div>
+<div class="line">    &quot;duree_s&quot;: 30,</div>
+<div class="line">    &quot;resultat&quot;: &quot;interrompu&quot;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">si je relance l&#39;étalonnage, ça repars.</div>
+<div class="line"> </div>
+<div class="line">adminmonitor@qai:~ $ cat /opt/qai/scripts/config/etat_etalonnage.json</div>
+<div class="line">{</div>
+<div class="line">    &quot;en_cours&quot;: false,</div>
+<div class="line">    &quot;date_debut&quot;: &quot;2026-05-15T23:06:26&quot;,</div>
+<div class="line">    &quot;date_fin&quot;: &quot;2026-05-15T23:05:22&quot;,</div>
+<div class="line">    &quot;duree_s&quot;: 30,</div>
+<div class="line">    &quot;resultat&quot;: &quot;interrompu&quot;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">}adminmonitor@qai:~ $ cat /opt/qai/scripts/config/etat_etalonnage.json</div>
+<div class="line">{</div>
+<div class="line">    &quot;en_cours&quot;: false,</div>
+<div class="line">    &quot;date_debut&quot;: &quot;2026-05-15T23:10:14&quot;,</div>
+<div class="line">    &quot;date_fin&quot;: &quot;2026-05-15T23:10:44&quot;,</div>
+<div class="line">    &quot;duree_s&quot;: 30,</div>
+<div class="line">    &quot;resultat&quot;: &quot;succes&quot;</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3748"></a>
+Conclusion étape 9</h2>
+<div class="fragment"><div class="line">Etape 9 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3750"></a>
+Étape 10 — Vérifier le status MQTT après reboot</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3751"></a>
+Action</h3>
+<p>Observer le status :</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/status&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3753"></a>
+Résultat attendu</h3>
+<p>Le status MQTT reste cohérent après interruption.</p>
+<p>Exemples acceptés :</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;mqtt_connecte&quot;: true,</div>
+<div class="line">  &quot;etat_etalonnage_detail&quot;: &quot;interrompu&quot;</div>
+<div class="line">}</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3755"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">qai/boitiers/D8-3A-DD-DD-16-44/status {&quot;timestamp&quot;: &quot;2026-05-15T21:08:13.673275+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;stop&quot;, &quot;campagne_active&quot;: false, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: null, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;etalonnage_interrompu&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 0, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {&quot;ETALONNAGE_ERR&quot;: &quot;Etalonnage interrompu&quot;}, &quot;codes_led_actifs&quot;: [&quot;ETALONNAGE_ERR&quot;, &quot;NON_APPAIRE&quot;]}</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3757"></a>
+Conclusion étape 10</h2>
+<div class="fragment"><div class="line">Etape 10 OK</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3759"></a>
+6. Validation finale</h1>
+<p>Le test est validé si :</p>
+<ul>
+<li>l’étalonnage démarre correctement ;</li>
+<li>le boîtier reste communicant pendant l’étalonnage ;</li>
+<li>MQTT continue ;</li>
+<li>MariaDB continue d’être mise à jour ;</li>
+<li>Node-RED affiche la progression ;</li>
+<li>les baselines sont sauvegardées ;</li>
+<li>une interruption brutale est détectée ;</li>
+<li>le redémarrage ne bloque pas le programme ;</li>
+<li>le status MQTT reste cohérent après reboot.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3761"></a>
+7. Critères d’échec</h1>
+<p>Le test est en échec si :</p>
+<ul>
+<li>le boîtier ne reçoit pas la commande ;</li>
+<li>MQTT cesse complètement ;</li>
+<li>le service reste bloqué ;</li>
+<li>l’étalonnage reste figé après reboot ;</li>
+<li>les baselines ne sont pas sauvegardées ;</li>
+<li><span class="tt">etat_etalonnage.json</span> devient incohérent ;</li>
+<li>le status MQTT devient faux ou invalide.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3763"></a>
+8. Résultat du test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Test réalisé par  </td><td class="markdownTableBodyNone">JMP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Date  </td><td class="markdownTableBodyNone">15/05/2026  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Résultat global  </td><td class="markdownTableBodyNone">ok  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Observations  </td><td class="markdownTableBodyNone"></td></tr>
+</table>
+<hr  />
+ </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Procédure de test d’intégration global</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Procédure de test d’intégration global </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md2990"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2991"></a>
+T01 — Démarrage complet du boîtier QAI</h1>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2993"></a>
+1. Objectif du test</h1>
+<p>Vérifier qu’un boîtier QAI démarre correctement et réalise l’ensemble des opérations suivantes :</p>
+<ul>
+<li>initialisation matérielle ;</li>
+<li>connexion réseau ;</li>
+<li>connexion MQTT TLS ;</li>
+<li>annonce automatique vers le serveur ;</li>
+<li>publication du status ;</li>
+<li>mise à jour de la base MariaDB ;</li>
+<li>affichage cohérent des LEDs.</li>
+</ul>
+<p>Ce test valide le bon fonctionnement global de la chaîne :</p>
+<div class="fragment"><div class="line">Boîtier QAI → MQTT → Services Python → MariaDB</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2995"></a>
+2. Préconditions</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2996"></a>
+2.1 Infrastructure serveur</h2>
+<p>La VM de monitoring doit être démarrée avec :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Service  </th><th class="markdownTableHeadNone">État attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MariaDB  </td><td class="markdownTableBodyNone">actif  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Mosquitto  </td><td class="markdownTableBodyNone">actif  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Node-RED  </td><td class="markdownTableBodyNone">actif  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="reception__annonce__boitier_8py.html">reception_annonce_boitier.py</a>  </td><td class="markdownTableBodyNone">actif  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="reception__status__boitier_8py.html">reception_status_boitier.py</a>  </td><td class="markdownTableBodyNone">actif  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2998"></a>
+2.2 Boîtier QAI</h2>
+<p>Le Raspberry Pi doit disposer :</p>
+<ul>
+<li>du capteur Grove SGP30 connecté ;</li>
+<li>des LEDs connectées ;</li>
+<li>d’un accès réseau Wi-Fi ;</li>
+<li>des certificats MQTT TLS installés ;</li>
+<li>du fichier <span class="tt">.env</span> correctement configuré.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3000"></a>
+3. Matériel nécessaire</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Matériel  </th><th class="markdownTableHeadNone">Quantité  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Raspberry Pi QAI  </td><td class="markdownTableBodyNone">1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Capteur SGP30  </td><td class="markdownTableBodyNone">1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">LEDs d’état  </td><td class="markdownTableBodyNone">1 ensemble  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">VM Debian monitoring  </td><td class="markdownTableBodyNone">1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Réseau Wi-Fi  </td><td class="markdownTableBodyNone">1  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3002"></a>
+4. Procédure de test</h1>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3004"></a>
+Étape 1 — Démarrage du service du boîtier</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3005"></a>
+Action</h3>
+<p>Démarrer le service principal du boîtier QAI.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3006"></a>
+Commande</h3>
+<div class="fragment"><div class="line">sudo systemctl restart qai.service</div>
+</div><!-- fragment --><p>ou manuellement :</p>
+<div class="fragment"><div class="line">cd /opt/qai/scripts</div>
+<div class="line">python3 main.py</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3008"></a>
+Résultat attendu</h3>
+<p>Le programme :</p>
+<ul>
+<li>charge la configuration ;</li>
+<li>initialise le réseau ;</li>
+<li>initialise le capteur SGP30 ;</li>
+<li>initialise les LEDs ;</li>
+<li>initialise MQTT TLS ;</li>
+<li>démarre les threads/services internes.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3010"></a>
+Étape 2 — Vérification des logs locaux</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3011"></a>
+Action</h3>
+<p>Observer les logs du boîtier.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3012"></a>
+Commande</h3>
+<div class="fragment"><div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><p>ou :</p>
+<div class="fragment"><div class="line">python3 main.py</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3014"></a>
+Résultat attendu</h3>
+<p>Présence de messages similaires :</p>
+<div class="fragment"><div class="line">Initialisation MQTT OK</div>
+<div class="line">Connexion réseau OK</div>
+<div class="line">Capteur SGP30 détecté</div>
+<div class="line">Annonce du boîtier envoyée</div>
+<div class="line">Publication status MQTT</div>
+</div><!-- fragment --><p>Aucune exception critique ne doit apparaître.</p>
+<hr  />
+<p>Résultats obtenus :</p>
+<p>Le T01 est globalement réussi côté boîtier.</p>
+<p>À reporter dans le fichier de test :</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3016"></a>
+Résultat observé</h2>
+<p>Le service <span class="tt">qai.service</span> démarre correctement.</p>
+<p>Le capteur SGP30 est initialisé et une baseline est appliquée :</p>
+<div class="fragment"><div class="line">Initialisation capteur...</div>
+<div class="line">[SGP30] Baseline appliquée au capteur</div>
+</div><!-- fragment --><p> Le client MQTT rencontre une déconnexion initiale temporaire :</p>
+<p>[ERREUR] MQTT_ERR : Déconnexion MQTT : Unspecified error [ERREUR] MQTT_ERR : Client MQTT non connecté</p>
+<p>Cette erreur est ensuite résolue automatiquement après environ 5 secondes :</p>
+<p>[INFO] Erreur résolue : MQTT_ERR [MQTT] Connecté</p>
+<p>Le boîtier publie ensuite correctement son annonce :</p>
+<p>[ANNONCE] mac=D8:3A:DD:DD:16:44 hostname=qai ip=192.168.70.13 etat_connexion=connecte_mqtt</p>
+<p>Le boîtier publie également son status :</p>
+<p>[STATUS] mqtt_connecte=true status_mesure=stop campagne_active=false mesure_active=false</p>
+<p>Le code LED actif est :</p>
+<p>codes_led_actifs=["NON_APPAIRE"]</p>
+<p>Ce comportement est cohérent : le boîtier est bien démarré, connecté au MQTT, mais il n’est pas encore appairé à une campagne.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3017"></a>
+Conclusion</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Point vérifié  </th><th class="markdownTableHeadNone">Résultat  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Initialisation capteur  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Application baseline  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Initialisation MQTT  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Reconnexion MQTT automatique  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Publication annonce  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Publication status  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">État mesure initial  </td><td class="markdownTableBodyNone">OK — <span class="tt">stop</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Campagne active  </td><td class="markdownTableBodyNone">OK — <span class="tt">false</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">LED active  </td><td class="markdownTableBodyNone">OK — <span class="tt">NON_APPAIRE</span>  </td></tr>
+</table>
+<p>Remarque à noter : une erreur MQTT temporaire apparaît au démarrage, mais elle est automatiquement résolue. Ce n’es</p>
+<p>Etape 2 OK</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3018"></a>
+Étape 3 — Vérification de l’annonce MQTT</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3019"></a>
+Action</h3>
+<p>Observer les publications MQTT sur la VM.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3020"></a>
+Commande</h3>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/annonce&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3022"></a>
+Résultat attendu</h3>
+<p>Réception d’un message JSON similaire :</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">    &quot;mac_wifi&quot;: &quot;AA:BB:CC:DD:EE:FF&quot;,</div>
+<div class="line">    &quot;hostname&quot;: &quot;qai-bureau&quot;,</div>
+<div class="line">    &quot;ip&quot;: &quot;192.168.1.25&quot;,</div>
+<div class="line">    &quot;version&quot;: &quot;1.0&quot;,</div>
+<div class="line">    &quot;timestamp&quot;: &quot;2026-05-15T14:00:00Z&quot;</div>
+<div class="line">}</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3024"></a>
+Résultat observé</h2>
+<p>root@vmmonitoring:/home/adminmonitor# mosquitto_sub \ -h vmmonitoring.eryann.lan \ -p 8883 \ -u serveur_qai \ -P 'MotDePasseServeur' \ &ndash;cafile /etc/mosquitto/certs/server.crt \ -t "qai/boitiers/annonce" \ -v qai/boitiers/annonce {"timestamp": "2026-05-15T14:12:50.070139+00:00", "mac": "D8:3A:DD:DD:16:44", "mac_topic": "D8-3A-DD-DD-16-44", "hostname": "qai", "ip": "192.168.70.13", "etat": "stop", "status_mesure": "stop", "etat_etalonnage": "aucun", "etat_connexion": "connecte_mqtt", "qualite_signal_wifi": 100}</p>
+<p>L'annonce est bien reçue sur le topic qai/boitiers/annonce et le message contien les informations attendues.</p>
+<p>Etape 3 OK</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3025"></a>
+Étape 4 — Vérification du status MQTT</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3026"></a>
+Action</h3>
+<p>Observer les messages status du boîtier.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3027"></a>
+Commande</h3>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotdePasse&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/+/status&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3029"></a>
+Résultat attendu</h3>
+<p>Réception d’un status similaire :</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">    &quot;mac_wifi&quot;: &quot;AA:BB:CC:DD:EE:FF&quot;,</div>
+<div class="line">    &quot;etat_connexion&quot;: &quot;connecte&quot;,</div>
+<div class="line">    &quot;status_mesure&quot;: &quot;stop&quot;,</div>
+<div class="line">    &quot;erreurs&quot;: [],</div>
+<div class="line">    &quot;timestamp&quot;: &quot;2026-05-15T14:00:05Z&quot;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3030"></a>
+Résultat observé</h2>
+<p>root@vmmonitoring:/home/adminmonitor# mosquitto_sub \ -h vmmonitoring.eryann.lan \ -p 8883 \ -u serveur_qai \ -P 'MotDePasseServeur' \ &ndash;cafile /etc/mosquitto/certs/server.crt \ -t "qai/boitiers/+/status" \ -v qai/boitiers/D8-3A-DD-DD-16-44/status {"timestamp": "2026-05-15T14:16:55.351492+00:00", "mac": "D8:3A:DD:DD:16:44", "mac_topic": "D8-3A-DD-DD-16-44", "hostname": "qai", "ip": "192.168.70.13", "mqtt_connecte": true, "status_mesure": "stop", "campagne_active": false, "mesure_active": false, "campagne_id": null, "baseline_eco2": 40097, "baseline_tvoc": 40076, "etat_etalonnage_detail": "aucun", "progression_etalonnage": 0, "temps_restant_etalonnage_s": 0, "temps_restant_etalonnage_hms": "00:00:00", "erreurs_actives": {}, "codes_led_actifs": ["NON_APPAIRE"]}</p>
+<p>Le boîtier publie bien son status sur le topic : qai/boitiers/D8-3A-DD-DD-16-44/status</p>
+<p>Le status MQTT est cohérent : </p><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Champ  </th><th class="markdownTableHeadNone">Résultat  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Topic avec MAC  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">MQTT connecté  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Boîtier identifié  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Mesure arrêtée  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Aucune campagne active  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Aucune erreur active  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Code LED  </td><td class="markdownTableBodyNone"><span class="tt">NON_APPAIRE</span>  </td></tr>
+</table>
+<p>Résultat étape 4 : OK</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3032"></a>
+Étape 5 — Vérification MariaDB</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3033"></a>
+Action</h3>
+<p>Vérifier l’enregistrement du boîtier dans la base.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3034"></a>
+Commande SQL</h3>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    mac_wifi,</div>
+<div class="line">    hostname,</div>
+<div class="line">    ip,</div>
+<div class="line">    etat_connexion,</div>
+<div class="line">    status_mesure,</div>
+<div class="line">    date_dernier_contact</div>
+<div class="line"><span class="keyword">FROM</span> boitier_qai;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3036"></a>
+Résultat attendu</h3>
+<p>Le boîtier apparaît dans la table avec :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Champ  </th><th class="markdownTableHeadNone">Résultat attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">mac_wifi  </td><td class="markdownTableBodyNone">MAC correcte  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">hostname  </td><td class="markdownTableBodyNone">hostname valide  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ip  </td><td class="markdownTableBodyNone">adresse IP correcte  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">etat_connexion  </td><td class="markdownTableBodyNone"><span class="tt">connecte</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">status_mesure  </td><td class="markdownTableBodyNone"><span class="tt">stop</span> ou <span class="tt">idle</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">date_dernier_contact  </td><td class="markdownTableBodyNone">date récente  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3038"></a>
+Résultat observé</h2>
+<p>MariaDB [qai_db]&gt; SELECT -&gt; mac_wifi, -&gt; hostname, -&gt; ip, -&gt; etat_connexion, -&gt; status_mesure, -&gt; date_dernier_contact -&gt; FROM boitier_qai -&gt; WHERE mac_wifi = 'D8:3A:DD:DD:16:44'; +----------------&mdash;+-------&mdash;+------------&mdash;+-------------&mdash;+------------&mdash;+-------------------&mdash;+ | mac_wifi | hostname | ip | etat_connexion | status_mesure | date_dernier_contact | +----------------&mdash;+-------&mdash;+------------&mdash;+-------------&mdash;+------------&mdash;+-------------------&mdash;+ | D8:3A:DD:DD:16:44 | qai | 192.168.70.13 | connecte_mqtt | stop | 2026-05-15 14:18:58 | +----------------&mdash;+-------&mdash;+------------&mdash;+-------------&mdash;+------------&mdash;+-------------------&mdash;+ 1 row in set (0,001 sec)</p>
+<p>La table boitier_qai est correctement mise à jour par les services serveur.</p>
+<p>Champ Résultat MAC Wi-Fi OK Hostname OK IP OK État connexion OK — connecte_mqtt Status mesure OK — stop Dernier contact OK — date récente</p>
+<p>Remarque : la date <span class="tt">date_dernier_contact</span> est stockée en UTC dans MariaDB. L’écart de 2 heures avec l’heure affichée par <span class="tt">journalctl</span> est normal car la machine est en heure locale Europe/Paris, soit UTC+2 au mois de mai.</p>
+<p>Résultat étape 5 : OK</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3039"></a>
+Étape 6 — Vérification LEDs</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3040"></a>
+Action</h3>
+<p>Observer les LEDs du boîtier.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3042"></a>
+Résultat attendu</h3>
+<p>Les LEDs affichent un état cohérent : Le status MQTT indique :</p>
+<div class="fragment"><div class="line">&quot;mqtt_connecte&quot;: true,</div>
+<div class="line">&quot;status_mesure&quot;: &quot;stop&quot;,</div>
+<div class="line">&quot;campagne_active&quot;: false,</div>
+<div class="line">&quot;mesure_active&quot;: false,</div>
+<div class="line">&quot;erreurs_actives&quot;: {},</div>
+<div class="line">&quot;codes_led_actifs&quot;: [&quot;NON_APPAIRE&quot;]</div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur attendue  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Erreur active  </td><td class="markdownTableBodyNone">aucune  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Code LED actif  </td><td class="markdownTableBodyNone"><span class="tt">NON_APPAIRE</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">LED verte  </td><td class="markdownTableBodyNone">éteinte  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">LED rouge  </td><td class="markdownTableBodyNone">éteinte  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">LED orange  </td><td class="markdownTableBodyNone">clignotement lent, environ 1 Hz  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Signification  </td><td class="markdownTableBodyNone">boîtier fonctionnel, connecté MQTT, mais non appairé  </td></tr>
+</table>
+<p>Le test est validé si la LED orange clignote à 1Hz (lentement) et si aucune LED rouge n’indique une erreur.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3043"></a>
+Résultat observé</h2>
+<p>La led orange cligonotte à 1Hz, les deux autres sont éteintes.</p>
+<p>Résultat étape 6 : OK</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3044"></a>
+5. Critères de réussite</h1>
+<p>Le test est validé si :</p>
+<ul>
+<li>le boîtier démarre sans erreur critique ;</li>
+<li>l’annonce MQTT est reçue ;</li>
+<li>le status MQTT est reçu ;</li>
+<li>MariaDB est mise à jour ;</li>
+<li>les LEDs correspondent à l’état réel ;</li>
+<li>aucune exception bloquante n’apparaît dans les logs.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3046"></a>
+6. Critères d’échec</h1>
+<p>Le test est considéré en échec si :</p>
+<ul>
+<li>le capteur n’est pas détecté ;</li>
+<li>MQTT ne se connecte pas ;</li>
+<li>aucun message n’est publié ;</li>
+<li>la base n’est pas mise à jour ;</li>
+<li>les LEDs affichent un état incohérent ;</li>
+<li>le programme quitte brutalement.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3048"></a>
+7. Résultat du test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Résultat  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Test réalisé par  </td><td class="markdownTableBodyNone">JMP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Date  </td><td class="markdownTableBodyNone">15/05/2026  </td></tr>
+</table>
+<p>| Résultat global | SUCCÈS | | Observations | |</p>
+<hr  />
+ </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

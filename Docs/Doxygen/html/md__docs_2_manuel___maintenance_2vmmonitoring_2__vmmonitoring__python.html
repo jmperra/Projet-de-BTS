@@ -1,0 +1,565 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche installation de Python 3.15 et des bibliothèques QAI sur la VM de monitoring</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche installation de Python 3.15 et des bibliothèques QAI sur la VM de monitoring </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md2174"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2175"></a>
+Présentation</h1>
+<p>La VM de monitoring du projet QAI héberge la partie serveur de l'application. Elle exécute les scripts Python qui reçoivent les annonces des boîtiers, les mesures, les statuts et la surveillance des mesures.</p>
+<p>Le système conserve son Python Debian. Une version spécifique de Python est installée séparément dans <span class="tt">/opt/python/3.15</span>. Le projet serveur utilise ensuite un environnement virtuel dédié situé dans <span class="tt">/opt/qaimonitor/venv</span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2177"></a>
+Objectifs</h1>
+<p>Cette installation permet :</p>
+<ul>
+<li>de conserver le Python système sans modifier <span class="tt">/usr/bin/python3</span> ;</li>
+<li>d'utiliser Python 3.15 pour les scripts du serveur QAI ;</li>
+<li>d'isoler les bibliothèques du projet dans un environnement virtuel ;</li>
+<li>d'exécuter les traitements Python via des services systemd ;</li>
+<li>de faciliter les contrôles, les redémarrages et le dépannage.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2179"></a>
+Arborescence observée dans <span class="tt">/opt</span></h1>
+<p>Commande utilisée :</p>
+<div class="fragment"><div class="line">cd /opt</div>
+<div class="line">tree -d</div>
+</div><!-- fragment --><p>Éléments principaux :</p>
+<div class="fragment"><div class="line">/opt</div>
+<div class="line">├── nodered</div>
+<div class="line">├── nodered-public</div>
+<div class="line">├── python</div>
+<div class="line">│   └── 3.15</div>
+<div class="line">├── qai_common</div>
+<div class="line">└── qaimonitor</div>
+<div class="line">    ├── scripts</div>
+<div class="line">    │   ├── config</div>
+<div class="line">    │   ├── logs</div>
+<div class="line">    │   └── __pycache__</div>
+<div class="line">    └── venv</div>
+<div class="line">        ├── bin</div>
+<div class="line">        ├── include</div>
+<div class="line">        └── lib</div>
+<div class="line">            └── python3.15</div>
+<div class="line">                └── site-packages</div>
+</div><!-- fragment --><p>Le serveur Python du projet QAI est installé dans :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor</div>
+</div><!-- fragment --><p>L'environnement virtuel utilisé par les scripts serveur est :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor/venv</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2181"></a>
+Vérification du Python système</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">python3 --version</div>
+<div class="line">which python3</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">/usr/bin/python3</div>
+</div><!-- fragment --><p>Le Python système doit rester celui fourni par Debian. Il ne doit pas être remplacé.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2183"></a>
+Python 3.15 installé dans <span class="tt">/opt</span></h1>
+<p>Python 3.15 est installé dans :</p>
+<div class="fragment"><div class="line">/opt/python/3.15</div>
+</div><!-- fragment --><p>Commande de contrôle :</p>
+<div class="fragment"><div class="line">/opt/python/3.15/bin/python3.15 --version</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Python 3.15.0b1</div>
+</div><!-- fragment --><p>Cette installation est indépendante du Python système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2185"></a>
+Pourquoi ne pas remplacer le Python système ?</h1>
+<p>Sur Debian, Python est utilisé par plusieurs composants système :</p>
+<ul>
+<li>gestionnaire de paquets ;</li>
+<li>scripts d'administration ;</li>
+<li>services système ;</li>
+<li>outils réseau ;</li>
+<li>modules installés avec <span class="tt">apt</span>.</li>
+</ul>
+<p>Modifier <span class="tt">/usr/bin/python3</span> pourrait provoquer des erreurs système. La solution retenue consiste donc à installer Python 3.15 dans <span class="tt">/opt/python/3.15</span>, puis à utiliser un environnement virtuel dédié au serveur QAI.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2187"></a>
+Création de l'environnement virtuel serveur</h1>
+<p>Créer le répertoire du projet serveur :</p>
+<div class="fragment"><div class="line">sudo mkdir -p /opt/qaimonitor</div>
+</div><!-- fragment --><p>Créer l'environnement virtuel :</p>
+<div class="fragment"><div class="line">/opt/python/3.15/bin/python3.15 -m venv /opt/qaimonitor/venv</div>
+</div><!-- fragment --><p>L'environnement virtuel est installé dans :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor/venv</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2189"></a>
+Vérification de l'environnement virtuel</h1>
+<p>Activer l'environnement :</p>
+<div class="fragment"><div class="line">source /opt/qaimonitor/venv/bin/activate</div>
+</div><!-- fragment --><p>Contrôler le Python utilisé :</p>
+<div class="fragment"><div class="line">which python</div>
+<div class="line">python --version</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor/venv/bin/python</div>
+<div class="line">Python 3.15.0b1</div>
+</div><!-- fragment --><p>Désactiver l'environnement :</p>
+<div class="fragment"><div class="line">deactivate</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2191"></a>
+Récupération du code du projet</h1>
+<p>Le code source du projet est disponible sur GitLab dans les releases :</p>
+<div class="fragment"><div class="line">https://gitlab.com/jeanmichel.perra/e6mqa/-/releases</div>
+</div><!-- fragment --><p>Le code serveur est placé dans :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor/scripts</div>
+</div><!-- fragment --><p>La bibliothèque commune du projet est placée dans :</p>
+<div class="fragment"><div class="line">/opt/qai_common</div>
+</div><!-- fragment --><p>Arborescence utile :</p>
+<div class="fragment"><div class="line">/opt</div>
+<div class="line">├── python/3.15</div>
+<div class="line">├── qai_common</div>
+<div class="line">└── qaimonitor</div>
+<div class="line">    ├── scripts</div>
+<div class="line">    │   ├── config</div>
+<div class="line">    │   └── logs</div>
+<div class="line">    └── venv</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2193"></a>
+Installation des bibliothèques Python serveur</h1>
+<p>Activer l'environnement virtuel :</p>
+<div class="fragment"><div class="line">source /opt/qaimonitor/venv/bin/activate</div>
+</div><!-- fragment --><p>Mettre à jour les outils Python :</p>
+<div class="fragment"><div class="line">pip install --upgrade pip setuptools</div>
+</div><!-- fragment --><p>Installer les bibliothèques nécessaires au serveur :</p>
+<div class="fragment"><div class="line">pip install paho-mqtt python-dotenv mysql-connector-python</div>
+</div><!-- fragment --><p>Installer la bibliothèque commune du projet :</p>
+<div class="fragment"><div class="line">pip install -e /opt/qai_common</div>
+</div><!-- fragment --><p>Désactiver l'environnement :</p>
+<div class="fragment"><div class="line">deactivate</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2195"></a>
+Bibliothèques installées</h1>
+<p>Commande de contrôle :</p>
+<div class="fragment"><div class="line">source /opt/qaimonitor/venv/bin/activate</div>
+<div class="line">pip list</div>
+<div class="line">deactivate</div>
+</div><!-- fragment --><p>Bibliothèques principales observées dans l'environnement virtuel :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Bibliothèque  </th><th class="markdownTableHeadRight">Version observée  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">paho-mqtt</span>  </td><td class="markdownTableBodyRight">2.1.0  </td><td class="markdownTableBodyNone">Réception des messages MQTT des boîtiers  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">python-dotenv</span>  </td><td class="markdownTableBodyRight">1.2.2  </td><td class="markdownTableBodyNone">Chargement des paramètres depuis les fichiers <span class="tt">.env</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">mysql-connector-python</span>  </td><td class="markdownTableBodyRight">9.7.0  </td><td class="markdownTableBodyNone">Connexion à MariaDB/MySQL  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">qai-common</span>  </td><td class="markdownTableBodyRight">0.1.0  </td><td class="markdownTableBodyNone">Fonctions communes du projet QAI  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">pip</span>  </td><td class="markdownTableBodyRight">26.1.1  </td><td class="markdownTableBodyNone">Gestion des paquets Python  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2197"></a>
+Vérification des imports Python</h1>
+<p>Activer l'environnement :</p>
+<div class="fragment"><div class="line">source /opt/qaimonitor/venv/bin/activate</div>
+</div><!-- fragment --><p>Tester les bibliothèques principales :</p>
+<div class="fragment"><div class="line">python -c &quot;import paho.mqtt.client; print(&#39;paho-mqtt OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import dotenv; print(&#39;python-dotenv OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import mysql.connector; print(&#39;mysql-connector-python OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import qai_common; print(&#39;qai-common OK&#39;)&quot;</div>
+</div><!-- fragment --><p>Désactiver :</p>
+<div class="fragment"><div class="line">deactivate</div>
+</div><!-- fragment --><p>Aucune erreur ne doit apparaître.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2199"></a>
+Scripts Python du serveur de monitoring</h1>
+<p>Les scripts du serveur sont placés dans :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor/scripts</div>
+</div><!-- fragment --><p>Scripts lancés par systemd :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Script  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="reception__annonce__boitier_8py.html">reception_annonce_boitier.py</a></span>  </td><td class="markdownTableBodyNone">Réception des annonces MQTT des boîtiers  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="reception__mesures_8py.html">reception_mesures.py</a></span>  </td><td class="markdownTableBodyNone">Réception des mesures QAI  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="reception__status__boitier_8py.html">reception_status_boitier.py</a></span>  </td><td class="markdownTableBodyNone">Réception des statuts des boîtiers  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="surveillance__mesures_8py.html">surveillance_mesures.py</a></span>  </td><td class="markdownTableBodyNone">Surveillance de la fraîcheur des mesures  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2201"></a>
+Services systemd du serveur</h1>
+<p>Le serveur utilise plusieurs services systemd, un par traitement Python.</p>
+<p>Services observés :</p>
+<div class="fragment"><div class="line">qaimonitor-annonces.service</div>
+<div class="line">qaimonitor-mesures.service</div>
+<div class="line">qaimonitor-status.service</div>
+<div class="line">qaimonitor-surveillance-mesures.service</div>
+</div><!-- fragment --><p>Processus observés :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor/venv/bin/python -u /opt/qaimonitor/scripts/reception_annonce_boitier.py</div>
+<div class="line">/opt/qaimonitor/venv/bin/python -u /opt/qaimonitor/scripts/reception_mesures.py</div>
+<div class="line">/opt/qaimonitor/venv/bin/python -u /opt/qaimonitor/scripts/reception_status_boitier.py</div>
+<div class="line">/opt/qaimonitor/venv/bin/python /opt/qaimonitor/scripts/surveillance_mesures.py</div>
+</div><!-- fragment --><p>Les services utilisent explicitement :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor/venv/bin/python</div>
+</div><!-- fragment --><p>Ils n'utilisent donc pas le Python système <span class="tt">/usr/bin/python3</span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2203"></a>
+Exemple de service systemd</h1>
+<p>Exemple pour le service de réception des annonces :</p>
+<div class="fragment"><div class="line">[Unit]</div>
+<div class="line">Description=QAI Monitor - réception des annonces boîtiers</div>
+<div class="line">After=network-online.target mariadb.service mosquitto.service</div>
+<div class="line">Wants=network-online.target</div>
+<div class="line"> </div>
+<div class="line">[Service]</div>
+<div class="line">Type=simple</div>
+<div class="line">User=adminmonitor</div>
+<div class="line">Group=adminmonitor</div>
+<div class="line">WorkingDirectory=/opt/qaimonitor/scripts</div>
+<div class="line">ExecStart=/opt/qaimonitor/venv/bin/python -u /opt/qaimonitor/scripts/reception_annonce_boitier.py</div>
+<div class="line">Restart=always</div>
+<div class="line">RestartSec=10</div>
+<div class="line">StandardOutput=journal</div>
+<div class="line">StandardError=journal</div>
+<div class="line">SyslogIdentifier=qaimonitor-annonces</div>
+<div class="line"> </div>
+<div class="line">[Install]</div>
+<div class="line">WantedBy=multi-user.target</div>
+</div><!-- fragment --><p>Le même principe est appliqué aux autres scripts serveur.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2205"></a>
+Activation et redémarrage des services</h1>
+<p>Recharger systemd après modification d'un service :</p>
+<div class="fragment"><div class="line">sudo systemctl daemon-reload</div>
+</div><!-- fragment --><p>Activer les services au démarrage :</p>
+<div class="fragment"><div class="line">sudo systemctl enable qaimonitor-annonces.service</div>
+<div class="line">sudo systemctl enable qaimonitor-mesures.service</div>
+<div class="line">sudo systemctl enable qaimonitor-status.service</div>
+<div class="line">sudo systemctl enable qaimonitor-surveillance-mesures.service</div>
+</div><!-- fragment --><p>Démarrer les services :</p>
+<div class="fragment"><div class="line">sudo systemctl start qaimonitor-annonces.service</div>
+<div class="line">sudo systemctl start qaimonitor-mesures.service</div>
+<div class="line">sudo systemctl start qaimonitor-status.service</div>
+<div class="line">sudo systemctl start qaimonitor-surveillance-mesures.service</div>
+</div><!-- fragment --><p>Redémarrer les services :</p>
+<div class="fragment"><div class="line">sudo systemctl restart qaimonitor-annonces.service</div>
+<div class="line">sudo systemctl restart qaimonitor-mesures.service</div>
+<div class="line">sudo systemctl restart qaimonitor-status.service</div>
+<div class="line">sudo systemctl restart qaimonitor-surveillance-mesures.service</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2207"></a>
+Contrôle des services</h1>
+<p>Contrôler un service précis :</p>
+<div class="fragment"><div class="line">systemctl status qaimonitor-annonces.service</div>
+<div class="line">systemctl status qaimonitor-mesures.service</div>
+<div class="line">systemctl status qaimonitor-status.service</div>
+<div class="line">systemctl status qaimonitor-surveillance-mesures.service</div>
+</div><!-- fragment --><p>Afficher la configuration complète d'un service :</p>
+<div class="fragment"><div class="line">sudo systemctl cat qaimonitor-annonces.service</div>
+<div class="line">sudo systemctl cat qaimonitor-mesures.service</div>
+<div class="line">sudo systemctl cat qaimonitor-status.service</div>
+<div class="line">sudo systemctl cat qaimonitor-surveillance-mesures.service</div>
+</div><!-- fragment --><p>Afficher tous les services QAI détectés dans l'état systemd :</p>
+<div class="fragment"><div class="line">systemctl status | grep qai</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">qaimonitor-annonces.service</div>
+<div class="line">qaimonitor-mesures.service</div>
+<div class="line">qaimonitor-status.service</div>
+<div class="line">qaimonitor-surveillance-mesures.service</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2209"></a>
+Correction de commande</h1>
+<p>La commande suivante est incorrecte :</p>
+<div class="fragment"><div class="line">systemctl status | qai</div>
+</div><!-- fragment --><p>Elle provoque l'erreur :</p>
+<div class="fragment"><div class="line">bash: qai : commande introuvable</div>
+</div><!-- fragment --><p>Explication : après le caractère <span class="tt">|</span>, le shell attend une commande. Ici, <span class="tt">qai</span> est interprété comme une commande, mais elle n'existe pas.</p>
+<p>La bonne commande est :</p>
+<div class="fragment"><div class="line">systemctl status | grep qai</div>
+</div><!-- fragment --><p>On peut aussi utiliser :</p>
+<div class="fragment"><div class="line">systemctl list-units &#39;*qai*&#39;</div>
+<div class="line">systemctl list-units &#39;qaimonitor-*&#39;</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2211"></a>
+Journaux des services</h1>
+<p>Afficher les journaux d'un service :</p>
+<div class="fragment"><div class="line">journalctl -u qaimonitor-annonces.service</div>
+<div class="line">journalctl -u qaimonitor-mesures.service</div>
+<div class="line">journalctl -u qaimonitor-status.service</div>
+<div class="line">journalctl -u qaimonitor-surveillance-mesures.service</div>
+</div><!-- fragment --><p>Suivre les journaux en direct :</p>
+<div class="fragment"><div class="line">journalctl -u qaimonitor-annonces.service -f</div>
+<div class="line">journalctl -u qaimonitor-mesures.service -f</div>
+<div class="line">journalctl -u qaimonitor-status.service -f</div>
+<div class="line">journalctl -u qaimonitor-surveillance-mesures.service -f</div>
+</div><!-- fragment --><p>Afficher les journaux récents de tous les services QAI Monitor :</p>
+<div class="fragment"><div class="line">journalctl -u qaimonitor-annonces.service -u qaimonitor-mesures.service -u qaimonitor-status.service -u qaimonitor-surveillance-mesures.service -n 100</div>
+</div><!-- fragment --><p>Suivre tous les journaux QAI Monitor en direct :</p>
+<div class="fragment"><div class="line">journalctl -u qaimonitor-annonces.service -u qaimonitor-mesures.service -u qaimonitor-status.service -u qaimonitor-surveillance-mesures.service -f</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2213"></a>
+Éléments de contrôle attendus</h1>
+<p>Le bon fonctionnement est confirmé si :</p>
+<ul>
+<li>les services <span class="tt">qaimonitor-*</span> sont actifs ;</li>
+<li>les processus utilisent <span class="tt">/opt/qaimonitor/venv/bin/python</span> ;</li>
+<li>les scripts du répertoire <span class="tt">/opt/qaimonitor/scripts</span> sont lancés ;</li>
+<li>les imports Python ne génèrent aucune erreur ;</li>
+<li>les messages MQTT des boîtiers sont reçus ;</li>
+<li>les mesures sont enregistrées en base ;</li>
+<li>les statuts des boîtiers sont mis à jour ;</li>
+<li>la surveillance des mesures fonctionne.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2215"></a>
+Commandes de contrôle récapitulatives</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2216"></a>
+Python système</h2>
+<div class="fragment"><div class="line">python3 --version</div>
+<div class="line">which python3</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2217"></a>
+Python 3.15 installé dans <span class="tt">/opt</span></h2>
+<div class="fragment"><div class="line">/opt/python/3.15/bin/python3.15 --version</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2218"></a>
+Environnement virtuel serveur</h2>
+<div class="fragment"><div class="line">source /opt/qaimonitor/venv/bin/activate</div>
+<div class="line">which python</div>
+<div class="line">python --version</div>
+<div class="line">deactivate</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2219"></a>
+Bibliothèques serveur</h2>
+<div class="fragment"><div class="line">source /opt/qaimonitor/venv/bin/activate</div>
+<div class="line">pip list</div>
+<div class="line">deactivate</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2220"></a>
+Imports Python</h2>
+<div class="fragment"><div class="line">source /opt/qaimonitor/venv/bin/activate</div>
+<div class="line">python -c &quot;import paho.mqtt.client; print(&#39;paho-mqtt OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import dotenv; print(&#39;python-dotenv OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import mysql.connector; print(&#39;mysql-connector-python OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import qai_common; print(&#39;qai-common OK&#39;)&quot;</div>
+<div class="line">deactivate</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2221"></a>
+Services QAI Monitor</h2>
+<div class="fragment"><div class="line">systemctl status | grep qai</div>
+<div class="line">systemctl list-units &#39;*qai*&#39;</div>
+<div class="line">systemctl list-units &#39;qaimonitor-*&#39;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2222"></a>
+Journaux</h2>
+<div class="fragment"><div class="line">journalctl -u qaimonitor-annonces.service -f</div>
+<div class="line">journalctl -u qaimonitor-mesures.service -f</div>
+<div class="line">journalctl -u qaimonitor-status.service -f</div>
+<div class="line">journalctl -u qaimonitor-surveillance-mesures.service -f</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2224"></a>
+Procédure de dépannage</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Problème  </th><th class="markdownTableHeadNone">Vérification  </th><th class="markdownTableHeadNone">Correction possible  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Mauvais Python utilisé  </td><td class="markdownTableBodyNone"><span class="tt">which python</span>  </td><td class="markdownTableBodyNone">Activer <span class="tt">/opt/qaimonitor/venv</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Python système modifié  </td><td class="markdownTableBodyNone"><span class="tt">which python3</span>  </td><td class="markdownTableBodyNone">Ne pas modifier <span class="tt">/usr/bin/python3</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Bibliothèque absente  </td><td class="markdownTableBodyNone"><span class="tt">pip list</span>  </td><td class="markdownTableBodyNone">Réinstaller dans le venv serveur  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Erreur d'import  </td><td class="markdownTableBodyNone"><span class="tt">python -c "import module"</span>  </td><td class="markdownTableBodyNone">Installer le module manquant  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Service arrêté  </td><td class="markdownTableBodyNone"><span class="tt">systemctl status qaimonitor-...</span>  </td><td class="markdownTableBodyNone"><span class="tt">sudo systemctl restart qaimonitor-...</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Erreur au démarrage  </td><td class="markdownTableBodyNone"><span class="tt">journalctl -u qaimonitor-...</span>  </td><td class="markdownTableBodyNone">Lire les journaux du service concerné  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Service non activé  </td><td class="markdownTableBodyNone"><span class="tt">systemctl is-enabled qaimonitor-...</span>  </td><td class="markdownTableBodyNone"><span class="tt">sudo systemctl enable qaimonitor-...</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Commande avec pipe incorrecte  </td><td class="markdownTableBodyNone"><span class="tt">systemctl status \| qai</span>  </td><td class="markdownTableBodyNone">Utiliser <span class="tt">systemctl status \| grep qai</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Base de données inaccessible  </td><td class="markdownTableBodyNone">logs du service mesures  </td><td class="markdownTableBodyNone">Vérifier MariaDB/MySQL et la configuration  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Broker MQTT inaccessible  </td><td class="markdownTableBodyNone">logs annonces/mesures/status  </td><td class="markdownTableBodyNone">Vérifier Mosquitto et les paramètres MQTT  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2226"></a>
+Fichiers et répertoires importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Chemin  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/usr/bin/python3</span>  </td><td class="markdownTableBodyNone">Python système Debian  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/python/3.15</span>  </td><td class="markdownTableBodyNone">Installation indépendante de Python 3.15  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/python/3.15/bin/python3.15</span>  </td><td class="markdownTableBodyNone">Exécutable Python 3.15  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qaimonitor</span>  </td><td class="markdownTableBodyNone">Répertoire principal du serveur QAI Monitor  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qaimonitor/venv</span>  </td><td class="markdownTableBodyNone">Environnement virtuel Python du serveur  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qaimonitor/venv/bin/python</span>  </td><td class="markdownTableBodyNone">Python utilisé par les services serveur  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qaimonitor/scripts</span>  </td><td class="markdownTableBodyNone">Scripts Python du serveur  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qaimonitor/scripts/config</span>  </td><td class="markdownTableBodyNone">Configuration des scripts serveur  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qaimonitor/scripts/logs</span>  </td><td class="markdownTableBodyNone">Répertoire de logs applicatifs si utilisé  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qai_common</span>  </td><td class="markdownTableBodyNone">Bibliothèque commune du projet  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/qaimonitor-annonces.service</span>  </td><td class="markdownTableBodyNone">Service de réception des annonces  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/qaimonitor-mesures.service</span>  </td><td class="markdownTableBodyNone">Service de réception des mesures  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/qaimonitor-status.service</span>  </td><td class="markdownTableBodyNone">Service de réception des statuts  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/qaimonitor-surveillance-mesures.service</span>  </td><td class="markdownTableBodyNone">Service de surveillance des mesures  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/var/log/journal</span>  </td><td class="markdownTableBodyNone">Journaux systemd  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2228"></a>
+Synthèse</h1>
+<p>La VM de monitoring conserve le Python système Debian :</p>
+<div class="fragment"><div class="line">/usr/bin/python3</div>
+</div><!-- fragment --><p>Une version indépendante de Python est installée dans :</p>
+<div class="fragment"><div class="line">/opt/python/3.15</div>
+</div><!-- fragment --><p>Le serveur QAI Monitor utilise l'environnement virtuel :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor/venv</div>
+</div><!-- fragment --><p>Les services systemd lancent les scripts avec :</p>
+<div class="fragment"><div class="line">/opt/qaimonitor/venv/bin/python</div>
+</div><!-- fragment --><p>Les services actifs observés sont :</p>
+<div class="fragment"><div class="line">qaimonitor-annonces.service</div>
+<div class="line">qaimonitor-mesures.service</div>
+<div class="line">qaimonitor-status.service</div>
+<div class="line">qaimonitor-surveillance-mesures.service</div>
+</div><!-- fragment --><p>Cette organisation isole les traitements Python du serveur QAI du système Debian, tout en assurant un démarrage automatique et une supervision par systemd. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

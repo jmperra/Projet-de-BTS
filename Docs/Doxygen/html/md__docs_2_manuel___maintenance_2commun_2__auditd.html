@@ -1,0 +1,454 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche configuration et explication du service auditd</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2commun_2__auditd.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche configuration et explication du service auditd </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md363"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md364"></a>
+Introduction</h1>
+<p>Le service <b>auditd</b> permet de mettre en place une journalisation de sécurité avancée sur un système Linux. Il sert à surveiller certaines actions sensibles, comme la modification des comptes utilisateurs, des fichiers de configuration SSH, des règles de pare-feu ou des services système.</p>
+<p>Dans le cadre du projet QAI, <span class="tt">auditd</span> permet d'améliorer la traçabilité des actions d'administration et de faciliter l'analyse en cas d'incident de sécurité.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md366"></a>
+1. Installation du service auditd</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md367"></a>
+Installation</h2>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt install auditd -y</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md368"></a>
+Vérification du service</h2>
+<div class="fragment"><div class="line">systemctl status auditd</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">● auditd.service - Security Audit Logging Service</div>
+<div class="line">     Loaded: loaded</div>
+<div class="line">     Active: active (running)</div>
+</div><!-- fragment --><p>Le service <span class="tt">auditd</span> est actif et démarré automatiquement avec le système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md370"></a>
+2. Vérification de l'état d'audit</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md371"></a>
+Commande</h2>
+<div class="fragment"></div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md372"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">enabled 1</div>
+<div class="line">failure 1</div>
+<div class="line">pid 49091</div>
+<div class="line">rate_limit 0</div>
+<div class="line">backlog_limit 8192</div>
+<div class="line">lost 0</div>
+<div class="line">backlog 0</div>
+<div class="line">backlog_wait_time 60000</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md373"></a>
+Explication</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">enabled 1  </td><td class="markdownTableBodyNone">Le système d'audit est activé  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">failure 1  </td><td class="markdownTableBodyNone">En cas d'erreur, un message est envoyé dans les journaux système  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">pid  </td><td class="markdownTableBodyNone">Identifiant du processus auditd  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">backlog_limit 8192  </td><td class="markdownTableBodyNone">Taille de la file d'attente des événements  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">lost 0  </td><td class="markdownTableBodyNone">Aucun événement d'audit n'a été perdu  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">backlog 0  </td><td class="markdownTableBodyNone">Aucun événement n'est en attente de traitement  </td></tr>
+</table>
+<p>La valeur importante est :</p>
+<div class="fragment"><div class="line">lost 0</div>
+</div><!-- fragment --><p>Elle indique qu'aucun événement d'audit n'a été perdu.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md375"></a>
+3. Configuration principale du service</h1>
+<p>Le fichier principal de configuration est :</p>
+<div class="fragment"><div class="line">/etc/audit/auditd.conf</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md376"></a>
+Paramètres importants observés</h2>
+<div class="fragment"><div class="line">write_logs = yes</div>
+<div class="line">log_file = /var/log/audit/audit.log</div>
+<div class="line">log_format = ENRICHED</div>
+<div class="line">max_log_file = 8</div>
+<div class="line">num_logs = 5</div>
+<div class="line">max_log_file_action = ROTATE</div>
+<div class="line">space_left_action = SYSLOG</div>
+<div class="line">admin_space_left_action = SUSPEND</div>
+<div class="line">disk_full_action = SUSPEND</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md377"></a>
+Explication</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Explication  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">write_logs = yes  </td><td class="markdownTableBodyNone">Les événements sont écrits dans un fichier de log  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">log_file  </td><td class="markdownTableBodyNone">Emplacement du journal principal  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">log_format = ENRICHED  </td><td class="markdownTableBodyNone">Les logs contiennent des informations enrichies  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">max_log_file = 8  </td><td class="markdownTableBodyNone">Taille maximale d'un fichier de log  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">num_logs = 5  </td><td class="markdownTableBodyNone">Nombre de fichiers conservés lors de la rotation  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">max_log_file_action = ROTATE  </td><td class="markdownTableBodyNone">Les anciens logs sont conservés par rotation  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">space_left_action = SYSLOG  </td><td class="markdownTableBodyNone">Alerte système si l'espace disque devient faible  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">disk_full_action = SUSPEND  </td><td class="markdownTableBodyNone">Suspension de l'audit si le disque est plein  </td></tr>
+</table>
+<p>Cette configuration permet de conserver les événements d'audit tout en évitant que les fichiers de log remplissent complètement le disque.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md379"></a>
+4. Fichier de règles du projet QAI</h1>
+<p>Les règles spécifiques au projet sont stockées dans :</p>
+<div class="fragment"><div class="line">/etc/audit/rules.d/e6-hardening.rules</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md380"></a>
+Contenu du fichier</h2>
+<div class="fragment"><div class="line">-w /etc/passwd -p wa -k identity</div>
+<div class="line">-w /etc/shadow -p wa -k identity</div>
+<div class="line">-w /etc/group -p wa -k identity</div>
+<div class="line"> </div>
+<div class="line">-w /etc/sudoers -p wa -k sudoers</div>
+<div class="line"> </div>
+<div class="line">-w /etc/ssh/sshd_config -p wa -k sshd</div>
+<div class="line">-w /etc/ssh/sshd_config.d/ -p wa -k sshd</div>
+<div class="line"> </div>
+<div class="line">-w /etc/ufw/ -p wa -k firewall</div>
+<div class="line"> </div>
+<div class="line">-w /etc/fail2ban/ -p wa -k fail2ban</div>
+<div class="line"> </div>
+<div class="line">-w /etc/systemd/system/ -p wa -k services</div>
+<div class="line"> </div>
+<div class="line">-w /var/log/auth.log -p wa -k authlog</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md382"></a>
+5. Explication des règles d'audit</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md383"></a>
+Surveillance des comptes utilisateurs</h2>
+<div class="fragment"><div class="line">-w /etc/passwd -p wa -k identity</div>
+<div class="line">-w /etc/shadow -p wa -k identity</div>
+<div class="line">-w /etc/group -p wa -k identity</div>
+</div><!-- fragment --><p>Ces règles surveillent les fichiers liés aux utilisateurs et aux groupes.</p>
+<p>Elles permettent de détecter :</p>
+<ul>
+<li>la création d'un utilisateur ;</li>
+<li>la suppression d'un utilisateur ;</li>
+<li>la modification d'un mot de passe ;</li>
+<li>la modification d'un groupe.</li>
+</ul>
+<p>Le mot-clé utilisé pour rechercher ces événements est :</p>
+<div class="fragment"><div class="line">identity</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md385"></a>
+Surveillance des droits sudo</h2>
+<div class="fragment"><div class="line">-w /etc/sudoers -p wa -k sudoers</div>
+</div><!-- fragment --><p>Cette règle surveille le fichier principal de configuration <span class="tt">sudo</span>.</p>
+<p>Elle permet de détecter une modification des droits d'administration.</p>
+<p>Le mot-clé de recherche est :</p>
+<div class="fragment"><div class="line">sudoers</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md387"></a>
+Surveillance de la configuration SSH</h2>
+<div class="fragment"><div class="line">-w /etc/ssh/sshd_config -p wa -k sshd</div>
+<div class="line">-w /etc/ssh/sshd_config.d/ -p wa -k sshd</div>
+</div><!-- fragment --><p>Ces règles surveillent la configuration du serveur SSH.</p>
+<p>Elles permettent de détecter une modification :</p>
+<ul>
+<li>du fichier principal <span class="tt">/etc/ssh/sshd_config</span> ;</li>
+<li>des fichiers complémentaires dans <span class="tt">/etc/ssh/sshd_config.d/</span>.</li>
+</ul>
+<p>Le mot-clé de recherche est :</p>
+<div class="fragment"><div class="line">sshd</div>
+</div><!-- fragment --><p>Cette surveillance est importante car SSH est le service utilisé pour l'administration distante du serveur QAI.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md389"></a>
+Surveillance du pare-feu UFW</h2>
+<div class="fragment"><div class="line">-w /etc/ufw/ -p wa -k firewall</div>
+</div><!-- fragment --><p>Cette règle surveille les fichiers de configuration du pare-feu UFW.</p>
+<p>Elle permet de tracer les modifications des règles réseau, par exemple l'ouverture ou la suppression d'un port.</p>
+<p>Le mot-clé de recherche est :</p>
+<div class="fragment"><div class="line">firewall</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md391"></a>
+Surveillance de Fail2ban</h2>
+<div class="fragment"><div class="line">-w /etc/fail2ban/ -p wa -k fail2ban</div>
+</div><!-- fragment --><p>Cette règle surveille la configuration de Fail2ban.</p>
+<p>Elle permet de détecter une modification des règles de bannissement ou des paramètres de protection contre les attaques par force brute.</p>
+<p>Le mot-clé de recherche est :</p>
+<div class="fragment"><div class="line">fail2ban</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md393"></a>
+Surveillance des services systemd</h2>
+<div class="fragment"><div class="line">-w /etc/systemd/system/ -p wa -k services</div>
+</div><!-- fragment --><p>Cette règle surveille les services personnalisés du système.</p>
+<p>Elle permet de détecter une modification, une création ou une suppression de service.</p>
+<p>Le mot-clé de recherche est :</p>
+<div class="fragment"><div class="line">services</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md395"></a>
+Surveillance des journaux d'authentification</h2>
+<div class="fragment"><div class="line">-w /var/log/auth.log -p wa -k authlog</div>
+</div><!-- fragment --><p>Cette règle surveille le journal des authentifications.</p>
+<p>Elle permet de tracer les modifications du fichier contenant les événements liés à SSH, sudo et aux ouvertures de session.</p>
+<p>Le mot-clé de recherche est :</p>
+<div class="fragment"><div class="line">authlog</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md397"></a>
+6. Chargement des règles</h1>
+<p>Après modification des fichiers dans <span class="tt">/etc/audit/rules.d/</span>, les règles doivent être rechargées.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md398"></a>
+Commande</h2>
+<div class="fragment"><div class="line">augenrules --load</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md399"></a>
+Redémarrage du service</h2>
+<div class="fragment"><div class="line">systemctl restart auditd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md400"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">enabled 1</div>
+<div class="line">failure 1</div>
+<div class="line">backlog_limit 8192</div>
+<div class="line">lost 0</div>
+</div><!-- fragment --><p>Les règles sont chargées et le service continue de fonctionner normalement.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md402"></a>
+7. Vérification des règles actives</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md403"></a>
+Commande</h2>
+<div class="fragment"><div class="line">auditctl -l</div>
+</div><!-- fragment --><p>Cette commande permet d'afficher les règles actuellement chargées par le noyau.</p>
+<p>Exemple de règles attendues :</p>
+<div class="fragment"><div class="line">-w /etc/passwd -p wa -k identity</div>
+<div class="line">-w /etc/shadow -p wa -k identity</div>
+<div class="line">-w /etc/group -p wa -k identity</div>
+<div class="line">-w /etc/sudoers -p wa -k sudoers</div>
+<div class="line">-w /etc/ssh/sshd_config -p wa -k sshd</div>
+<div class="line">-w /etc/ssh/sshd_config.d/ -p wa -k sshd</div>
+<div class="line">-w /etc/ufw/ -p wa -k firewall</div>
+<div class="line">-w /etc/fail2ban/ -p wa -k fail2ban</div>
+<div class="line">-w /etc/systemd/system/ -p wa -k services</div>
+<div class="line">-w /var/log/auth.log -p wa -k authlog</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md405"></a>
+8. Recherche dans les événements d'audit</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md406"></a>
+Rechercher les événements liés à SSH</h2>
+<div class="fragment"><div class="line">ausearch -k sshd</div>
+</div><!-- fragment --><p>Cette commande affiche les événements correspondant aux modifications ou chargements de règles liés à SSH.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md408"></a>
+Rechercher les événements liés au pare-feu</h2>
+<div class="fragment"><div class="line">ausearch -k firewall</div>
+</div><!-- fragment --><p>Cette commande affiche les événements liés aux règles UFW.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md410"></a>
+Rechercher les événements liés aux comptes utilisateurs</h2>
+<div class="fragment"><div class="line">ausearch -k identity</div>
+</div><!-- fragment --><p>Cette commande permet d'identifier les modifications liées aux utilisateurs, aux groupes et aux mots de passe.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md412"></a>
+Rechercher les événements liés aux droits sudo</h2>
+<div class="fragment"><div class="line">ausearch -k sudoers</div>
+</div><!-- fragment --><p>Cette commande permet de retrouver les modifications du fichier <span class="tt">/etc/sudoers</span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md414"></a>
+9. Analyse des résultats observés</h1>
+<p>Des recherches ont été effectuées avec :</p>
+<div class="fragment"><div class="line">ausearch -k sshd</div>
+</div><!-- fragment --><p>et :</p>
+<div class="fragment"><div class="line">ausearch -k firewall</div>
+</div><!-- fragment --><p>Les résultats montrent des événements de type :</p>
+<div class="fragment"><div class="line">CONFIG_CHANGE</div>
+</div><!-- fragment --><p>Cela indique que des règles d'audit ont bien été ajoutées ou retirées lors du rechargement de la configuration.</p>
+<p>Exemple :</p>
+<div class="fragment"><div class="line">op=add_rule key=&quot;sshd&quot;</div>
+<div class="line">op=add_rule key=&quot;firewall&quot;</div>
+</div><!-- fragment --><p>Ces événements confirment que <span class="tt">auditd</span> trace correctement les changements de configuration liés aux règles surveillées.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md416"></a>
+10. Intérêt pour la sécurité</h1>
+<p>La mise en place d'<span class="tt">auditd</span> permet :</p>
+<ul>
+<li>de tracer les modifications sensibles ;</li>
+<li>d'identifier les changements sur les fichiers critiques ;</li>
+<li>de surveiller les comptes utilisateurs ;</li>
+<li>de contrôler les modifications SSH ;</li>
+<li>de détecter les modifications du pare-feu ;</li>
+<li>de conserver des preuves en cas d'incident ;</li>
+<li>d'améliorer la traçabilité des actions d'administration.</li>
+</ul>
+<p>Dans le projet QAI, <span class="tt">auditd</span> complète les autres mesures de sécurité comme :</p>
+<ul>
+<li>SSH durci ;</li>
+<li>UFW ;</li>
+<li>Fail2ban ;</li>
+<li>mises à jour automatiques ;</li>
+<li>journalisation système.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md418"></a>
+Récapitulatif</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md419"></a>
+Fichiers importants</h2>
+<div class="fragment"><div class="line">/etc/audit/auditd.conf</div>
+<div class="line">/etc/audit/rules.d/audit.rules</div>
+<div class="line">/etc/audit/rules.d/e6-hardening.rules</div>
+<div class="line">/var/log/audit/audit.log</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md420"></a>
+Commandes utiles</h2>
+<p>Vérifier le service :</p>
+<div class="fragment"><div class="line">systemctl status auditd</div>
+</div><!-- fragment --><p>Vérifier l'état de l'audit :</p>
+<div class="fragment"><div class="line">auditctl -s</div>
+</div><!-- fragment --><p>Afficher les règles actives :</p>
+<div class="fragment"><div class="line">auditctl -l</div>
+</div><!-- fragment --><p>Recharger les règles :</p>
+<div class="fragment"><div class="line">augenrules --load</div>
+</div><!-- fragment --><p>Redémarrer le service :</p>
+<div class="fragment"><div class="line">systemctl restart auditd</div>
+</div><!-- fragment --><p>Rechercher les événements SSH :</p>
+<div class="fragment"><div class="line">ausearch -k sshd</div>
+</div><!-- fragment --><p>Rechercher les événements pare-feu :</p>
+<div class="fragment"><div class="line">ausearch -k firewall</div>
+</div><!-- fragment --><p>Rechercher les événements utilisateurs :</p>
+<div class="fragment"><div class="line">ausearch -k identity</div>
+</div><!-- fragment --><p>Afficher un rapport général :</p>
+<div class="fragment"><div class="line">aureport</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md422"></a>
+Conclusion</h1>
+<p>Le service <span class="tt">auditd</span> est actif sur le serveur QAI et permet de surveiller plusieurs éléments sensibles du système. Les règles mises en place assurent la traçabilité des modifications liées aux comptes utilisateurs, à SSH, au pare-feu, à Fail2ban, aux services systemd et aux journaux d'authentification.</p>
+<p>Cette configuration améliore la capacité d'audit du serveur et permet de disposer d'éléments exploitables en cas d'incident de sécurité. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

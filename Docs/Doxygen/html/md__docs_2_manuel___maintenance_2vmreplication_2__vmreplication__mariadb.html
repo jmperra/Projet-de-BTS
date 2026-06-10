@@ -1,0 +1,522 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche technique – Réplication MariaDB sécurisée par TLS</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__mariadb.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche technique – Réplication MariaDB sécurisée par TLS </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md2762"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2763"></a>
+1. Présentation</h1>
+<p>Dans le cadre du projet QAI, une architecture de réplication MariaDB a été mise en place afin d'assurer la redondance des données de la base <span class="tt">qai_db</span>.</p>
+<p>L'infrastructure est composée de trois serveurs :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Serveur  </th><th class="markdownTableHeadNone">Rôle  </th><th class="markdownTableHeadNone">Adresse IP  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">vmmonitoring  </td><td class="markdownTableBodyNone">Maître MariaDB  </td><td class="markdownTableBodyNone">192.168.71.10  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">vmreplication  </td><td class="markdownTableBodyNone">Esclave MariaDB via tunnel SSH  </td><td class="markdownTableBodyNone">127.0.0.1:13306  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">vmHome  </td><td class="markdownTableBodyNone">Esclave MariaDB via tunnel IPsec  </td><td class="markdownTableBodyNone">192.168.20.22  </td></tr>
+</table>
+<p>L'ensemble des communications de réplication est protégé par TLS afin de garantir la confidentialité des échanges.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2765"></a>
+2. Architecture</h1>
+<div class="fragment"><div class="line">                +------------------+</div>
+<div class="line">                |  vmmonitoring    |</div>
+<div class="line">                |  MariaDB Master  |</div>
+<div class="line">                |  192.168.71.10   |</div>
+<div class="line">                +---------+--------+</div>
+<div class="line">                          |</div>
+<div class="line">         +----------------+----------------+</div>
+<div class="line">         |                                 |</div>
+<div class="line">         | TLS                             | TLS</div>
+<div class="line">         |                                 |</div>
+<div class="line">         v                                 v</div>
+<div class="line"> </div>
+<div class="line">+------------------+              +------------------+</div>
+<div class="line">| vmreplication    |              | vmHome           |</div>
+<div class="line">| Slave MariaDB    |              | Slave MariaDB    |</div>
+<div class="line">| via tunnel SSH   |              | via tunnel IPsec |</div>
+<div class="line">+------------------+              +------------------+</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2767"></a>
+2.1 Installation de MariaDB</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2768"></a>
+Système d'exploitation</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Distribution  </td><td class="markdownTableBodyNone">Debian GNU/Linux 13 (Trixie)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Architecture  </td><td class="markdownTableBodyNone">amd64  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Version MariaDB  </td><td class="markdownTableBodyNone">11.8.6  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2769"></a>
+Dépôts utilisés</h2>
+<p>MariaDB est installée depuis les dépôts officiels Debian.</p>
+<div class="fragment"><div class="line">deb http://ftp.fr.debian.org/debian/ trixie main non-free-firmware</div>
+<div class="line">deb http://security.debian.org/debian-security trixie-security main non-free-firmware</div>
+<div class="line">deb http://ftp.fr.debian.org/debian/ trixie-updates main non-free-firmware</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">apt policy mariadb-server</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">Installé : 1:11.8.6-0+deb13u1</div>
+<div class="line">Candidat : 1:11.8.6-0+deb13u1</div>
+</div><!-- fragment --><p>Installation :</p>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt install mariadb-server mariadb-client</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">mariadb --version</div>
+<div class="line">systemctl status mariadb</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2771"></a>
+3. Configuration du serveur maître</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2772"></a>
+Informations générales</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Version  </td><td class="markdownTableBodyNone">MariaDB 11.8.6  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Nom DNS  </td><td class="markdownTableBodyNone">vmmonitoring.eryann.lan  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.71.10  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Interface  </td><td class="markdownTableBodyNone">ens18  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">server_id  </td><td class="markdownTableBodyNone">1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">log_bin  </td><td class="markdownTableBodyNone">ON  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">binlog_format  </td><td class="markdownTableBodyNone">ROW  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2773"></a>
+Configuration de réplication</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/mysql/mariadb.conf.d/50-server.cnf</div>
+</div><!-- fragment --><p>Paramètres :</p>
+<div class="fragment"><div class="line">server-id = 1</div>
+<div class="line"> </div>
+<div class="line">bind-address = 0.0.0.0</div>
+<div class="line"> </div>
+<div class="line">log_bin = /var/log/mysql/mariadb-bin</div>
+<div class="line">binlog_format = ROW</div>
+<div class="line"> </div>
+<div class="line">expire_logs_days = 60</div>
+<div class="line">max_binlog_size = 100M</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2774"></a>
+Configuration TLS</h2>
+<div class="fragment"><div class="line">ssl-ca=/etc/mysql/ssl/ca-cert.pem</div>
+<div class="line">ssl-cert=/etc/mysql/ssl/server-cert.pem</div>
+<div class="line">ssl-key=/etc/mysql/ssl/server-key.pem</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2775"></a>
+Vérification de l'écoute réseau</h2>
+<div class="fragment"><div class="line">ss -tlnp | grep 3306</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">LISTEN 0 80 0.0.0.0:3306</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2777"></a>
+3.1 Pare-feu du maître</h1>
+<p>Le pare-feu UFW est activé.</p>
+<div class="fragment"><div class="line">ufw status</div>
+</div><!-- fragment --><p>Règle autorisant la réplication :</p>
+<div class="fragment"><div class="line">3306/tcp ALLOW 192.168.20.22</div>
+</div><!-- fragment --><p>Cette règle autorise uniquement vmHome à se connecter directement au serveur MariaDB.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2779"></a>
+3.2 Comptes MariaDB</h1>
+<p>Liste des comptes :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span> <span class="keyword">user</span>, host</div>
+<div class="line"><span class="keyword">FROM</span> mysql.<span class="keyword">user</span>;</div>
+</div><!-- fragment --><p>Résultat :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Utilisateur  </th><th class="markdownTableHeadNone">Hôte  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">root  </td><td class="markdownTableBodyNone">localhost  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">mysql  </td><td class="markdownTableBodyNone">localhost  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">mariadb.sys  </td><td class="markdownTableBodyNone">localhost  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">qai_app  </td><td class="markdownTableBodyNone">localhost  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">qai_public  </td><td class="markdownTableBodyNone">localhost  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">replication  </td><td class="markdownTableBodyNone">localhost  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">replication_vmhome  </td><td class="markdownTableBodyNone">192.168.20.22  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">replication_vmhome  </td><td class="markdownTableBodyNone">vmhome.eryann.lan  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">zabbix  </td><td class="markdownTableBodyNone">%  </td></tr>
+</table>
+<p>Compte utilisé pour la réplication distante :</p>
+<div class="fragment"><div class="line">replication_vmhome</div>
+</div><!-- fragment --><p>Hôtes autorisés :</p>
+<div class="fragment"><div class="line">192.168.20.22</div>
+<div class="line">vmhome.eryann.lan</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2781"></a>
+3.3 État du maître</h1>
+<div class="fragment"><div class="line">SHOW MASTER STATUS;</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">File      : mariadb-bin.000056</div>
+<div class="line">Position  : 3512217</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2783"></a>
+4. Configuration TLS du maître</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2784"></a>
+Autorité de certification</h2>
+<div class="fragment"><div class="line">CN=QAI-MariaDB-CA</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2785"></a>
+Certificat serveur</h2>
+<div class="fragment"><div class="line">CN=vmmonitoring</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2786"></a>
+Répertoire des certificats</h2>
+<div class="fragment"><div class="line">/etc/mysql/ssl/</div>
+</div><!-- fragment --><p>Contenu :</p>
+<div class="fragment"><div class="line">ca-cert.pem</div>
+<div class="line">ca-key.pem</div>
+<div class="line">server-cert.pem</div>
+<div class="line">server-key.pem</div>
+<div class="line">client-cert.pem</div>
+<div class="line">client-key.pem</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2787"></a>
+Validation TLS</h2>
+<div class="fragment"><div class="line">SHOW VARIABLES <span class="keyword">LIKE</span> <span class="stringliteral">&#39;%ssl%&#39;</span>;</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">have_ssl = YES</div>
+<div class="line">have_openssl = YES</div>
+<div class="line"> </div>
+<div class="line">ssl_ca   = /etc/mysql/ssl/ca-cert.pem</div>
+<div class="line">ssl_cert = /etc/mysql/ssl/server-cert.pem</div>
+<div class="line">ssl_key  = /etc/mysql/ssl/server-key.pem</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2789"></a>
+5. Création initiale de la réplication</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2790"></a>
+Création du compte de réplication</h2>
+<p>Exemple :</p>
+<div class="fragment"><div class="line"><span class="keyword">CREATE</span> <span class="keyword">USER</span> <span class="stringliteral">&#39;replication_vmhome&#39;</span>@<span class="stringliteral">&#39;192.168.20.22&#39;</span></div>
+<div class="line">IDENTIFIED <span class="keyword">BY</span> <span class="stringliteral">&#39;mot_de_passe&#39;</span>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">GRANT</span> REPLICATION SLAVE <span class="keyword">ON</span> *.*</div>
+<div class="line"><span class="keyword">TO</span> <span class="stringliteral">&#39;replication_vmhome&#39;</span>@<span class="stringliteral">&#39;192.168.20.22&#39;</span>;</div>
+<div class="line"> </div>
+<div class="line">FLUSH PRIVILEGES;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2791"></a>
+Sauvegarde du maître</h2>
+<div class="fragment"><div class="line">mariadb-dump \</div>
+<div class="line">--all-databases \</div>
+<div class="line">--master-data=2 \</div>
+<div class="line">--single-transaction \</div>
+<div class="line">-u root -p &gt; sauvegarde.sql</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2792"></a>
+Import sur l'esclave</h2>
+<div class="fragment"><div class="line">mariadb -u root -p &lt; sauvegarde.sql</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2793"></a>
+Configuration de l'esclave</h2>
+<div class="fragment"><div class="line">CHANGE MASTER <span class="keyword">TO</span></div>
+<div class="line">MASTER_HOST=<span class="stringliteral">&#39;192.168.71.10&#39;</span>,</div>
+<div class="line">MASTER_USER=<span class="stringliteral">&#39;replication_vmhome&#39;</span>,</div>
+<div class="line">MASTER_PASSWORD=<span class="stringliteral">&#39;mot_de_passe&#39;</span>,</div>
+<div class="line">MASTER_LOG_FILE=<span class="stringliteral">&#39;mariadb-bin.000056&#39;</span>,</div>
+<div class="line">MASTER_LOG_POS=<span class="stringliteral">3512217</span>;</div>
+</div><!-- fragment --><p>Démarrage :</p>
+<div class="fragment"><div class="line"><span class="keyword">START</span> SLAVE;</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">SHOW SLAVE STATUS\G</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2795"></a>
+6. Configuration de vmreplication</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2796"></a>
+Informations générales</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Version  </td><td class="markdownTableBodyNone">MariaDB 11.8.6  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Nom DNS  </td><td class="markdownTableBodyNone">vmreplication.eryann.lan  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.40.179  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">server_id  </td><td class="markdownTableBodyNone">2  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">read_only  </td><td class="markdownTableBodyNone">ON  </td></tr>
+</table>
+<p>Configuration :</p>
+<div class="fragment"><div class="line">server-id = 2</div>
+<div class="line">read_only = ON</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2797"></a>
+État de la réplication</h2>
+<div class="fragment"><div class="line">SHOW SLAVE STATUS\G</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">Slave_IO_Running  : Yes</div>
+<div class="line">Slave_SQL_Running : Yes</div>
+<div class="line">Seconds_Behind_Master : 0</div>
+</div><!-- fragment --><p>Connexion :</p>
+<div class="fragment"><div class="line">Master_Host : 127.0.0.1</div>
+<div class="line">Master_Port : 13306</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2799"></a>
+7. Configuration de vmHome</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2800"></a>
+Informations générales</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Version  </td><td class="markdownTableBodyNone">MariaDB 11.8.6  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Nom DNS  </td><td class="markdownTableBodyNone">vmHome  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.20.22  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">server_id  </td><td class="markdownTableBodyNone">22  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">read_only  </td><td class="markdownTableBodyNone">ON  </td></tr>
+</table>
+<p>Configuration :</p>
+<div class="fragment"><div class="line">server-id = 22</div>
+<div class="line">read_only = 1</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2801"></a>
+État de la réplication</h2>
+<div class="fragment"><div class="line">SHOW SLAVE STATUS\G</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">Slave_IO_Running  : Yes</div>
+<div class="line">Slave_SQL_Running : Yes</div>
+<div class="line">Seconds_Behind_Master : 0</div>
+</div><!-- fragment --><p>Connexion :</p>
+<div class="fragment"><div class="line">Master_Host : 192.168.71.10</div>
+<div class="line">Master_Port : 3306</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2803"></a>
+8. Configuration TLS des esclaves</h1>
+<p>Certificats installés :</p>
+<div class="fragment"><div class="line">/etc/mysql/ssl/</div>
+<div class="line">├── ca-cert.pem</div>
+<div class="line">├── client-cert.pem</div>
+<div class="line">└── client-key.pem</div>
+</div><!-- fragment --><p>Certificat client :</p>
+<div class="fragment"><div class="line">CN=qai-replication-client</div>
+</div><!-- fragment --><p>Configuration :</p>
+<div class="fragment"><div class="line">CHANGE MASTER <span class="keyword">TO</span></div>
+<div class="line">MASTER_SSL=<span class="stringliteral">1</span>,</div>
+<div class="line">MASTER_SSL_CA=<span class="stringliteral">&#39;/etc/mysql/ssl/ca-cert.pem&#39;</span>,</div>
+<div class="line">MASTER_SSL_CERT=<span class="stringliteral">&#39;/etc/mysql/ssl/client-cert.pem&#39;</span>,</div>
+<div class="line">MASTER_SSL_KEY=<span class="stringliteral">&#39;/etc/mysql/ssl/client-key.pem&#39;</span>,</div>
+<div class="line">MASTER_SSL_VERIFY_SERVER_CERT=<span class="stringliteral">0</span>;</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2805"></a>
+9. Vérification du chiffrement TLS</h1>
+<div class="fragment"><div class="line">SHOW SLAVE STATUS\G</div>
+</div><!-- fragment --><p>Paramètres attendus :</p>
+<div class="fragment"><div class="line">Master_SSL_Allowed : Yes</div>
+<div class="line">Master_SSL_CA_File : /etc/mysql/ssl/ca-cert.pem</div>
+<div class="line">Master_SSL_Cert : /etc/mysql/ssl/client-cert.pem</div>
+<div class="line">Master_SSL_Key : /etc/mysql/ssl/client-key.pem</div>
+</div><!-- fragment --><p>Aucune erreur :</p>
+<div class="fragment"><div class="line">Last_IO_Errno : 0</div>
+<div class="line">Last_IO_Error :</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2807"></a>
+10. Vérification de la réplication</h1>
+<p>Vérification du binaire :</p>
+<div class="fragment"><div class="line">SHOW VARIABLES <span class="keyword">LIKE</span> <span class="stringliteral">&#39;log_bin&#39;</span>;</div>
+<div class="line">SHOW VARIABLES <span class="keyword">LIKE</span> <span class="stringliteral">&#39;binlog_format&#39;</span>;</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">log_bin = ON</div>
+<div class="line">binlog_format = ROW</div>
+</div><!-- fragment --><p>Test :</p>
+<div class="fragment"><div class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> test_replication(message)</div>
+<div class="line"><span class="keyword">VALUES</span> (<span class="stringliteral">&#39;Test TLS replication&#39;</span>);</div>
+</div><!-- fragment --><p>Sur les esclaves :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span> *</div>
+<div class="line"><span class="keyword">FROM</span> test_replication</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> id DESC</div>
+<div class="line">LIMIT <span class="stringliteral">5</span>;</div>
+</div><!-- fragment --><p>La présence de l'enregistrement confirme le bon fonctionnement de la réplication.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2809"></a>
+11. Procédure de contrôle</h1>
+<p>Après toute modification :</p>
+<div class="fragment"><div class="line">systemctl restart mariadb</div>
+<div class="line">systemctl status mariadb</div>
+</div><!-- fragment --><p>Contrôles côté maître :</p>
+<div class="fragment"><div class="line">SHOW MASTER STATUS;</div>
+<div class="line">SHOW VARIABLES <span class="keyword">LIKE</span> <span class="stringliteral">&#39;%ssl%&#39;</span>;</div>
+<div class="line">SHOW VARIABLES <span class="keyword">LIKE</span> <span class="stringliteral">&#39;log_bin&#39;</span>;</div>
+<div class="line">SHOW VARIABLES <span class="keyword">LIKE</span> <span class="stringliteral">&#39;binlog_format&#39;</span>;</div>
+</div><!-- fragment --><p>Contrôles côté esclave :</p>
+<div class="fragment"><div class="line">SHOW SLAVE STATUS\G</div>
+</div><!-- fragment --><p>Les indicateurs suivants doivent être validés :</p>
+<div class="fragment"><div class="line">Slave_IO_Running      : Yes</div>
+<div class="line">Slave_SQL_Running     : Yes</div>
+<div class="line">Seconds_Behind_Master : 0</div>
+<div class="line"> </div>
+<div class="line">Master_SSL_Allowed    : Yes</div>
+<div class="line"> </div>
+<div class="line">Last_IO_Errno         : 0</div>
+<div class="line">Last_IO_Error         :</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2811"></a>
+12. Fichiers importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">/etc/mysql/mariadb.conf.d/50-server.cnf  </td><td class="markdownTableBodyNone">Configuration MariaDB  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">/etc/mysql/ssl/ca-cert.pem  </td><td class="markdownTableBodyNone">Autorité de certification  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">/etc/mysql/ssl/server-cert.pem  </td><td class="markdownTableBodyNone">Certificat du maître  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">/etc/mysql/ssl/server-key.pem  </td><td class="markdownTableBodyNone">Clé privée du maître  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">/etc/mysql/ssl/client-cert.pem  </td><td class="markdownTableBodyNone">Certificat client  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">/etc/mysql/ssl/client-key.pem  </td><td class="markdownTableBodyNone">Clé privée client  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">/var/log/mysql/mariadb-bin.*  </td><td class="markdownTableBodyNone">Journaux binaires  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">/var/lib/mysql/qai_db  </td><td class="markdownTableBodyNone">Base de données QAI  </td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

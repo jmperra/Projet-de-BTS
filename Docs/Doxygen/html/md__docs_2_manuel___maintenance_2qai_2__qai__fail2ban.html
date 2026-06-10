@@ -1,0 +1,353 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche configuration de Fail2Ban</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche configuration de Fail2Ban </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md972"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md973"></a>
+1. Présentation</h1>
+<p>Fail2Ban est un outil de sécurité permettant de protéger automatiquement le boîtier QAI contre les tentatives d'intrusion.</p>
+<p>Son fonctionnement repose sur l'analyse des journaux système afin de détecter les échecs répétés d'authentification. Lorsqu'un comportement suspect est identifié, l'adresse IP concernée est temporairement bloquée via le pare-feu.</p>
+<p>Dans le projet QAI, Fail2Ban est principalement utilisé pour protéger le service SSH exposé sur le réseau.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md975"></a>
+2. Architecture</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md976"></a>
+Service système</h2>
+<div class="fragment"><div class="line">fail2ban.service</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md977"></a>
+Processus principal</h2>
+<div class="fragment"><div class="line">fail2ban-server</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md978"></a>
+Service protégé</h2>
+<div class="fragment"><div class="line">ssh.service</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md979"></a>
+Pare-feu utilisé</h2>
+<div class="fragment"><div class="line">UFW</div>
+</div><!-- fragment --><p>Le blocage des adresses IP est réalisé directement par l'ajout de règles dans le pare-feu UFW.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md981"></a>
+3. Fonctionnement</h1>
+<p>Le mécanisme de protection suit les étapes suivantes :</p>
+<ol type="1">
+<li>Un utilisateur tente de se connecter en SSH.</li>
+<li>Les événements sont enregistrés dans les journaux système.</li>
+<li>Fail2Ban analyse les journaux.</li>
+<li>Plusieurs échecs consécutifs sont détectés.</li>
+<li>L'adresse IP est considérée comme suspecte.</li>
+<li>Une règle de blocage est ajoutée dans UFW.</li>
+<li>Toute nouvelle connexion provenant de cette adresse est rejetée.</li>
+</ol>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md983"></a>
+4. Configuration observée</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md984"></a>
+État du service</h2>
+<div class="fragment"><div class="line">systemctl status fail2ban</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">Active: active (running)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md985"></a>
+Jails actives</h2>
+<div class="fragment"><div class="line">fail2ban-client status</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">Number of jail: 1</div>
+<div class="line">Jail list: sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md986"></a>
+Jail configurée</h2>
+<div class="fragment"><div class="line">sshd</div>
+</div><!-- fragment --><p>Cette jail protège exclusivement le serveur SSH du boîtier.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md988"></a>
+5. Fichiers de configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md989"></a>
+Configuration principale</h2>
+<div class="fragment"><div class="line">/etc/fail2ban/jail.conf</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md990"></a>
+Configuration locale</h2>
+<div class="fragment"><div class="line">/etc/fail2ban/jail.local</div>
+</div><!-- fragment --><p>La configuration personnalisée du projet est réalisée dans :</p>
+<div class="fragment"><div class="line">/etc/fail2ban/jail.local</div>
+</div><!-- fragment --><p>Cette méthode évite l'écrasement de la configuration lors des mises à jour du système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md992"></a>
+6. Vérification du fonctionnement</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md993"></a>
+État général</h2>
+<div class="fragment"><div class="line">fail2ban-client status</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">Status</div>
+<div class="line">|- Number of jail: 1</div>
+<div class="line">`- Jail list: sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md994"></a>
+Détails de la jail SSH</h2>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">Status for the jail: sshd</div>
+<div class="line">|- Currently failed: 0</div>
+<div class="line">|- Total failed: 0</div>
+<div class="line">|- Currently banned: 0</div>
+<div class="line">|- Total banned: 0</div>
+<div class="line">`- Banned IP list:</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md996"></a>
+7. Consultation des journaux</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md997"></a>
+Journal du service</h2>
+<div class="fragment"><div class="line">journalctl -u fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md998"></a>
+Journal SSH</h2>
+<div class="fragment"><div class="line">journalctl -u ssh</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md999"></a>
+Journal d'authentification</h2>
+<div class="fragment"><div class="line">tail -f /var/log/auth.log</div>
+</div><!-- fragment --><p>Ces journaux permettent d'analyser :</p>
+<ul>
+<li>les tentatives de connexion ;</li>
+<li>les blocages effectués ;</li>
+<li>les adresses IP bannies ;</li>
+<li>les éventuelles erreurs de configuration.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1001"></a>
+8. Administration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1002"></a>
+Redémarrer le service</h2>
+<div class="fragment"><div class="line">systemctl restart fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1003"></a>
+Recharger la configuration</h2>
+<div class="fragment"><div class="line">fail2ban-client reload</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1004"></a>
+Vérifier l'activation au démarrage</h2>
+<div class="fragment"><div class="line">systemctl is-enabled fail2ban</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">enabled</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1006"></a>
+9. Gestion des bannissements</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1007"></a>
+Afficher les adresses bannies</h2>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1008"></a>
+Débannir une adresse IP</h2>
+<div class="fragment"><div class="line">fail2ban-client set sshd unbanip 192.168.1.10</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1009"></a>
+Bannir manuellement une adresse IP</h2>
+<div class="fragment"><div class="line">fail2ban-client set sshd banip 192.168.1.10</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1010"></a>
+Débannir une adresse IP</h2>
+<p>Pour retirer manuellement une adresse IP de la liste des adresses bannies :</p>
+<div class="fragment"><div class="line">fail2ban-client set sshd unbanip 192.168.1.10</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1011"></a>
+Réinitialiser tous les bannissements</h2>
+<div class="fragment"><div class="line">fail2ban-client stop sshd</div>
+<div class="line">fail2ban-client start sshd</div>
+<div class="line"> </div>
+<div class="line">ou</div>
+<div class="line"> </div>
+<div class="line">systemctl restart fail2ban</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1013"></a>
+10. Test de fonctionnement</h1>
+<p>Une procédure de validation peut être réalisée :</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1014"></a>
+Depuis une autre machine</h2>
+<p>Effectuer plusieurs connexions SSH avec un mot de passe incorrect.</p>
+<p>Exemple :</p>
+<div class="fragment"><div class="line">ssh utilisateur@adresse_ip</div>
+</div><!-- fragment --><p>Après plusieurs échecs :</p>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><p>L'adresse IP doit apparaître dans :</p>
+<div class="fragment"><div class="line">Banned IP list</div>
+</div><!-- fragment --><p>Le pare-feu bloque alors toute nouvelle tentative de connexion.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1016"></a>
+11. Interaction avec les autres mécanismes de sécurité</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1017"></a>
+SSH</h2>
+<p>Service protégé par Fail2Ban.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1018"></a>
+UFW</h2>
+<p>Application des règles de blocage.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1019"></a>
+Auditd</h2>
+<p>Traçabilité des modifications de configuration.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1020"></a>
+Journald et Rsyslog</h2>
+<p>Fourniture des journaux analysés par Fail2Ban.</p>
+<p>L'architecture de sécurité est la suivante :</p>
+<div class="fragment"><div class="line">SSH</div>
+<div class="line"> │</div>
+<div class="line"> ▼</div>
+<div class="line">Journaux système</div>
+<div class="line"> │</div>
+<div class="line"> ▼</div>
+<div class="line">Fail2Ban</div>
+<div class="line"> │</div>
+<div class="line"> ▼</div>
+<div class="line">UFW</div>
+<div class="line"> │</div>
+<div class="line"> ▼</div>
+<div class="line">Blocage de l&#39;adresse IP</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1022"></a>
+12. Procédure de contrôle</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1023"></a>
+Vérifier que le service est actif</h2>
+<div class="fragment"><div class="line">systemctl status fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1024"></a>
+Vérifier les jails</h2>
+<div class="fragment"><div class="line">fail2ban-client status</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1025"></a>
+Vérifier la jail SSH</h2>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1026"></a>
+Consulter les journaux</h2>
+<div class="fragment"><div class="line">journalctl -u fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1027"></a>
+Vérifier les règles UFW</h2>
+<div class="fragment"><div class="line">ufw status numbered</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1029"></a>
+13. Intérêt dans le projet QAI</h1>
+<p>Fail2Ban participe au durcissement du boîtier QAI en :</p>
+<ul>
+<li>protégeant l'accès SSH ;</li>
+<li>bloquant automatiquement les attaques par force brute ;</li>
+<li>réduisant les risques de compromission ;</li>
+<li>limitant les tentatives d'accès non autorisées ;</li>
+<li>complétant les mécanismes de sécurité assurés par UFW et Auditd.</li>
+</ul>
+<p>Cette solution permet d'améliorer significativement la sécurité du Raspberry Pi tout en nécessitant peu de ressources système. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

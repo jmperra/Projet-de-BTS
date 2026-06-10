@@ -1,0 +1,538 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Installation et configuration de Node-RED et du revers proxy HTTPS</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Installation et configuration de Node-RED et du revers proxy HTTPS </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md2113"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2114"></a>
+Objectif</h1>
+<p>Node-RED est utilisé dans le projet QAI pour assurer :</p>
+<ul>
+<li>l'interface technicien ;</li>
+<li>le dashboard public ;</li>
+<li>l'accès aux données MariaDB ;</li>
+<li>la communication MQTT avec le broker Mosquitto ;</li>
+<li>la visualisation des mesures de qualité de l'air.</li>
+</ul>
+<p>L'architecture repose sur deux instances Node-RED indépendantes :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Instance  </th><th class="markdownTableHeadNone">Port local  </th><th class="markdownTableHeadNone">Répertoire  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Node-RED Technicien  </td><td class="markdownTableBodyNone">1880  </td><td class="markdownTableBodyNone"><span class="tt">/opt/nodered/.node-red</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Node-RED Public  </td><td class="markdownTableBodyNone">1881  </td><td class="markdownTableBodyNone"><span class="tt">/opt/nodered-public</span>  </td></tr>
+</table>
+<p>Les instances Node-RED ne sont jamais exposées directement sur le réseau.</p>
+<p>L'accès utilisateur est assuré par Apache2 qui agit comme reverse proxy HTTPS.</p>
+<p>Architecture :</p>
+<div class="fragment"><div class="line">Utilisateur</div>
+<div class="line">      │</div>
+<div class="line">      ▼</div>
+<div class="line">Apache2 HTTPS (443)</div>
+<div class="line">      │</div>
+<div class="line">      ├── /            → Node-RED Technicien (127.0.0.1:1880)</div>
+<div class="line">      │</div>
+<div class="line">      └── /qai-public/ → Node-RED Public (127.0.0.1:1881)</div>
+</div><!-- fragment --><p>Apache assure :</p>
+<ul>
+<li>le chiffrement TLS ;</li>
+<li>le filtrage IP ;</li>
+<li>le reverse proxy HTTP ;</li>
+<li>le reverse proxy WebSocket ;</li>
+<li>les en-têtes de sécurité HTTP.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2116"></a>
+Installation des prérequis</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2117"></a>
+Mise à jour du système</h2>
+<div class="fragment"><div class="line">sudo apt update</div>
+<div class="line">sudo apt upgrade -y</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2118"></a>
+Installation de Node.js</h2>
+<div class="fragment"><div class="line">sudo apt install nodejs npm -y</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">node -v</div>
+<div class="line">npm -v</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2120"></a>
+Création du compte de service</h1>
+<p>Création du compte Node-RED :</p>
+<div class="fragment"><div class="line">sudo useradd \</div>
+<div class="line">-r \</div>
+<div class="line">-m \</div>
+<div class="line">-d /opt/nodered \</div>
+<div class="line">-s /usr/sbin/nologin \</div>
+<div class="line">nodered</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">id nodered</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">uid=104(nodered)</div>
+<div class="line">gid=106(nodered)</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2122"></a>
+Installation de Node-RED</h1>
+<p>Installation globale :</p>
+<div class="fragment"><div class="line">sudo npm install -g --unsafe-perm node-red</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">node-red --version</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2124"></a>
+Création des répertoires</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2125"></a>
+Instance technicien</h2>
+<div class="fragment"><div class="line">sudo mkdir -p /opt/nodered/.node-red</div>
+<div class="line">sudo chown -R nodered:nodered /opt/nodered</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2126"></a>
+Instance publique</h2>
+<div class="fragment"><div class="line">sudo mkdir -p /opt/nodered-public</div>
+<div class="line">sudo chown -R nodered:nodered /opt/nodered-public</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">ls -ld /opt/nodered /opt/nodered-public</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">drwxr-xr-x nodered nodered /opt/nodered</div>
+<div class="line">drwxr-x--- nodered nodered /opt/nodered-public</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2128"></a>
+Installation des modules Node-RED</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2129"></a>
+Instance technicien</h2>
+<div class="fragment"><div class="line">cd /opt/nodered/.node-red</div>
+<div class="line"> </div>
+<div class="line">sudo -u nodered npm install \</div>
+<div class="line">@flowfuse/node-red-dashboard \</div>
+<div class="line">node-red-node-mysql \</div>
+<div class="line">bcrypt \</div>
+<div class="line">bcryptjs</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2130"></a>
+Instance publique</h2>
+<div class="fragment"><div class="line">cd /opt/nodered-public</div>
+<div class="line"> </div>
+<div class="line">sudo -u nodered npm install \</div>
+<div class="line">@flowfuse/node-red-dashboard \</div>
+<div class="line">node-red-node-mysql</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">npm list --depth=0</div>
+</div><!-- fragment --><p>Modules attendus :</p>
+<div class="fragment"><div class="line">@flowfuse/node-red-dashboard</div>
+<div class="line">node-red-node-mysql</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2132"></a>
+Configuration MariaDB</h1>
+<p>Connexion :</p>
+<div class="fragment"><div class="line">sudo mariadb</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2133"></a>
+Compte technicien</h2>
+<div class="fragment"><div class="line"><span class="keyword">CREATE</span> <span class="keyword">USER</span> <span class="stringliteral">&#39;qai_app&#39;</span>@<span class="stringliteral">&#39;localhost&#39;</span></div>
+<div class="line">IDENTIFIED <span class="keyword">BY</span> <span class="stringliteral">&#39;&lt;mot_de_passe&gt;&#39;</span>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">GRANT</span> <span class="keyword">SELECT</span>,<span class="keyword">INSERT</span>,<span class="keyword">UPDATE</span>,<span class="keyword">DELETE</span></div>
+<div class="line"><span class="keyword">ON</span> qai_db.*</div>
+<div class="line"><span class="keyword">TO</span> <span class="stringliteral">&#39;qai_app&#39;</span>@<span class="stringliteral">&#39;localhost&#39;</span>;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2134"></a>
+Compte public</h2>
+<div class="fragment"><div class="line"><span class="keyword">CREATE</span> <span class="keyword">USER</span> <span class="stringliteral">&#39;qai_public&#39;</span>@<span class="stringliteral">&#39;localhost&#39;</span></div>
+<div class="line">IDENTIFIED <span class="keyword">BY</span> <span class="stringliteral">&#39;&lt;mot_de_passe&gt;&#39;</span>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">GRANT</span> <span class="keyword">SELECT</span></div>
+<div class="line"><span class="keyword">ON</span> qai_db.*</div>
+<div class="line"><span class="keyword">TO</span> <span class="stringliteral">&#39;qai_public&#39;</span>@<span class="stringliteral">&#39;localhost&#39;</span>;</div>
+</div><!-- fragment --><p>Application :</p>
+<div class="fragment"><div class="line">FLUSH PRIVILEGES;</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span> <span class="keyword">User</span>,Host <span class="keyword">FROM</span> mysql.<span class="keyword">user</span>;</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">qai_app</div>
+<div class="line">qai_public</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2136"></a>
+Configuration MQTT</h1>
+<p>Le broker MQTT utilisé est :</p>
+<div class="fragment"><div class="line">vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><p>Port :</p>
+<div class="fragment"><div class="line">8883</div>
+</div><!-- fragment --><p>Utilisateur MQTT :</p>
+<div class="fragment"><div class="line">serveur_qai</div>
+</div><!-- fragment --><p>Certificat TLS :</p>
+<div class="fragment"><div class="line">/etc/mosquitto/certs/server.crt</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2138"></a>
+Configuration des variables d'environnement</h1>
+<p>Les paramètres applicatifs sont stockés dans des fichiers <span class="tt">.env</span> chargés automatiquement par systemd.</p>
+<p>Création du répertoire :</p>
+<div class="fragment"><div class="line">sudo mkdir -p /etc/nodered</div>
+</div><!-- fragment --><p>Permissions :</p>
+<div class="fragment"><div class="line">sudo chown root:nodered /etc/nodered</div>
+<div class="line">sudo chmod 750 /etc/nodered</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2140"></a>
+Configuration Node-RED Technicien</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/nodered/qai.env</div>
+</div><!-- fragment --><p>Création :</p>
+<div class="fragment"><div class="line">sudo nano /etc/nodered/qai.env</div>
+</div><!-- fragment --><p>Contenu :</p>
+<div class="fragment"><div class="line"># ==========================================================</div>
+<div class="line"># MariaDB</div>
+<div class="line"># ==========================================================</div>
+<div class="line"> </div>
+<div class="line">QAI_MYSQL_HOST=127.0.0.1</div>
+<div class="line">QAI_MYSQL_PORT=3306</div>
+<div class="line">QAI_MYSQL_DATABASE=qai_db</div>
+<div class="line">QAI_MYSQL_CHARSET=UTF8</div>
+<div class="line"> </div>
+<div class="line">QAI_MYSQL_USER=qai_app</div>
+<div class="line">QAI_MYSQL_PASSWORD=&lt;mot_de_passe&gt;</div>
+<div class="line"> </div>
+<div class="line"># ==========================================================</div>
+<div class="line"># MQTT</div>
+<div class="line"># ==========================================================</div>
+<div class="line"> </div>
+<div class="line">QAI_MQTT_HOST=vmmonitoring.eryann.lan</div>
+<div class="line">QAI_MQTT_PORT=8883</div>
+<div class="line"> </div>
+<div class="line">QAI_MQTT_CLIENT_ID=nodered-qai-etalonnage-dashboard</div>
+<div class="line">QAI_MQTT_CLIENT_ID_LEGACY=nodered-qai-dashboard</div>
+<div class="line"> </div>
+<div class="line">QAI_MQTT_USER=serveur_qai</div>
+<div class="line">QAI_MQTT_PASSWORD=&lt;mot_de_passe&gt;</div>
+<div class="line"> </div>
+<div class="line">QAI_MQTT_CA_FILE=/etc/mosquitto/certs/server.crt</div>
+<div class="line">QAI_MQTT_TLS_SERVERNAME=vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2142"></a>
+Configuration Node-RED Public</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/nodered/qai_public.env</div>
+</div><!-- fragment --><p>Création :</p>
+<div class="fragment"><div class="line">sudo nano /etc/nodered/qai_public.env</div>
+</div><!-- fragment --><p>Contenu :</p>
+<div class="fragment"><div class="line"># ==========================================================</div>
+<div class="line"># MariaDB</div>
+<div class="line"># ==========================================================</div>
+<div class="line"> </div>
+<div class="line">QAI_MYSQL_HOST=127.0.0.1</div>
+<div class="line">QAI_MYSQL_PORT=3306</div>
+<div class="line">QAI_MYSQL_DATABASE=qai_db</div>
+<div class="line">QAI_MYSQL_CHARSET=UTF8</div>
+<div class="line"> </div>
+<div class="line">QAI_MYSQL_USER=qai_public</div>
+<div class="line">QAI_MYSQL_PASSWORD=&lt;mot_de_passe&gt;</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2144"></a>
+Sécurisation des fichiers</h2>
+<div class="fragment"><div class="line">sudo chown root:nodered /etc/nodered/qai.env</div>
+<div class="line">sudo chmod 640 /etc/nodered/qai.env</div>
+<div class="line"> </div>
+<div class="line">sudo chown root:nodered /etc/nodered/qai_public.env</div>
+<div class="line">sudo chmod 640 /etc/nodered/qai_public.env</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2146"></a>
+Configuration Apache HTTPS</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2147"></a>
+Modules requis</h2>
+<div class="fragment"><div class="line">sudo a2enmod ssl</div>
+<div class="line">sudo a2enmod proxy</div>
+<div class="line">sudo a2enmod proxy_http</div>
+<div class="line">sudo a2enmod proxy_wstunnel</div>
+<div class="line">sudo a2enmod rewrite</div>
+<div class="line">sudo a2enmod headers</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">apache2ctl -M | grep -E &quot;proxy|ssl|rewrite|headers&quot;</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">headers_module</div>
+<div class="line">proxy_module</div>
+<div class="line">proxy_http_module</div>
+<div class="line">proxy_wstunnel_module</div>
+<div class="line">rewrite_module</div>
+<div class="line">ssl_module</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2149"></a>
+Génération du certificat TLS</h1>
+<p>Création :</p>
+<div class="fragment"><div class="line">sudo openssl req \</div>
+<div class="line">-x509 \</div>
+<div class="line">-nodes \</div>
+<div class="line">-days 3650 \</div>
+<div class="line">-newkey rsa:4096 \</div>
+<div class="line">-keyout /etc/ssl/private/vmmonitoring-nodered.key \</div>
+<div class="line">-out /etc/ssl/certs/vmmonitoring-nodered.crt</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">openssl x509 \</div>
+<div class="line">-in /etc/ssl/certs/vmmonitoring-nodered.crt \</div>
+<div class="line">-text \</div>
+<div class="line">-noout</div>
+</div><!-- fragment --><p>Date d'expiration :</p>
+<div class="fragment"><div class="line">openssl x509 \</div>
+<div class="line">-enddate \</div>
+<div class="line">-noout \</div>
+<div class="line">-in /etc/ssl/certs/vmmonitoring-nodered.crt</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2151"></a>
+Configuration Apache Reverse Proxy</h1>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/apache2/sites-available/nodered-ssl.conf</div>
+</div><!-- fragment --><p>Fonctionnement :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">URL  </th><th class="markdownTableHeadNone">Destination  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a href="http://127.0.0.1:1880">http://127.0.0.1:1880</a></span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/qai-public/</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a href="http://127.0.0.1:1881">http://127.0.0.1:1881</a></span>  </td></tr>
+</table>
+<p>Le dashboard public est accessible uniquement sur :</p>
+<div class="fragment"><div class="line">/qai-public/ui/</div>
+</div><!-- fragment --><p>Réseaux autorisés :</p>
+<div class="fragment"><div class="line">127.0.0.1</div>
+<div class="line">192.168.72.0/30</div>
+<div class="line">192.168.73.0/24</div>
+</div><!-- fragment --><p>L'interface technicien est limitée à :</p>
+<div class="fragment"><div class="line">127.0.0.1</div>
+<div class="line">192.168.72.0/30</div>
+</div><!-- fragment --><p>Activation :</p>
+<div class="fragment"><div class="line">sudo a2ensite nodered-ssl.conf</div>
+<div class="line">sudo systemctl reload apache2</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2153"></a>
+Configuration systemd</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2154"></a>
+Service Node-RED Technicien</h2>
+<div class="fragment"><div class="line">/etc/systemd/system/nodered.service</div>
+</div><!-- fragment --><p>Commande :</p>
+<div class="fragment"><div class="line">/usr/bin/node-red --userDir /opt/nodered/.node-red</div>
+</div><!-- fragment --><p>Chargement des variables :</p>
+<div class="fragment"><div class="line">EnvironmentFile=/etc/nodered/qai.env</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2156"></a>
+Service Node-RED Public</h2>
+<div class="fragment"><div class="line">/etc/systemd/system/nodered-public.service</div>
+</div><!-- fragment --><p>Commande :</p>
+<div class="fragment"><div class="line">/usr/bin/env node-red --userDir /opt/nodered-public --port 1881</div>
+</div><!-- fragment --><p>Chargement des variables :</p>
+<div class="fragment"><div class="line">EnvironmentFile=/etc/nodered/qai_public.env</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2158"></a>
+Sauvegarde</h1>
+<p>Répertoires à sauvegarder :</p>
+<div class="fragment"><div class="line">/opt/nodered/.node-red/</div>
+<div class="line">/opt/nodered-public/</div>
+<div class="line">/etc/nodered/</div>
+<div class="line">/etc/apache2/sites-available/nodered-ssl.conf</div>
+<div class="line">/etc/systemd/system/nodered.service</div>
+<div class="line">/etc/systemd/system/nodered-public.service</div>
+</div><!-- fragment --><p>Création d'une archive :</p>
+<div class="fragment"><div class="line">sudo tar czf \</div>
+<div class="line">/root/backup_nodered.tar.gz \</div>
+<div class="line">/opt/nodered \</div>
+<div class="line">/opt/nodered-public \</div>
+<div class="line">/etc/nodered \</div>
+<div class="line">/etc/apache2/sites-available/nodered-ssl.conf</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2160"></a>
+Vérifications</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2161"></a>
+Services</h2>
+<div class="fragment"><div class="line">systemctl status nodered</div>
+<div class="line">systemctl status nodered-public</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Active: active (running)</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2163"></a>
+Vérification des ports</h2>
+<div class="fragment"><div class="line">ss -tulpn | grep node-red</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">127.0.0.1:1880</div>
+<div class="line">127.0.0.1:1881</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2165"></a>
+Vérification HTTP locale</h2>
+<div class="fragment"><div class="line">curl -I http://127.0.0.1:1880</div>
+<div class="line">curl -I http://127.0.0.1:1881</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">HTTP/1.1 200 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2167"></a>
+Vérification Apache</h2>
+<div class="fragment"><div class="line">apachectl configtest</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Syntax OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2169"></a>
+Vérification HTTPS</h2>
+<div class="fragment"><div class="line">curl -k https://vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2171"></a>
+Vérification MariaDB</h2>
+<div class="fragment"><div class="line">mariadb</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="keyword">SELECT</span> <span class="keyword">User</span>,Host <span class="keyword">FROM</span> mysql.<span class="keyword">user</span>;</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">qai_app</div>
+<div class="line">qai_public</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2173"></a>
+Fichiers importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/nodered/.node-red/flows.json</span>  </td><td class="markdownTableBodyNone">Flows technicien  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/nodered/.node-red/flows_cred.json</span>  </td><td class="markdownTableBodyNone">Identifiants technicien  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/nodered-public/flows_publi.json</span>  </td><td class="markdownTableBodyNone">Flows publics  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/nodered-public/flows_publi_cred.json</span>  </td><td class="markdownTableBodyNone">Identifiants publics  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/nodered/qai.env</span>  </td><td class="markdownTableBodyNone">Variables technicien  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/nodered/qai_public.env</span>  </td><td class="markdownTableBodyNone">Variables public  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/apache2/sites-available/nodered-ssl.conf</span>  </td><td class="markdownTableBodyNone">Reverse proxy HTTPS  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/nodered.service</span>  </td><td class="markdownTableBodyNone">Service Node-RED technicien  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/nodered-public.service</span>  </td><td class="markdownTableBodyNone">Service Node-RED public  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/ssl/certs/vmmonitoring-nodered.crt</span>  </td><td class="markdownTableBodyNone">Certificat HTTPS  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/ssl/private/vmmonitoring-nodered.key</span>  </td><td class="markdownTableBodyNone">Clé privée HTTPS  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/mosquitto/certs/server.crt</span>  </td><td class="markdownTableBodyNone">Certificat MQTT TLS  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

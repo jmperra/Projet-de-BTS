@@ -1,0 +1,441 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche configuration réseau et pare-feu - vmHome</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche configuration réseau et pare-feu - vmHome </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1673"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1674"></a>
+1. Présentation</h1>
+<p>La machine <b>vmHome</b> constitue le serveur central de l'infrastructure d'administration et de supervision du projet.</p>
+<p>Elle héberge plusieurs services critiques :</p>
+<ul>
+<li>serveur GLPI ;</li>
+<li>serveur Zabbix ;</li>
+<li>serveur VPN IPsec ;</li>
+<li>collecteur Syslog TLS ;</li>
+<li>serveur Web Apache ;</li>
+<li>conteneurs Docker associés aux applications.</li>
+</ul>
+<p>L'objectif de cette configuration est de fournir une connectivité réseau fiable tout en limitant l'exposition des services au strict nécessaire.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1676"></a>
+2. Informations générales</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Nom de la machine  </td><td class="markdownTableBodyNone">vmHome  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Système  </td><td class="markdownTableBodyNone">Debian GNU/Linux 13 (Trixie)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Architecture  </td><td class="markdownTableBodyNone">x86_64  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Virtualisation  </td><td class="markdownTableBodyNone">KVM  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Interface principale  </td><td class="markdownTableBodyNone">ens18  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1678"></a>
+3. Configuration réseau statique</h1>
+<p>La machine utilise une adresse IPv4 fixe afin de garantir l'accessibilité permanente des services.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1679"></a>
+Fichier de configuration</h2>
+<div class="fragment"><div class="line">/etc/network/interfaces</div>
+</div><!-- fragment --><p>Configuration appliquée :</p>
+<div class="fragment"><div class="line">allow-hotplug ens18</div>
+<div class="line">iface ens18 inet static</div>
+<div class="line">    address 192.168.20.22/24</div>
+<div class="line">    gateway 192.168.20.1</div>
+<div class="line">    dns-nameservers 1.1.1.1 8.8.8.8</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1680"></a>
+Paramètres réseau</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.20.22  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Masque  </td><td class="markdownTableBodyNone">/24  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Réseau  </td><td class="markdownTableBodyNone">192.168.20.0/24  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Passerelle  </td><td class="markdownTableBodyNone">192.168.20.1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DNS primaire  </td><td class="markdownTableBodyNone">1.1.1.1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DNS secondaire  </td><td class="markdownTableBodyNone">8.8.8.8  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1682"></a>
+4. Vérification de la configuration IP</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1683"></a>
+Afficher les interfaces</h2>
+<div class="fragment"><div class="line">ip addr</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1684"></a>
+Vérifier l'adresse IP</h2>
+<div class="fragment"><div class="line">ip addr show ens18</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1685"></a>
+Vérifier la passerelle</h2>
+<div class="fragment"><div class="line">ip route</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">default via 192.168.20.1 dev ens18</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1687"></a>
+5. Services réseau hébergés</h1>
+<p>La machine héberge plusieurs services accessibles depuis le réseau.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1688"></a>
+Services système</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Service  </th><th class="markdownTableHeadNone">Port  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SSH  </td><td class="markdownTableBodyNone">22/TCP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Apache HTTP  </td><td class="markdownTableBodyNone">80/TCP  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Apache HTTPS  </td><td class="markdownTableBodyNone">443/TCP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Syslog TLS  </td><td class="markdownTableBodyNone">6514/TCP  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Agent Zabbix  </td><td class="markdownTableBodyNone">10050/TCP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">VPN IPsec IKE  </td><td class="markdownTableBodyNone">500/UDP  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">VPN IPsec NAT-T  </td><td class="markdownTableBodyNone">4500/UDP  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1689"></a>
+Services Docker</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Service  </th><th class="markdownTableHeadNone">Port exposé  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GLPI  </td><td class="markdownTableBodyNone">8080/TCP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Zabbix Web  </td><td class="markdownTableBodyNone">8081/TCP  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Zabbix HTTPS  </td><td class="markdownTableBodyNone">8443/TCP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Zabbix Server  </td><td class="markdownTableBodyNone">10051/TCP  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1691"></a>
+6. Architecture Docker</h1>
+<p>La machine utilise plusieurs réseaux Docker isolés.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1692"></a>
+Réseaux observés</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Réseau Docker  </th><th class="markdownTableHeadNone">Adresse  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">docker0  </td><td class="markdownTableBodyNone">172.17.0.0/16  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Réseau Zabbix  </td><td class="markdownTableBodyNone">172.16.238.0/24  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Réseau Docker  </td><td class="markdownTableBodyNone">172.16.239.0/24  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Réseau Docker  </td><td class="markdownTableBodyNone">172.16.240.0/24  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Réseau GLPI  </td><td class="markdownTableBodyNone">172.20.0.0/16  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Réseau interne  </td><td class="markdownTableBodyNone">172.24.0.0/16  </td></tr>
+</table>
+<p>Ces réseaux permettent d'isoler les conteneurs tout en limitant les communications directes.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1694"></a>
+7. Conteneurs déployés</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1695"></a>
+GLPI</h2>
+<div class="fragment"><div class="line">glpi-glpi-1</div>
+</div><!-- fragment --><p>Port publié :</p>
+<div class="fragment"><div class="line">8080 -&gt; 80</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1696"></a>
+Base de données GLPI</h2>
+<div class="fragment"><div class="line">glpi-db-1</div>
+</div><!-- fragment --><p>Base MySQL interne uniquement.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1697"></a>
+Zabbix Server</h2>
+<div class="fragment"><div class="line">zabbix-zabbix-server-1</div>
+</div><!-- fragment --><p>Port publié :</p>
+<div class="fragment"><div class="line">10051</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1698"></a>
+Interface Web Zabbix</h2>
+<div class="fragment"><div class="line">zabbix-zabbix-web-nginx-mysql-1</div>
+</div><!-- fragment --><p>Ports publiés :</p>
+<div class="fragment"><div class="line">8081 -&gt; 8080</div>
+<div class="line">8443 -&gt; 8443</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1699"></a>
+Base de données Zabbix</h2>
+<div class="fragment"><div class="line">zabbix-mysql-server-1</div>
+</div><!-- fragment --><p>Base MySQL interne uniquement.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1701"></a>
+8. Configuration du pare-feu UFW</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1702"></a>
+État du pare-feu</h2>
+<div class="fragment"><div class="line">ufw status verbose</div>
+</div><!-- fragment --><p>Configuration observée :</p>
+<div class="fragment"><div class="line">Status: active</div>
+<div class="line">Default: deny (incoming), allow (outgoing), deny (routed)</div>
+</div><!-- fragment --><p>Cette politique applique le principe du moindre privilège.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1704"></a>
+9. Règles UFW configurées</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1705"></a>
+Administration</h2>
+<div class="fragment"><div class="line">22/TCP</div>
+</div><!-- fragment --><p>Accès SSH.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1706"></a>
+VPN IPsec</h2>
+<div class="fragment"><div class="line">500/UDP</div>
+<div class="line">4500/UDP</div>
+</div><!-- fragment --><p>Utilisés par StrongSwan.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1707"></a>
+Syslog TLS</h2>
+<div class="fragment"><div class="line">6514/TCP</div>
+</div><!-- fragment --><p>Autorisé uniquement depuis :</p>
+<div class="fragment"><div class="line">192.168.70.0/24</div>
+<div class="line">192.168.71.1</div>
+<div class="line">192.168.71.10</div>
+<div class="line">192.168.40.179</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1708"></a>
+Services Web</h2>
+<div class="fragment"><div class="line">80/TCP</div>
+<div class="line">443/TCP</div>
+<div class="line">8081/TCP</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1709"></a>
+Supervision</h2>
+<p>Agent Zabbix :</p>
+<div class="fragment"><div class="line">10050/TCP</div>
+</div><!-- fragment --><p>Autorisé depuis :</p>
+<div class="fragment"><div class="line">172.16.238.0/24</div>
+<div class="line">172.16.239.0/24</div>
+</div><!-- fragment --><p>Serveur Zabbix :</p>
+<div class="fragment"><div class="line">10051/TCP</div>
+</div><!-- fragment --><p>Autorisé depuis :</p>
+<div class="fragment"><div class="line">192.168.70.0/24</div>
+<div class="line">192.168.71.10</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1711"></a>
+10. Vérification des services à l'écoute</h1>
+<p>Afficher les ports ouverts :</p>
+<div class="fragment"><div class="line">ss -tulpn</div>
+</div><!-- fragment --><p>Cette commande permet de vérifier :</p>
+<ul>
+<li>les services actifs ;</li>
+<li>les ports exposés ;</li>
+<li>les processus associés.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1713"></a>
+11. Vérification du pare-feu</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1714"></a>
+Afficher les règles UFW</h2>
+<div class="fragment"><div class="line">ufw status verbose</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1715"></a>
+Afficher les règles créées</h2>
+<div class="fragment"><div class="line">ufw show added</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1716"></a>
+Afficher les règles nftables</h2>
+<div class="fragment"><div class="line">nft list ruleset</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1718"></a>
+12. Vérification de la connectivité</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1719"></a>
+Test de la passerelle</h2>
+<div class="fragment"><div class="line">ping -c 4 192.168.20.1</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1720"></a>
+Test DNS</h2>
+<div class="fragment"><div class="line">ping -c 4 google.fr</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1721"></a>
+Test Internet</h2>
+<div class="fragment"><div class="line">ping -c 4 8.8.8.8</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1723"></a>
+13. Analyse de sécurité</h1>
+<p>Plusieurs mesures renforcent la sécurité de la machine :</p>
+<ul>
+<li>adressage IP statique ;</li>
+<li>filtrage réseau UFW ;</li>
+<li>politique restrictive par défaut ;</li>
+<li>segmentation des réseaux Docker ;</li>
+<li>limitation des accès Syslog ;</li>
+<li>limitation des accès Zabbix ;</li>
+<li>séparation des bases de données dans des conteneurs dédiés ;</li>
+<li>utilisation d'HTTPS pour les interfaces Web ;</li>
+<li>utilisation d'IPsec pour les tunnels VPN.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1725"></a>
+14. Points d'amélioration</h1>
+<p>Une ancienne règle Fail2Ban relative à Node-RED est encore présente dans nftables :</p>
+<div class="fragment"><div class="line">table inet f2b-table</div>
+<div class="line">set addr-set-nodered</div>
+</div><!-- fragment --><p>Or aucun service Node-RED n'est installé sur vmHome.</p>
+<p>Il est recommandé de :</p>
+<ul>
+<li>supprimer la jail Node-RED ;</li>
+<li>recharger Fail2Ban ;</li>
+<li>vérifier la suppression des règles nftables inutilisées.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1727"></a>
+15. Fichiers importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/network/interfaces</span>  </td><td class="markdownTableBodyNone">Configuration réseau  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/ufw/user.rules</span>  </td><td class="markdownTableBodyNone">Règles UFW IPv4  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/ufw/user6.rules</span>  </td><td class="markdownTableBodyNone">Règles UFW IPv6  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/default/ufw</span>  </td><td class="markdownTableBodyNone">Paramètres UFW  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/docker/daemon.json</span>  </td><td class="markdownTableBodyNone">Configuration Docker  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/ipsec.conf</span>  </td><td class="markdownTableBodyNone">Configuration VPN IPsec  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/ipsec.secrets</span>  </td><td class="markdownTableBodyNone">Secrets VPN  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/apache2/sites-enabled/</span>  </td><td class="markdownTableBodyNone">Sites Web Apache  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1729"></a>
+16. Synthèse</h1>
+<p>La machine <b>vmHome</b> constitue le point central des services d'administration du projet. Elle dispose d'une configuration réseau statique, d'un filtrage UFW restrictif et d'une segmentation réseau via Docker.</p>
+<p>Les services exposés sont limités aux besoins fonctionnels du projet : administration SSH, supervision Zabbix, gestion de parc GLPI, collecte Syslog et accès VPN sécurisé.</p>
+<p>L'ensemble de ces mesures contribue à renforcer la disponibilité, la sécurité et la maintenabilité de l'infrastructure. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

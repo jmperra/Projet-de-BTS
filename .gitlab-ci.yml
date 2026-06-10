@@ -138,18 +138,19 @@ pages:
   needs: []
   image: alpine:latest
   before_script:
-    - apk add --no-cache doxygen graphviz
+    - apk add --no-cache doxygen graphviz texlive-full make
     - rm -rf Docs/Doxygen public
     - mkdir -p Docs/Doxygen public
   script:
     - doxygen Doxyfile
+    - cp -r Docs/Doxygen/html/* public/
     - |
-      if [ ! -d Docs/Doxygen/html ]; then
-        echo "Erreur : le dossier Docs/Doxygen/html est introuvable."
-        echo "Vérifier dans Doxyfile : OUTPUT_DIRECTORY = Docs/Doxygen et HTML_OUTPUT = html"
-        echo "Recherche des fichiers index.html générés :"
-        find . -type f -name "index.html" | sed -n '1,50p'
-        exit 1
+      if [ -d Docs/Doxygen/latex ]; then
+        cd Docs/Doxygen/latex
+        make
+        cd ../../..
+        mkdir -p public/pdf
+        cp Docs/Doxygen/latex/refman.pdf public/pdf/documentation-technique-e6mqa.pdf
       fi
     - find Docs/Doxygen/html -type f | sed -n '1,50p'
     - cp -r Docs/Doxygen/html/* public/

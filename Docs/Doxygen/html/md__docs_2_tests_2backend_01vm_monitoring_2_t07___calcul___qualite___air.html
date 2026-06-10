@@ -1,0 +1,339 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: T07 — Calcul qualité d’air</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">T07 — Calcul qualité d’air </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md3493"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3494"></a>
+1. Objectif</h1>
+<p>Vérifier que le service de réception des mesures calcule correctement la qualité d’air à partir du CO2 et des seuils de la campagne.</p>
+<p>Règle métier testée :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadRight">CO2  </th><th class="markdownTableHeadRight">Seuil bas  </th><th class="markdownTableHeadRight">Seuil haut  </th><th class="markdownTableHeadNone">Qualité attendue  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight"><span class="tt">800</span>  </td><td class="markdownTableBodyRight"><span class="tt">1000</span>  </td><td class="markdownTableBodyRight"><span class="tt">1700</span>  </td><td class="markdownTableBodyNone"><span class="tt">VERT</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyRight"><span class="tt">1200</span>  </td><td class="markdownTableBodyRight"><span class="tt">1000</span>  </td><td class="markdownTableBodyRight"><span class="tt">1700</span>  </td><td class="markdownTableBodyNone"><span class="tt">ORANGE</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight"><span class="tt">1800</span>  </td><td class="markdownTableBodyRight"><span class="tt">1000</span>  </td><td class="markdownTableBodyRight"><span class="tt">1700</span>  </td><td class="markdownTableBodyNone"><span class="tt">ROUGE</span>  </td></tr>
+</table>
+<p>Le test consiste à publier trois mesures MQTT contrôlées, puis à vérifier la valeur <span class="tt">qualite_air</span> insérée dans MariaDB.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3496"></a>
+2. Prérequis</h1>
+<p>Les services suivants doivent être actifs sur la VM de monitoring :</p>
+<div class="fragment"><div class="line">systemctl status mosquitto</div>
+<div class="line">systemctl status mariadb</div>
+<div class="line">systemctl status qaimonitor-mesures.service</div>
+</div><!-- fragment --><p>Les variables MQTT doivent être chargées :</p>
+<div class="fragment"><div class="line">set -a</div>
+<div class="line">source /opt/qaimonitor/scripts/config/.env</div>
+<div class="line">set +a</div>
+</div><!-- fragment --><p>Si le fichier <span class="tt">.env</span> provoque des erreurs <span class="tt">$'\r'</span>, convertir le fichier au format Linux :</p>
+<div class="fragment"><div class="line">sudo sed -i &#39;s/\r$//&#39; /opt/qaimonitor/scripts/config/.env</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3498"></a>
+3. Données du test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MAC Wi-Fi  </td><td class="markdownTableBodyNone"><span class="tt">D8:3A:DD:DD:16:44</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">MAC topic  </td><td class="markdownTableBodyNone"><span class="tt">D8-3A-DD-DD-16-44</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Topic mesures  </td><td class="markdownTableBodyNone"><span class="tt">qai/mesures/D8-3A-DD-DD-16-44</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Campagne  </td><td class="markdownTableBodyNone"><span class="tt">7</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Pièce  </td><td class="markdownTableBodyNone"><span class="tt">5</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Seuil bas CO2  </td><td class="markdownTableBodyNone"><span class="tt">1000</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Seuil haut CO2  </td><td class="markdownTableBodyNone"><span class="tt">1700</span>  </td></tr>
+</table>
+<p>Vérifier que la campagne utilisée possède bien les seuils attendus :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    id_campagne,</div>
+<div class="line">    nom,</div>
+<div class="line">    seuil_bas_co2,</div>
+<div class="line">    seuil_haut_co2,</div>
+<div class="line">    active</div>
+<div class="line"><span class="keyword">FROM</span> campagne_mesure</div>
+<div class="line"><span class="keyword">WHERE</span> id_campagne = <span class="stringliteral">7</span>;</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">seuil_bas_co2 = 600</div>
+<div class="line">seuil_haut_co2 = 800</div>
+</div><!-- fragment --><p>Si nécessaire, adapter temporairement les seuils pour le test :</p>
+<div class="fragment"><div class="line"><span class="keyword">UPDATE</span> campagne_mesure</div>
+<div class="line"><span class="keyword">SET</span> seuil_bas_co2 = <span class="stringliteral">1000</span>,</div>
+<div class="line">    seuil_haut_co2 = <span class="stringliteral">1700</span></div>
+<div class="line"><span class="keyword">WHERE</span> id_campagne = <span class="stringliteral">7</span>;</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3500"></a>
+4. Point de référence avant injection</h1>
+<p>Relever le dernier identifiant de mesure avant les tests :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    MAX(id_mesure) <span class="keyword">AS</span> dernier_id_avant_test</div>
+<div class="line"><span class="keyword">FROM</span> mesure;</div>
+</div><!-- fragment --><p>Conserver la valeur obtenue pour comparer après injection.</p>
+<hr  />
+<p> valeur relevée</p>
+<p>MariaDB [qai_db]&gt; SELECT -&gt; MAX(id_mesure) AS dernier_id_avant_test -&gt; FROM mesure; +--------------------&mdash;+ | dernier_id_avant_test | +--------------------&mdash;+ | 4319 | +--------------------&mdash;+ 1 row in set (0,000 sec)</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3502"></a>
+5. Injection des trois mesures de test</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3503"></a>
+5.1 Mesure attendue VERT</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T18:10:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:200,&quot;tvoc&quot;:200}&#39;</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">qualite_air = ROUGE</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3504"></a>
+5.2 Mesure attendue ORANGE</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T18:11:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:650,&quot;tvoc&quot;:200}&#39;</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">qualite_air = ORANGE</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3505"></a>
+5.3 Mesure attendue ROUGE</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T18:12:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:800,&quot;tvoc&quot;:200}&#39;</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">qualite_air = ROUGE</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3507"></a>
+6. Vérification MariaDB</h1>
+<p>Afficher les dernières mesures insérées pour le boîtier :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    m.id_mesure,</div>
+<div class="line">    m.timestamp_mesure,</div>
+<div class="line">    m.co2 <span class="keyword">AS</span> valeur_co2,</div>
+<div class="line">    m.tvoc,</div>
+<div class="line">    m.qualite_air,</div>
+<div class="line">    p.id_piece,</div>
+<div class="line">    p.nom <span class="keyword">AS</span> piece,</div>
+<div class="line">    c.id_campagne,</div>
+<div class="line">    c.nom <span class="keyword">AS</span> campagne,</div>
+<div class="line">    c.seuil_bas_co2,</div>
+<div class="line">    c.seuil_haut_co2</div>
+<div class="line"><span class="keyword">FROM</span> mesure m</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> piece p <span class="keyword">ON</span> p.id_piece = m.id_piece</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> campagne_mesure c <span class="keyword">ON</span> c.id_campagne = p.id_campagne</div>
+<div class="line"><span class="keyword">WHERE</span> p.mac_wifi_boitier = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span></div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> m.id_mesure DESC</div>
+<div class="line">LIMIT <span class="stringliteral">20</span>;</div>
+</div><!-- fragment --><p>Version simplifiée demandée pour la validation :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    co2 <span class="keyword">AS</span> valeur_co2,</div>
+<div class="line">    qualite_air</div>
+<div class="line"><span class="keyword">FROM</span> mesure</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> timestamp_mesure DESC</div>
+<div class="line">LIMIT <span class="stringliteral">20</span>;</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3509"></a>
+7. Résultat attendu</h1>
+<p>Les trois mesures injectées doivent apparaître avec les classifications suivantes :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadRight">valeur_co2  </th><th class="markdownTableHeadNone">qualite_air attendue  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight"><span class="tt">150</span>  </td><td class="markdownTableBodyNone"><span class="tt">VERT</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyRight"><span class="tt">650</span>  </td><td class="markdownTableBodyNone"><span class="tt">ORANGE</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight"><span class="tt">800</span>  </td><td class="markdownTableBodyNone"><span class="tt">ROUGE</span>  </td></tr>
+</table>
+<p>Le test est validé si les valeurs insérées correspondent exactement à cette classification.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3511"></a>
+8. Critères de réussite</h1>
+<p>Le test est validé si :</p>
+<ul>
+<li>la mesure <span class="tt">co2 = 800</span> est enregistrée avec <span class="tt">qualite_air = VERT</span> ;</li>
+<li>la mesure <span class="tt">co2 = 1200</span> est enregistrée avec <span class="tt">qualite_air = ORANGE</span> ;</li>
+<li>la mesure <span class="tt">co2 = 1800</span> est enregistrée avec <span class="tt">qualite_air = ROUGE</span> ;</li>
+<li>les seuils utilisés sont bien ceux de la campagne ;</li>
+<li>le service <span class="tt">qaimonitor-mesures.service</span> ne génère pas d’erreur critique.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3513"></a>
+9. Critères d’échec</h1>
+<p>Le test est en échec si :</p>
+<ul>
+<li>une mesure valide n’est pas insérée ;</li>
+<li>une qualité d’air ne correspond pas aux seuils ;</li>
+<li>les seuils utilisés ne sont pas ceux de la campagne ;</li>
+<li>le service de réception des mesures plante ;</li>
+<li>MariaDB contient une classification incohérente.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3515"></a>
+Réalisation</h1>
+<p>MariaDB [qai_db]&gt; SELECT id_mesure, timestamp_mesure, co2, tvoc, qualite_air FROM mesure ORDER BY id_mesure DESC LIMIT 20; +--------&mdash;+------------------&mdash;+--&mdash;+---&mdash;+----------&mdash;+ | id_mesure | timestamp_mesure | co2 | tvoc | qualite_air | +--------&mdash;+------------------&mdash;+--&mdash;+---&mdash;+----------&mdash;+ | 4322 | 2026-05-15 18:10:00 | 150 | 200 | VERT | | 4321 | 2026-05-15 18:10:00 | 650 | 200 | ORANGE | | 4320 | 2026-05-15 18:10:00 | 800 | 200 | ROUGE</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3516"></a>
+10. Résultat du test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Test réalisé par  </td><td class="markdownTableBodyNone">JMP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Date  </td><td class="markdownTableBodyNone">15/05/2026  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Résultat global  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Observations  </td><td class="markdownTableBodyNone"></td></tr>
+</table>
+<hr  />
+ </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

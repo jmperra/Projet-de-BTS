@@ -1,0 +1,398 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: T14 — Tests fonctionnels de l’interface Node-RED</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">T14 — Tests fonctionnels de l’interface Node-RED </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md3909"></a></p>
+<p>Nota : le présent document est accompagné du fichier T14 — Tests fonctionnels de l’interface Node-RED - capture ecran.docx</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3910"></a>
+1. Objectif du test</h1>
+<p>Vérifier que l’interface Node-RED permet de piloter correctement le système QAI depuis le tableau de bord technicien.</p>
+<p>Le test doit confirmer que Node-RED permet :</p>
+<ul>
+<li>l’authentification du technicien ;</li>
+<li>la consultation des boîtiers QAI ;</li>
+<li>la création ou sélection d’une campagne ;</li>
+<li>l’association d’un boîtier à une pièce ;</li>
+<li>l’envoi de la configuration MQTT ;</li>
+<li>le lancement d’une campagne de mesure ;</li>
+<li>l’arrêt d’une campagne ;</li>
+<li>la visualisation des mesures ;</li>
+<li>l’affichage de l’état du boîtier ;</li>
+<li>l’export des données.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3912"></a>
+2. Préconditions</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3913"></a>
+2.1 Services serveur</h2>
+<p>Sur la VM monitoring, vérifier :</p>
+<div class="fragment"><div class="line">systemctl status mariadb</div>
+<div class="line">systemctl status mosquitto</div>
+<div class="line">systemctl status nodered</div>
+<div class="line">systemctl status qaimonitor-annonces.service</div>
+<div class="line">systemctl status qaimonitor-status.service</div>
+<div class="line">systemctl status qaimonitor-mesures.service</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3914"></a>
+2.2 Boîtier QAI</h2>
+<p>Le boîtier doit être démarré et connecté :</p>
+<div class="fragment"><div class="line">systemctl status qai.service</div>
+<div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3915"></a>
+2.3 Accès interface</h2>
+<p>Depuis un navigateur :</p>
+<div class="fragment"><div class="line">https://vmmonitoring.eryann.lan/dashboard/login</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3917"></a>
+3. Données du test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MAC boîtier  </td><td class="markdownTableBodyNone"><span class="tt">D8:3A:DD:DD:16:44</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">MAC topic  </td><td class="markdownTableBodyNone"><span class="tt">D8-3A-DD-DD-16-44</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IP boîtier  </td><td class="markdownTableBodyNone"><span class="tt">192.168.70.13</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Base  </td><td class="markdownTableBodyNone"><span class="tt">qai_db</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Campagne de test  </td><td class="markdownTableBodyNone"><span class="tt">Campagne test Node-RED</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Pièce de test  </td><td class="markdownTableBodyNone"><span class="tt">Pièce test Node-RED</span>  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3919"></a>
+4. Procédure de test</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3920"></a>
+Étape 1 — Connexion technicien</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3921"></a>
+Action</h3>
+<p>Ouvrir l’interface Node-RED et se connecter avec un compte technicien.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3922"></a>
+Résultat attendu</h3>
+<p>L’utilisateur accède au tableau de bord technicien.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Point vérifié  </th><th class="markdownTableHeadNone">Résultat attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Authentification  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">faire une sauvegarde  </td><td class="markdownTableBodyNone">OK  </td></tr>
+</table>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3923"></a>
+Résultat observé</h3>
+<div class="fragment"><div class="line">La connexion fonctionne.</div>
+<div class="line">J&#39;ai réussi a faire une sauvegarde</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md3924"></a>
+Conclusion étape 1</h3>
+<div class="fragment"><div class="line">Étape 1 : OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3926"></a>
+Étape 2 — Vérification des boîtiers</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3927"></a>
+Action</h3>
+<p>Afficher la liste des boîtiers dans Node-RED.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3928"></a>
+Résultat attendu</h3>
+<p>Le boîtier QAI apparaît dans la liste.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Champ  </th><th class="markdownTableHeadNone">Résultat attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MAC  </td><td class="markdownTableBodyNone"><span class="tt">D8:3A:DD:DD:16:44</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Hostname  </td><td class="markdownTableBodyNone"><span class="tt">qai</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IP  </td><td class="markdownTableBodyNone"><span class="tt">192.168.70.13</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">État connexion  </td><td class="markdownTableBodyNone"><span class="tt">connecte_mqtt</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Status mesure  </td><td class="markdownTableBodyNone"><span class="tt">stop</span>, <span class="tt">start</span> ou <span class="tt">etalonnage</span>  </td></tr>
+</table>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3929"></a>
+Vérification SQL</h3>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span> mac_wifi, hostname, ip, etat_connexion, status_mesure</div>
+<div class="line"><span class="keyword">FROM</span> boitier_qai</div>
+<div class="line"><span class="keyword">WHERE</span> mac_wifi = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span>;</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md3930"></a>
+Résultat observé</h3>
+<div class="fragment"><div class="line">La liste des boitiers s&#39;affiche dans nodered. l&#39;affichageest cohérent entre NodeRed et MariaDB</div>
+</div><!-- fragment --> <h3 class="doxsection"><a class="anchor" id="autotoc_md3931"></a>
+Conclusion étape 2</h3>
+<div class="fragment"><div class="line">Étape 2 : OK</div>
+</div><!-- fragment --> <hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3933"></a>
+Étape 3 — Création campagne</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3934"></a>
+Action</h3>
+<p>Créer une campagne dans Node-RED.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3935"></a>
+Résultat attendu</h3>
+<p>La campagne est insérée dans MariaDB.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3936"></a>
+Vérification SQL</h3>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span> id_campagne, nom, frequence_echantillonnage, active</div>
+<div class="line"><span class="keyword">FROM</span> campagne_mesure</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> id_campagne DESC</div>
+<div class="line">LIMIT <span class="stringliteral">5</span>;</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md3937"></a>
+Résultat observé</h3>
+<div class="fragment"><div class="line">Campagne créée et conforme dans Maridb</div>
+</div><!-- fragment --> <h3 class="doxsection"><a class="anchor" id="autotoc_md3938"></a>
+Conclusion étape 3</h3>
+<div class="fragment"><div class="line">Étape 3 : OK</div>
+</div><!-- fragment --> <hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3940"></a>
+Étape 4 — Appairage du boîtier</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3941"></a>
+Action</h3>
+<p>Créer une pièce et associer le boîtier à une pièce.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3942"></a>
+Résultat attendu</h3>
+<p>Le boîtier est associé à la pièce dans MariaDB.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3943"></a>
+Vérification SQL</h3>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    p.id_piece,</div>
+<div class="line">    p.nom,</div>
+<div class="line">    p.mac_wifi_boitier,</div>
+<div class="line">    b.hostname,</div>
+<div class="line">    b.status_mesure</div>
+<div class="line"><span class="keyword">FROM</span> piece p</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> boitier_qai b <span class="keyword">ON</span> b.mac_wifi = p.mac_wifi_boitier</div>
+<div class="line"><span class="keyword">WHERE</span> p.mac_wifi_boitier = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span>;</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md3944"></a>
+Résultat observé</h3>
+<div class="fragment"><div class="line">Pièce crée et boitier appairé à la pièce.</div>
+</div><!-- fragment --> <h3 class="doxsection"><a class="anchor" id="autotoc_md3945"></a>
+Conclusion étape 4</h3>
+<div class="fragment"><div class="line">Étape 4 : OK</div>
+</div><!-- fragment --> <hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3947"></a>
+Étape 5 — Lancement des mesures</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3948"></a>
+Action</h3>
+<p>Lancer les mesures depuis Node-RED.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3949"></a>
+Résultat attendu</h3>
+<p>Node-RED publie les topics MQTT <span class="tt">config</span> et <span class="tt">cmd</span>.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3950"></a>
+Observation MQTT</h3>
+<div class="fragment"><div class="line">sur boitier QAI :  journalctl -u qai -f</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md3951"></a>
+Résultat observé</h3>
+<div class="fragment"><div class="line">Config et start envoyés.</div>
+</div><!-- fragment --> <h3 class="doxsection"><a class="anchor" id="autotoc_md3952"></a>
+Conclusion étape 4</h3>
+<div class="fragment"><div class="line">Étape 4 : OK</div>
+</div><!-- fragment --> <hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3954"></a>
+Étape 6 — Vérification des mesures</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3955"></a>
+Action</h3>
+<p>Consulter les mesures dans Node-RED.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3956"></a>
+Résultat attendu</h3>
+<p>Les valeurs CO₂ et TVOC apparaissent et se mettent à jour.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3957"></a>
+Vérification SQL</h3>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    id_mesure,</div>
+<div class="line">    timestamp_mesure,</div>
+<div class="line">    co2,</div>
+<div class="line">    tvoc,</div>
+<div class="line">    qualite_air</div>
+<div class="line"><span class="keyword">FROM</span> mesure</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> id_mesure DESC</div>
+<div class="line">LIMIT <span class="stringliteral">10</span>;</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md3958"></a>
+Résultat observé</h3>
+<div class="fragment"><div class="line">Des mesures sont présentes dans la BDD</div>
+</div><!-- fragment --> <h3 class="doxsection"><a class="anchor" id="autotoc_md3959"></a>
+Conclusion étape 6</h3>
+<div class="fragment"><div class="line">Étape 6 : OK</div>
+</div><!-- fragment --> <hr  />
+ <hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3961"></a>
+Étape 7 — Arrêt des mesures</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3962"></a>
+Action</h3>
+<p>Cliquer sur le bouton STOP.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3963"></a>
+Résultat attendu</h3>
+<p>Les publications MQTT cessent.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3964"></a>
+Résultat observé</h3>
+<div class="fragment"><div class="line">Les mesures se sont arretées</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md3965"></a>
+Conclusion étape 7</h3>
+<div class="fragment"><div class="line">Étape 7 : OK</div>
+</div><!-- fragment --> <hr  />
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3968"></a>
+Étape 8 — Vérification du journal technicien</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3969"></a>
+Action</h3>
+<p>Contrôler les actions historisées.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3970"></a>
+Vérification SQL</h3>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    id_journal,</div>
+<div class="line">    timestamp_action,</div>
+<div class="line">    action,</div>
+<div class="line">    detail</div>
+<div class="line"><span class="keyword">FROM</span> journal_technicien</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> id_journal DESC</div>
+<div class="line">LIMIT <span class="stringliteral">20</span>;</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md3971"></a>
+Résultat observé</h3>
+<div class="fragment"><div class="line">Les commande start et stop apparaissent dans le journal technicien</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3973"></a>
+5. Résultat global</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Test réalisé par  </td><td class="markdownTableBodyNone">JMP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Date  </td><td class="markdownTableBodyNone">22/05/2026  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Résultat global  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Observations  </td><td class="markdownTableBodyNone">À compléter  </td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa:  Fichier source de Code/qai_common/qai_common/config.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('config_8py_source.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">config.py</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="config_8py.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1config.html">    1</a></span><span class="comment">#!/usr/bin/env python3</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"># -*- coding: utf-8 -*-</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">@file config.py</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="stringliteral">@brief Lecture centralisée de la configuration du projet QAI.</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="stringliteral">@details</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="stringliteral">Ce module charge le fichier .env utilisé par les services Python du projet QAI.</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="stringliteral">Le chemin du fichier .env n&#39;est pas imposé par la bibliothèque, car la même</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="stringliteral">bibliothèque est utilisée par le boîtier Raspberry Pi et par le serveur de</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="stringliteral">monitoring.</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="stringliteral">Le chemin attendu est fourni par la variable d&#39;environnement QAI_ENV_FILE.</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="stringliteral">Si cette variable n&#39;est pas définie, le module tente une recherche de secours</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="stringliteral">dans les emplacements historiques du projet :</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="stringliteral">- /opt/qai/scripts/config/.env pour le boîtier ;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="stringliteral">- /opt/qaimonitor/scripts/config/.env pour le serveur.</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="stringliteral">L&#39;objectif est d&#39;éviter de dupliquer la logique de lecture de configuration dans</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="stringliteral">les différents scripts applicatifs tout en gardant une bibliothèque commune</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="stringliteral">indépendante de l&#39;arborescence de chaque application.</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">import</span> os</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">from</span> dotenv <span class="keyword">import</span> load_dotenv</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1config.html#a81cd0edd93ffd00ad6ece8225c9aecea">   30</a></span>VARIABLE_ENV_CHEMIN = <span class="stringliteral">&quot;QAI_ENV_FILE&quot;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1config.html#a7324d08d4df85d6d9484b4f27584a5e8">   31</a></span>CHEMINS_ENV_DEFAUT = [</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    Path(<span class="stringliteral">&quot;/opt/qai/scripts/config/.env&quot;</span>),</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    Path(<span class="stringliteral">&quot;/opt/qaimonitor/scripts/config/.env&quot;</span>),</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>]</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="foldopen" id="foldopen00037" data-start="" data-end="">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1config.html#a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb">   37</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceqai__common_1_1config.html#a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb">trouver_fichier_env</a>() -&gt; Path:</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="stringliteral">    @brief Détermine le fichier .env à charger.</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="stringliteral">    @details</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="stringliteral">    La fonction utilise en priorité la variable d&#39;environnement QAI_ENV_FILE.</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="stringliteral">    Si elle n&#39;est pas définie, elle cherche le premier fichier existant parmi les</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="stringliteral">    chemins historiques connus du projet.</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="stringliteral">    @return Chemin du fichier .env retenu.</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="stringliteral">    @throws RuntimeError Si aucun fichier .env valide n&#39;est trouvé.</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    chemin_configure = os.getenv(VARIABLE_ENV_CHEMIN)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">if</span> chemin_configure <span class="keywordflow">and</span> chemin_configure.strip():</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        fichier_env = Path(chemin_configure.strip()).expanduser()</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordflow">if</span> fichier_env.exists():</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            <span class="keywordflow">return</span> fichier_env</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Fichier .env introuvable : {fichier_env}&quot;</span>)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">for</span> fichier_env <span class="keywordflow">in</span> CHEMINS_ENV_DEFAUT:</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordflow">if</span> fichier_env.exists():</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            <span class="keywordflow">return</span> fichier_env</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    chemins = <span class="stringliteral">&quot;, &quot;</span>.join(str(chemin) <span class="keywordflow">for</span> chemin <span class="keywordflow">in</span> CHEMINS_ENV_DEFAUT)</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Fichier .env introuvable. Définir {VARIABLE_ENV_CHEMIN} ou créer un fichier parmi : {chemins}&quot;</span>)</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1config.html#a5fd5a09008a678fdd49dc13e7de3a546">   65</a></span>FICHIER_ENV = <a class="code hl_function" href="namespaceqai__common_1_1config.html#a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb">trouver_fichier_env</a>()</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>load_dotenv(FICHIER_ENV)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="foldopen" id="foldopen00069" data-start="" data-end="">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1config.html#a6129ca22648b1f9e405af64f1bea8303">   69</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceqai__common_1_1config.html#a6129ca22648b1f9e405af64f1bea8303">lire_env</a>(nom: str) -&gt; str:</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="stringliteral">    @brief Lit une variable d&#39;environnement obligatoire.</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="stringliteral">    @param nom Nom de la variable attendue dans le fichier .env ou dans</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="stringliteral">    l&#39;environnement du service.</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="stringliteral">    @return Valeur nettoyée de la variable.</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="stringliteral">    @throws RuntimeError Si la variable est absente ou vide.</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    valeur = os.getenv(nom)</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">if</span> valeur <span class="keywordflow">is</span> <span class="keywordtype">None</span> <span class="keywordflow">or</span> valeur.strip() == <span class="stringliteral">&quot;&quot;</span>:</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable absente dans le .env : {nom}&quot;</span>)</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">return</span> valeur.strip()</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+</div>
+<div class="foldopen" id="foldopen00085" data-start="" data-end="">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1config.html#a3463948b1e6c9de5d07f2af343dd31c9">   85</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceqai__common_1_1config.html#a3463948b1e6c9de5d07f2af343dd31c9">lire_env_optionnelle</a>(nom: str, defaut: str) -&gt; str:</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="stringliteral">    @brief Lit une variable optionnelle avec une valeur par défaut.</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="stringliteral">    @param nom Nom de la variable recherchée.</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="stringliteral">    @param defaut Valeur utilisée si la variable est absente ou vide.</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="stringliteral">    @return Valeur lue ou valeur par défaut.</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    valeur = os.getenv(nom)</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">if</span> valeur <span class="keywordflow">is</span> <span class="keywordtype">None</span> <span class="keywordflow">or</span> valeur.strip() == <span class="stringliteral">&quot;&quot;</span>:</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span> defaut</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordflow">return</span> valeur.strip()</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+</div>
+<div class="foldopen" id="foldopen00100" data-start="" data-end="">
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1config.html#a784aaa983a7b41ac84f413b2291b9755">  100</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceqai__common_1_1config.html#a784aaa983a7b41ac84f413b2291b9755">lire_env_int</a>(nom: str, minimum: int | <span class="keywordtype">None</span> = <span class="keywordtype">None</span>) -&gt; int:</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="stringliteral">    @brief Lit une variable d&#39;environnement entière obligatoire.</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="stringliteral">    @param nom Nom de la variable attendue.</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="stringliteral">    @param minimum Valeur minimale acceptée, ou None si aucun minimum n&#39;est imposé.</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="stringliteral">    @return Valeur entière.</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="stringliteral">    @throws RuntimeError Si la variable est absente, vide, invalide ou trop petite.</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    valeur = <a class="code hl_function" href="namespaceqai__common_1_1config.html#a6129ca22648b1f9e405af64f1bea8303">lire_env</a>(nom)</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordflow">try</span>:</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        entier = int(valeur)</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordflow">except</span> ValueError <span class="keyword">as</span> erreur:</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable entière invalide dans le .env : {nom}={valeur}&quot;</span>) <span class="keyword">from</span> erreur</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordflow">if</span> minimum <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> entier &lt; minimum:</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable trop petite dans le .env : {nom}={entier}&quot;</span>)</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordflow">return</span> entier</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+</div>
+<div class="foldopen" id="foldopen00121" data-start="" data-end="">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="namespaceqai__common_1_1config.html#af106b962aa2c205c6760b68149b46992">  121</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceqai__common_1_1config.html#af106b962aa2c205c6760b68149b46992">lire_env_int_optionnelle</a>(nom: str, defaut: int, minimum: int | <span class="keywordtype">None</span> = <span class="keywordtype">None</span>) -&gt; int:</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="stringliteral">    @brief Lit une variable entière optionnelle avec valeur par défaut.</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="stringliteral">    @param nom Nom de la variable recherchée.</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="stringliteral">    @param defaut Valeur utilisée si la variable est absente ou vide.</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="stringliteral">    @param minimum Valeur minimale acceptée, ou None si aucun minimum n&#39;est imposé.</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="stringliteral">    @return Entier lu ou valeur par défaut.</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="stringliteral">    @throws RuntimeError Si la valeur présente dans le .env n&#39;est pas valide.</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    valeur = <a class="code hl_function" href="namespaceqai__common_1_1config.html#a3463948b1e6c9de5d07f2af343dd31c9">lire_env_optionnelle</a>(nom, str(defaut))</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">try</span>:</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        entier = int(valeur)</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordflow">except</span> ValueError <span class="keyword">as</span> erreur:</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable entière invalide dans le .env : {nom}={valeur}&quot;</span>) <span class="keyword">from</span> erreur</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordflow">if</span> minimum <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> entier &lt; minimum:</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        <span class="keywordflow">raise</span> RuntimeError(f<span class="stringliteral">&quot;Variable trop petite dans le .env : {nom}={entier}&quot;</span>)</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">return</span> entier</div>
+</div>
+<div class="ttc" id="anamespaceqai__common_1_1config_html_a3463948b1e6c9de5d07f2af343dd31c9"><div class="ttname"><a href="namespaceqai__common_1_1config.html#a3463948b1e6c9de5d07f2af343dd31c9">qai_common.config.lire_env_optionnelle</a></div><div class="ttdeci">str lire_env_optionnelle(str nom, str defaut)</div><div class="ttdef"><b>Definition</b> <a href="#l00085">config.py:85</a></div></div>
+<div class="ttc" id="anamespaceqai__common_1_1config_html_a6129ca22648b1f9e405af64f1bea8303"><div class="ttname"><a href="namespaceqai__common_1_1config.html#a6129ca22648b1f9e405af64f1bea8303">qai_common.config.lire_env</a></div><div class="ttdeci">str lire_env(str nom)</div><div class="ttdef"><b>Definition</b> <a href="#l00069">config.py:69</a></div></div>
+<div class="ttc" id="anamespaceqai__common_1_1config_html_a784aaa983a7b41ac84f413b2291b9755"><div class="ttname"><a href="namespaceqai__common_1_1config.html#a784aaa983a7b41ac84f413b2291b9755">qai_common.config.lire_env_int</a></div><div class="ttdeci">int lire_env_int(str nom, int|None minimum=None)</div><div class="ttdef"><b>Definition</b> <a href="#l00100">config.py:100</a></div></div>
+<div class="ttc" id="anamespaceqai__common_1_1config_html_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb"><div class="ttname"><a href="namespaceqai__common_1_1config.html#a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb">qai_common.config.trouver_fichier_env</a></div><div class="ttdeci">Path trouver_fichier_env()</div><div class="ttdef"><b>Definition</b> <a href="#l00037">config.py:37</a></div></div>
+<div class="ttc" id="anamespaceqai__common_1_1config_html_af106b962aa2c205c6760b68149b46992"><div class="ttname"><a href="namespaceqai__common_1_1config.html#af106b962aa2c205c6760b68149b46992">qai_common.config.lire_env_int_optionnelle</a></div><div class="ttdeci">int lire_env_int_optionnelle(str nom, int defaut, int|None minimum=None)</div><div class="ttdef"><b>Definition</b> <a href="#l00121">config.py:121</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_23fdee2f6995db16c755697cdf620cf4.html">Code</a></li><li class="navelem"><a href="dir_50fba23b97fc14bf24eab17a51c8533e.html">qai_common</a></li><li class="navelem"><a href="dir_69e5a8f0b381d860e0e136f74a760ce5.html">qai_common</a></li><li class="navelem"><a href="config_8py.html">config.py</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

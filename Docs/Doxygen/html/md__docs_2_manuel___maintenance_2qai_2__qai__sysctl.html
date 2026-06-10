@@ -1,0 +1,400 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche configuration et durcissement du noyau Linux avec Sysctl</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2qai_2__qai__sysctl.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche configuration et durcissement du noyau Linux avec Sysctl </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1393"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1394"></a>
+Introduction</h1>
+<p>Le noyau Linux propose de nombreux paramètres de sécurité configurables à l'aide du mécanisme <b>Sysctl</b>. Ces paramètres permettent notamment de renforcer la protection réseau, de limiter certaines attaques locales et d'améliorer le durcissement général du système.</p>
+<p>Dans le cadre du projet QAI, un fichier de configuration spécifique a été mis en place afin d'appliquer automatiquement plusieurs mesures de sécurité au démarrage du Raspberry Pi.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1396"></a>
+1. Principe de fonctionnement</h1>
+<p>Sysctl permet de modifier des paramètres du noyau Linux sans avoir à recompiler le système.</p>
+<p>Les paramètres sont accessibles dans :</p>
+<div class="fragment"><div class="line">/proc/sys/</div>
+</div><!-- fragment --><p>Ils peuvent être consultés avec :</p>
+<div class="fragment"><div class="line">sysctl &lt;paramètre&gt;</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">sysctl net.ipv4.tcp_syncookies</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1398"></a>
+2. Fichier de configuration</h1>
+<p>La configuration de durcissement est stockée dans :</p>
+<div class="fragment"><div class="line">/etc/sysctl.d/99-rpi-e6-hardening.conf</div>
+</div><!-- fragment --><p>Les paramètres sont automatiquement chargés lors du démarrage du système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1400"></a>
+3. Protection contre l'usurpation d'adresse IP</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1401"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">net.ipv4.conf.all.rp_filter = 1</div>
+<div class="line">net.ipv4.conf.default.rp_filter = 1</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1402"></a>
+Explication</h2>
+<p>Le filtrage inverse des routes (<em>Reverse Path Filtering</em>) permet de détecter les paquets dont l'adresse source est incohérente avec la table de routage.</p>
+<p>Cette mesure limite certaines attaques de type :</p>
+<ul>
+<li>IP Spoofing ;</li>
+<li>usurpation d'identité réseau.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1404"></a>
+4. Désactivation des redirections ICMP</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1405"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">net.ipv4.conf.all.accept_redirects = 0</div>
+<div class="line">net.ipv4.conf.default.accept_redirects = 0</div>
+<div class="line">net.ipv6.conf.all.accept_redirects = 0</div>
+<div class="line">net.ipv6.conf.default.accept_redirects = 0</div>
+<div class="line"> </div>
+<div class="line">net.ipv4.conf.all.send_redirects = 0</div>
+<div class="line">net.ipv4.conf.default.send_redirects = 0</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1406"></a>
+Explication</h2>
+<p>Les redirections ICMP permettent à un routeur de modifier dynamiquement les routes d'un hôte.</p>
+<p>Sur un serveur, cette fonctionnalité n'est pas nécessaire.</p>
+<p>Sa désactivation réduit les risques :</p>
+<ul>
+<li>de détournement de trafic ;</li>
+<li>de manipulation des routes réseau.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1408"></a>
+5. Désactivation du source routing</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1409"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">net.ipv4.conf.all.accept_source_route = 0</div>
+<div class="line">net.ipv4.conf.default.accept_source_route = 0</div>
+<div class="line">net.ipv6.conf.all.accept_source_route = 0</div>
+<div class="line">net.ipv6.conf.default.accept_source_route = 0</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1410"></a>
+Explication</h2>
+<p>Le source routing permet à l'émetteur d'un paquet de spécifier le chemin réseau à emprunter.</p>
+<p>Cette fonctionnalité est rarement utilisée et peut faciliter certaines attaques réseau.</p>
+<p>Elle est donc désactivée.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1412"></a>
+6. Détection des paquets suspects</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1413"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">net.ipv4.conf.all.log_martians = 1</div>
+<div class="line">net.ipv4.conf.default.log_martians = 1</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1414"></a>
+Explication</h2>
+<p>Les paquets dits <em>Martians</em> possèdent des adresses IP invalides ou incohérentes.</p>
+<p>Le système journalise leur réception afin de faciliter la détection :</p>
+<ul>
+<li>d'erreurs réseau ;</li>
+<li>d'activités suspectes ;</li>
+<li>de tentatives d'attaque.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1416"></a>
+7. Protection contre les attaques SYN Flood</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1417"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">net.ipv4.tcp_syncookies = 1</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1418"></a>
+Explication</h2>
+<p>Les SYN Cookies permettent de limiter les attaques de type :</p>
+<div class="fragment"><div class="line">SYN Flood</div>
+</div><!-- fragment --><p>Cette protection réduit le risque de saturation des connexions TCP.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1420"></a>
+8. Durcissement mémoire</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1421"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">kernel.randomize_va_space = 2</div>
+<div class="line">kernel.kptr_restrict = 2</div>
+<div class="line">kernel.dmesg_restrict = 1</div>
+<div class="line">kernel.yama.ptrace_scope = 1</div>
+<div class="line">kernel.sysrq = 0</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1422"></a>
+Explication</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1423"></a>
+ASLR</h3>
+<div class="fragment"><div class="line">kernel.randomize_va_space = 2</div>
+</div><!-- fragment --><p>Active l'Address Space Layout Randomization.</p>
+<p>Les zones mémoire des programmes sont placées aléatoirement afin de compliquer certaines attaques mémoire.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1425"></a>
+Protection des adresses du noyau</h3>
+<div class="fragment"><div class="line">kernel.kptr_restrict = 2</div>
+</div><!-- fragment --><p>Masque les adresses mémoire du noyau dans les journaux système.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1427"></a>
+Restriction de dmesg</h3>
+<div class="fragment"><div class="line">kernel.dmesg_restrict = 1</div>
+</div><!-- fragment --><p>Empêche les utilisateurs non privilégiés de consulter les messages du noyau.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1429"></a>
+Restriction ptrace</h3>
+<div class="fragment"><div class="line">kernel.yama.ptrace_scope = 1</div>
+</div><!-- fragment --><p>Empêche un processus d'observer ou de manipuler arbitrairement un autre processus.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1431"></a>
+Désactivation des fonctions SysRq</h3>
+<div class="fragment"><div class="line">kernel.sysrq = 0</div>
+</div><!-- fragment --><p>Désactive les commandes d'administration d'urgence du noyau accessibles par combinaison de touches.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1433"></a>
+9. Durcissement BPF</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1434"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">kernel.unprivileged_bpf_disabled = 1</div>
+<div class="line">net.core.bpf_jit_harden = 2</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1435"></a>
+Explication</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1436"></a>
+Désactivation du BPF non privilégié</h3>
+<div class="fragment"><div class="line">kernel.unprivileged_bpf_disabled = 1</div>
+</div><!-- fragment --><p>Empêche les utilisateurs non administrateurs d'utiliser eBPF.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1438"></a>
+Durcissement du compilateur JIT BPF</h3>
+<div class="fragment"><div class="line">net.core.bpf_jit_harden = 2</div>
+</div><!-- fragment --><p>Active le niveau maximal de protection du compilateur JIT BPF.</p>
+<p>Cette mesure limite certaines techniques d'exploitation du noyau.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1440"></a>
+10. Protection des liens symboliques et hardlinks</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1441"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">fs.protected_hardlinks = 1</div>
+<div class="line">fs.protected_symlinks = 1</div>
+<div class="line">fs.protected_fifos = 2</div>
+<div class="line">fs.protected_regular = 2</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1442"></a>
+Explication</h2>
+<p>Ces protections limitent les attaques utilisant :</p>
+<ul>
+<li>les liens symboliques ;</li>
+<li>les hardlinks ;</li>
+<li>les fichiers FIFO ;</li>
+<li>les fichiers spéciaux.</li>
+</ul>
+<p>Elles renforcent l'isolation entre les utilisateurs du système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1444"></a>
+11. Paramètres volontairement non activés</h1>
+<p>Certaines protections ont été étudiées mais non appliquées afin de conserver la compatibilité du système.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1445"></a>
+Désactivation définitive du chargement de modules</h2>
+<div class="fragment"><div class="line">kernel.modules_disabled = 1</div>
+</div><!-- fragment --><p>Non activé.</p>
+<p>Cette option empêcherait définitivement le chargement de nouveaux modules du noyau après le démarrage.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1447"></a>
+Désactivation du chargement automatique des line disciplines</h2>
+<div class="fragment"><div class="line">dev.tty.ldisc_autoload = 0</div>
+</div><!-- fragment --><p>Non activé afin d'éviter certains problèmes de compatibilité.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1449"></a>
+Activation du routage IPv4</h2>
+<div class="fragment"><div class="line">net.ipv4.ip_forward = 1</div>
+</div><!-- fragment --><p>Non configuré dans le fichier Sysctl.</p>
+<p>Cette option pourrait être activée ultérieurement si le Raspberry Pi devait servir de routeur ou de passerelle NAT.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1451"></a>
+12. Vérification de la configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1452"></a>
+Affichage des paramètres actifs</h2>
+<div class="fragment"><div class="line">sysctl --system</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1454"></a>
+Vérification d'un paramètre</h2>
+<p>Exemple :</p>
+<div class="fragment"><div class="line">sysctl kernel.randomize_va_space</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">kernel.randomize_va_space = 2</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1456"></a>
+Vérification complète</h2>
+<div class="fragment"><div class="line">sysctl \</div>
+<div class="line">net.ipv4.conf.all.rp_filter \</div>
+<div class="line">net.ipv4.tcp_syncookies \</div>
+<div class="line">kernel.randomize_va_space \</div>
+<div class="line">kernel.kptr_restrict \</div>
+<div class="line">kernel.dmesg_restrict \</div>
+<div class="line">kernel.yama.ptrace_scope</div>
+</div><!-- fragment --><p>Cette commande permet de confirmer l'application des paramètres de durcissement.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1458"></a>
+Intérêt pour la sécurité</h1>
+<p>Les paramètres Sysctl appliqués permettent :</p>
+<ul>
+<li>de limiter les attaques réseau ;</li>
+<li>de réduire les risques d'usurpation IP ;</li>
+<li>de renforcer la protection mémoire ;</li>
+<li>de protéger les informations du noyau ;</li>
+<li>de limiter certaines attaques locales ;</li>
+<li>de renforcer l'isolation entre utilisateurs ;</li>
+<li>de durcir le comportement général du système Linux.</li>
+</ul>
+<p>Ces mesures complètent les autres mécanismes de sécurité du projet QAI :</p>
+<ul>
+<li>SSH durci ;</li>
+<li>UFW ;</li>
+<li>Fail2ban ;</li>
+<li>Auditd ;</li>
+<li>Unattended-Upgrades.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1460"></a>
+Récapitulatif</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1461"></a>
+Fichiers importants</h2>
+<div class="fragment"><div class="line">/etc/sysctl.d/98-rpi.conf</div>
+<div class="line">/etc/sysctl.d/99-rpi-e6-hardening.conf</div>
+<div class="line">/proc/sys/</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1462"></a>
+Commandes utiles</h2>
+<p>Afficher un paramètre :</p>
+<div class="fragment"><div class="line">sysctl &lt;paramètre&gt;</div>
+</div><!-- fragment --><p>Afficher tous les paramètres :</p>
+<div class="fragment"><div class="line">sysctl -a</div>
+</div><!-- fragment --><p>Recharger la configuration :</p>
+<div class="fragment"><div class="line">sysctl --system</div>
+</div><!-- fragment --><p>Vérifier les paramètres appliqués :</p>
+<div class="fragment"><div class="line">sysctl kernel.randomize_va_space</div>
+<div class="line">sysctl kernel.kptr_restrict</div>
+<div class="line">sysctl net.ipv4.tcp_syncookies</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1464"></a>
+Conclusion</h1>
+<p>Le durcissement Sysctl mis en œuvre sur le Raspberry Pi QAI permet de renforcer la sécurité du noyau Linux et du réseau sans impacter le fonctionnement normal du système. Les protections appliquées réduisent la surface d'attaque et complètent les autres mécanismes de sécurité déployés sur le serveur. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

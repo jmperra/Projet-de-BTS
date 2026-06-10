@@ -1,0 +1,440 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche installation et configuration du serveur opti2 pour le réseau et le routage</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche installation et configuration du serveur opti2 pour le réseau et le routage </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md906"></a></p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md907"></a>
+Objectif</h2>
+<p>Cette fiche décrit la procédure complète permettant de reconstruire le serveur <b>opti2</b> après une réinstallation de Proxmox VE.</p>
+<p>Le serveur assure les fonctions suivantes :</p>
+<ul>
+<li>Hyperviseur Proxmox VE</li>
+<li>Routeur inter-réseaux</li>
+<li>Point d'accès Wi-Fi</li>
+<li>Serveur DHCP</li>
+<li>Relais DNS</li>
+<li>Pare-feu nftables</li>
+<li>Passerelle NAT</li>
+<li>Point de transit vers le serveur distant vmHome</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md909"></a>
+1. Architecture retenue</h1>
+<p>L'architecture est basée sur une segmentation des usages afin de limiter les déplacements latéraux et d'appliquer des politiques de sécurité adaptées.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Réseau  </th><th class="markdownTableHeadNone">Adresse  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Infrastructure  </td><td class="markdownTableBodyNone">192.168.40.0/24  </td><td class="markdownTableBodyNone">Proxmox et VM  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IoT  </td><td class="markdownTableBodyNone">192.168.70.0/24  </td><td class="markdownTableBodyNone">Boîtiers QAI  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Monitoring  </td><td class="markdownTableBodyNone">192.168.71.0/24  </td><td class="markdownTableBodyNone">vmmonitoring  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Administration  </td><td class="markdownTableBodyNone">192.168.72.0/30  </td><td class="markdownTableBodyNone">Poste technicien  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">192.168.73.0/24  </td><td class="markdownTableBodyNone">Accès utilisateurs  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Site distant  </td><td class="markdownTableBodyNone">192.168.20.22/32  </td><td class="markdownTableBodyNone">vmHome  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md911"></a>
+2. Schéma de routage</h1>
+<div class="fragment"><div class="line">                                  INTERNET</div>
+<div class="line">                                      |</div>
+<div class="line">                             Passerelle LAN</div>
+<div class="line">                              192.168.40.1</div>
+<div class="line">                                      |</div>
+<div class="line">                       vmbr0 - 192.168.40.178/24</div>
+<div class="line">                       Réseau Infrastructure</div>
+<div class="line">                                      |</div>
+<div class="line">       +------------------------------+-----------------------------+</div>
+<div class="line">       |                              |                             |</div>
+<div class="line">   vmbr1                         wlp2s0                    wlx40ed00ef7c57</div>
+<div class="line">192.168.71.1                  192.168.70.1                 192.168.73.1</div>
+<div class="line"> Monitoring                        IoT                         Public</div>
+<div class="line">       |                              |                             |</div>
+<div class="line">       |                       Boîtiers QAI                 Clients publics</div>
+<div class="line">       |</div>
+<div class="line">       +------------------+</div>
+<div class="line">                          |</div>
+<div class="line">                   vmmonitoring</div>
+<div class="line">                   192.168.71.10</div>
+<div class="line">                DNS / NTP / MQTT</div>
+<div class="line">                          |</div>
+<div class="line">                Route statique</div>
+<div class="line">                          |</div>
+<div class="line">                   192.168.20.22</div>
+<div class="line">                      vmHome</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">                  wlp2s0_admin</div>
+<div class="line">                   192.168.72.1</div>
+<div class="line">                 Administration</div>
+<div class="line">                          |</div>
+<div class="line">                  Poste technicien</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md913"></a>
+3. Politique de filtrage</h1>
+<p>Le pare-feu nftables applique une politique restrictive :</p>
+<div class="fragment"><div class="line">INPUT   : DROP</div>
+<div class="line">FORWARD : DROP</div>
+</div><!-- fragment --><p>Tout flux non explicitement autorisé est refusé.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md914"></a>
+Matrice des flux</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Source  </th><th class="markdownTableHeadNone">Destination  </th><th class="markdownTableHeadNone">Services autorisés  </th><th class="markdownTableHeadNone">Action  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IoT  </td><td class="markdownTableBodyNone">vmmonitoring  </td><td class="markdownTableBodyNone">DNS, NTP, MQTT TLS, Zabbix  </td><td class="markdownTableBodyNone">Autorisé  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IoT  </td><td class="markdownTableBodyNone">Internet  </td><td class="markdownTableBodyNone">HTTP, HTTPS, DNS, NTP  </td><td class="markdownTableBodyNone">NAT  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Administration  </td><td class="markdownTableBodyNone">Proxmox  </td><td class="markdownTableBodyNone">SSH, HTTPS 8006  </td><td class="markdownTableBodyNone">Autorisé  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Administration  </td><td class="markdownTableBodyNone">vmmonitoring  </td><td class="markdownTableBodyNone">SSH, DNS, HTTP, HTTPS, MQTT TLS, NTP  </td><td class="markdownTableBodyNone">Autorisé  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Administration  </td><td class="markdownTableBodyNone">Internet  </td><td class="markdownTableBodyNone">HTTP, HTTPS, DNS, NTP  </td><td class="markdownTableBodyNone">NAT  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">vmmonitoring  </td><td class="markdownTableBodyNone">HTTP, HTTPS, DNS  </td><td class="markdownTableBodyNone">Autorisé  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">IoT  </td><td class="markdownTableBodyNone">Aucun  </td><td class="markdownTableBodyNone">Refusé  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Administration  </td><td class="markdownTableBodyNone">Aucun  </td><td class="markdownTableBodyNone">Refusé  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Infrastructure  </td><td class="markdownTableBodyNone">Aucun  </td><td class="markdownTableBodyNone">Refusé  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Internet  </td><td class="markdownTableBodyNone">Aucun  </td><td class="markdownTableBodyNone">Refusé  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">vmmonitoring  </td><td class="markdownTableBodyNone">vmHome  </td><td class="markdownTableBodyNone">Flux IPsec  </td><td class="markdownTableBodyNone">Autorisé  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md916"></a>
+4. Dépendances logicielles</h1>
+<p>Mettre à jour le système :</p>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt upgrade -y</div>
+</div><!-- fragment --><p>Installer les composants :</p>
+<div class="fragment"><div class="line">apt install -y nftables dnsmasq hostapd iw wireless-tools</div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Logiciel  </th><th class="markdownTableHeadNone">Fonction  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">hostapd  </td><td class="markdownTableBodyNone">Points d'accès Wi-Fi  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">dnsmasq  </td><td class="markdownTableBodyNone">DHCP et DNS  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">nftables  </td><td class="markdownTableBodyNone">Pare-feu et NAT  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">iproute2  </td><td class="markdownTableBodyNone">Routage  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">systemd  </td><td class="markdownTableBodyNone">Gestion des services  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md918"></a>
+5. Configuration réseau</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md919"></a>
+Fichier</h2>
+<div class="fragment"><div class="line">/etc/network/interfaces</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md920"></a>
+Configuration</h2>
+<p>Copier le contenu validé du fichier de production.</p>
+<p>Cette configuration doit créer :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Interface  </th><th class="markdownTableHeadNone">Adresse  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">vmbr0  </td><td class="markdownTableBodyNone">192.168.40.178/24  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">vmbr1  </td><td class="markdownTableBodyNone">192.168.71.1/24  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">wlp2s0  </td><td class="markdownTableBodyNone">192.168.70.1/24  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">wlp2s0_admin  </td><td class="markdownTableBodyNone">192.168.72.1/30  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">wlx40ed00ef7c57  </td><td class="markdownTableBodyNone">192.168.73.1/24  </td></tr>
+</table>
+<p>Ajouter la route :</p>
+<div class="fragment"><div class="line">up ip route add 192.168.20.22/32 via 192.168.71.10</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md922"></a>
+6. Activation du routage</h1>
+<p>Créer :</p>
+<div class="fragment"><div class="line">/etc/sysctl.d/99-qai-routing.conf</div>
+</div><!-- fragment --><p>Contenu :</p>
+<div class="fragment"><div class="line">net.ipv4.ip_forward=1</div>
+</div><!-- fragment --><p>Appliquer :</p>
+<div class="fragment"><div class="line">sysctl --system</div>
+</div><!-- fragment --><p>Vérifier :</p>
+<div class="fragment"><div class="line">sysctl net.ipv4.ip_forward</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md924"></a>
+7. Configuration Wi-Fi</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md925"></a>
+SSID</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">SSID  </th><th class="markdownTableHeadNone">Réseau  </th><th class="markdownTableHeadNone">Usage  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">mesureQAI  </td><td class="markdownTableBodyNone">192.168.70.0/24  </td><td class="markdownTableBodyNone">Boîtiers  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">mesureQAIAdmin  </td><td class="markdownTableBodyNone">192.168.72.0/30  </td><td class="markdownTableBodyNone">Administration  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">mesureQAIClients  </td><td class="markdownTableBodyNone">192.168.73.0/24  </td><td class="markdownTableBodyNone">Public  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md926"></a>
+Fichiers</h2>
+<div class="fragment"><div class="line">/etc/hostapd/hostapd-iot.conf</div>
+<div class="line">/etc/hostapd/hostapd-clients.conf</div>
+</div><!-- fragment --><p>Les mots de passe Wi-Fi ne doivent pas être stockés dans la documentation.</p>
+<p>Les fichiers doivent être protégés :</p>
+<div class="fragment"><div class="line">chmod 600 /etc/hostapd/*.conf</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md928"></a>
+8. Services hostapd</h1>
+<p>Le service générique est désactivé :</p>
+<div class="fragment"><div class="line">systemctl mask hostapd.service</div>
+</div><!-- fragment --><p>Services utilisés :</p>
+<div class="fragment"><div class="line">/etc/systemd/system/hostapd-iot.service</div>
+<div class="line">/etc/systemd/system/hostapd-clients.service</div>
+</div><!-- fragment --><p>Activation :</p>
+<div class="fragment"><div class="line">systemctl daemon-reload</div>
+<div class="line">systemctl enable hostapd-iot.service</div>
+<div class="line">systemctl enable hostapd-clients.service</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md930"></a>
+9. Configuration DHCP et DNS</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md931"></a>
+Fichier</h2>
+<div class="fragment"><div class="line">/etc/dnsmasq.conf</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md932"></a>
+Plages DHCP</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Réseau  </th><th class="markdownTableHeadNone">Plage  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IoT  </td><td class="markdownTableBodyNone">192.168.70.10 → 192.168.70.100  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Administration  </td><td class="markdownTableBodyNone">192.168.72.2  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">192.168.73.10 → 192.168.73.100  </td></tr>
+</table>
+<p>DNS distribué :</p>
+<div class="fragment"><div class="line">192.168.71.10</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">dnsmasq --test</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md934"></a>
+10. Configuration nftables</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md935"></a>
+Fichier</h2>
+<div class="fragment"><div class="line">/etc/nftables.conf</div>
+</div><!-- fragment --><p>Le fichier complet est fourni en annexe.</p>
+<p>Fonctions assurées :</p>
+<ul>
+<li>Filtrage inter-réseaux</li>
+<li>Protection de Proxmox</li>
+<li>Isolation du réseau public</li>
+<li>NAT des réseaux autorisés</li>
+<li>Autorisation des flux métier</li>
+</ul>
+<p>Vérification :</p>
+<div class="fragment"><div class="line">nft -c -f /etc/nftables.conf</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md937"></a>
+11. NAT</h1>
+<p>Réseaux traduits :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Réseau  </th><th class="markdownTableHeadNone">NAT  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">192.168.70.0/24  </td><td class="markdownTableBodyNone">Oui  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">192.168.72.0/30  </td><td class="markdownTableBodyNone">Oui  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">192.168.71.10  </td><td class="markdownTableBodyNone">Oui  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">192.168.73.0/24  </td><td class="markdownTableBodyNone">Non  </td></tr>
+</table>
+<p>Interface de sortie :</p>
+<div class="fragment"><div class="line">vmbr0</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md939"></a>
+12. Vérifications</h1>
+<div class="fragment"><div class="line">ip a</div>
+<div class="line">ip route</div>
+<div class="line">sysctl net.ipv4.ip_forward</div>
+<div class="line">dnsmasq --test</div>
+<div class="line">nft list ruleset</div>
+<div class="line">systemctl status dnsmasq</div>
+<div class="line">systemctl status nftables</div>
+<div class="line">systemctl status hostapd-iot.service</div>
+<div class="line">systemctl status hostapd-clients.service</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md941"></a>
+13. Fichiers de configuration</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Fonction  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">/etc/network/interfaces  </td><td class="markdownTableBodyNone">Interfaces réseau  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">/etc/sysctl.d/99-qai-routing.conf  </td><td class="markdownTableBodyNone">Routage IPv4  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">/etc/hostapd/hostapd-iot.conf  </td><td class="markdownTableBodyNone">Wi-Fi IoT et Administration  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">/etc/hostapd/hostapd-clients.conf  </td><td class="markdownTableBodyNone">Wi-Fi Public  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">/etc/systemd/system/hostapd-iot.service  </td><td class="markdownTableBodyNone">Service Wi-Fi IoT  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">/etc/systemd/system/hostapd-clients.service  </td><td class="markdownTableBodyNone">Service Wi-Fi Public  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">/etc/dnsmasq.conf  </td><td class="markdownTableBodyNone">DHCP/DNS  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">/etc/nftables.conf  </td><td class="markdownTableBodyNone">Filtrage et NAT  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md943"></a>
+14. Sauvegarde</h1>
+<div class="fragment"><div class="line">tar czf /root/sauvegarde-opti2.tar.gz \</div>
+<div class="line">/etc/network/interfaces \</div>
+<div class="line">/etc/sysctl.d/99-qai-routing.conf \</div>
+<div class="line">/etc/hostapd \</div>
+<div class="line">/etc/systemd/system/hostapd-iot.service \</div>
+<div class="line">/etc/systemd/system/hostapd-clients.service \</div>
+<div class="line">/etc/dnsmasq.conf \</div>
+<div class="line">/etc/nftables.conf</div>
+</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

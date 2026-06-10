@@ -1,0 +1,421 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche – Installation et configuration du serveur DNS local DNSMasq sur VMMonitoring</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche – Installation et configuration du serveur DNS local DNSMasq sur VMMonitoring </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1883"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1884"></a>
+1. Objectif</h1>
+<p>Le serveur <b>VMMonitoring</b> héberge un service DNS local basé sur <b>DNSMasq</b>.</p>
+<p>Ce service permet :</p>
+<ul>
+<li>la résolution des noms internes du domaine <span class="tt">eryann.lan</span> ;</li>
+<li>la mise en cache des requêtes DNS ;</li>
+<li>la résolution des services de l'infrastructure QAI ;</li>
+<li>la transmission des requêtes Internet vers des serveurs DNS publics.</li>
+</ul>
+<p>Le serveur DNS constitue un élément central de l'infrastructure en permettant aux équipements de communiquer à l'aide de noms plutôt que d'adresses IP.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1886"></a>
+2. Présentation de DNSMasq</h1>
+<p>DNSMasq est un serveur DNS léger permettant :</p>
+<ul>
+<li>la résolution DNS locale ;</li>
+<li>le cache DNS ;</li>
+<li>le transfert vers des serveurs DNS externes ;</li>
+<li>la création d'enregistrements DNS statiques.</li>
+</ul>
+<p>Version installée :</p>
+<div class="fragment"><div class="line">2.91-1+deb13u1</div>
+</div><!-- fragment --><p>Paquets installés :</p>
+<div class="fragment"><div class="line">dnsmasq</div>
+<div class="line">dnsmasq-base</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1888"></a>
+3. Installation</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1889"></a>
+Installation du paquet</h2>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt install dnsmasq -y</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1890"></a>
+Vérification de l'installation</h2>
+<div class="fragment"><div class="line">dpkg -l | grep dnsmasq</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">ii dnsmasq      2.91-1+deb13u1</div>
+<div class="line">ii dnsmasq-base 2.91-1+deb13u1</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1892"></a>
+4. Activation du service</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1893"></a>
+Vérification du service</h2>
+<div class="fragment"><div class="line">systemctl status dnsmasq</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">Active: active (running)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1894"></a>
+Vérification du démarrage automatique</h2>
+<div class="fragment"><div class="line">systemctl is-enabled dnsmasq</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">enabled</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1896"></a>
+5. Configuration du serveur DNS</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1897"></a>
+Fichier principal</h2>
+<div class="fragment"><div class="line">/etc/dnsmasq.conf</div>
+</div><!-- fragment --><p>Ce fichier conserve la configuration par défaut du service.</p>
+<p>La configuration spécifique du projet QAI est stockée dans :</p>
+<div class="fragment"><div class="line">/etc/dnsmasq.d/qai.conf</div>
+</div><!-- fragment --><p>Contenu observé :</p>
+<div class="fragment"><div class="line">listen-address=192.168.71.10,127.0.0.1</div>
+<div class="line"> </div>
+<div class="line">domain=eryann.lan</div>
+<div class="line">local=/eryann.lan/</div>
+<div class="line"> </div>
+<div class="line">host-record=vmmonitoring.eryann.lan,192.168.71.10</div>
+<div class="line">host-record=mqtt.eryann.lan,192.168.71.10</div>
+<div class="line">host-record=ntp.eryann.lan,192.168.71.10</div>
+<div class="line"> </div>
+<div class="line">host-record=vmhome.eryann.lan,192.168.20.22</div>
+<div class="line"> </div>
+<div class="line">host-record=glpi.eryann.lan,192.168.40.1</div>
+<div class="line">host-record=zabbix.eryann.lan,192.168.40.1</div>
+<div class="line">host-record=ipsec.eryann.lan,192.168.40.1</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1899"></a>
+6. Explication de la configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1900"></a>
+Interfaces d'écoute</h2>
+<div class="fragment"><div class="line">listen-address=192.168.71.10,127.0.0.1</div>
+</div><!-- fragment --><p>Le serveur DNS écoute :</p>
+<ul>
+<li>sur son adresse réseau ;</li>
+<li>sur l'interface locale.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1902"></a>
+Domaine interne</h2>
+<div class="fragment"><div class="line">domain=eryann.lan</div>
+</div><!-- fragment --><p>Déclaration du domaine local utilisé dans l'infrastructure.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1904"></a>
+Zone locale</h2>
+<div class="fragment"><div class="line">local=/eryann.lan/</div>
+</div><!-- fragment --><p>Les requêtes concernant ce domaine sont traitées localement par DNSMasq.</p>
+<p>Elles ne sont jamais transmises vers Internet.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1906"></a>
+Enregistrements DNS statiques</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1907"></a>
+Serveur principal</h3>
+<div class="fragment"><div class="line">host-record=vmmonitoring.eryann.lan,192.168.71.10</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1908"></a>
+Broker MQTT</h3>
+<div class="fragment"><div class="line">host-record=mqtt.eryann.lan,192.168.71.10</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1909"></a>
+Serveur NTP</h3>
+<div class="fragment"><div class="line">host-record=ntp.eryann.lan,192.168.71.10</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1910"></a>
+Site distant</h3>
+<div class="fragment"><div class="line">host-record=vmhome.eryann.lan,192.168.20.22</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1911"></a>
+Services d'administration</h3>
+<div class="fragment"><div class="line">host-record=glpi.eryann.lan,192.168.40.1</div>
+<div class="line">host-record=zabbix.eryann.lan,192.168.40.1</div>
+<div class="line">host-record=ipsec.eryann.lan,192.168.40.1</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1913"></a>
+7. DNS amont</h1>
+<p>DNSMasq utilise les serveurs DNS définis dans :</p>
+<div class="fragment"><div class="line">/etc/resolv.conf</div>
+</div><!-- fragment --><p>Configuration observée :</p>
+<div class="fragment"><div class="line">nameserver 127.0.0.1</div>
+<div class="line">search eryann.lan</div>
+<div class="line">nameserver 1.1.1.1</div>
+<div class="line">nameserver 8.8.8.8</div>
+</div><!-- fragment --><p>Serveurs DNS utilisés :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fournisseur  </th><th class="markdownTableHeadNone">Adresse  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Cloudflare  </td><td class="markdownTableBodyNone">1.1.1.1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Google DNS  </td><td class="markdownTableBodyNone">8.8.8.8  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1915"></a>
+8. Écoute réseau</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">ss -tulpn | grep dnsmasq</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">udp 0.0.0.0:53</div>
+<div class="line">udp [::]:53</div>
+<div class="line"> </div>
+<div class="line">tcp 0.0.0.0:53</div>
+<div class="line">tcp [::]:53</div>
+</div><!-- fragment --><p>Ports utilisés :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Service  </th><th class="markdownTableHeadNone">Port  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DNS UDP  </td><td class="markdownTableBodyNone">53  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DNS TCP  </td><td class="markdownTableBodyNone">53  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1917"></a>
+9. Configuration du pare-feu</h1>
+<p>Les requêtes DNS sont autorisées depuis les réseaux de l'infrastructure.</p>
+<p>Règles observées :</p>
+<div class="fragment"><div class="line">53/udp ALLOW 192.168.70.0/24</div>
+<div class="line">53/tcp ALLOW 192.168.70.0/24</div>
+<div class="line"> </div>
+<div class="line">53/udp ALLOW 192.168.71.0/24</div>
+<div class="line">53/tcp ALLOW 192.168.71.0/24</div>
+<div class="line"> </div>
+<div class="line">53/udp ALLOW 192.168.72.0/30</div>
+<div class="line">53/tcp ALLOW 192.168.72.0/30</div>
+<div class="line"> </div>
+<div class="line">53/udp ALLOW 192.168.73.0/24</div>
+<div class="line">53/tcp ALLOW 192.168.73.0/24</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1919"></a>
+10. Validation de la configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1920"></a>
+Vérification syntaxique</h2>
+<p>Commande :</p>
+<div class="fragment"><div class="line">dnsmasq --test</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">dnsmasq: vérification de syntaxe OK.</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1922"></a>
+11. Tests de résolution</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1923"></a>
+Résolution du serveur principal</h2>
+<div class="fragment"><div class="line">dig @127.0.0.1 vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">192.168.71.10</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1925"></a>
+Résolution du broker MQTT</h2>
+<div class="fragment"><div class="line">dig @127.0.0.1 mqtt.eryann.lan</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">192.168.71.10</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1927"></a>
+Résolution du serveur NTP</h2>
+<div class="fragment"><div class="line">dig @127.0.0.1 ntp.eryann.lan</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">192.168.71.10</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1929"></a>
+Résolution du site distant</h2>
+<div class="fragment"><div class="line">dig @127.0.0.1 vmhome.eryann.lan</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">192.168.20.22</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1931"></a>
+Résolution Internet</h2>
+<div class="fragment"><div class="line">dig @127.0.0.1 google.com</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">google.com -&gt; 142.251.39.206</div>
+</div><!-- fragment --><p>La résolution externe fonctionne correctement.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1933"></a>
+12. Journalisation</h1>
+<p>Consultation des journaux :</p>
+<div class="fragment"><div class="line">journalctl -u dnsmasq</div>
+</div><!-- fragment --><p>Exemples observés :</p>
+<div class="fragment"><div class="line">using only locally-known addresses for eryann.lan</div>
+<div class="line">utilise le serveur de nom 1.1.1.1#53</div>
+<div class="line">utilise le serveur de nom 8.8.8.8#53</div>
+<div class="line">read /etc/hosts</div>
+</div><!-- fragment --><p>Ces événements confirment :</p>
+<ul>
+<li>le chargement de la configuration ;</li>
+<li>l'utilisation des DNS publics ;</li>
+<li>la prise en compte du domaine local.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1935"></a>
+13. Procédure de contrôle</h1>
+<p>Vérifier le service :</p>
+<div class="fragment"><div class="line">systemctl status dnsmasq</div>
+</div><!-- fragment --><p>Vérifier le démarrage automatique :</p>
+<div class="fragment"><div class="line">systemctl is-enabled dnsmasq</div>
+</div><!-- fragment --><p>Tester la configuration :</p>
+<div class="fragment"><div class="line">dnsmasq --test</div>
+</div><!-- fragment --><p>Afficher les ports ouverts :</p>
+<div class="fragment"><div class="line">ss -tulpn | grep dnsmasq</div>
+</div><!-- fragment --><p>Tester la résolution locale :</p>
+<div class="fragment"><div class="line">dig @127.0.0.1 vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><p>Tester la résolution Internet :</p>
+<div class="fragment"><div class="line">dig @127.0.0.1 google.com</div>
+</div><!-- fragment --><p>Afficher les journaux :</p>
+<div class="fragment"><div class="line">journalctl -u dnsmasq -n 50</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1937"></a>
+14. Fichiers importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/dnsmasq.conf</span>  </td><td class="markdownTableBodyNone">Configuration principale  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/dnsmasq.d/qai.conf</span>  </td><td class="markdownTableBodyNone">Configuration du projet QAI  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/hosts</span>  </td><td class="markdownTableBodyNone">Résolution locale  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/resolv.conf</span>  </td><td class="markdownTableBodyNone">DNS amont  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/var/log/syslog</span>  </td><td class="markdownTableBodyNone">Journaux système  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">journalctl -u dnsmasq</span>  </td><td class="markdownTableBodyNone">Journaux DNSMasq  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1939"></a>
+15. Validation</h1>
+<p>Les vérifications réalisées montrent que :</p>
+<ul>
+<li>DNSMasq est installé ;</li>
+<li>le service est actif ;</li>
+<li>le démarrage automatique est activé ;</li>
+<li>le domaine <span class="tt">eryann.lan</span> est opérationnel ;</li>
+<li>les enregistrements DNS internes sont correctement résolus ;</li>
+<li>les requêtes Internet sont transférées vers Cloudflare et Google DNS ;</li>
+<li>les règles UFW protègent l'accès au service ;</li>
+<li>la syntaxe de configuration est valide.</li>
+</ul>
+<p>Le serveur DNS DNSMasq de VMMonitoring assure correctement la résolution des noms internes et externes nécessaires au fonctionnement de l'infrastructure QAI. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

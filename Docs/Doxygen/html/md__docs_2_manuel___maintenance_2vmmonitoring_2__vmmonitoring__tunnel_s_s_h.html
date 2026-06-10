@@ -1,0 +1,508 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche – Mise en œuvre d&#39;un tunnel SSH inverse pour la réplication MariaDB</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__tunnel_s_s_h.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche – Mise en œuvre d'un tunnel SSH inverse pour la réplication MariaDB </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md2431"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2432"></a>
+Présentation</h1>
+<p>Le projet QAI utilise un serveur principal nommé <b>vmmonitoring</b> hébergeant la base de données MariaDB de production.</p>
+<p>Afin d'assurer la continuité de service et de disposer d'une copie des données sur un second serveur, une réplication MariaDB a été mise en place vers le serveur <b>vmreplication</b>.</p>
+<p>Le réseau ne permettant pas au serveur de réplication de joindre directement le serveur maître sur le port MariaDB, un tunnel SSH inverse a été déployé.</p>
+<p>La solution repose sur :</p>
+<ul>
+<li>un tunnel SSH inverse établi depuis vmmonitoring ;</li>
+<li>un service systemd utilisant autossh ;</li>
+<li>une authentification par clé publique ED25519 ;</li>
+<li>une réplication MariaDB sécurisée par TLS ;</li>
+<li>une reconnexion automatique en cas de coupure réseau.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2434"></a>
+Objectifs</h1>
+<p>Cette architecture permet :</p>
+<ul>
+<li>d'éviter l'exposition du port MariaDB sur le réseau ;</li>
+<li>de sécuriser les échanges via SSH ;</li>
+<li>de maintenir une réplication MariaDB permanente ;</li>
+<li>d'assurer une reconnexion automatique ;</li>
+<li>de réduire la surface d'attaque ;</li>
+<li>de simplifier l'administration de la réplication.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2436"></a>
+Architecture</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2437"></a>
+Schéma de fonctionnement</h2>
+<div class="fragment"><div class="line">     vmmonitoring</div>
+<div class="line">    192.168.71.10</div>
+<div class="line">   MariaDB Master</div>
+<div class="line">         |</div>
+<div class="line">         |</div>
+<div class="line">         | Tunnel SSH inverse</div>
+<div class="line">         | autossh</div>
+<div class="line">         |</div>
+<div class="line">         v</div>
+<div class="line">   vmreplication</div>
+<div class="line">  192.168.40.179</div>
+<div class="line"> </div>
+<div class="line">127.0.0.1:13306</div>
+<div class="line">        |</div>
+<div class="line">        |</div>
+<div class="line">        v</div>
+<div class="line">  MariaDB Replica</div>
+</div><!-- fragment --><p>Le tunnel SSH inverse publie localement sur vmreplication le port MariaDB du serveur maître.</p>
+<p>Ainsi, MariaDB du serveur de réplication se connecte à :</p>
+<div class="fragment"><div class="line">127.0.0.1:13306</div>
+</div><!-- fragment --><p>sans jamais accéder directement au serveur maître.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2439"></a>
+Informations système</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2440"></a>
+Serveur maître</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Serveur  </td><td class="markdownTableBodyNone">vmmonitoring  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">FQDN  </td><td class="markdownTableBodyNone">vmmonitoring.eryann.lan  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.71.10  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Système  </td><td class="markdownTableBodyNone">Debian 13  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MariaDB  </td><td class="markdownTableBodyNone">11.8.6  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Service tunnel  </td><td class="markdownTableBodyNone">autossh  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2442"></a>
+Serveur de réplication</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Serveur  </td><td class="markdownTableBodyNone">vmreplication  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">FQDN  </td><td class="markdownTableBodyNone">vmreplication.eryann.lan  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.40.179  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Système  </td><td class="markdownTableBodyNone">Debian 13  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MariaDB  </td><td class="markdownTableBodyNone">11.8.6  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">server_id  </td><td class="markdownTableBodyNone">2  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">read_only  </td><td class="markdownTableBodyNone">ON  </td></tr>
+</table>
+<p>Configuration MariaDB :</p>
+<div class="fragment"><div class="line">server-id = 2</div>
+<div class="line">read_only = ON</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2444"></a>
+Clé SSH utilisée</h1>
+<p>Fichiers :</p>
+<div class="fragment"><div class="line">/root/.ssh/replication_tunnel</div>
+<div class="line">/root/.ssh/replication_tunnel.pub</div>
+</div><!-- fragment --><p>Type :</p>
+<div class="fragment"><div class="line">ED25519</div>
+</div><!-- fragment --><p>Empreinte :</p>
+<div class="fragment"><div class="line">SHA256:LIcSNHY1lAMLvSpsi36LvtfEzbTUp4r8NHmKTd1LtB0</div>
+</div><!-- fragment --><p>Contrôle :</p>
+<div class="fragment"><div class="line">ls -l /root/.ssh/replication_tunnel*</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">-rw------- /root/.ssh/replication_tunnel</div>
+<div class="line">-rw-r----- /root/.ssh/replication_tunnel.pub</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2446"></a>
+Service systemd</h1>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/systemd/system/mariadb-replication-tunnel.service</div>
+</div><!-- fragment --><p>Configuration :</p>
+<div class="fragment"><div class="line">[Unit]</div>
+<div class="line">Description=Tunnel SSH inverse MariaDB replication</div>
+<div class="line">After=network-online.target</div>
+<div class="line">Wants=network-online.target</div>
+<div class="line"> </div>
+<div class="line">[Service]</div>
+<div class="line">Type=simple</div>
+<div class="line">User=root</div>
+<div class="line"> </div>
+<div class="line">ExecStart=/usr/bin/autossh \</div>
+<div class="line">-M 0 \</div>
+<div class="line">-N \</div>
+<div class="line">-o &quot;ServerAliveInterval=30&quot; \</div>
+<div class="line">-o &quot;ServerAliveCountMax=3&quot; \</div>
+<div class="line">-o &quot;ExitOnForwardFailure=yes&quot; \</div>
+<div class="line">-i /root/.ssh/replication_tunnel \</div>
+<div class="line">-R 13306:127.0.0.1:3306 \</div>
+<div class="line">replicationtunnel@192.168.40.179</div>
+<div class="line"> </div>
+<div class="line">Restart=always</div>
+<div class="line">RestartSec=10</div>
+<div class="line"> </div>
+<div class="line">[Install]</div>
+<div class="line">WantedBy=multi-user.target</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2448"></a>
+Explication du tunnel</h1>
+<p>Option utilisée :</p>
+<div class="fragment"><div class="line">-R 13306:127.0.0.1:3306</div>
+</div><!-- fragment --><p>Signification :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Signification  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">13306  </td><td class="markdownTableBodyNone">Port ouvert sur vmreplication  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">127.0.0.1  </td><td class="markdownTableBodyNone">Adresse du serveur maître  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">3306  </td><td class="markdownTableBodyNone">Port MariaDB du maître  </td></tr>
+</table>
+<p>Fonctionnement :</p>
+<div class="fragment"><div class="line">vmreplication:127.0.0.1:13306</div>
+<div class="line">        │</div>
+<div class="line">        ▼</div>
+<div class="line">Tunnel SSH inverse</div>
+<div class="line">        │</div>
+<div class="line">        ▼</div>
+<div class="line">vmmonitoring:127.0.0.1:3306</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2450"></a>
+Sécurisation SSH</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2451"></a>
+Compte dédié</h2>
+<p>Le tunnel utilise un compte spécifique :</p>
+<div class="fragment"><div class="line">replicationtunnel</div>
+</div><!-- fragment --><p>Compte système :</p>
+<div class="fragment"><div class="line">replicationtunnel:x:103:105::/home/replicationtunnel:/bin/bash</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2453"></a>
+Clé autorisée</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/home/replicationtunnel/.ssh/authorized_keys</div>
+</div><!-- fragment --><p>Contenu observé :</p>
+<div class="fragment"><div class="line">command=&quot;/bin/false&quot;,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBL8A3WhChCkD3gapiiTfhtu6kKivZkCvzzVOGt192xf root@vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><p>Restrictions appliquées :</p>
+<ul>
+<li>interdiction du shell interactif ;</li>
+<li>interdiction d'un terminal ;</li>
+<li>interdiction du transfert X11 ;</li>
+<li>interdiction de l'agent SSH.</li>
+</ul>
+<p>Le port forwarding reste autorisé.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2455"></a>
+Vérification du service</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">systemctl status mariadb-replication-tunnel</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Active: active (running)</div>
+<div class="line">Main PID: 781 (autossh)</div>
+</div><!-- fragment --><p>Processus observé :</p>
+<div class="fragment"><div class="line">ps -ef | grep autossh</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">/usr/lib/autossh/autossh -M 0 -N \</div>
+<div class="line">-o ServerAliveInterval=30 \</div>
+<div class="line">-o ServerAliveCountMax=3 \</div>
+<div class="line">-o ExitOnForwardFailure=yes \</div>
+<div class="line">-i /root/.ssh/replication_tunnel \</div>
+<div class="line">-R 13306:127.0.0.1:3306 \</div>
+<div class="line">replicationtunnel@192.168.40.179</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2457"></a>
+Vérification SSH</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">ssh -i /root/.ssh/replication_tunnel replicationtunnel@192.168.40.179</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">PTY allocation request failed on channel 0</div>
+<div class="line">Connection to 192.168.40.179 closed.</div>
+</div><!-- fragment --><p>Ce comportement est normal et confirme que :</p>
+<ul>
+<li>la clé publique est acceptée ;</li>
+<li>le compte est limité au tunnel ;</li>
+<li>aucun shell interactif n'est autorisé.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2459"></a>
+Vérification de la configuration SSH</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">sudo sshd -T | grep forwarding</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">x11forwarding no</div>
+<div class="line">allowtcpforwarding yes</div>
+<div class="line">allowagentforwarding no</div>
+<div class="line">disableforwarding no</div>
+<div class="line">allowstreamlocalforwarding yes</div>
+</div><!-- fragment --><p>La configuration SSH autorise donc le tunnel TCP inverse.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2461"></a>
+Vérification du tunnel</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">ss -tlnp | grep 13306</div>
+</div><!-- fragment --><p>Résultat observé sur vmreplication :</p>
+<div class="fragment"><div class="line">LISTEN 0      128        127.0.0.1:13306      0.0.0.0:*    users:((&quot;sshd-session&quot;,pid=1255,fd=11))</div>
+<div class="line">LISTEN 0      128            [::1]:13306         [::]:*    users:((&quot;sshd-session&quot;,pid=1255,fd=10))</div>
+</div><!-- fragment --><p>Le port est ouvert par une session SSH.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2463"></a>
+Test de connectivité</h2>
+<p>Commande :</p>
+<div class="fragment"><div class="line">nc -vz 127.0.0.1 13306</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">localhost [127.0.0.1] 13306 (?) open</div>
+</div><!-- fragment --><p>Le tunnel SSH est donc pleinement opérationnel.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2465"></a>
+Réplication MariaDB</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">SHOW REPLICA STATUS\G</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Master_Host: 127.0.0.1</div>
+<div class="line">Master_User: replication</div>
+<div class="line">Master_Port: 13306</div>
+<div class="line"> </div>
+<div class="line">Slave_IO_State: Waiting for master to send event</div>
+<div class="line"> </div>
+<div class="line">Slave_IO_Running: Yes</div>
+<div class="line">Slave_SQL_Running: Yes</div>
+<div class="line"> </div>
+<div class="line">Slave_SQL_Running_State:</div>
+<div class="line">Slave has read all relay log; waiting for more updates</div>
+<div class="line"> </div>
+<div class="line">Master_SSL_Allowed: Yes</div>
+<div class="line"> </div>
+<div class="line">Seconds_Behind_Master: 0</div>
+<div class="line"> </div>
+<div class="line">Last_IO_Errno: 0</div>
+<div class="line">Last_SQL_Errno: 0</div>
+</div><!-- fragment --><p>Ces informations confirment que :</p>
+<ul>
+<li>MariaDB utilise le tunnel SSH ;</li>
+<li>la connexion est établie ;</li>
+<li>les threads IO et SQL sont actifs ;</li>
+<li>aucun retard de réplication n'est constaté ;</li>
+<li>la connexion MariaDB est chiffrée par TLS.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2467"></a>
+Validation finale</h1>
+<p>Les vérifications réalisées après la mise en service confirment :</p>
+<ul>
+<li>service autossh actif ;</li>
+<li>tunnel SSH inverse opérationnel ;</li>
+<li>port 13306 ouvert sur vmreplication ;</li>
+<li>authentification SSH par clé publique fonctionnelle ;</li>
+<li>réplication MariaDB active ;</li>
+<li>chiffrement TLS actif ;</li>
+<li>aucun retard de réplication ;</li>
+<li>aucun message d'erreur MariaDB.</li>
+</ul>
+<p>Résultats constatés :</p>
+<div class="fragment"><div class="line">Slave_IO_Running: Yes</div>
+<div class="line">Slave_SQL_Running: Yes</div>
+<div class="line">Seconds_Behind_Master: 0</div>
+</div><!-- fragment --><p>L'installation est pleinement opérationnelle.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2469"></a>
+Commandes de contrôle récapitulatives</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2470"></a>
+Contrôle du tunnel</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md2471"></a>
+Sur vmmonitoring</h3>
+<div class="fragment"><div class="line">systemctl status mariadb-replication-tunnel</div>
+<div class="line">journalctl -u mariadb-replication-tunnel -n 50</div>
+<div class="line">ps -ef | grep autossh</div>
+<div class="line">systemctl cat mariadb-replication-tunnel</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md2472"></a>
+Sur vmreplication</h3>
+<div class="fragment"><div class="line">ss -tlnp | grep 13306</div>
+<div class="line">nc -vz 127.0.0.1 13306</div>
+<div class="line">sudo sshd -T | grep forwarding</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2474"></a>
+Contrôle de la réplication</h2>
+<p>Connexion MariaDB :</p>
+<div class="fragment"><div class="line">mariadb</div>
+</div><!-- fragment --><p>Commande :</p>
+<div class="fragment"><div class="line">SHOW REPLICA STATUS\G</div>
+</div><!-- fragment --><p>Points à vérifier :</p>
+<div class="fragment"><div class="line">Slave_IO_Running: Yes</div>
+<div class="line">Slave_SQL_Running: Yes</div>
+<div class="line">Seconds_Behind_Master: 0</div>
+<div class="line">Master_Host: 127.0.0.1</div>
+<div class="line">Master_Port: 13306</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2476"></a>
+Fichiers importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/mariadb-replication-tunnel.service</span>  </td><td class="markdownTableBodyNone">Service autossh  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/root/.ssh/replication_tunnel</span>  </td><td class="markdownTableBodyNone">Clé privée  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/root/.ssh/replication_tunnel.pub</span>  </td><td class="markdownTableBodyNone">Clé publique  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/home/replicationtunnel/.ssh/authorized_keys</span>  </td><td class="markdownTableBodyNone">Clés autorisées  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/ssh/sshd_config</span>  </td><td class="markdownTableBodyNone">Configuration SSH  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/mysql/mariadb.conf.d/50-server.cnf</span>  </td><td class="markdownTableBodyNone">Configuration MariaDB  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/var/log/auth.log</span>  </td><td class="markdownTableBodyNone">Journaux SSH  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/var/log/syslog</span>  </td><td class="markdownTableBodyNone">Journaux système  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2478"></a>
+Synthèse</h1>
+<p>Le serveur vmmonitoring établit automatiquement un tunnel SSH inverse vers vmreplication à l'aide d'autossh.</p>
+<p>Ce tunnel publie localement le port :</p>
+<div class="fragment"><div class="line">127.0.0.1:13306</div>
+</div><!-- fragment --><p>sur vmreplication et redirige les connexions vers :</p>
+<div class="fragment"><div class="line">127.0.0.1:3306</div>
+</div><!-- fragment --><p>sur vmmonitoring.</p>
+<p>MariaDB utilise ensuite ce tunnel pour assurer la réplication de manière sécurisée sans exposer le port 3306 sur le réseau.</p>
+<p>Les contrôles effectués montrent :</p>
+<div class="fragment"><div class="line">Tunnel SSH : OK</div>
+<div class="line">Port 13306 : OK</div>
+<div class="line">Connexion TLS : OK</div>
+<div class="line">Réplication MariaDB : OK</div>
+<div class="line">Retard : 0 seconde</div>
+</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche configuration et durcissement du service SSH</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2qai_2__qai__sshd.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche configuration et durcissement du service SSH </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1309"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1310"></a>
+Introduction</h1>
+<p>Le protocole <b>SSH</b> (Secure Shell) permet l'administration distante sécurisée d'un système Linux. Il est utilisé sur le serveur QAI pour réaliser les opérations de maintenance, de supervision et d'administration sans nécessiter d'accès physique à la machine.</p>
+<p>Par défaut, certaines options du serveur SSH peuvent représenter un risque de sécurité. Une configuration de durcissement a donc été mise en place afin de limiter les possibilités d'attaque et de renforcer la protection des accès distants.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1312"></a>
+1. Installation du service SSH</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1313"></a>
+Installation du paquet OpenSSH</h2>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt install openssh-server -y</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1314"></a>
+Vérification du service</h2>
+<div class="fragment"><div class="line">systemctl status ssh</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">● ssh.service - OpenBSD Secure Shell server</div>
+<div class="line">     Loaded: loaded</div>
+<div class="line">     Active: active (running)</div>
+</div><!-- fragment --><p>Le service SSH est activé au démarrage du système et écoute sur le port TCP 22.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1316"></a>
+2. Mise en place de l'authentification par clé SSH</h1>
+<p>Afin de renforcer la sécurité des accès distants, le serveur QAI utilise une authentification par clé publique SSH. Cette méthode remplace l'utilisation des mots de passe et réduit fortement les risques d'attaque par force brute.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1317"></a>
+Génération de la paire de clés</h2>
+<p>Depuis le poste d'administration, une paire de clés ED25519 est générée :</p>
+<div class="fragment"><div class="line">ssh-keygen -t ed25519 -a 100</div>
+</div><!-- fragment --><p>Cette commande crée les fichiers :</p>
+<div class="fragment"><div class="line">~/.ssh/id_ed25519</div>
+<div class="line">~/.ssh/id_ed25519.pub</div>
+</div><!-- fragment --><ul>
+<li><span class="tt">id_ed25519</span> : clé privée conservée sur le poste d'administration ;</li>
+<li><span class="tt">id_ed25519.pub</span> : clé publique à transmettre au serveur.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1319"></a>
+Copie de la clé publique sur le serveur</h2>
+<p>La clé publique est installée sur le compte d'administration à l'aide de la commande :</p>
+<div class="fragment"><div class="line">ssh-copy-id adminmonitor@192.168.70.13</div>
+</div><!-- fragment --><p>La clé est automatiquement ajoutée dans :</p>
+<div class="fragment"><div class="line">/home/adminmonitor/.ssh/authorized_keys</div>
+</div><!-- fragment --><p>Une fois la copie effectuée, l'utilisateur peut se connecter au serveur :</p>
+<div class="fragment"><div class="line">ssh adminmonitor@192.168.70.13</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1321"></a>
+Vérification de l'authentification</h2>
+<p>Les journaux SSH indiquent :</p>
+<div class="fragment"><div class="line">Accepted publickey for adminmonitor</div>
+</div><!-- fragment --><p>Cette entrée confirme que l'utilisateur a été authentifié à l'aide de sa clé publique.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1323"></a>
+3. Organisation de la configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1324"></a>
+Fichier principal</h2>
+<div class="fragment"><div class="line">/etc/ssh/sshd_config</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1325"></a>
+Fichiers complémentaires</h2>
+<div class="fragment"><div class="line">/etc/ssh/sshd_config.d/50-cloud-init.conf</div>
+<div class="line">/etc/ssh/sshd_config.d/98-banner.conf</div>
+<div class="line">/etc/ssh/sshd_config.d/99-rpi-e6-hardening.conf</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1326"></a>
+Rôle des fichiers</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Fonction  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">50-cloud-init.conf  </td><td class="markdownTableBodyNone">Paramètres générés automatiquement par Cloud-Init  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">98-banner.conf  </td><td class="markdownTableBodyNone">Affichage de la bannière légale  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">99-rpi-e6-hardening.conf  </td><td class="markdownTableBodyNone">Paramètres de durcissement SSH du projet QAI  </td></tr>
+</table>
+<p>Le durcissement du service SSH est centralisé dans le fichier :</p>
+<div class="fragment"><div class="line">/etc/ssh/sshd_config.d/99-rpi-e6-hardening.conf</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1328"></a>
+4. Configuration de sécurité appliquée</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1329"></a>
+Interdiction de la connexion directe de root</h2>
+<div class="fragment"><div class="line">PermitRootLogin no</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1330"></a>
+Explication</h3>
+<p>Le compte root ne peut pas se connecter directement via SSH.</p>
+<p>L'administrateur doit d'abord ouvrir une session avec son compte personnel puis utiliser :</p>
+<div class="fragment"><div class="line">sudo</div>
+</div><!-- fragment --><p>Cette mesure réduit les risques liés aux attaques ciblant directement le compte administrateur.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1332"></a>
+Authentification par clé publique obligatoire</h2>
+<div class="fragment"><div class="line">PubkeyAuthentication yes</div>
+<div class="line">PasswordAuthentication no</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1333"></a>
+Explication</h3>
+<p>L'authentification par mot de passe est désactivée.</p>
+<p>Seules les clés SSH autorisées permettent d'accéder au serveur.</p>
+<p>Cette configuration protège efficacement contre :</p>
+<ul>
+<li>les attaques par force brute ;</li>
+<li>les attaques par dictionnaire ;</li>
+<li>le vol de mots de passe.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1335"></a>
+Interdiction des mots de passe vides</h2>
+<div class="fragment"><div class="line">PermitEmptyPasswords no</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1336"></a>
+Explication</h3>
+<p>Les comptes possédant un mot de passe vide ne peuvent pas être utilisés pour ouvrir une session SSH.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1338"></a>
+Désactivation de l'authentification interactive</h2>
+<div class="fragment"><div class="line">KbdInteractiveAuthentication no</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1339"></a>
+Explication</h3>
+<p>L'authentification interactive PAM est désactivée.</p>
+<p>Le serveur n'accepte que l'authentification par clé publique.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1341"></a>
+Restriction des utilisateurs autorisés</h2>
+<div class="fragment"><div class="line">AllowUsers adminmonitor</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1342"></a>
+Explication</h3>
+<p>L'accès SSH est limité au seul compte d'administration du projet QAI.</p>
+<p>Même si un nouvel utilisateur est créé sur le système, il ne pourra pas ouvrir de session SSH tant qu'il n'est pas explicitement autorisé.</p>
+<p>Cette mesure applique le principe du moindre privilège.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1344"></a>
+Limitation des tentatives d'authentification</h2>
+<div class="fragment"><div class="line">MaxAuthTries 3</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1345"></a>
+Explication</h3>
+<p>Après trois tentatives échouées, la connexion est automatiquement fermée.</p>
+<p>Cette mesure ralentit les attaques automatisées.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1347"></a>
+Limitation des sessions simultanées</h2>
+<div class="fragment"><div class="line">MaxSessions 2</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1348"></a>
+Explication</h3>
+<p>Chaque connexion SSH est limitée à deux sessions simultanées.</p>
+<p>Cette restriction réduit certains abus liés au multiplexage des connexions.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1350"></a>
+Limitation des connexions simultanées non authentifiées</h2>
+<div class="fragment"><div class="line">MaxStartups 3:50:6</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1351"></a>
+Explication</h3>
+<p>Cette directive limite le nombre de connexions SSH en attente d'authentification.</p>
+<p>Elle réduit l'impact des attaques automatisées visant à saturer le service SSH.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1353"></a>
+Réduction du délai d'authentification</h2>
+<div class="fragment"><div class="line">LoginGraceTime 30</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1354"></a>
+Explication</h3>
+<p>L'utilisateur dispose de 30 secondes pour s'authentifier.</p>
+<p>Passé ce délai, la connexion est automatiquement fermée.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1356"></a>
+Fermeture automatique des sessions inactives</h2>
+<div class="fragment"><div class="line">ClientAliveInterval 300</div>
+<div class="line">ClientAliveCountMax 2</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1357"></a>
+Explication</h3>
+<p>Le serveur vérifie toutes les cinq minutes que le client est toujours actif.</p>
+<p>Après deux absences de réponse, la session est fermée.</p>
+<p>La déconnexion intervient après environ dix minutes d'inactivité.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1359"></a>
+Désactivation du TCP KeepAlive</h2>
+<div class="fragment"><div class="line">TCPKeepAlive no</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1360"></a>
+Explication</h3>
+<p>Les paquets TCP KeepAlive sont désactivés afin d'éviter certaines sessions persistantes inutiles.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1362"></a>
+Désactivation des mécanismes de redirection</h2>
+<div class="fragment"><div class="line">DisableForwarding yes</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1363"></a>
+Explication</h3>
+<p>Cette directive désactive l'ensemble des mécanismes de redirection proposés par SSH :</p>
+<ul>
+<li>transfert TCP ;</li>
+<li>transfert X11 ;</li>
+<li>transfert d'agent SSH ;</li>
+<li>transfert de sockets Unix.</li>
+</ul>
+<p>Ces fonctionnalités n'étant pas nécessaires au fonctionnement du projet QAI, leur désactivation réduit la surface d'attaque du serveur.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1365"></a>
+Journalisation renforcée</h2>
+<div class="fragment"><div class="line">LogLevel VERBOSE</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1366"></a>
+Explication</h3>
+<p>Le serveur enregistre davantage d'informations concernant les connexions :</p>
+<ul>
+<li>adresse IP source ;</li>
+<li>utilisateur connecté ;</li>
+<li>clé publique utilisée ;</li>
+<li>tentatives d'authentification.</li>
+</ul>
+<p>Cette journalisation facilite les audits de sécurité.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1368"></a>
+5. Bannière légale</h1>
+<p>Le fichier :</p>
+<div class="fragment"><div class="line">/etc/issue.net</div>
+</div><!-- fragment --><p>est affiché avant l'authentification grâce à la directive :</p>
+<div class="fragment"><div class="line">Banner /etc/issue.net</div>
+</div><!-- fragment --><p>Message affiché :</p>
+<div class="fragment"><div class="line">Accès réservé aux utilisateurs autorisés.</div>
+<div class="line">Toutes les connexions sont journalisées.</div>
+</div><!-- fragment --><p>Cette bannière informe les utilisateurs du caractère contrôlé et surveillé du système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1370"></a>
+6. Vérification de la configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1371"></a>
+Vérification de la syntaxe</h2>
+<div class="fragment"><div class="line">sshd -t</div>
+</div><!-- fragment --><p>Si aucune erreur n'est affichée, la configuration est valide.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1373"></a>
+Rechargement du service</h2>
+<div class="fragment"><div class="line">systemctl reload ssh</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1375"></a>
+Vérification du service</h2>
+<div class="fragment"><div class="line">systemctl status ssh</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Active: active (running)</div>
+</div><!-- fragment --><p>Le service SSH fonctionne correctement.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1377"></a>
+Vérification de la configuration effective</h2>
+<div class="fragment"><div class="line">sshd -T</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">logingracetime 30</div>
+<div class="line">maxauthtries 3</div>
+<div class="line">maxsessions 2</div>
+<div class="line">clientaliveinterval 300</div>
+<div class="line">clientalivecountmax 2</div>
+<div class="line">permitrootlogin no</div>
+<div class="line">pubkeyauthentication yes</div>
+<div class="line">passwordauthentication no</div>
+<div class="line">kbdinteractiveauthentication no</div>
+<div class="line">tcpkeepalive no</div>
+<div class="line">permitemptypasswords no</div>
+<div class="line">disableforwarding yes</div>
+<div class="line">loglevel VERBOSE</div>
+<div class="line">allowusers adminmonitor</div>
+<div class="line">maxstartups 3:50:6</div>
+</div><!-- fragment --><p>Ces résultats confirment que les paramètres de durcissement sont correctement appliqués.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1379"></a>
+Vérification des connexions</h2>
+<p>Consultation des journaux :</p>
+<div class="fragment"><div class="line">journalctl -u ssh</div>
+</div><!-- fragment --><p>Exemple observé :</p>
+<div class="fragment"><div class="line">Accepted publickey for adminmonitor</div>
+</div><!-- fragment --><p>Cette entrée confirme :</p>
+<ul>
+<li>l'utilisation d'une clé SSH ;</li>
+<li>l'authentification réussie ;</li>
+<li>l'identification de l'utilisateur connecté.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1381"></a>
+7. Protections complémentaires</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1382"></a>
+Protection contre les attaques par force brute</h2>
+<p>Le service Fail2ban est actif :</p>
+<div class="fragment"><div class="line">systemctl status fail2ban</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Active: active (running)</div>
+</div><!-- fragment --><p>Fail2ban surveille les journaux SSH et bloque automatiquement les adresses IP réalisant plusieurs tentatives d'authentification échouées.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1384"></a>
+Filtrage réseau</h2>
+<p>Le pare-feu UFW est activé :</p>
+<div class="fragment"><div class="line">ufw status</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">22/tcp     ALLOW    192.168.72.0/30</div>
+<div class="line">10050/tcp  ALLOW    192.168.20.22</div>
+</div><!-- fragment --><p>L'accès SSH est limité au réseau d'administration :</p>
+<div class="fragment"><div class="line">192.168.72.0/30</div>
+</div><!-- fragment --><p>Les équipements situés en dehors de ce sous-réseau ne peuvent pas établir de connexion SSH vers le serveur QAI.</p>
+<p>Cette restriction constitue une mesure de sécurité particulièrement efficace puisqu'elle empêche l'accès au service avant même la phase d'authentification.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1386"></a>
+Intérêt pour la sécurité</h1>
+<p>Les mesures mises en œuvre permettent :</p>
+<ul>
+<li>d'interdire la connexion directe du compte root ;</li>
+<li>d'imposer l'utilisation de clés SSH ;</li>
+<li>de supprimer l'authentification par mot de passe ;</li>
+<li>de limiter les utilisateurs autorisés ;</li>
+<li>de limiter les tentatives de connexion ;</li>
+<li>de fermer automatiquement les sessions inactives ;</li>
+<li>de désactiver les mécanismes de redirection SSH ;</li>
+<li>d'améliorer la traçabilité des accès ;</li>
+<li>de réduire la surface d'attaque du serveur.</li>
+</ul>
+<p>Cette configuration contribue au maintien en condition de sécurité du système QAI.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1388"></a>
+Récapitulatif</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1389"></a>
+Fichiers importants</h2>
+<div class="fragment"><div class="line">/etc/ssh/sshd_config</div>
+<div class="line">/etc/ssh/sshd_config.d/50-cloud-init.conf</div>
+<div class="line">/etc/ssh/sshd_config.d/98-banner.conf</div>
+<div class="line">/etc/ssh/sshd_config.d/99-rpi-e6-hardening.conf</div>
+<div class="line">/etc/issue.net</div>
+<div class="line">/home/adminmonitor/.ssh/authorized_keys</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1390"></a>
+Commandes utiles</h2>
+<p>Vérification de la syntaxe :</p>
+<div class="fragment"><div class="line">sshd -t</div>
+</div><!-- fragment --><p>Afficher la configuration appliquée :</p>
+<div class="fragment"><div class="line">sshd -T</div>
+</div><!-- fragment --><p>Recharger le service :</p>
+<div class="fragment"><div class="line">systemctl reload ssh</div>
+</div><!-- fragment --><p>Vérifier le service :</p>
+<div class="fragment"><div class="line">systemctl status ssh</div>
+</div><!-- fragment --><p>Copie de la clé publique :</p>
+<div class="fragment"><div class="line">ssh-copy-id adminmonitor@192.168.70.13</div>
+</div><!-- fragment --><p>Consulter les journaux :</p>
+<div class="fragment"><div class="line">journalctl -u ssh</div>
+</div><!-- fragment --><p>Vérifier Fail2ban :</p>
+<div class="fragment"><div class="line">systemctl status fail2ban</div>
+</div><!-- fragment --><p>Vérifier le pare-feu :</p>
+<div class="fragment"><div class="line">ufw status</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1392"></a>
+Conclusion</h1>
+<p>Le serveur SSH du système QAI a été durci selon le principe du moindre privilège. L'accès est limité au compte d'administration autorisé, l'authentification par mot de passe est désactivée au profit des clés publiques, les mécanismes de redirection SSH ont été supprimés et l'accès réseau est restreint au sous-réseau d'administration. Associées à Fail2ban et au pare-feu UFW, ces mesures permettent de sécuriser efficacement l'administration distante du serveur. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

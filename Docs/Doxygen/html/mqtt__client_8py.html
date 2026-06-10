@@ -1,0 +1,166 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Référence du fichier Code/qai_common/qai_common/mqtt_client.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('mqtt__client_8py.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier mqtt_client.py</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a href="mqtt__client_8py_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Espaces de nommage</h2></td></tr>
+<tr class="memitem:qai_5Fcommon" id="r_qai_5Fcommon"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common.html">qai_common</a></td></tr>
+<tr class="memitem:qai_5Fcommon_2Emqtt_5Fclient" id="r_qai_5Fcommon_2Emqtt_5Fclient"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html">qai_common.mqtt_client</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:a0a16f0fa58d6f1f8be06b6a789074412" id="r_a0a16f0fa58d6f1f8be06b6a789074412"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#a0a16f0fa58d6f1f8be06b6a789074412">qai_common.mqtt_client.verifier_certificat_mqtt</a> ()</td></tr>
+<tr class="memitem:a159a38a4edda5708658ad46517cb2581" id="r_a159a38a4edda5708658ad46517cb2581"><td class="memItemLeft">mqtt.Client&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#a159a38a4edda5708658ad46517cb2581">qai_common.mqtt_client.creer_client_mqtt</a> (str client_id)</td></tr>
+<tr class="memitem:acc4986415895cc8fa05e254edfae698d" id="r_acc4986415895cc8fa05e254edfae698d"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#acc4986415895cc8fa05e254edfae698d">qai_common.mqtt_client.connecter_client_mqtt</a> (mqtt.Client client)</td></tr>
+<tr class="memitem:a20613f9ef464e4200be96758628488c2" id="r_a20613f9ef464e4200be96758628488c2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#a20613f9ef464e4200be96758628488c2">qai_common.mqtt_client.publier_json</a> (mqtt.Client client, str topic, dict payload, int|None taille_max=None, bool attendre_ack=True)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a1507252f4b1eb4ef513a2577b797201b" id="r_a1507252f4b1eb4ef513a2577b797201b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#a1507252f4b1eb4ef513a2577b797201b">qai_common.mqtt_client.MQTT_BROKER</a> = lire_env(&quot;MQTT_BROKER&quot;)</td></tr>
+<tr class="memitem:a48bd161f7b04062667c59d0406dea399" id="r_a48bd161f7b04062667c59d0406dea399"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#a48bd161f7b04062667c59d0406dea399">qai_common.mqtt_client.MQTT_PORT</a> = lire_env_int(&quot;MQTT_PORT&quot;, 1)</td></tr>
+<tr class="memitem:a219ae4b97c53c61726682683777248d4" id="r_a219ae4b97c53c61726682683777248d4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#a219ae4b97c53c61726682683777248d4">qai_common.mqtt_client.MQTT_USER</a> = lire_env(&quot;MQTT_USER&quot;)</td></tr>
+<tr class="memitem:a40a9ab22c98b200d9dd983e93d021e75" id="r_a40a9ab22c98b200d9dd983e93d021e75"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#a40a9ab22c98b200d9dd983e93d021e75">qai_common.mqtt_client.MQTT_PASSWORD</a> = lire_env(&quot;MQTT_PASSWORD&quot;)</td></tr>
+<tr class="memitem:ac7464ce6c45b81f9914cff4dfd27d311" id="r_ac7464ce6c45b81f9914cff4dfd27d311"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#ac7464ce6c45b81f9914cff4dfd27d311">qai_common.mqtt_client.MQTT_CERT</a> = lire_env(&quot;MQTT_CERT&quot;)</td></tr>
+<tr class="memitem:ad379294e5c2c65da0a37acfa1c8deafe" id="r_ad379294e5c2c65da0a37acfa1c8deafe"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#ad379294e5c2c65da0a37acfa1c8deafe">qai_common.mqtt_client.MQTT_KEEPALIVE</a> = lire_env_int(&quot;MQTT_KEEPALIVE&quot;, 10)</td></tr>
+<tr class="memitem:afc4c3da0c54cb8dcb53efcc0888baf86" id="r_afc4c3da0c54cb8dcb53efcc0888baf86"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#afc4c3da0c54cb8dcb53efcc0888baf86">qai_common.mqtt_client.MQTT_QOS</a> = lire_env_int(&quot;MQTT_QOS&quot;, 0)</td></tr>
+<tr class="memitem:a7f31d1bbbc984645c406d968bff14251" id="r_a7f31d1bbbc984645c406d968bff14251"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#a7f31d1bbbc984645c406d968bff14251">qai_common.mqtt_client.MQTT_PUBLISH_TIMEOUT</a> = lire_env_int(&quot;MQTT_PUBLISH_TIMEOUT&quot;, 1)</td></tr>
+<tr class="memitem:ac9417773e414e40ad4fd67626709a080" id="r_ac9417773e414e40ad4fd67626709a080"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#ac9417773e414e40ad4fd67626709a080">qai_common.mqtt_client.MQTT_RECONNECT_MIN_DELAY</a> = lire_env_int(&quot;MQTT_RECONNECT_MIN_DELAY&quot;, 1)</td></tr>
+<tr class="memitem:ad06399cfdfac734bfc43e5985b3dd068" id="r_ad06399cfdfac734bfc43e5985b3dd068"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceqai__common_1_1mqtt__client.html#ad06399cfdfac734bfc43e5985b3dd068">qai_common.mqtt_client.MQTT_RECONNECT_MAX_DELAY</a> = lire_env_int(&quot;MQTT_RECONNECT_MAX_DELAY&quot;, <a class="el" href="namespaceqai__common_1_1mqtt__client.html#ac9417773e414e40ad4fd67626709a080">MQTT_RECONNECT_MIN_DELAY</a>)</td></tr>
+</table>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_23fdee2f6995db16c755697cdf620cf4.html">Code</a></li><li class="navelem"><a href="dir_50fba23b97fc14bf24eab17a51c8533e.html">qai_common</a></li><li class="navelem"><a href="dir_69e5a8f0b381d860e0e136f74a760ce5.html">qai_common</a></li><li class="navelem"><a href="mqtt__client_8py.html">mqtt_client.py</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

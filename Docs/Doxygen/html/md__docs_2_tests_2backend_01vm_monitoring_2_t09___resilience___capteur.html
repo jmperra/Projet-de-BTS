@@ -1,0 +1,308 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: T09 — Perte capteur SGP30</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">T09 — Perte capteur SGP30 </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md3564"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3565"></a>
+1. Objectif du test</h1>
+<p>Vérifier le comportement du boîtier QAI lors d’un défaut matériel du capteur SGP30.</p>
+<p>Le test valide :</p>
+<ul>
+<li>la détection du défaut capteur ;</li>
+<li>la signalisation locale ;</li>
+<li>l’absence d’insertion de mesures incohérentes ;</li>
+<li>la stabilité du service principal.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3567"></a>
+2. Préconditions</h1>
+<p>Le boîtier doit être fonctionnel avant le test :</p>
+<div class="fragment"><div class="line">systemctl status qai.service</div>
+</div><!-- fragment --><p>Observer les logs :</p>
+<div class="fragment"><div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><p>Observer le status MQTT :</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/boitiers/+/status&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3569"></a>
+Étape 1 — Arrêt du service boîtier</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3570"></a>
+Action</h2>
+<p>Sur le Raspberry Pi :</p>
+<div class="fragment"><div class="line">sudo systemctl stop qai.service</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3572"></a>
+Résultat attendu</h2>
+<p>Le service s’arrête proprement.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3574"></a>
+Résultat observé</h1>
+<div class="fragment"><div class="line">Sur boitier : </div>
+<div class="line"> </div>
+<div class="line">adminmonitor@qai:~ $ sudo systemctl stop qai.service</div>
+<div class="line"> </div>
+<div class="line">May 15 21:56:03 qai systemd[1]: qai.service: Deactivated successfully.</div>
+<div class="line">May 15 21:56:03 qai systemd[1]: Stopped qai.service - Service boîtier QAI - mesures capteur et MQTT.</div>
+<div class="line">May 15 21:56:03 qai systemd[1]: qai.service: Consumed 1min 43.746s CPU time.</div>
+<div class="line"> </div>
+<div class="line">Aucune erreur systemd n’est observée lors de l’arrêt.</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3576"></a>
+Conclusion étape 1</h1>
+<div class="fragment"><div class="line">Etape 1 OK</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3578"></a>
+Étape 2 — Déconnexion du capteur SGP30</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3579"></a>
+Action</h2>
+<p>Débrancher physiquement le capteur Grove SGP30 du Raspberry Pi.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3581"></a>
+Résultat attendu</h2>
+<p>Le capteur devient inaccessible au redémarrage.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3583"></a>
+Résultat observé</h1>
+<div class="fragment"><div class="line">Débranchement du cable du capteur</div>
+<div class="line"> </div>
+<div class="line">qai/boitiers/D8-3A-DD-DD-16-44/status {&quot;timestamp&quot;: &quot;2026-05-15T20:02:38.871808+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;start&quot;, &quot;campagne_active&quot;: true, &quot;mesure_active&quot;: true, &quot;campagne_id&quot;: 7, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;aucun&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 0, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {&quot;CAPTEUR_ERR&quot;: &quot;Lecture capteur impossible&quot;}, &quot;codes_led_actifs&quot;: [&quot;MESURE_OK&quot;, &quot;CAPTEUR_ERR&quot;]}</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">Led rouge clignotante rapide</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3585"></a>
+Conclusion étape 2</h1>
+<div class="fragment"><div class="line">Etape 2 OK</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3587"></a>
+Étape 3 — Redémarrage du service boîtier</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3588"></a>
+Action</h2>
+<p>Rebrancher le capteur Relancer le service :</p>
+<div class="fragment"><div class="line">sudo systemctl restart qai.service</div>
+</div><!-- fragment --><p>Observer les logs :</p>
+<div class="fragment"><div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3590"></a>
+Résultat attendu</h2>
+<p>Le boîtier détecte l’absence du capteur.</p>
+<p>Logs attendus :</p>
+<div class="fragment"><div class="line">MEsure OK</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3592"></a>
+Résultat observé</h1>
+<div class="fragment"><div class="line">Reprise de la marche normale</div>
+<div class="line"> </div>
+<div class="line">Led verte fixe</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">May 15 22:06:17 qai python[19915]: [MESURE] {&quot;timestamp&quot;: &quot;2026-05-15T20:06:17.358273+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;campagne_id&quot;: 7, &quot;co2&quot;: 850, &quot;tvoc&quot;: 923}</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3594"></a>
+Conclusion étape 3</h1>
+<div class="fragment"><div class="line">Etape 3 OK</div>
+</div><!-- fragment --><hr  />
+<p>#</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3596"></a>
+Conclusion étape 4</h1>
+<div class="fragment"></div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3598"></a>
+Étape 5 — Vérification MariaDB</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3599"></a>
+Action</h2>
+<p>Contrôler l’absence de mesures incohérentes :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    id_mesure,</div>
+<div class="line">    timestamp_mesure,</div>
+<div class="line">    co2,</div>
+<div class="line">    tvoc,</div>
+<div class="line">    qualite_air</div>
+<div class="line"><span class="keyword">FROM</span> mesure</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> id_mesure DESC</div>
+<div class="line">LIMIT <span class="stringliteral">60</span>;</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3601"></a>
+Résultat attendu</h2>
+<p>Aucune mesure incohérente ne doit être insérée après perte du capteur.</p>
+<p>Exemples interdits :</p>
+<div class="fragment"><div class="line">co2 = 0</div>
+<div class="line">co2 = NULL</div>
+<div class="line">tvoc = NULL</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3603"></a>
+Résultat observé</h1>
+<div class="fragment"><div class="line">+-----------+---------------------+------+------+-------------+</div>
+<div class="line">| id_mesure | timestamp_mesure    | co2  | tvoc | qualite_air |</div>
+<div class="line">+-----------+---------------------+------+------+-------------+</div>
+<div class="line">|      4427 | 2026-05-15 20:07:08 |  842 |  753 | ROUGE       |</div>
+<div class="line">|      4426 | 2026-05-15 20:06:58 |  844 |  775 | ROUGE       |</div>
+<div class="line">|      4425 | 2026-05-15 20:06:48 |  859 |  810 | ROUGE       |</div>
+<div class="line">|      4424 | 2026-05-15 20:06:37 |  839 |  817 | ROUGE       |</div>
+<div class="line">|      4423 | 2026-05-15 20:06:27 |  855 |  851 | ROUGE       |</div>
+<div class="line">|      4422 | 2026-05-15 20:06:17 |  850 |  923 | ROUGE       |</div>
+<div class="line">|      4421 | 2026-05-15 20:06:07 | 1156 | 1056 | ROUGE       |</div>
+<div class="line">|      4420 | 2026-05-15 20:05:56 |  851 |  863 | ROUGE       |</div>
+<div class="line">|      4419 | 2026-05-15 20:05:46 |  844 |  924 | ROUGE       |</div>
+<div class="line">|      4418 | 2026-05-15 20:02:28 |  400 |    0 | VERT        |</div>
+<div class="line">|      4417 | 2026-05-15 20:02:18 |  400 |    0 | VERT        |</div>
+<div class="line">|      4416 | 2026-05-15 20:02:08 |  400 |    0 | VERT        |</div>
+<div class="line">|      4415 | 2026-05-15 19:56:02 | 1025 |  641 | ROUGE       |</div>
+<div class="line">|      4414 | 2026-05-15 19:55:52 | 1021 |  665 | ROUGE       |</div>
+<div class="line">|      4413 | 2026-05-15 19:55:42 | 1026 |  653 | ROUGE       |</div>
+<div class="line">|      4412 | 2026-05-15 19:55:31 | 1079 |  701 | ROUGE       |</div>
+<div class="line">|      4411 | 2026-05-15 19:55:21 | 1034 |  696 | ROUGE       |</div>
+<div class="line">|      4410 | 2026-05-15 19:55:11 | 1007 |  667 | ROUGE       |</div>
+<div class="line">|      4409 | 2026-05-15 19:55:01 | 1072 |  702 | ROUGE       |</div>
+<div class="line">|      4408 | 2026-05-15 19:54:50 | 1069 |  713 | ROUGE       |</div>
+<div class="line">+-----------+---------------------+------+------+-------------+</div>
+<div class="line"> </div>
+<div class="line">Pas de mesures incohérentes</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3605"></a>
+Conclusion étape 5</h1>
+<div class="fragment"><div class="line">Etape 5 OK</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3607"></a>
+Résultat global T09</h1>
+<p>| Élément | Valeur | |&mdash;|&mdash;| | Test réalisé par |JMP|| | Date |26/05/2026 | | Résultat global |OK| | Observations | |</p>
+<hr  />
+ </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
