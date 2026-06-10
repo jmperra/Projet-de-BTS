@@ -1,0 +1,377 @@
+\chapter{Fichiers de configuration du serveur opti2 }
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux}{}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux}\index{Fichiers de configuration du serveur opti2@{Fichiers de configuration du serveur opti2}}
+\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md889}%
+\Hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md889}%
+
+
+Le serveur {\bfseries{opti2}} assure les rôles de routeur, passerelle Internet, point d’accès Wi-\/\+Fi, serveur DHCP/\+\+DNS et pare-\/feu principal du projet QAI.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md891}{}\doxysubsection{\texorpdfstring{Configuration réseau}{Configuration réseau}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md891}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/network/interfaces}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{auto\ lo}
+\DoxyCodeLine{iface\ lo\ inet\ loopback}
+\DoxyCodeLine{}
+\DoxyCodeLine{iface\ nic0\ inet\ manual}
+\DoxyCodeLine{iface\ nic1\ inet\ manual}
+\DoxyCodeLine{}
+\DoxyCodeLine{auto\ wlp2s0}
+\DoxyCodeLine{iface\ wlp2s0\ inet\ static}
+\DoxyCodeLine{\ \ \ \ address\ 192.168.70.1/24}
+\DoxyCodeLine{}
+\DoxyCodeLine{auto\ vmbr0}
+\DoxyCodeLine{iface\ vmbr0\ inet\ static}
+\DoxyCodeLine{\ \ \ \ address\ 192.168.40.178/24}
+\DoxyCodeLine{\ \ \ \ gateway\ 192.168.40.1}
+\DoxyCodeLine{\ \ \ \ bridge-\/ports\ nic0}
+\DoxyCodeLine{\ \ \ \ bridge-\/stp\ off}
+\DoxyCodeLine{\ \ \ \ bridge-\/fd\ 0}
+\DoxyCodeLine{}
+\DoxyCodeLine{auto\ vmbr1}
+\DoxyCodeLine{iface\ vmbr1\ inet\ static}
+\DoxyCodeLine{\ \ \ \ address\ 192.168.71.1/24}
+\DoxyCodeLine{\ \ \ \ bridge-\/ports\ none}
+\DoxyCodeLine{\ \ \ \ bridge-\/stp\ off}
+\DoxyCodeLine{\ \ \ \ bridge-\/fd\ 0}
+\DoxyCodeLine{\ \ \ \ up\ ip\ route\ add\ 192.168.20.22/32\ via\ 192.168.71.10}
+\DoxyCodeLine{\ \ \ \ down\ ip\ route\ del\ 192.168.20.22/32\ via\ 192.168.71.10}
+\DoxyCodeLine{}
+\DoxyCodeLine{auto\ wlp2s0\_admin}
+\DoxyCodeLine{iface\ wlp2s0\_admin\ inet\ static}
+\DoxyCodeLine{\ \ \ \ address\ 192.168.72.1/30}
+\DoxyCodeLine{}
+\DoxyCodeLine{auto\ wlx40ed00ef7c57}
+\DoxyCodeLine{iface\ wlx40ed00ef7c57\ inet\ static}
+\DoxyCodeLine{\ \ \ \ address\ 192.168.73.1/24}
+\DoxyCodeLine{}
+\DoxyCodeLine{source\ /etc/network/interfaces.d/*}
+
+\end{DoxyCode}
+
+
+Cette configuration définit les interfaces réseau utilisées par opti2 :\+ réseau infrastructure, réseau IoT, réseau de monitoring, réseau administration et réseau public.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md893}{}\doxysubsection{\texorpdfstring{Pare-\/feu et NAT nftables}{Pare-\/feu et NAT nftables}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md893}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/nftables.conf}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#!/usr/sbin/nft\ -\/f}
+\DoxyCodeLine{}
+\DoxyCodeLine{flush\ ruleset}
+\DoxyCodeLine{}
+\DoxyCodeLine{define\ LAN\ =\ 192.168.40.0/24}
+\DoxyCodeLine{define\ IOT\ =\ 192.168.70.0/24}
+\DoxyCodeLine{define\ ADMIN\ =\ 192.168.72.0/30}
+\DoxyCodeLine{define\ CLIENTS\ =\ 192.168.73.0/24}
+\DoxyCodeLine{}
+\DoxyCodeLine{define\ PROXMOX\ =\ 192.168.40.178}
+\DoxyCodeLine{define\ VM\_MONITORING\ =\ 192.168.71.10}
+\DoxyCodeLine{define\ VM\_REPLICATION\ =\ 192.168.40.179}
+\DoxyCodeLine{define\ VM\_HOME\ =\ 192.168.20.22}
+\DoxyCodeLine{}
+\DoxyCodeLine{table\ inet\ filter\ \{}
+\DoxyCodeLine{\ \ \ \ chain\ input\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ type\ filter\ hook\ input\ priority\ 0;}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ policy\ drop;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ iif\ "{}lo"{}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ct\ state\ established,related\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ protocol\ icmp\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ udp\ dport\ \{\ 67,\ 68\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ udp\ dport\ 53\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ tcp\ dport\ 53\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ ip\ daddr\ \$PROXMOX\ tcp\ dport\ \{\ 22,\ 8006\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$LAN\ ip\ daddr\ \$PROXMOX\ tcp\ dport\ \{\ 22,\ 8006\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ chain\ forward\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ type\ filter\ hook\ forward\ priority\ 0;}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ policy\ drop;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ct\ state\ established,related\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ protocol\ icmp\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$IOT\ ip\ daddr\ \$VM\_MONITORING\ tcp\ dport\ \{\ 53,\ 8883,\ 10050\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$IOT\ ip\ daddr\ \$VM\_MONITORING\ udp\ dport\ \{\ 53,\ 123\ \}\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$IOT\ oifname\ "{}vmbr0"{}\ tcp\ dport\ \{\ 53,\ 80,\ 443\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$IOT\ oifname\ "{}vmbr0"{}\ udp\ dport\ \{\ 53,\ 123\ \}\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_MONITORING\ ip\ daddr\ \$IOT\ tcp\ dport\ 8883\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_MONITORING\ ip\ daddr\ \$VM\_REPLICATION\ tcp\ dport\ 22\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_MONITORING\ oifname\ "{}vmbr0"{}\ tcp\ dport\ \{\ 53,\ 80,\ 443\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_MONITORING\ oifname\ "{}vmbr0"{}\ udp\ dport\ \{\ 53,\ 123\ \}\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ ip\ daddr\ \$IOT\ tcp\ dport\ \{\ 22,\ 8883\ \}\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ ip\ daddr\ \$VM\_MONITORING\ tcp\ dport\ \{\ 22,\ 53,\ 80,\ 443,\ 8883\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ ip\ daddr\ \$VM\_MONITORING\ udp\ dport\ \{\ 53,\ 123\ \}\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ ip\ daddr\ \$PROXMOX\ tcp\ dport\ \{\ 22,\ 8006\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ ip\ daddr\ \$VM\_REPLICATION\ tcp\ dport\ 22\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ oifname\ "{}vmbr0"{}\ tcp\ dport\ \{\ 53,\ 80,\ 443\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ oifname\ "{}vmbr0"{}\ udp\ dport\ \{\ 53,\ 123\ \}\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$CLIENTS\ ip\ daddr\ \$VM\_MONITORING\ tcp\ dport\ \{\ 53,\ 80,\ 443\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$CLIENTS\ ip\ daddr\ \$VM\_MONITORING\ udp\ dport\ 53\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_MONITORING\ oifname\ "{}vmbr0"{}\ udp\ dport\ \{\ 500,\ 4500\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_MONITORING\ oifname\ "{}vmbr0"{}\ tcp\ dport\ 22\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_REPLICATION\ ip\ daddr\ \$VM\_HOME\ tcp\ dport\ \{\ 6514,\ 10051\ \}\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_HOME\ ip\ daddr\ \$VM\_REPLICATION\ tcp\ dport\ 10050\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_HOME\ ip\ daddr\ \$IOT\ tcp\ dport\ 10050\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$IOT\ ip\ daddr\ \$VM\_HOME\ tcp\ dport\ 10051\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_REPLICATION\ ip\ daddr\ \$VM\_HOME\ tcp\ dport\ 10051\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_HOME\ ip\ daddr\ \$VM\_REPLICATION\ tcp\ dport\ 10050\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_HOME\ ip\ daddr\ \$VM\_REPLICATION\ ip\ protocol\ icmp\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$IOT\ ip\ daddr\ \$VM\_HOME\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ ip\ daddr\ \$VM\_HOME\ accept}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_MONITORING\ ip\ daddr\ \$VM\_HOME\ accept}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$CLIENTS\ ip\ daddr\ \$IOT\ drop}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$CLIENTS\ ip\ daddr\ \$ADMIN\ drop}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$CLIENTS\ ip\ daddr\ \$LAN\ drop}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$CLIENTS\ oifname\ "{}vmbr0"{}\ drop}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{table\ ip\ nat\ \{}
+\DoxyCodeLine{\ \ \ \ chain\ postrouting\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ type\ nat\ hook\ postrouting\ priority\ 100;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$IOT\ oifname\ "{}vmbr0"{}\ masquerade}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$VM\_MONITORING\ oifname\ "{}vmbr0"{}\ masquerade}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ip\ saddr\ \$ADMIN\ oifname\ "{}vmbr0"{}\ masquerade}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Le fichier nftables applique une politique de filtrage restrictive avec {\ttfamily policy drop}. Les flux autorisés sont déclarés explicitement. La table NAT permet aux réseaux internes IoT, administration et monitoring d’accéder à Internet via l’interface {\ttfamily vmbr0}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md895}{}\doxysubsection{\texorpdfstring{Configuration DHCP et DNS}{Configuration DHCP et DNS}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md895}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/dnsmasq.conf}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{bind-\/dynamic}
+\DoxyCodeLine{domain-\/needed}
+\DoxyCodeLine{bogus-\/priv}
+\DoxyCodeLine{}
+\DoxyCodeLine{server=/eryann.lan/192.168.71.10}
+\DoxyCodeLine{}
+\DoxyCodeLine{server=1.1.1.1}
+\DoxyCodeLine{server=9.9.9.9}
+\DoxyCodeLine{}
+\DoxyCodeLine{interface=wlp2s0}
+\DoxyCodeLine{dhcp-\/range=interface:wlp2s0,192.168.70.10,192.168.70.100,255.255.255.0,24h}
+\DoxyCodeLine{dhcp-\/option=interface:wlp2s0,6,192.168.71.10}
+\DoxyCodeLine{dhcp-\/option=interface:wlp2s0,42,192.168.71.10}
+\DoxyCodeLine{dhcp-\/option=interface:wlp2s0,15,eryann.lan}
+\DoxyCodeLine{}
+\DoxyCodeLine{interface=wlp2s0\_admin}
+\DoxyCodeLine{dhcp-\/range=interface:wlp2s0\_admin,192.168.72.2,192.168.72.2,255.255.255.252,1h}
+\DoxyCodeLine{dhcp-\/option=interface:wlp2s0\_admin,6,192.168.71.10}
+\DoxyCodeLine{dhcp-\/option=interface:wlp2s0\_admin,42,192.168.71.10}
+\DoxyCodeLine{dhcp-\/option=interface:wlp2s0\_admin,15,eryann.lan}
+\DoxyCodeLine{}
+\DoxyCodeLine{interface=wlx40ed00ef7c57}
+\DoxyCodeLine{dhcp-\/range=interface:wlx40ed00ef7c57,192.168.73.10,192.168.73.100,255.255.255.0,24h}
+\DoxyCodeLine{dhcp-\/option=interface:wlx40ed00ef7c57,6,192.168.71.10}
+\DoxyCodeLine{dhcp-\/option=interface:wlx40ed00ef7c57,15,eryann.lan}
+
+\end{DoxyCode}
+
+
+Le service {\ttfamily dnsmasq} fournit les adresses IP aux clients Wi-\/\+Fi. Il transmet aussi les paramètres DNS, NTP et domaine local aux équipements des réseaux IoT, administration et public.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md897}{}\doxysubsection{\texorpdfstring{Point d’accès Wi-\/\+Fi IoT et administration}{Point d’accès Wi-\/\+Fi IoT et administration}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md897}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/hostapd/hostapd-\/iot.conf}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{interface=wlp2s0}
+\DoxyCodeLine{driver=nl80211}
+\DoxyCodeLine{bssid=e8:6f:38:93:1a:12}
+\DoxyCodeLine{}
+\DoxyCodeLine{ssid=mesureQAI}
+\DoxyCodeLine{}
+\DoxyCodeLine{hw\_mode=g}
+\DoxyCodeLine{channel=6}
+\DoxyCodeLine{}
+\DoxyCodeLine{wpa=2}
+\DoxyCodeLine{wpa\_passphrase=<SECRET>}
+\DoxyCodeLine{wpa\_key\_mgmt=WPA-\/PSK}
+\DoxyCodeLine{rsn\_pairwise=CCMP}
+\DoxyCodeLine{ignore\_broadcast\_ssid=0}
+\DoxyCodeLine{ap\_isolate=1}
+\DoxyCodeLine{}
+\DoxyCodeLine{bss=wlp2s0\_admin}
+\DoxyCodeLine{bssid=e8:6f:38:93:1a:13}
+\DoxyCodeLine{ssid=mesureQAIAdmin}
+\DoxyCodeLine{}
+\DoxyCodeLine{wpa=2}
+\DoxyCodeLine{wpa\_key\_mgmt=SAE}
+\DoxyCodeLine{rsn\_pairwise=CCMP}
+\DoxyCodeLine{ieee80211w=2}
+\DoxyCodeLine{}
+\DoxyCodeLine{wpa\_passphrase=<SECRET>}
+\DoxyCodeLine{}
+\DoxyCodeLine{ignore\_broadcast\_ssid=0}
+\DoxyCodeLine{ap\_isolate=1}
+
+\end{DoxyCode}
+
+
+Ce fichier crée deux SSID sur la même carte Wi-\/\+Fi :\+ {\ttfamily mesure\+QAI} pour les boîtiers IoT et {\ttfamily mesure\+QAIAdmin} pour les accès techniciens. L’option {\ttfamily ap\+\_\+isolate=1} empêche les clients connectés au même réseau Wi-\/\+Fi de communiquer directement entre eux.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md899}{}\doxysubsection{\texorpdfstring{Point d’accès Wi-\/\+Fi public}{Point d’accès Wi-\/\+Fi public}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md899}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/hostapd/hostapd-\/clients.conf}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{interface=wlx40ed00ef7c57}
+\DoxyCodeLine{driver=nl80211}
+\DoxyCodeLine{ssid=mesureQAIClients}
+\DoxyCodeLine{hw\_mode=g}
+\DoxyCodeLine{channel=11}
+\DoxyCodeLine{wpa=2}
+\DoxyCodeLine{wpa\_passphrase=<SECRET>}
+\DoxyCodeLine{wpa\_key\_mgmt=WPA-\/PSK}
+\DoxyCodeLine{rsn\_pairwise=CCMP}
+\DoxyCodeLine{ap\_isolate=1}
+
+\end{DoxyCode}
+
+
+Ce point d’accès est destiné aux utilisateurs publics. Il donne accès uniquement aux services autorisés, notamment l’interface publique de consultation.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md901}{}\doxysubsection{\texorpdfstring{Service systemd du point d’accès IoT}{Service systemd du point d’accès IoT}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md901}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/hostapd-\/iot.service}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Unit]}
+\DoxyCodeLine{Description=Hostapd\ IoT}
+\DoxyCodeLine{After=network.target}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Service]}
+\DoxyCodeLine{Type=forking}
+\DoxyCodeLine{ExecStart=/usr/sbin/hostapd\ -\/B\ -\/P\ /run/hostapd-\/iot.pid\ /etc/hostapd/hostapd-\/iot.conf}
+\DoxyCodeLine{ExecStartPost=/usr/sbin/ip\ addr\ replace\ 192.168.72.1/30\ dev\ wlp2s0\_admin}
+\DoxyCodeLine{PIDFile=/run/hostapd-\/iot.pid}
+\DoxyCodeLine{Restart=on-\/failure}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Install]}
+\DoxyCodeLine{WantedBy=multi-\/user.target}
+
+\end{DoxyCode}
+
+
+Ce service démarre le point d’accès IoT et administration. L’instruction {\ttfamily Exec\+Start\+Post} applique l’adresse IP de l’interface virtuelle d’administration après le lancement de {\ttfamily hostapd}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md903}{}\doxysubsection{\texorpdfstring{Service systemd du point d’accès public}{Service systemd du point d’accès public}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md903}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/hostapd-\/clients.service}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Unit]}
+\DoxyCodeLine{Description=Hostapd\ Clients}
+\DoxyCodeLine{After=network.target}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Service]}
+\DoxyCodeLine{Type=forking}
+\DoxyCodeLine{ExecStart=/usr/sbin/hostapd\ -\/B\ -\/P\ /run/hostapd-\/clients.pid\ /etc/hostapd/hostapd-\/clients.conf}
+\DoxyCodeLine{PIDFile=/run/hostapd-\/clients.pid}
+\DoxyCodeLine{Restart=on-\/failure}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Install]}
+\DoxyCodeLine{WantedBy=multi-\/user.target}
+
+\end{DoxyCode}
+
+
+Ce service démarre le point d’accès public {\ttfamily mesure\+QAIClients}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md905}{}\doxysubsection{\texorpdfstring{Synthèse des fichiers opti2}{Synthèse des fichiers opti2}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux_autotoc_md905}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+network/\+interfaces}  &Configuration des interfaces réseau et routes statiques  \\
+{\ttfamily /\+etc/\+nftables.conf}  &Filtrage réseau et NAT  \\
+{\ttfamily /\+etc/\+dnsmasq.conf}  &DHCP, DNS et options réseau  \\
+{\ttfamily /\+etc/\+hostapd/\+hostapd-\/iot.conf}  &SSID IoT et administration  \\
+{\ttfamily /\+etc/\+hostapd/\+hostapd-\/clients.conf}  &SSID public  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+hostapd-\/iot.service}  &Service du point d’accès Io\+T/\+admin  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+hostapd-\/clients.service}  &Service du point d’accès public  \\
+\end{DoxyTable}

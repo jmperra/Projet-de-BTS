@@ -1,0 +1,296 @@
+\chapter{Installation et configuration de GLPI Agent sous Debian 13 }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent}{}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent}\index{Installation et configuration de GLPI Agent sous Debian 13@{Installation et configuration de GLPI Agent sous Debian 13}}
+\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md533}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md533}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md534}{}\doxysection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md534}
+Cette procédure permet d\textquotesingle{}installer et de configurer GLPI Agent afin qu\textquotesingle{}un équipement Debian soit automatiquement inventorié dans GLPI via HTTPS.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md536}{}\doxysection{\texorpdfstring{Vérification de l\textquotesingle{}installation}{Vérification de l\textquotesingle{}installation}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md536}
+Vérifier que l\textquotesingle{}agent est installé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{which\ glpi-\/agent}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/bin/glpi-\/agent}
+
+\end{DoxyCode}
+
+
+Afficher la version :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpi-\/agent\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{GLPI\ Agent\ (1.17-\/1)}
+\DoxyCodeLine{Built\ by\ Debian}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md538}{}\doxysection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md538}
+Contrôler l\textquotesingle{}état du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ glpi-\/agent\ -\/-\/no-\/pager}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md540}{}\doxysection{\texorpdfstring{Configuration du serveur GLPI}{Configuration du serveur GLPI}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md540}
+Le fichier de configuration principal est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/glpi-\/agent/conf.d/00-\/install.cfg}
+
+\end{DoxyCode}
+
+
+Exemple de configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{server\ =\ https://vmhome.eryann.lan/front/inventory.php}
+\DoxyCodeLine{}
+\DoxyCodeLine{no-\/category\ =\ cpu}
+\DoxyCodeLine{}
+\DoxyCodeLine{ssl-\/fingerprint\ =\ sha256\$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md541}{}\doxysubsection{\texorpdfstring{Description des paramètres}{Description des paramètres}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md541}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+{\ttfamily server}  &URL d\textquotesingle{}inventaire GLPI  \\
+{\ttfamily no-\/category}  &Exclut certaines informations de l\textquotesingle{}inventaire  \\
+{\ttfamily ssl-\/fingerprint}  &Empreinte SHA256 du certificat HTTPS du serveur  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md543}{}\doxysection{\texorpdfstring{Vérifier la configuration appliquée}{Vérifier la configuration appliquée}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md543}
+Afficher le serveur configuré :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ -\/R\ "{}\string^server"{}\ /etc/glpi-\/agent/}
+
+\end{DoxyCode}
+
+
+Afficher l\textquotesingle{}empreinte SSL configurée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ -\/R\ "{}ssl-\/fingerprint"{}\ /etc/glpi-\/agent/}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/glpi-\/agent/conf.d/00-\/install.cfg:server\ =\ https://vmhome.eryann.lan/front/inventory.php}
+\DoxyCodeLine{}
+\DoxyCodeLine{/etc/glpi-\/agent/conf.d/00-\/install.cfg:ssl-\/fingerprint\ =\ sha256\$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md545}{}\doxysection{\texorpdfstring{Récupération de l\textquotesingle{}empreinte SSL (Fingerprint)}{Récupération de l\textquotesingle{}empreinte SSL (Fingerprint)}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md545}
+Depuis le poste client, récupérer le certificat présenté par le serveur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{openssl\ s\_client\ -\/connect\ vmhome.eryann.lan:443\ \(\backslash\)}
+\DoxyCodeLine{-\/servername\ vmhome.eryann.lan\ </dev/null\ 2>/dev/null\ \(\backslash\)}
+\DoxyCodeLine{|\ openssl\ x509\ -\/noout\ -\/fingerprint\ -\/sha256}
+
+\end{DoxyCode}
+
+
+Exemple de résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sha256\ Fingerprint=AA:BB:CC:DD:EE:FF:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:11:22:33:44:55:66:77:88:99:AA}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md547}{}\doxysection{\texorpdfstring{Conversion au format GLPI Agent}{Conversion au format GLPI Agent}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md547}
+L\textquotesingle{}empreinte retournée par Open\+SSL doit être :\+
+
+
+\begin{DoxyItemize}
+\item convertie en minuscules ;
+\item les caractères {\ttfamily :\+} supprimés ;
+\item précédée de {\ttfamily sha256\$}.
+\end{DoxyItemize}
+
+Exemple :\+
+
+Résultat Open\+SSL :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sha256\ Fingerprint=AA:BB:CC:DD:EE:FF}
+
+\end{DoxyCode}
+
+
+Configuration GLPI Agent :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssl-\/fingerprint\ =\ sha256\$aabbccddeeff}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md549}{}\doxysection{\texorpdfstring{Modification de la configuration}{Modification de la configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md549}
+Éditer le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nano\ /etc/glpi-\/agent/conf.d/00-\/install.cfg}
+
+\end{DoxyCode}
+
+
+Ajouter ou modifier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssl-\/fingerprint\ =\ sha256\$VOTRE\_EMPREINTE\_SSL\_ICI}
+
+\end{DoxyCode}
+
+
+Remplacer {\ttfamily VOTRE\+\_\+\+EMPREINTE\+\_\+\+SSL\+\_\+\+ICI} par l\textquotesingle{}empreinte réellement obtenue depuis votre serveur GLPI.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md551}{}\doxysection{\texorpdfstring{Redémarrage du service}{Redémarrage du service}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md551}
+Après modification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ glpi-\/agent}
+
+\end{DoxyCode}
+
+
+Vérifier le démarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ glpi-\/agent\ -\/-\/no-\/pager}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md553}{}\doxysection{\texorpdfstring{Forcer un inventaire}{Forcer un inventaire}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md553}
+Inventaire simple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpi-\/agent\ -\/-\/force}
+
+\end{DoxyCode}
+
+
+Inventaire complet avec débogage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpi-\/agent\ -\/-\/force\ -\/-\/full\ -\/-\/debug}
+
+\end{DoxyCode}
+
+
+Les messages suivants indiquent généralement un fonctionnement correct :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{server0\ answer\ shows\ it\ supports\ GLPI\ Agent\ protocol}
+\DoxyCodeLine{running\ task\ Inventory}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md555}{}\doxysection{\texorpdfstring{Vérification dans GLPI}{Vérification dans GLPI}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md555}
+Se connecter à l\textquotesingle{}interface GLPI puis accéder à :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Parc\ →\ Ordinateurs}
+
+\end{DoxyCode}
+
+
+Vérifier que l\textquotesingle{}équipement apparaît dans l\textquotesingle{}inventaire.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md557}{}\doxysection{\texorpdfstring{Vérification finale}{Vérification finale}}\label{md__docs_2_manuel___maintenance_2commun_2__glpi__agent_autotoc_md557}
+Contrôler l\textquotesingle{}ensemble de la configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{which\ glpi-\/agent}
+\DoxyCodeLine{}
+\DoxyCodeLine{glpi-\/agent\ -\/-\/version}
+\DoxyCodeLine{}
+\DoxyCodeLine{systemctl\ status\ glpi-\/agent\ -\/-\/no-\/pager}
+\DoxyCodeLine{}
+\DoxyCodeLine{grep\ -\/R\ "{}\string^server"{}\ /etc/glpi-\/agent/}
+\DoxyCodeLine{}
+\DoxyCodeLine{grep\ -\/R\ "{}ssl-\/fingerprint"{}\ /etc/glpi-\/agent/}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}agent doit être actif et l\textquotesingle{}URL configurée doit correspondre au serveur d\textquotesingle{}inventaire GLPI :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{https://vmhome.eryann.lan/front/inventory.php}
+
+\end{DoxyCode}
+
+
+Cette méthode permet de sécuriser la connexion HTTPS même avec un certificat autosigné, sans désactiver la vérification TLS. 

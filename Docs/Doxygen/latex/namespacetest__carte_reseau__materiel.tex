@@ -1,0 +1,531 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage test\+\_\+carte\+Reseau\+\_\+materiel}
+\hypertarget{namespacetest__carte_reseau__materiel}{}\label{namespacetest__carte_reseau__materiel}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\+\_\+titre}} (str titre)
+\item 
+None \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\+\_\+appel}} (str methode, dict\texorpdfstring{$\vert$}{|}None attributs=None)
+\item 
+str \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_acf33c2e438957d53bbcedbd65d7a6bc1}{executer\+\_\+commande\+\_\+test}} (list\+[str]\+ commande)
+\item 
+None \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ac0a694ac2be984566f9ae9a3c8514d2b}{afficher\+\_\+diagnostic\+\_\+systeme}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_afb9610f8960f28ba24c6a578cb1e14b6}{afficher\+\_\+attributs\+\_\+carte}} (\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}} carte, str contexte)
+\item 
+\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}} \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_addaad1b26eec5721af3b586249c32998}{tester\+\_\+initialisation}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a9f37fa899a9b0f21fd1496162b10df63}{tester\+\_\+getters}} (\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}} carte)
+\item 
+None \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a648fd0b434d9e0d7bc7c10bd168a3a37}{tester\+\_\+rafraichir}} (\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}} carte)
+\item 
+None \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a1e2a5541cdeb525143a07b71b463124f}{tester\+\_\+wifi\+\_\+obligatoire}} (\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}} carte)
+\item 
+None \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ac8f05ba6722bf3171a220a6579a44bd4}{afficher\+\_\+resume}} (\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}} carte)
+\item 
+None \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a17da37c576e0a0079ffb0d5f9ce1ae52}{REPERTOIRE\+\_\+\+SCRIPT}} = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent
+\item 
+\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ad6efe1b1500e2ca96c7c42ccda8e7c1c}{REPERTOIRE\+\_\+\+PROJET}} = REPERTOIRE\+\_\+\+SCRIPT.\+parent
+\item 
+str \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a069c3865be0fefc1a4f7460c2416aec4}{REPERTOIRE\+\_\+\+MODULES}} = \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ad6efe1b1500e2ca96c7c42ccda8e7c1c}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}modules"{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file test_carteReseau_materiel.py
+@brief Test matériel réel de la bibliothèque carteReseau.py.
+
+@details
+Ce script teste la classe CarteReseau sur le Raspberry Pi réel.
+
+Il affiche :
+- les méthodes appelées ;
+- les valeurs de retour ;
+- les attributs internes de CarteReseau ;
+- les interfaces réseau détectées ;
+- l'adresse MAC Wi-Fi ;
+- l'adresse IP active ;
+- la qualité du signal Wi-Fi ;
+- les sorties des commandes système utilisées.
+
+Le test doit être exécuté sur le Raspberry Pi du boîtier QAI.
+\end{DoxyVerb}
+ 
+
+\label{namespacetest__carte_reseau__materiel_doc-func-members}
+\Hypertarget{namespacetest__carte_reseau__materiel_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!afficher\_appel@{afficher\_appel}}
+\index{afficher\_appel@{afficher\_appel}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_appel()}{afficher\_appel()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078} 
+ None afficher\+\_\+appel (\begin{DoxyParamCaption}\item[{str}]{methode}{, }\item[{dict \texorpdfstring{$\vert$}{|} None }]{attributs}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche une méthode appelée et les attributs associés.
+
+@param methode Nom de la méthode appelée.
+@param attributs Dictionnaire des paramètres, retours ou attributs.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00052}{52}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00052\ \textcolor{keyword}{def\ }afficher\_appel(methode:\ str,\ attributs:\ dict\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00054\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ une\ méthode\ appelée\ et\ les\ attributs\ associés. }}
+\DoxyCodeLine{00055\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00056\ \textcolor{stringliteral}{\ \ \ \ @param\ methode\ Nom\ de\ la\ méthode\ appelée. }}
+\DoxyCodeLine{00057\ \textcolor{stringliteral}{\ \ \ \ @param\ attributs\ Dictionnaire\ des\ paramètres,\ retours\ ou\ attributs. }}
+\DoxyCodeLine{00058\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00059\  }
+\DoxyCodeLine{00060\ \ \ \ \ print() }
+\DoxyCodeLine{00061\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[APPEL]\ \{methode\}"{}}) }
+\DoxyCodeLine{00062\  }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{if}\ attributs: }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ nom,\ valeur\ \textcolor{keywordflow}{in}\ attributs.items(): }
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \{nom\}\ =\ \{valeur\}"{}}) }
+\DoxyCodeLine{00066\  }
+\DoxyCodeLine{00067\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_afb9610f8960f28ba24c6a578cb1e14b6}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!afficher\_attributs\_carte@{afficher\_attributs\_carte}}
+\index{afficher\_attributs\_carte@{afficher\_attributs\_carte}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_attributs\_carte()}{afficher\_attributs\_carte()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_afb9610f8960f28ba24c6a578cb1e14b6} 
+ None afficher\+\_\+attributs\+\_\+carte (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}}}]{carte}{, }\item[{str}]{contexte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche les attributs internes importants de CarteReseau.
+
+@param carte Instance de CarteReseau.
+@param contexte Texte décrivant le moment de l'affichage.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00117}{117}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00117\ \textcolor{keyword}{def\ }afficher\_attributs\_carte(carte:\ CarteReseau,\ contexte:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00119\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ attributs\ internes\ importants\ de\ CarteReseau. }}
+\DoxyCodeLine{00120\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00121\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau. }}
+\DoxyCodeLine{00122\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Texte\ décrivant\ le\ moment\ de\ l'affichage. }}
+\DoxyCodeLine{00123\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00124\  }
+\DoxyCodeLine{00125\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ contexte, }
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.interface"{}}:\ carte.interface, }
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.interface\_wifi"{}}:\ carte.interface\_wifi, }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.ip"{}}:\ carte.ip, }
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.mac"{}}:\ carte.mac, }
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.qaiID"{}}:\ carte.qaiID, }
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.wifi"{}}:\ carte.wifi, }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.qualiteSignal"{}}:\ carte.qualiteSignal }
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00136\ \ \ \ \ ) }
+\DoxyCodeLine{00137\  }
+\DoxyCodeLine{00138\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_ac0a694ac2be984566f9ae9a3c8514d2b}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!afficher\_diagnostic\_systeme@{afficher\_diagnostic\_systeme}}
+\index{afficher\_diagnostic\_systeme@{afficher\_diagnostic\_systeme}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_diagnostic\_systeme()}{afficher\_diagnostic\_systeme()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_ac0a694ac2be984566f9ae9a3c8514d2b} 
+ None afficher\+\_\+diagnostic\+\_\+systeme (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche les informations réseau obtenues directement par commandes.
+
+@details
+Ces commandes permettent de comparer les résultats de CarteReseau avec l'état
+réel du système Linux.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00102}{102}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00102\ \textcolor{keyword}{def\ }afficher\_diagnostic\_systeme()\ -\/>\ None: }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00104\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ informations\ réseau\ obtenues\ directement\ par\ commandes. }}
+\DoxyCodeLine{00105\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00106\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00107\ \textcolor{stringliteral}{\ \ \ \ Ces\ commandes\ permettent\ de\ comparer\ les\ résultats\ de\ CarteReseau\ avec\ l'état }}
+\DoxyCodeLine{00108\ \textcolor{stringliteral}{\ \ \ \ réel\ du\ système\ Linux. }}
+\DoxyCodeLine{00109\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00110\  }
+\DoxyCodeLine{00111\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Diagnostic\ système\ réseau"{}}) }
+\DoxyCodeLine{00112\ \ \ \ \ executer\_commande\_test([\textcolor{stringliteral}{"{}iw"{}},\ \textcolor{stringliteral}{"{}dev"{}}]) }
+\DoxyCodeLine{00113\ \ \ \ \ executer\_commande\_test([\textcolor{stringliteral}{"{}ip"{}},\ \textcolor{stringliteral}{"{}-\/o"{}},\ \textcolor{stringliteral}{"{}-\/4"{}},\ \textcolor{stringliteral}{"{}addr"{}},\ \textcolor{stringliteral}{"{}show"{}}]) }
+\DoxyCodeLine{00114\ \ \ \ \ executer\_commande\_test([\textcolor{stringliteral}{"{}ip"{}},\ \textcolor{stringliteral}{"{}link"{}},\ \textcolor{stringliteral}{"{}show"{}}]) }
+\DoxyCodeLine{00115\  }
+\DoxyCodeLine{00116\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_ac8f05ba6722bf3171a220a6579a44bd4}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!afficher\_resume@{afficher\_resume}}
+\index{afficher\_resume@{afficher\_resume}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_resume()}{afficher\_resume()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_ac8f05ba6722bf3171a220a6579a44bd4} 
+ None afficher\+\_\+resume (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}}}]{carte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche un résumé lisible du résultat du test.
+
+@param carte Instance de CarteReseau.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00218}{218}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00218\ \textcolor{keyword}{def\ }afficher\_resume(carte:\ CarteReseau)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00220\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ résumé\ lisible\ du\ résultat\ du\ test. }}
+\DoxyCodeLine{00221\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00222\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau. }}
+\DoxyCodeLine{00223\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00224\  }
+\DoxyCodeLine{00225\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Résumé\ du\ test\ CarteReseau"{}}) }
+\DoxyCodeLine{00226\  }
+\DoxyCodeLine{00227\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Interface\ active\ \ \ \ \ \ :\ \{carte.getInterface()\}"{}}) }
+\DoxyCodeLine{00228\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Interface\ Wi-\/Fi\ \ \ \ \ \ \ :\ \{carte.getInterfaceWifi()\}"{}}) }
+\DoxyCodeLine{00229\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Adresse\ IP\ active\ \ \ \ \ :\ \{carte.getIP()\}"{}}) }
+\DoxyCodeLine{00230\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Adresse\ MAC\ Wi-\/Fi\ \ \ \ \ :\ \{carte.getMac()\}"{}}) }
+\DoxyCodeLine{00231\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Wi-\/Fi\ détecté\ \ \ \ \ \ \ \ \ :\ \{carte.estWifi()\}"{}}) }
+\DoxyCodeLine{00232\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Connectivité\ IP\ \ \ \ \ \ \ :\ \{carte.estConnecte()\}"{}}) }
+\DoxyCodeLine{00233\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Qualité\ signal\ Wi-\/Fi\ \ :\ \{carte.qualiteSignalWifi()\}\ /\ 100"{}}) }
+\DoxyCodeLine{00234\  }
+\DoxyCodeLine{00235\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!afficher\_titre@{afficher\_titre}}
+\index{afficher\_titre@{afficher\_titre}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_titre()}{afficher\_titre()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b} 
+ None afficher\+\_\+titre (\begin{DoxyParamCaption}\item[{str}]{titre}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche un titre de section.
+
+@param titre Titre à afficher.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00039}{39}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00039\ \textcolor{keyword}{def\ }afficher\_titre(titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00041\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ titre\ de\ section. }}
+\DoxyCodeLine{00042\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00043\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Titre\ à\ afficher. }}
+\DoxyCodeLine{00044\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00045\  }
+\DoxyCodeLine{00046\ \ \ \ \ print() }
+\DoxyCodeLine{00047\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00048\ \ \ \ \ print(titre) }
+\DoxyCodeLine{00049\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00050\  }
+\DoxyCodeLine{00051\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_acf33c2e438957d53bbcedbd65d7a6bc1}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!executer\_commande\_test@{executer\_commande\_test}}
+\index{executer\_commande\_test@{executer\_commande\_test}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{executer\_commande\_test()}{executer\_commande\_test()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_acf33c2e438957d53bbcedbd65d7a6bc1} 
+ str executer\+\_\+commande\+\_\+test (\begin{DoxyParamCaption}\item[{list\+[str]\+}]{commande}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Exécute une commande système pour le diagnostic du test.
+
+@param commande Commande à exécuter sous forme de liste.
+@return Sortie standard ou message d'erreur.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00068}{68}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00068\ \textcolor{keyword}{def\ }executer\_commande\_test(commande:\ list[str])\ -\/>\ str: }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00070\ \textcolor{stringliteral}{\ \ \ \ @brief\ Exécute\ une\ commande\ système\ pour\ le\ diagnostic\ du\ test. }}
+\DoxyCodeLine{00071\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00072\ \textcolor{stringliteral}{\ \ \ \ @param\ commande\ Commande\ à\ exécuter\ sous\ forme\ de\ liste. }}
+\DoxyCodeLine{00073\ \textcolor{stringliteral}{\ \ \ \ @return\ Sortie\ standard\ ou\ message\ d'erreur. }}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00075\  }
+\DoxyCodeLine{00076\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}subprocess.run(...)"{}},\ \{\textcolor{stringliteral}{"{}commande"{}}:\ \textcolor{stringliteral}{"{}\ "{}}.join(commande)\}) }
+\DoxyCodeLine{00077\  }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ resultat\ =\ subprocess.run(commande,\ capture\_output=\textcolor{keyword}{True},\ text=\textcolor{keyword}{True},\ check=\textcolor{keyword}{False}) }
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ sortie\ =\ resultat.stdout.strip() }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ erreur\ =\ resultat.stderr.strip() }
+\DoxyCodeLine{00082\  }
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[COMMANDE]\ code\_retour\ =\ \{resultat.returncode\}"{}}) }
+\DoxyCodeLine{00084\  }
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ sortie: }
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[STDOUT]"{}}) }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ print(sortie) }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}: }
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[STDOUT]\ <vide>"{}}) }
+\DoxyCodeLine{00090\  }
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ erreur: }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[STDERR]"{}}) }
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ print(erreur) }
+\DoxyCodeLine{00094\  }
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ sortie }
+\DoxyCodeLine{00096\  }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Commande\ impossible\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}} }
+\DoxyCodeLine{00100\  }
+\DoxyCodeLine{00101\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!main@{main}}
+\index{main@{main}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6} 
+ None main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lance tous les tests matériels de CarteReseau.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00236}{236}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00236\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain}{main}}()\ -\/>\ None: }
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00238\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ tous\ les\ tests\ matériels\ de\ CarteReseau. }}
+\DoxyCodeLine{00239\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00240\  }
+\DoxyCodeLine{00241\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Démarrage\ test\ matériel\ CarteReseau"{}}) }
+\DoxyCodeLine{00242\  }
+\DoxyCodeLine{00243\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Répertoire\ projet\ :\ \{REPERTOIRE\_PROJET\}"{}}) }
+\DoxyCodeLine{00244\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Répertoire\ modules\ :\ \{REPERTOIRE\_MODULES\}"{}}) }
+\DoxyCodeLine{00245\  }
+\DoxyCodeLine{00246\ \ \ \ \ afficher\_diagnostic\_systeme() }
+\DoxyCodeLine{00247\  }
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ carte\ =\ tester\_initialisation() }
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ tester\_getters(carte) }
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ tester\_rafraichir(carte) }
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ tester\_getters(carte) }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ tester\_wifi\_obligatoire(carte) }
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ afficher\_resume(carte) }
+\DoxyCodeLine{00255\  }
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{keywordflow}{except}\ RuntimeError\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ print() }
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR\ CRITIQUE]\ \{erreur\}"{}}) }
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Le\ projet\ QAI\ nécessite\ une\ interface\ Wi-\/Fi\ avec\ une\ adresse\ MAC\ valide."{}}) }
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ sys.exit(1) }
+\DoxyCodeLine{00261\  }
+\DoxyCodeLine{00262\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ print() }
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Test\ interrompu\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ sys.exit(1) }
+\DoxyCodeLine{00266\  }
+\DoxyCodeLine{00267\ \ \ \ \ print() }
+\DoxyCodeLine{00268\ \ \ \ \ print(\textcolor{stringliteral}{"{}[FIN]\ Test\ matériel\ CarteReseau\ terminé."{}}) }
+\DoxyCodeLine{00269\  }
+\DoxyCodeLine{00270\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_a9f37fa899a9b0f21fd1496162b10df63}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!tester\_getters@{tester\_getters}}
+\index{tester\_getters@{tester\_getters}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_getters()}{tester\_getters()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_a9f37fa899a9b0f21fd1496162b10df63} 
+ None tester\+\_\+getters (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}}}]{carte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste les méthodes publiques de lecture de CarteReseau.
+
+@param carte Instance de CarteReseau.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00159}{159}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00159\ \textcolor{keyword}{def\ }tester\_getters(carte:\ CarteReseau)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00161\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ les\ méthodes\ publiques\ de\ lecture\ de\ CarteReseau. }}
+\DoxyCodeLine{00162\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00163\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau. }}
+\DoxyCodeLine{00164\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00165\  }
+\DoxyCodeLine{00166\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Tests\ des\ getters\ CarteReseau"{}}) }
+\DoxyCodeLine{00167\  }
+\DoxyCodeLine{00168\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}carte.getMac()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.getMac()\}) }
+\DoxyCodeLine{00169\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}carte.getIP()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.getIP()\}) }
+\DoxyCodeLine{00170\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}carte.getInterface()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.getInterface()\}) }
+\DoxyCodeLine{00171\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}carte.getInterfaceWifi()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.getInterfaceWifi()\}) }
+\DoxyCodeLine{00172\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}carte.estConnecte()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.estConnecte()\}) }
+\DoxyCodeLine{00173\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}carte.estWifi()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.estWifi()\}) }
+\DoxyCodeLine{00174\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}carte.qualiteSignalWifi()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.qualiteSignalWifi()\}) }
+\DoxyCodeLine{00175\  }
+\DoxyCodeLine{00176\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_addaad1b26eec5721af3b586249c32998}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!tester\_initialisation@{tester\_initialisation}}
+\index{tester\_initialisation@{tester\_initialisation}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_initialisation()}{tester\_initialisation()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_addaad1b26eec5721af3b586249c32998} 
+ \doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}} tester\+\_\+initialisation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste l'instanciation de CarteReseau.
+
+@return Instance initialisée de CarteReseau.
+@raise RuntimeError Si CarteReseau lève une erreur critique.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00139}{139}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00139\ \textcolor{keyword}{def\ }tester\_initialisation()\ -\/>\ CarteReseau: }
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00141\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ l'instanciation\ de\ CarteReseau. }}
+\DoxyCodeLine{00142\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00143\ \textcolor{stringliteral}{\ \ \ \ @return\ Instance\ initialisée\ de\ CarteReseau. }}
+\DoxyCodeLine{00144\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ CarteReseau\ lève\ une\ erreur\ critique. }}
+\DoxyCodeLine{00145\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00146\  }
+\DoxyCodeLine{00147\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Initialisation\ CarteReseau"{}}) }
+\DoxyCodeLine{00148\  }
+\DoxyCodeLine{00149\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}CarteReseau()"{}}) }
+\DoxyCodeLine{00150\  }
+\DoxyCodeLine{00151\ \ \ \ \ carte\ =\ CarteReseau() }
+\DoxyCodeLine{00152\  }
+\DoxyCodeLine{00153\ \ \ \ \ afficher\_attributs\_carte(carte,\ \textcolor{stringliteral}{"{}attributs\ après\ CarteReseau()"{}}) }
+\DoxyCodeLine{00154\  }
+\DoxyCodeLine{00155\ \ \ \ \ print(\textcolor{stringliteral}{"{}[OK]\ CarteReseau\ initialisée"{}}) }
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordflow}{return}\ carte }
+\DoxyCodeLine{00157\  }
+\DoxyCodeLine{00158\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_a648fd0b434d9e0d7bc7c10bd168a3a37}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!tester\_rafraichir@{tester\_rafraichir}}
+\index{tester\_rafraichir@{tester\_rafraichir}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_rafraichir()}{tester\_rafraichir()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_a648fd0b434d9e0d7bc7c10bd168a3a37} 
+ None tester\+\_\+rafraichir (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}}}]{carte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste la mise à jour des informations réseau.
+
+@param carte Instance de CarteReseau.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00177}{177}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00177\ \textcolor{keyword}{def\ }tester\_rafraichir(carte:\ CarteReseau)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00179\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ mise\ à\ jour\ des\ informations\ réseau. }}
+\DoxyCodeLine{00180\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00181\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau. }}
+\DoxyCodeLine{00182\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00183\  }
+\DoxyCodeLine{00184\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ rafraichir()"{}}) }
+\DoxyCodeLine{00185\  }
+\DoxyCodeLine{00186\ \ \ \ \ afficher\_attributs\_carte(carte,\ \textcolor{stringliteral}{"{}attributs\ avant\ carte.rafraichir()"{}}) }
+\DoxyCodeLine{00187\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}carte.rafraichir()"{}}) }
+\DoxyCodeLine{00188\  }
+\DoxyCodeLine{00189\ \ \ \ \ retour\ =\ carte.rafraichir() }
+\DoxyCodeLine{00190\  }
+\DoxyCodeLine{00191\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ carte.rafraichir()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00192\ \ \ \ \ afficher\_attributs\_carte(carte,\ \textcolor{stringliteral}{"{}attributs\ après\ carte.rafraichir()"{}}) }
+\DoxyCodeLine{00193\  }
+\DoxyCodeLine{00194\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__carte_reseau__materiel_a1e2a5541cdeb525143a07b71b463124f}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!tester\_wifi\_obligatoire@{tester\_wifi\_obligatoire}}
+\index{tester\_wifi\_obligatoire@{tester\_wifi\_obligatoire}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_wifi\_obligatoire()}{tester\_wifi\_obligatoire()}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_a1e2a5541cdeb525143a07b71b463124f} 
+ None tester\+\_\+wifi\+\_\+obligatoire (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}}}]{carte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste la méthode verifier_wifi_obligatoire().
+
+@param carte Instance de CarteReseau.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00195}{195}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00195\ \textcolor{keyword}{def\ }tester\_wifi\_obligatoire(carte:\ CarteReseau)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00197\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ méthode\ verifier\_wifi\_obligatoire(). }}
+\DoxyCodeLine{00198\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00199\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau. }}
+\DoxyCodeLine{00200\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00201\  }
+\DoxyCodeLine{00202\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ verifier\_wifi\_obligatoire()"{}}) }
+\DoxyCodeLine{00203\  }
+\DoxyCodeLine{00204\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.verifier\_wifi\_obligatoire()"{}}, }
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}interface\_wifi"{}}:\ carte.interface\_wifi, }
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac"{}}:\ carte.mac }
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00210\ \ \ \ \ ) }
+\DoxyCodeLine{00211\  }
+\DoxyCodeLine{00212\ \ \ \ \ retour\ =\ carte.verifier\_wifi\_obligatoire() }
+\DoxyCodeLine{00213\  }
+\DoxyCodeLine{00214\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ carte.verifier\_wifi\_obligatoire()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00215\ \ \ \ \ print(\textcolor{stringliteral}{"{}[OK]\ Interface\ Wi-\/Fi\ obligatoire\ présente"{}}) }
+\DoxyCodeLine{00216\  }
+\DoxyCodeLine{00217\  }
+
+\end{DoxyCode}
+
+
+\label{namespacetest__carte_reseau__materiel_doc-var-members}
+\Hypertarget{namespacetest__carte_reseau__materiel_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacetest__carte_reseau__materiel_a069c3865be0fefc1a4f7460c2416aec4}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!REPERTOIRE\_MODULES@{REPERTOIRE\_MODULES}}
+\index{REPERTOIRE\_MODULES@{REPERTOIRE\_MODULES}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_MODULES}{REPERTOIRE\_MODULES}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_a069c3865be0fefc1a4f7460c2416aec4} 
+str test\+\_\+carte\+Reseau\+\_\+materiel.\+REPERTOIRE\+\_\+\+MODULES = \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ad6efe1b1500e2ca96c7c42ccda8e7c1c}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}modules"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00031}{31}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__carte_reseau__materiel_ad6efe1b1500e2ca96c7c42ccda8e7c1c}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}}
+\index{REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_PROJET}{REPERTOIRE\_PROJET}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_ad6efe1b1500e2ca96c7c42ccda8e7c1c} 
+test\+\_\+carte\+Reseau\+\_\+materiel.\+REPERTOIRE\+\_\+\+PROJET = REPERTOIRE\+\_\+\+SCRIPT.\+parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00030}{30}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__carte_reseau__materiel_a17da37c576e0a0079ffb0d5f9ce1ae52}\index{test\_carteReseau\_materiel@{test\_carteReseau\_materiel}!REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}}
+\index{REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}!test\_carteReseau\_materiel@{test\_carteReseau\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_SCRIPT}{REPERTOIRE\_SCRIPT}}
+{\footnotesize\ttfamily \label{namespacetest__carte_reseau__materiel_a17da37c576e0a0079ffb0d5f9ce1ae52} 
+test\+\_\+carte\+Reseau\+\_\+materiel.\+REPERTOIRE\+\_\+\+SCRIPT = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source_l00029}{29}} du fichier \doxymbox{\hyperlink{test__carte_reseau__materiel_8py_source}{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}}.
+

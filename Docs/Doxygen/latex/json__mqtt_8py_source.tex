@@ -1,0 +1,52 @@
+\doxysection{json\+\_\+mqtt.\+py}
+\hypertarget{json__mqtt_8py_source}{}\label{json__mqtt_8py_source}\index{Code/qai\_common/qai\_common/json\_mqtt.py@{Code/qai\_common/qai\_common/json\_mqtt.py}}
+\doxymbox{\hyperlink{json__mqtt_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00001}\doxymbox{\hyperlink{namespaceqai__common_1_1json__mqtt}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ json\_mqtt.py}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Décodage\ sécurisé\ des\ payloads\ JSON\ reçus\ par\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ module\ évite\ de\ répéter\ dans\ chaque\ callback\ MQTT\ les\ mêmes\ contrôles\ :}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00010}00010\ \textcolor{stringliteral}{décodage\ UTF-\/8,\ limite\ de\ taille,\ décodage\ JSON\ et\ vérification\ que\ le\ payload}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00011}00011\ \textcolor{stringliteral}{correspond\ bien\ à\ un\ objet\ JSON.}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00012}00012\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00014}00014\ \textcolor{keyword}{import}\ json}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00017}\doxymbox{\hyperlink{namespaceqai__common_1_1json__mqtt_a9b0d563cdd17f8b69abf724647ae9ed6}{00017}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1json__mqtt_a9b0d563cdd17f8b69abf724647ae9ed6}{decoder\_payload\_json}}(payload\_bytes:\ bytes,\ taille\_max:\ int)\ -\/>\ dict\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00018}00018\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00019}00019\ \textcolor{stringliteral}{\ \ \ \ @brief\ Décode\ un\ payload\ MQTT\ JSON\ en\ dictionnaire\ Python.}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00020}00020\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00021}00021\ \textcolor{stringliteral}{\ \ \ \ @param\ payload\_bytes\ Payload\ brut\ reçu\ depuis\ paho-\/mqtt.}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00022}00022\ \textcolor{stringliteral}{\ \ \ \ @param\ taille\_max\ Taille\ maximale\ autorisée\ en\ caractères\ après\ décodage\ UTF-\/8.}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00023}00023\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ décodé,\ ou\ None\ si\ le\ payload\ est\ invalide.}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00024}00024\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00026}00026\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00027}00027\ \ \ \ \ \ \ \ \ payload\ =\ payload\_bytes.decode(\textcolor{stringliteral}{"{}utf-\/8"{}})}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00028}00028\ \ \ \ \ \textcolor{keywordflow}{except}\ UnicodeDecodeError:}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00029}00029\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Message\ MQTT\ non\ valide\ :\ encodage\ UTF-\/8\ incorrect"{}})}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00030}00030\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00032}00032\ \ \ \ \ \textcolor{keywordflow}{if}\ len(payload)\ >\ taille\_max:}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00033}00033\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Payload\ MQTT\ ignoré\ :\ taille\ excessive"{}})}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00034}00034\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00036}00036\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ donnees\ =\ json.loads(payload)}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00038}00038\ \ \ \ \ \textcolor{keywordflow}{except}\ json.JSONDecodeError:}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00039}00039\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Message\ MQTT\ non\ valide\ :\ JSON\ incorrect"{}})}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00040}00040\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(donnees,\ dict):}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00043}00043\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Payload\ MQTT\ ignoré\ :\ objet\ JSON\ attendu"{}})}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00044}00044\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{json__mqtt_8py_source_l00046}00046\ \ \ \ \ \textcolor{keywordflow}{return}\ donnees}
+
+\end{DoxyCode}

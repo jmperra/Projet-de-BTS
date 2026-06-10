@@ -1,0 +1,412 @@
+\chapter{Fiche installation et configuration du serveur opti2 pour le réseau et le routage }
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage}{}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage}\index{Fiche installation et configuration du serveur opti2 pour le réseau et le routage@{Fiche installation et configuration du serveur opti2 pour le réseau et le routage}}
+\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md906}%
+\Hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md906}%
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md907}{}\doxysubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md907}
+Cette fiche décrit la procédure complète permettant de reconstruire le serveur {\bfseries{opti2}} après une réinstallation de Proxmox VE.
+
+Le serveur assure les fonctions suivantes :\+
+
+
+\begin{DoxyItemize}
+\item Hyperviseur Proxmox VE
+\item Routeur inter-\/réseaux
+\item Point d\textquotesingle{}accès Wi-\/\+Fi
+\item Serveur DHCP
+\item Relais DNS
+\item Pare-\/feu nftables
+\item Passerelle NAT
+\item Point de transit vers le serveur distant vm\+Home
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md909}{}\doxysection{\texorpdfstring{1. Architecture retenue}{1. Architecture retenue}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md909}
+L\textquotesingle{}architecture est basée sur une segmentation des usages afin de limiter les déplacements latéraux et d\textquotesingle{}appliquer des politiques de sécurité adaptées.
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Adresse  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+Infrastructure  &192.\+168.\+40.\+0/\+24  &Proxmox et VM  \\
+IoT  &192.\+168.\+70.\+0/\+24  &Boîtiers QAI  \\
+Monitoring  &192.\+168.\+71.\+0/\+24  &vmmonitoring  \\
+Administration  &192.\+168.\+72.\+0/\+30  &Poste technicien  \\
+Public  &192.\+168.\+73.\+0/\+24  &Accès utilisateurs  \\
+Site distant  &192.\+168.\+20.\+22/\+32  &vm\+Home  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md911}{}\doxysection{\texorpdfstring{2. Schéma de routage}{2. Schéma de routage}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md911}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ INTERNET}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Passerelle\ LAN}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.40.1}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ vmbr0\ -\/\ 192.168.40.178/24}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Réseau\ Infrastructure}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ vmbr1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wlp2s0\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wlx40ed00ef7c57}
+\DoxyCodeLine{192.168.71.1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.70.1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.73.1}
+\DoxyCodeLine{\ Monitoring\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ IoT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public}
+\DoxyCodeLine{\ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Boîtiers\ QAI\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Clients\ publics}
+\DoxyCodeLine{\ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ vmmonitoring}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.71.10}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DNS\ /\ NTP\ /\ MQTT}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Route\ statique}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.20.22}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ vmHome}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wlp2s0\_admin}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.72.1}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Administration}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Poste\ technicien}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md913}{}\doxysection{\texorpdfstring{3. Politique de filtrage}{3. Politique de filtrage}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md913}
+Le pare-\/feu nftables applique une politique restrictive :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{INPUT\ \ \ :\ DROP}
+\DoxyCodeLine{FORWARD\ :\ DROP}
+
+\end{DoxyCode}
+
+
+Tout flux non explicitement autorisé est refusé.\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md914}{}\doxysubsection{\texorpdfstring{Matrice des flux}{Matrice des flux}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md914}
+
+\begin{DoxyTable}{4}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Source  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Destination  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Services autorisés  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Action  \\
+IoT  &vmmonitoring  &DNS, NTP, MQTT TLS, Zabbix  &Autorisé  \\
+IoT  &Internet  &HTTP, HTTPS, DNS, NTP  &NAT  \\
+Administration  &Proxmox  &SSH, HTTPS 8006  &Autorisé  \\
+Administration  &vmmonitoring  &SSH, DNS, HTTP, HTTPS, MQTT TLS, NTP  &Autorisé  \\
+Administration  &Internet  &HTTP, HTTPS, DNS, NTP  &NAT  \\
+Public  &vmmonitoring  &HTTP, HTTPS, DNS  &Autorisé  \\
+Public  &IoT  &Aucun  &Refusé  \\
+Public  &Administration  &Aucun  &Refusé  \\
+Public  &Infrastructure  &Aucun  &Refusé  \\
+Public  &Internet  &Aucun  &Refusé  \\
+vmmonitoring  &vm\+Home  &Flux IPsec  &Autorisé  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md916}{}\doxysection{\texorpdfstring{4. Dépendances logicielles}{4. Dépendances logicielles}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md916}
+Mettre à jour le système :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ upgrade\ -\/y}
+
+\end{DoxyCode}
+
+
+Installer les composants :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ -\/y\ nftables\ dnsmasq\ hostapd\ iw\ wireless-\/tools}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Logiciel  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+hostapd  &Points d\textquotesingle{}accès Wi-\/\+Fi  \\
+dnsmasq  &DHCP et DNS  \\
+nftables  &Pare-\/feu et NAT  \\
+iproute2  &Routage  \\
+systemd  &Gestion des services  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md918}{}\doxysection{\texorpdfstring{5. Configuration réseau}{5. Configuration réseau}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md918}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md919}{}\doxysubsection{\texorpdfstring{Fichier}{Fichier}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md919}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/network/interfaces}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md920}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md920}
+Copier le contenu validé du fichier de production.
+
+Cette configuration doit créer :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Interface  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Adresse  \\
+vmbr0  &192.\+168.\+40.\+178/\+24  \\
+vmbr1  &192.\+168.\+71.\+1/\+24  \\
+wlp2s0  &192.\+168.\+70.\+1/\+24  \\
+wlp2s0\+\_\+admin  &192.\+168.\+72.\+1/\+30  \\
+wlx40ed00ef7c57  &192.\+168.\+73.\+1/\+24  \\
+\end{DoxyTable}
+
+
+Ajouter la route :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{up\ ip\ route\ add\ 192.168.20.22/32\ via\ 192.168.71.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md922}{}\doxysection{\texorpdfstring{6. Activation du routage}{6. Activation du routage}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md922}
+Créer :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/sysctl.d/99-\/qai-\/routing.conf}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.ip\_forward=1}
+
+\end{DoxyCode}
+
+
+Appliquer :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ -\/-\/system}
+
+\end{DoxyCode}
+
+
+Vérifier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ net.ipv4.ip\_forward}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md924}{}\doxysection{\texorpdfstring{7. Configuration Wi-\/\+Fi}{7. Configuration Wi-\/\+Fi}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md924}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md925}{}\doxysubsection{\texorpdfstring{SSID}{SSID}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md925}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}SSID  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Usage  \\
+mesure\+QAI  &192.\+168.\+70.\+0/\+24  &Boîtiers  \\
+mesure\+QAIAdmin  &192.\+168.\+72.\+0/\+30  &Administration  \\
+mesure\+QAIClients  &192.\+168.\+73.\+0/\+24  &Public  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md926}{}\doxysubsection{\texorpdfstring{Fichiers}{Fichiers}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md926}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/hostapd/hostapd-\/iot.conf}
+\DoxyCodeLine{/etc/hostapd/hostapd-\/clients.conf}
+
+\end{DoxyCode}
+
+
+Les mots de passe Wi-\/\+Fi ne doivent pas être stockés dans la documentation.
+
+Les fichiers doivent être protégés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chmod\ 600\ /etc/hostapd/*.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md928}{}\doxysection{\texorpdfstring{8. Services hostapd}{8. Services hostapd}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md928}
+Le service générique est désactivé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ mask\ hostapd.service}
+
+\end{DoxyCode}
+
+
+Services utilisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/hostapd-\/iot.service}
+\DoxyCodeLine{/etc/systemd/system/hostapd-\/clients.service}
+
+\end{DoxyCode}
+
+
+Activation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ daemon-\/reload}
+\DoxyCodeLine{systemctl\ enable\ hostapd-\/iot.service}
+\DoxyCodeLine{systemctl\ enable\ hostapd-\/clients.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md930}{}\doxysection{\texorpdfstring{9. Configuration DHCP et DNS}{9. Configuration DHCP et DNS}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md930}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md931}{}\doxysubsection{\texorpdfstring{Fichier}{Fichier}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md931}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/dnsmasq.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md932}{}\doxysubsection{\texorpdfstring{Plages DHCP}{Plages DHCP}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md932}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Plage  \\
+IoT  &192.\+168.\+70.\+10 → 192.\+168.\+70.\+100  \\
+Administration  &192.\+168.\+72.\+2  \\
+Public  &192.\+168.\+73.\+10 → 192.\+168.\+73.\+100  \\
+\end{DoxyTable}
+
+
+DNS distribué :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.71.10}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dnsmasq\ -\/-\/test}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md934}{}\doxysection{\texorpdfstring{10. Configuration nftables}{10. Configuration nftables}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md934}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md935}{}\doxysubsection{\texorpdfstring{Fichier}{Fichier}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md935}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/nftables.conf}
+
+\end{DoxyCode}
+
+
+Le fichier complet est fourni en annexe.
+
+Fonctions assurées :\+
+
+
+\begin{DoxyItemize}
+\item Filtrage inter-\/réseaux
+\item Protection de Proxmox
+\item Isolation du réseau public
+\item NAT des réseaux autorisés
+\item Autorisation des flux métier
+\end{DoxyItemize}
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ -\/c\ -\/f\ /etc/nftables.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md937}{}\doxysection{\texorpdfstring{11. NAT}{11. NAT}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md937}
+Réseaux traduits :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}NAT  \\
+192.\+168.\+70.\+0/\+24  &Oui  \\
+192.\+168.\+72.\+0/\+30  &Oui  \\
+192.\+168.\+71.\+10  &Oui  \\
+192.\+168.\+73.\+0/\+24  &Non  \\
+\end{DoxyTable}
+
+
+Interface de sortie :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmbr0}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md939}{}\doxysection{\texorpdfstring{12. Vérifications}{12. Vérifications}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md939}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ a}
+\DoxyCodeLine{ip\ route}
+\DoxyCodeLine{sysctl\ net.ipv4.ip\_forward}
+\DoxyCodeLine{dnsmasq\ -\/-\/test}
+\DoxyCodeLine{nft\ list\ ruleset}
+\DoxyCodeLine{systemctl\ status\ dnsmasq}
+\DoxyCodeLine{systemctl\ status\ nftables}
+\DoxyCodeLine{systemctl\ status\ hostapd-\/iot.service}
+\DoxyCodeLine{systemctl\ status\ hostapd-\/clients.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md941}{}\doxysection{\texorpdfstring{13. Fichiers de configuration}{13. Fichiers de configuration}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md941}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+/\+etc/\+network/\+interfaces  &Interfaces réseau  \\
+/\+etc/\+sysctl.d/\+99-\/qai-\/routing.\+conf  &Routage IPv4  \\
+/\+etc/\+hostapd/\+hostapd-\/iot.conf  &Wi-\/\+Fi IoT et Administration  \\
+/\+etc/\+hostapd/\+hostapd-\/clients.conf  &Wi-\/\+Fi Public  \\
+/\+etc/\+systemd/\+system/\+hostapd-\/iot.service  &Service Wi-\/\+Fi IoT  \\
+/\+etc/\+systemd/\+system/\+hostapd-\/clients.service  &Service Wi-\/\+Fi Public  \\
+/\+etc/\+dnsmasq.conf  &DHCP/\+\+DNS  \\
+/\+etc/\+nftables.conf  &Filtrage et NAT  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md943}{}\doxysection{\texorpdfstring{14. Sauvegarde}{14. Sauvegarde}}\label{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage_autotoc_md943}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tar\ czf\ /root/sauvegarde-\/opti2.tar.gz\ \(\backslash\)}
+\DoxyCodeLine{/etc/network/interfaces\ \(\backslash\)}
+\DoxyCodeLine{/etc/sysctl.d/99-\/qai-\/routing.conf\ \(\backslash\)}
+\DoxyCodeLine{/etc/hostapd\ \(\backslash\)}
+\DoxyCodeLine{/etc/systemd/system/hostapd-\/iot.service\ \(\backslash\)}
+\DoxyCodeLine{/etc/systemd/system/hostapd-\/clients.service\ \(\backslash\)}
+\DoxyCodeLine{/etc/dnsmasq.conf\ \(\backslash\)}
+\DoxyCodeLine{/etc/nftables.conf}
+
+\end{DoxyCode}
+ 

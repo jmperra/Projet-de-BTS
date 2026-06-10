@@ -1,0 +1,749 @@
+\chapter{Fiche installation de Python 3.\+15 et des bibliothèques du projet QAI }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python}\index{Fiche installation de Python 3.15 et des bibliothèques du projet QAI@{Fiche installation de Python 3.15 et des bibliothèques du projet QAI}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1178}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1178}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1179}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1179}
+Le Raspberry Pi du projet QAI est installé avec {\bfseries{Raspberry Pi OS basé sur Debian 13}}.
+
+Le système possède déjà une version de Python utilisée par Debian. Pour ne pas modifier le fonctionnement du système, une version spécifique de Python a été installée séparément dans {\ttfamily /\+opt/\+python/\+3.15}.
+
+Le projet QAI utilise ensuite un environnement virtuel dédié situé dans {\ttfamily /\+opt/\+qai/\+venv315}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1181}{}\doxysection{\texorpdfstring{Objectifs}{Objectifs}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1181}
+Cette installation permet :\+
+
+
+\begin{DoxyItemize}
+\item de conserver le Python système ;
+\item d\textquotesingle{}installer Python 3.\+15 sans remplacer {\ttfamily /\+usr/\+bin/\+python3} ;
+\item d\textquotesingle{}isoler les bibliothèques du projet QAI ;
+\item d\textquotesingle{}utiliser un environnement Python stable pour le service du boîtier ;
+\item de faciliter la maintenance et les contrôles.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1183}{}\doxysection{\texorpdfstring{Vérification du Python système}{Vérification du Python système}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1183}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python3\ -\/-\/version}
+\DoxyCodeLine{which\ python3}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Python\ 3.13.5}
+\DoxyCodeLine{/usr/bin/python3}
+
+\end{DoxyCode}
+
+
+Le Python système est donc toujours celui fourni par Debian.
+
+Il ne doit pas être remplacé.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1185}{}\doxysection{\texorpdfstring{Installation de Python 3.\+15 dans /\+opt}{Installation de Python 3.\+15 dans /\+opt}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1185}
+Python 3.\+15 est installé dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15}
+
+\end{DoxyCode}
+
+
+La compilation a été réalisée avec le préfixe suivant :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/-\/prefix=/opt/python/3.15}
+
+\end{DoxyCode}
+
+
+et avec l\textquotesingle{}option :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/-\/enable-\/optimizations}
+
+\end{DoxyCode}
+
+
+Cela permet d\textquotesingle{}installer Python dans un répertoire indépendant du système.
+
+Commande de contrôle :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15/bin/python3.15\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Python\ 3.15.0b1}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1187}{}\doxysection{\texorpdfstring{Pourquoi ne pas remplacer le Python système ?}{Pourquoi ne pas remplacer le Python système ?}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1187}
+Sur Debian, Python est utilisé par de nombreux outils système :\+
+
+
+\begin{DoxyItemize}
+\item gestionnaire de paquets ;
+\item scripts d\textquotesingle{}administration ;
+\item services système ;
+\item outils réseau ;
+\item modules installés avec {\ttfamily apt}.
+\end{DoxyItemize}
+
+Remplacer {\ttfamily /\+usr/\+bin/\+python3} pourrait rendre certains outils inutilisables.
+
+La solution retenue est donc d\textquotesingle{}installer Python 3.\+15 dans {\ttfamily /\+opt}, puis d\textquotesingle{}utiliser un environnement virtuel pour le projet QAI.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1189}{}\doxysection{\texorpdfstring{Dépendances de compilation}{Dépendances de compilation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1189}
+Sur un Raspberry Pi OS fraîchement installé, les paquets suivants sont nécessaires pour compiler Python :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+\DoxyCodeLine{sudo\ apt\ upgrade\ -\/y}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ -\/y\ build-\/essential\ libssl-\/dev\ zlib1g-\/dev\ libncurses5-\/dev\ libncursesw5-\/dev\ libreadline-\/dev\ libsqlite3-\/dev\ libgdbm-\/dev\ libdb5.3-\/dev\ libbz2-\/dev\ libexpat1-\/dev\ liblzma-\/dev\ tk-\/dev\ libffi-\/dev\ wget}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1191}{}\doxysection{\texorpdfstring{Téléchargement et compilation de Python}{Téléchargement et compilation de Python}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1191}
+Se placer dans {\ttfamily /\+tmp} :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ /tmp}
+
+\end{DoxyCode}
+
+
+Télécharger les sources :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{wget\ https://www.python.org/ftp/python/3.15.0/Python-\/3.15.0b1.tgz}
+
+\end{DoxyCode}
+
+
+Décompresser :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tar\ -\/xzf\ Python-\/3.15.0b1.tgz}
+\DoxyCodeLine{cd\ Python-\/3.15.0b1}
+
+\end{DoxyCode}
+
+
+Configurer la compilation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./configure\ -\/-\/prefix=/opt/python/3.15\ -\/-\/enable-\/optimizations}
+
+\end{DoxyCode}
+
+
+Compiler :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{make\ -\/j\$(nproc)}
+
+\end{DoxyCode}
+
+
+Installer :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ make\ install}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1193}{}\doxysection{\texorpdfstring{Création de l\textquotesingle{}environnement virtuel QAI}{Création de l\textquotesingle{}environnement virtuel QAI}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1193}
+Créer le répertoire du projet :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mkdir\ -\/p\ /opt/qai}
+
+\end{DoxyCode}
+
+
+Créer l\textquotesingle{}environnement virtuel :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15/bin/python3.15\ -\/m\ venv\ /opt/qai/venv315}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}environnement virtuel est installé dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai/venv315}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1195}{}\doxysection{\texorpdfstring{Vérification de l\textquotesingle{}environnement virtuel}{Vérification de l\textquotesingle{}environnement virtuel}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1195}
+Activer l\textquotesingle{}environnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qai/venv315/bin/activate}
+
+\end{DoxyCode}
+
+
+Contrôler le Python utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{which\ python}
+\DoxyCodeLine{python\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai/venv315/bin/python}
+\DoxyCodeLine{Python\ 3.15.0b1}
+
+\end{DoxyCode}
+
+
+Désactiver l\textquotesingle{}environnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1197}{}\doxysection{\texorpdfstring{Récupération du code du projet}{Récupération du code du projet}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1197}
+Le code source du projet est disponible sur Git\+Lab dans les releases :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{https://gitlab.com/jeanmichel.perra/e6mqa/-\//releases}
+
+\end{DoxyCode}
+
+
+Le code du boîtier QAI est placé dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai/scripts}
+
+\end{DoxyCode}
+
+
+La bibliothèque commune du projet est placée dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai\_common}
+
+\end{DoxyCode}
+
+
+Arborescence utile :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt}
+\DoxyCodeLine{├──\ python/3.15}
+\DoxyCodeLine{├──\ qai}
+\DoxyCodeLine{│\ \ \ ├──\ scripts}
+\DoxyCodeLine{│\ \ \ └──\ venv315}
+\DoxyCodeLine{└──\ qai\_common}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1199}{}\doxysection{\texorpdfstring{Installation des bibliothèques Python}{Installation des bibliothèques Python}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1199}
+Activer l\textquotesingle{}environnement virtuel :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qai/venv315/bin/activate}
+
+\end{DoxyCode}
+
+
+Mettre à jour les outils Python :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ -\/-\/upgrade\ pip\ setuptools}
+
+\end{DoxyCode}
+
+
+Installer les bibliothèques nécessaires :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ paho-\/mqtt\ python-\/dotenv\ adafruit-\/circuitpython-\/sgp30\ gpiozero\ RPi.GPIO\ sysv\_ipc}
+
+\end{DoxyCode}
+
+
+Installer la bibliothèque commune du projet :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ -\/e\ /opt/qai\_common}
+
+\end{DoxyCode}
+
+
+Désactiver l\textquotesingle{}environnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1201}{}\doxysection{\texorpdfstring{Bibliothèques installées}{Bibliothèques installées}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1201}
+Commande de contrôle :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qai/venv315/bin/activate}
+\DoxyCodeLine{pip\ list}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+
+
+Bibliothèques principales observées :\+
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Bibliothèque  &\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}Version  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily paho-\/mqtt}  &\SetCell{r}2.\+1.\+0  &Communication MQTT  \\
+{\ttfamily python-\/dotenv}  &\SetCell{r}1.\+2.\+2  &Chargement des fichiers {\ttfamily .env}  \\
+{\ttfamily adafruit-\/circuitpython-\/sgp30}  &\SetCell{r}3.\+0.\+16  &Pilotage du capteur SGP30  \\
+{\ttfamily gpiozero}  &\SetCell{r}2.\+0.\+1  &Pilotage des 3 LEDs d\textquotesingle{}état raccordées directement aux GPIO  \\
+{\ttfamily RPi.\+GPIO}  &\SetCell{r}0.\+7.\+1  &Accès bas niveau aux broches GPIO du Raspberry Pi  \\
+{\ttfamily sysv\+\_\+ipc}  &\SetCell{r}1.\+2.\+0  &Communication inter-\/processus  \\
+{\ttfamily qai-\/common}  &\SetCell{r}0.\+1.\+0  &Fonctions communes du projet  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1203}{}\doxysection{\texorpdfstring{Vérification des imports Python}{Vérification des imports Python}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1203}
+Activer l\textquotesingle{}environnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qai/venv315/bin/activate}
+
+\end{DoxyCode}
+
+
+Tester les bibliothèques :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ -\/c\ "{}import\ paho.mqtt.client;\ print('paho-\/mqtt\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ dotenv;\ print('python-\/dotenv\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ adafruit\_sgp30;\ print('SGP30\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ gpiozero;\ print('gpiozero\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ RPi.GPIO;\ print('RPi.GPIO\ OK')"{}}
+
+\end{DoxyCode}
+
+
+Désactiver :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+
+
+Aucune erreur ne doit apparaître.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1205}{}\doxysection{\texorpdfstring{Configuration du service QAI}{Configuration du service QAI}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1205}
+Le programme du boîtier QAI est lancé automatiquement par le service systemd :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/qai.service}
+
+\end{DoxyCode}
+
+
+Contenu du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Unit]}
+\DoxyCodeLine{Description=Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT}
+\DoxyCodeLine{After=network-\/online.target}
+\DoxyCodeLine{Wants=network-\/online.target}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Service]}
+\DoxyCodeLine{Type=simple}
+\DoxyCodeLine{User=adminmonitor}
+\DoxyCodeLine{Group=adminmonitor}
+\DoxyCodeLine{WorkingDirectory=/opt/qai/scripts}
+\DoxyCodeLine{ExecStart=/opt/qai/venv315/bin/python\ -\/u\ /opt/qai/scripts/main.py}
+\DoxyCodeLine{Restart=always}
+\DoxyCodeLine{RestartSec=10}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Install]}
+\DoxyCodeLine{WantedBy=multi-\/user.target}
+
+\end{DoxyCode}
+
+
+Le service utilise explicitement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai/venv315/bin/python}
+
+\end{DoxyCode}
+
+
+Il n\textquotesingle{}utilise donc pas le Python système {\ttfamily /\+usr/\+bin/\+python3}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1207}{}\doxysection{\texorpdfstring{Configuration des journaux du service}{Configuration des journaux du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1207}
+Un fichier de surcharge systemd est présent :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/qai.service.d/override.conf}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Service]}
+\DoxyCodeLine{StandardOutput=journal}
+\DoxyCodeLine{StandardError=journal}
+\DoxyCodeLine{SyslogIdentifier=qai-\/boitier-\/d83adddd1644}
+
+\end{DoxyCode}
+
+
+Ce fichier permet d\textquotesingle{}envoyer les sorties du programme dans le journal systemd avec l\textquotesingle{}identifiant :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai-\/boitier-\/d83adddd1644}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1209}{}\doxysection{\texorpdfstring{Activation du service}{Activation du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1209}
+Recharger systemd après modification du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ daemon-\/reload}
+
+\end{DoxyCode}
+
+
+Activer le service au démarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ enable\ qai}
+
+\end{DoxyCode}
+
+
+Démarrer le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ start\ qai}
+
+\end{DoxyCode}
+
+
+Redémarrer le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ restart\ qai}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1211}{}\doxysection{\texorpdfstring{Contrôle du service}{Contrôle du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1211}
+Afficher la configuration complète du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ cat\ qai}
+
+\end{DoxyCode}
+
+
+Contrôler son état :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ qai}
+
+\end{DoxyCode}
+
+
+État observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+\DoxyCodeLine{Loaded:\ loaded\ (/etc/systemd/system/qai.service;\ enabled)}
+\DoxyCodeLine{Main\ PID:\ python}
+
+\end{DoxyCode}
+
+
+Afficher les journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai}
+
+\end{DoxyCode}
+
+
+Suivre les journaux en direct :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1213}{}\doxysection{\texorpdfstring{Éléments de contrôle attendus}{Éléments de contrôle attendus}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1213}
+Dans les journaux, on doit observer :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CO2=...\ ppm\ |\ TVOC=...\ ppb}
+\DoxyCodeLine{[MESURE]\ \{...\}}
+\DoxyCodeLine{[STATUS]\ \{...\}}
+
+\end{DoxyCode}
+
+
+Cela confirme que :\+
+
+
+\begin{DoxyItemize}
+\item le service est lancé ;
+\item Python 3.\+15 fonctionne ;
+\item les bibliothèques sont disponibles ;
+\item le capteur est lu correctement ;
+\item les mesures sont produites ;
+\item l\textquotesingle{}application QAI tourne en continu.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1215}{}\doxysection{\texorpdfstring{Commandes de contrôle récapitulatives}{Commandes de contrôle récapitulatives}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1215}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1216}{}\doxysubsection{\texorpdfstring{Python système}{Python système}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1216}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python3\ -\/-\/version}
+\DoxyCodeLine{which\ python3}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Python\ 3.13.5}
+\DoxyCodeLine{/usr/bin/python3}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1217}{}\doxysubsection{\texorpdfstring{Python QAI}{Python QAI}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1217}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15/bin/python3.15\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Python\ 3.15.0b1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1218}{}\doxysubsection{\texorpdfstring{Environnement virtuel}{Environnement virtuel}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1218}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qai/venv315/bin/activate}
+\DoxyCodeLine{which\ python}
+\DoxyCodeLine{python\ -\/-\/version}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai/venv315/bin/python}
+\DoxyCodeLine{Python\ 3.15.0b1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1219}{}\doxysubsection{\texorpdfstring{Bibliothèques}{Bibliothèques}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1219}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qai/venv315/bin/activate}
+\DoxyCodeLine{pip\ list}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1220}{}\doxysubsection{\texorpdfstring{Service QAI}{Service QAI}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1220}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ cat\ qai}
+\DoxyCodeLine{systemctl\ status\ qai}
+\DoxyCodeLine{journalctl\ -\/u\ qai\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1222}{}\doxysection{\texorpdfstring{Procédure de dépannage}{Procédure de dépannage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1222}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Problème  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Vérification  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Correction possible  \\
+Mauvais Python utilisé  &{\ttfamily which python}  &Activer {\ttfamily /\+opt/\+qai/\+venv315}  \\
+Python système modifié  &{\ttfamily which python3}  &Ne pas modifier {\ttfamily /\+usr/\+bin/\+python3}  \\
+Bibliothèque absente  &{\ttfamily pip list}  &Réinstaller dans le venv  \\
+Erreur d\textquotesingle{}import  &{\ttfamily python -\/c "{}import module"{}}  &Installer le module manquant  \\
+Service arrêté  &{\ttfamily systemctl status qai}  &{\ttfamily sudo systemctl restart qai}  \\
+Erreur au démarrage  &{\ttfamily journalctl -\/u qai}  &Lire les logs  \\
+Service non activé  &{\ttfamily systemctl is-\/enabled qai}  &{\ttfamily sudo systemctl enable qai}  \\
+Réseau non prêt  &{\ttfamily network-\/online.\+target}  &Vérifier Network\+Manager  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1224}{}\doxysection{\texorpdfstring{Fichiers et répertoires importants}{Fichiers et répertoires importants}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1224}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Chemin  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+usr/\+bin/\+python3}  &Python système Debian  \\
+{\ttfamily /\+opt/\+python/\+3.15}  &Installation indépendante de Python 3.\+15  \\
+{\ttfamily /\+opt/\+python/\+3.15/\+bin/\+python3.\+15}  &Exécutable Python 3.\+15  \\
+{\ttfamily /\+opt/\+qai/\+venv315}  &Environnement virtuel du projet  \\
+{\ttfamily /\+opt/\+qai/\+venv315/\+bin/\+python}  &Python utilisé par le service QAI  \\
+{\ttfamily /\+opt/\+qai/\+scripts}  &Scripts du boîtier QAI  \\
+{\ttfamily /\+opt/\+qai/\+scripts/\+main.py}  &Programme principal du boîtier  \\
+{\ttfamily /\+opt/\+qai\+\_\+common}  &Bibliothèque commune du projet  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+qai.service}  &Service systemd du boîtier  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+qai.service.\+d/\+override.conf}  &Configuration des journaux  \\
+{\ttfamily /\+var/\+log/\+journal}  &Journaux systemd  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1226}{}\doxysection{\texorpdfstring{Synthèse}{Synthèse}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__python_autotoc_md1226}
+Le Raspberry Pi conserve le Python fourni par Debian :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/bin/python3\ →\ Python\ 3.13.5}
+
+\end{DoxyCode}
+
+
+Une version spécifique est installée séparément :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15\ →\ Python\ 3.15.0b1}
+
+\end{DoxyCode}
+
+
+Le projet QAI utilise un environnement virtuel dédié :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai/venv315}
+
+\end{DoxyCode}
+
+
+Le service systemd lance le programme avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai/venv315/bin/python\ -\/u\ /opt/qai/scripts/main.py}
+
+\end{DoxyCode}
+
+
+Cette organisation permet d\textquotesingle{}isoler l\textquotesingle{}application QAI du système Debian tout en garantissant un démarrage automatique et surveillé du programme de mesure. 

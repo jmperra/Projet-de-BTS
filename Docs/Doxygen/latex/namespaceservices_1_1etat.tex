@@ -1,0 +1,664 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage services.\+etat}
+\hypertarget{namespaceservices_1_1etat}{}\label{namespaceservices_1_1etat}\index{services.etat@{services.etat}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespaceservices_1_1etat_afdcd526c8bdab2f7091c2748cbf0737c}{normaliser\+\_\+code}} (str code)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_a973b8e508a470537bae310ecb3c4ee2b}{signaler\+\_\+erreur}} (str code, str message)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_ab1a7ba299fa12d9eff9e5544cb682613}{resoudre\+\_\+erreur}} (str code)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_a26bab505e189b963a471a367fabe33f9}{ajouter\+\_\+code\+\_\+led}} (str code)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_abf160cd79b89967c596563253fcc5646}{retirer\+\_\+code\+\_\+led}} (str code)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etat_ab2795001b1ed83e47efc025a1bd5bd15}{definir\+\_\+codes\+\_\+led}} (list codes)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etat_aed5a8448c9c31b718d3097ec511d63f9}{effacer\+\_\+codes\+\_\+led}} ()
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1etat_af4b677c27aab58e0c0d82c5dd8641726}{get\+\_\+status\+\_\+mesure\+\_\+sans\+\_\+lock}} ()
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1etat_a5f2be046c9c2a894b9a3034c132d001e}{snapshot\+\_\+etat}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_ac77a7600611e58efda8b0660c6cf5929}{MESURE\+\_\+\+ACTIVE}} = False
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_a95bab132a322cdea73e75132615a9e97}{ETALONNAGE\+\_\+\+EN\+\_\+\+COURS}} = False
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_a0aba2e9f90f1dbb79ff55ce9a6adc534}{MQTT\+\_\+\+CONNECTE}} = False
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1etat_ab521a446190b6196c86fb16c517c86a9}{ETAT\+\_\+\+ETALONNAGE\+\_\+\+DETAIL}} = "{}aucun"{}
+\item 
+int \doxymbox{\hyperlink{namespaceservices_1_1etat_a3daeaea337c5da8a4b01deae77584f55}{PROGRESSION\+\_\+\+ETALONNAGE}} = 0
+\item 
+int \doxymbox{\hyperlink{namespaceservices_1_1etat_a5c796fc2cac70adf9c2a8ab24d5c5ef7}{TEMPS\+\_\+\+RESTANT\+\_\+\+ETALONNAGE\+\_\+S}} = 0
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1etat_a6abfa7d0ffa39ade9f6cb9b96c93e509}{ERREURS\+\_\+\+ACTIVES}} = \{\}
+\item 
+list \doxymbox{\hyperlink{namespaceservices_1_1etat_ab0865ca9476ad4a66ac4b0f971bfb7a1}{CODES\+\_\+\+LED\+\_\+\+ACTIFS}} = \+[$\,$]\+
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1etat_ad64b1ebf3e487f7365deca8483735963}{LOCK\+\_\+\+ETAT}} = threading.\+Lock()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file etat.py
+@brief Gestion centralisée de l'état global du boîtier QAI.
+
+@details
+Ce module centralise les états partagés entre les services du boîtier :
+- état des mesures ;
+- état de la connexion MQTT ;
+- état de l'étalonnage ;
+- erreurs actives ;
+- codes LED actifs.
+
+Les erreurs actives représentent uniquement les défauts présents au moment du
+snapshot. Aucun historique n'est conservé dans ce module. L'historique reste
+dans les logs Python.
+
+
+Gestion des erreurs : 
+| Code                | Couleur / vitesse                      | Signification métier                                      |
+| ------------------- | -------------------------------------- | --------------------------------------------------------- |
+| `INIT`              | Vert clignotant moyen, 2 Hz            | Démarrage du boîtier                                      |
+| `MESURE_OK`         | Vert fixe                              | Mesure active, air correct                                |
+| `AIR_MOYEN`         | Orange fixe                            | Mesure active, CO2 entre seuil bas et seuil haut          |
+| `AIR_DEGRADE`       | Rouge fixe                             | Mesure active, CO2 au-dessus du seuil haut                |
+| `NON_APPAIRE`       | Orange clignotant lent, 1 Hz           | Boîtier fonctionnel mais non associé à une pièce/campagne |
+| `CAMPAGNE_INACTIVE` | Orange clignotant moyen, 2 Hz          | Boîtier appairé mais campagne arrêtée                     |
+| `ETALONNAGE`        | Vert + orange alternés lentement       | Étalonnage en cours                                       |
+| `ETALONNAGE_ERR`    | Rouge + orange alternés rapidement     | Étalonnage échoué ou interrompu                           |
+| `WIFI_ERR`          | Orange clignotant rapide, 4 Hz         | Réseau Wi-Fi indisponible                                 |
+| `MQTT_ERR`          | Rouge clignotant lent, 1 Hz            | Serveur MQTT inaccessible                                 |
+| `TLS_ERR`           | Rouge clignotant moyen, 2 Hz           | Certificat TLS absent ou invalide                         |
+| `CONFIG_ERR`        | Rouge clignotant moyen, 2 Hz           | Configuration locale ou distante invalide                 |
+| `CAPTEUR_ERR`       | Rouge clignotant rapide, 4 Hz          | Capteur SGP30 absent ou lecture impossible                |
+| `SYSTEM_ERR`        | Rouge fixe + extinction courte répétée | Erreur interne non classée                                |
+
+
+
+| Priorité | État affiché                           |
+| -------- | -------------------------------------- |
+| 1        | Erreur critique : capteur, config, TLS |
+| 2        | Erreur communication : Wi-Fi, MQTT     |
+| 3        | Étalonnage                             |
+| 4        | Non appairé / campagne inactive        |
+| 5        | Qualité d’air CO2                      |
+
+Couleur = domaine métier
+Vert = fonctionnement normal
+Orange = attente / intervention technicien
+Rouge = défaut
+
+Vitesse = gravité
+Fixe = état stable
+Lent = attente
+Moyen = action nécessaire
+Rapide = critique
+
+
+
+Chaque erreur active alimente trois éléments :
+- le journal Python avec print() ;
+- la liste des erreurs actives publiée en MQTT ;
+- la liste des codes LED actifs utilisée par AfficheurLED.
+\end{DoxyVerb}
+ 
+
+\label{namespaceservices_1_1etat_doc-func-members}
+\Hypertarget{namespaceservices_1_1etat_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespaceservices_1_1etat_a26bab505e189b963a471a367fabe33f9}\index{services.etat@{services.etat}!ajouter\_code\_led@{ajouter\_code\_led}}
+\index{ajouter\_code\_led@{ajouter\_code\_led}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{ajouter\_code\_led()}{ajouter\_code\_led()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_a26bab505e189b963a471a367fabe33f9} 
+ bool ajouter\+\_\+code\+\_\+led (\begin{DoxyParamCaption}\item[{str}]{code}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Ajoute un code LED actif.
+
+@details
+Cette fonction ajoute un code LED non lié directement à une erreur active,
+par exemple ETALONNAGE, CAMPAGNE_INACTIVE, MESURE_OK, AIR_MOYEN ou
+AIR_DEGRADE.
+
+@param code Code LED métier à ajouter.
+@return True si le code a été ajouté, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00191}{191}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00191\ \textcolor{keyword}{def\ }ajouter\_code\_led(code:\ str)\ -\/>\ bool: }
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00193\ \textcolor{stringliteral}{\ \ \ \ @brief\ Ajoute\ un\ code\ LED\ actif. }}
+\DoxyCodeLine{00194\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00195\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00196\ \textcolor{stringliteral}{\ \ \ \ Cette\ fonction\ ajoute\ un\ code\ LED\ non\ lié\ directement\ à\ une\ erreur\ active, }}
+\DoxyCodeLine{00197\ \textcolor{stringliteral}{\ \ \ \ par\ exemple\ ETALONNAGE,\ CAMPAGNE\_INACTIVE,\ MESURE\_OK,\ AIR\_MOYEN\ ou }}
+\DoxyCodeLine{00198\ \textcolor{stringliteral}{\ \ \ \ AIR\_DEGRADE. }}
+\DoxyCodeLine{00199\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00200\ \textcolor{stringliteral}{\ \ \ \ @param\ code\ Code\ LED\ métier\ à\ ajouter. }}
+\DoxyCodeLine{00201\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ le\ code\ a\ été\ ajouté,\ False\ sinon. }}
+\DoxyCodeLine{00202\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00203\  }
+\DoxyCodeLine{00204\ \ \ \ \ code\ =\ normaliser\_code(code) }
+\DoxyCodeLine{00205\  }
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00208\  }
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{in}\ CODES\_LED\_ACTIFS: }
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00212\  }
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ CODES\_LED\_ACTIFS.append(code) }
+\DoxyCodeLine{00214\  }
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00216\  }
+\DoxyCodeLine{00217\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etat_ab2795001b1ed83e47efc025a1bd5bd15}\index{services.etat@{services.etat}!definir\_codes\_led@{definir\_codes\_led}}
+\index{definir\_codes\_led@{definir\_codes\_led}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{definir\_codes\_led()}{definir\_codes\_led()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_ab2795001b1ed83e47efc025a1bd5bd15} 
+ None definir\+\_\+codes\+\_\+led (\begin{DoxyParamCaption}\item[{list}]{codes}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Remplace les codes LED actifs non liés aux erreurs.
+
+@details
+Cette fonction reconstruit la liste des codes LED actifs à partir :
+- des erreurs actives déjà connues ;
+- des codes métier passés en paramètre.
+
+Les erreurs actives sont conservées automatiquement pour éviter qu'un cycle
+de mesure efface une erreur encore présente.
+
+@param codes Liste des codes LED métier à appliquer.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00245}{245}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00245\ \textcolor{keyword}{def\ }definir\_codes\_led(codes:\ list)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00246\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00247\ \textcolor{stringliteral}{\ \ \ \ @brief\ Remplace\ les\ codes\ LED\ actifs\ non\ liés\ aux\ erreurs. }}
+\DoxyCodeLine{00248\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00249\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00250\ \textcolor{stringliteral}{\ \ \ \ Cette\ fonction\ reconstruit\ la\ liste\ des\ codes\ LED\ actifs\ à\ partir\ : }}
+\DoxyCodeLine{00251\ \textcolor{stringliteral}{\ \ \ \ -\/\ des\ erreurs\ actives\ déjà\ connues\ ; }}
+\DoxyCodeLine{00252\ \textcolor{stringliteral}{\ \ \ \ -\/\ des\ codes\ métier\ passés\ en\ paramètre. }}
+\DoxyCodeLine{00253\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00254\ \textcolor{stringliteral}{\ \ \ \ Les\ erreurs\ actives\ sont\ conservées\ automatiquement\ pour\ éviter\ qu'un\ cycle }}
+\DoxyCodeLine{00255\ \textcolor{stringliteral}{\ \ \ \ de\ mesure\ efface\ une\ erreur\ encore\ présente. }}
+\DoxyCodeLine{00256\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00257\ \textcolor{stringliteral}{\ \ \ \ @param\ codes\ Liste\ des\ codes\ LED\ métier\ à\ appliquer. }}
+\DoxyCodeLine{00258\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00259\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00260\  }
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ nouveaux\_codes\ =\ list(ERREURS\_ACTIVES.keys()) }
+\DoxyCodeLine{00263\  }
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ code\ \textcolor{keywordflow}{in}\ codes: }
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ code\ =\ normaliser\_code(code) }
+\DoxyCodeLine{00266\  }
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ code\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ nouveaux\_codes: }
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nouveaux\_codes.append(code) }
+\DoxyCodeLine{00269\  }
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ CODES\_LED\_ACTIFS.clear() }
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ CODES\_LED\_ACTIFS.extend(nouveaux\_codes) }
+\DoxyCodeLine{00272\  }
+\DoxyCodeLine{00273\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etat_aed5a8448c9c31b718d3097ec511d63f9}\index{services.etat@{services.etat}!effacer\_codes\_led@{effacer\_codes\_led}}
+\index{effacer\_codes\_led@{effacer\_codes\_led}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{effacer\_codes\_led()}{effacer\_codes\_led()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_aed5a8448c9c31b718d3097ec511d63f9} 
+ None effacer\+\_\+codes\+\_\+led (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Efface les codes LED non liés aux erreurs actives.
+
+@details
+Les codes correspondant aux erreurs actives sont conservés. Pour supprimer
+un code erreur, utiliser resoudre_erreur().
+
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00274}{274}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00274\ \textcolor{keyword}{def\ }effacer\_codes\_led()\ -\/>\ None: }
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00276\ \textcolor{stringliteral}{\ \ \ \ @brief\ Efface\ les\ codes\ LED\ non\ liés\ aux\ erreurs\ actives. }}
+\DoxyCodeLine{00277\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00278\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00279\ \textcolor{stringliteral}{\ \ \ \ Les\ codes\ correspondant\ aux\ erreurs\ actives\ sont\ conservés.\ Pour\ supprimer }}
+\DoxyCodeLine{00280\ \textcolor{stringliteral}{\ \ \ \ un\ code\ erreur,\ utiliser\ resoudre\_erreur(). }}
+\DoxyCodeLine{00281\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00282\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00283\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00284\  }
+\DoxyCodeLine{00285\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ CODES\_LED\_ACTIFS.clear() }
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ CODES\_LED\_ACTIFS.extend(ERREURS\_ACTIVES.keys()) }
+\DoxyCodeLine{00288\  }
+\DoxyCodeLine{00289\  }
+\DoxyCodeLine{00290\ \textcolor{comment}{\#\ ============================================================================ }}
+\DoxyCodeLine{00291\ \textcolor{comment}{\#\ Fonctions\ état }}
+\DoxyCodeLine{00292\ \textcolor{comment}{\#\ ============================================================================ }}
+\DoxyCodeLine{00293\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etat_af4b677c27aab58e0c0d82c5dd8641726}\index{services.etat@{services.etat}!get\_status\_mesure\_sans\_lock@{get\_status\_mesure\_sans\_lock}}
+\index{get\_status\_mesure\_sans\_lock@{get\_status\_mesure\_sans\_lock}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{get\_status\_mesure\_sans\_lock()}{get\_status\_mesure\_sans\_lock()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_af4b677c27aab58e0c0d82c5dd8641726} 
+ str get\+\_\+status\+\_\+mesure\+\_\+sans\+\_\+lock (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne le statut métier courant de la mesure.
+
+@return etalonnage si un étalonnage est en cours, start si les mesures sont
+actives, stop sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00294}{294}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00294\ \textcolor{keyword}{def\ }get\_status\_mesure\_sans\_lock()\ -\/>\ str: }
+\DoxyCodeLine{00295\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00296\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ le\ statut\ métier\ courant\ de\ la\ mesure. }}
+\DoxyCodeLine{00297\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00298\ \textcolor{stringliteral}{\ \ \ \ @return\ etalonnage\ si\ un\ étalonnage\ est\ en\ cours,\ start\ si\ les\ mesures\ sont }}
+\DoxyCodeLine{00299\ \textcolor{stringliteral}{\ \ \ \ actives,\ stop\ sinon. }}
+\DoxyCodeLine{00300\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00301\  }
+\DoxyCodeLine{00302\ \ \ \ \ \textcolor{keywordflow}{if}\ ETALONNAGE\_EN\_COURS: }
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}etalonnage"{}} }
+\DoxyCodeLine{00304\  }
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{keywordflow}{if}\ MESURE\_ACTIVE: }
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}start"{}} }
+\DoxyCodeLine{00307\  }
+\DoxyCodeLine{00308\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}stop"{}} }
+\DoxyCodeLine{00309\  }
+\DoxyCodeLine{00310\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etat_afdcd526c8bdab2f7091c2748cbf0737c}\index{services.etat@{services.etat}!normaliser\_code@{normaliser\_code}}
+\index{normaliser\_code@{normaliser\_code}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{normaliser\_code()}{normaliser\_code()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_afdcd526c8bdab2f7091c2748cbf0737c} 
+ str \texorpdfstring{$\vert$}{|} None normaliser\+\_\+code (\begin{DoxyParamCaption}\item[{str}]{code}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Normalise un code métier.
+
+@details
+La fonction transforme le code en chaîne majuscule sans espaces inutiles.
+Les valeurs None ou vides sont rejetées afin d'éviter l'ajout de codes
+invalides dans l'état global.
+
+@param code Code erreur ou code LED à normaliser.
+@return Code normalisé, ou None si le code est invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00094}{94}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00094\ \textcolor{keyword}{def\ }normaliser\_code(code:\ str)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00096\ \textcolor{stringliteral}{\ \ \ \ @brief\ Normalise\ un\ code\ métier. }}
+\DoxyCodeLine{00097\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00098\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00099\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ transforme\ le\ code\ en\ chaîne\ majuscule\ sans\ espaces\ inutiles. }}
+\DoxyCodeLine{00100\ \textcolor{stringliteral}{\ \ \ \ Les\ valeurs\ None\ ou\ vides\ sont\ rejetées\ afin\ d'éviter\ l'ajout\ de\ codes }}
+\DoxyCodeLine{00101\ \textcolor{stringliteral}{\ \ \ \ invalides\ dans\ l'état\ global. }}
+\DoxyCodeLine{00102\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00103\ \textcolor{stringliteral}{\ \ \ \ @param\ code\ Code\ erreur\ ou\ code\ LED\ à\ normaliser. }}
+\DoxyCodeLine{00104\ \textcolor{stringliteral}{\ \ \ \ @return\ Code\ normalisé,\ ou\ None\ si\ le\ code\ est\ invalide. }}
+\DoxyCodeLine{00105\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00106\  }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None} }
+\DoxyCodeLine{00109\  }
+\DoxyCodeLine{00110\ \ \ \ \ code\ =\ str(code).strip().upper() }
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordflow}{return}\ code\ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None} }
+\DoxyCodeLine{00112\  }
+\DoxyCodeLine{00113\  }
+\DoxyCodeLine{00114\ \textcolor{comment}{\#\ ============================================================================ }}
+\DoxyCodeLine{00115\ \textcolor{comment}{\#\ Fonctions\ erreurs\ actives }}
+\DoxyCodeLine{00116\ \textcolor{comment}{\#\ ============================================================================ }}
+\DoxyCodeLine{00117\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etat_ab1a7ba299fa12d9eff9e5544cb682613}\index{services.etat@{services.etat}!resoudre\_erreur@{resoudre\_erreur}}
+\index{resoudre\_erreur@{resoudre\_erreur}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{resoudre\_erreur()}{resoudre\_erreur()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_ab1a7ba299fa12d9eff9e5544cb682613} 
+ bool resoudre\+\_\+erreur (\begin{DoxyParamCaption}\item[{str}]{code}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Résout une erreur active.
+
+@details
+Cette fonction retire une erreur active et retire également le code LED
+associé. Elle doit être appelée quand le défaut correspondant n'est plus
+présent.
+
+@param code Code erreur métier à résoudre.
+@return True si une erreur active a été retirée, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00156}{156}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00156\ \textcolor{keyword}{def\ }resoudre\_erreur(code:\ str)\ -\/>\ bool: }
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00158\ \textcolor{stringliteral}{\ \ \ \ @brief\ Résout\ une\ erreur\ active. }}
+\DoxyCodeLine{00159\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00160\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00161\ \textcolor{stringliteral}{\ \ \ \ Cette\ fonction\ retire\ une\ erreur\ active\ et\ retire\ également\ le\ code\ LED }}
+\DoxyCodeLine{00162\ \textcolor{stringliteral}{\ \ \ \ associé.\ Elle\ doit\ être\ appelée\ quand\ le\ défaut\ correspondant\ n'est\ plus }}
+\DoxyCodeLine{00163\ \textcolor{stringliteral}{\ \ \ \ présent. }}
+\DoxyCodeLine{00164\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00165\ \textcolor{stringliteral}{\ \ \ \ @param\ code\ Code\ erreur\ métier\ à\ résoudre. }}
+\DoxyCodeLine{00166\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ une\ erreur\ active\ a\ été\ retirée,\ False\ sinon. }}
+\DoxyCodeLine{00167\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00168\  }
+\DoxyCodeLine{00169\ \ \ \ \ code\ =\ normaliser\_code(code) }
+\DoxyCodeLine{00170\  }
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00173\  }
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ ERREURS\_ACTIVES: }
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00177\  }
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ del\ ERREURS\_ACTIVES[code] }
+\DoxyCodeLine{00179\  }
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{in}\ CODES\_LED\_ACTIFS: }
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ CODES\_LED\_ACTIFS.remove(code) }
+\DoxyCodeLine{00182\  }
+\DoxyCodeLine{00183\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[INFO]\ Erreur\ résolue\ :\ \{code\}"{}}) }
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00185\  }
+\DoxyCodeLine{00186\  }
+\DoxyCodeLine{00187\ \textcolor{comment}{\#\ ============================================================================ }}
+\DoxyCodeLine{00188\ \textcolor{comment}{\#\ Fonctions\ codes\ LED }}
+\DoxyCodeLine{00189\ \textcolor{comment}{\#\ ============================================================================ }}
+\DoxyCodeLine{00190\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etat_abf160cd79b89967c596563253fcc5646}\index{services.etat@{services.etat}!retirer\_code\_led@{retirer\_code\_led}}
+\index{retirer\_code\_led@{retirer\_code\_led}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{retirer\_code\_led()}{retirer\_code\_led()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_abf160cd79b89967c596563253fcc5646} 
+ bool retirer\+\_\+code\+\_\+led (\begin{DoxyParamCaption}\item[{str}]{code}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retire un code LED actif.
+
+@details
+Cette fonction retire un code LED non lié directement à une erreur active.
+Pour retirer une erreur active, utiliser resoudre_erreur() afin de garder
+la cohérence entre erreurs actives et codes LED.
+
+@param code Code LED métier à retirer.
+@return True si le code a été retiré, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00218}{218}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00218\ \textcolor{keyword}{def\ }retirer\_code\_led(code:\ str)\ -\/>\ bool: }
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00220\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retire\ un\ code\ LED\ actif. }}
+\DoxyCodeLine{00221\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00222\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00223\ \textcolor{stringliteral}{\ \ \ \ Cette\ fonction\ retire\ un\ code\ LED\ non\ lié\ directement\ à\ une\ erreur\ active. }}
+\DoxyCodeLine{00224\ \textcolor{stringliteral}{\ \ \ \ Pour\ retirer\ une\ erreur\ active,\ utiliser\ resoudre\_erreur()\ afin\ de\ garder }}
+\DoxyCodeLine{00225\ \textcolor{stringliteral}{\ \ \ \ la\ cohérence\ entre\ erreurs\ actives\ et\ codes\ LED. }}
+\DoxyCodeLine{00226\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00227\ \textcolor{stringliteral}{\ \ \ \ @param\ code\ Code\ LED\ métier\ à\ retirer. }}
+\DoxyCodeLine{00228\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ le\ code\ a\ été\ retiré,\ False\ sinon. }}
+\DoxyCodeLine{00229\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00230\  }
+\DoxyCodeLine{00231\ \ \ \ \ code\ =\ normaliser\_code(code) }
+\DoxyCodeLine{00232\  }
+\DoxyCodeLine{00233\ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00235\  }
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ CODES\_LED\_ACTIFS: }
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00239\  }
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ CODES\_LED\_ACTIFS.remove(code) }
+\DoxyCodeLine{00241\  }
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00243\  }
+\DoxyCodeLine{00244\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etat_a973b8e508a470537bae310ecb3c4ee2b}\index{services.etat@{services.etat}!signaler\_erreur@{signaler\_erreur}}
+\index{signaler\_erreur@{signaler\_erreur}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{signaler\_erreur()}{signaler\_erreur()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_a973b8e508a470537bae310ecb3c4ee2b} 
+ bool signaler\+\_\+erreur (\begin{DoxyParamCaption}\item[{str}]{code}{, }\item[{str}]{message}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Signale une erreur active.
+
+@details
+Cette fonction ajoute ou met à jour une erreur active. Le code erreur est
+aussi ajouté dans les codes LED actifs afin que l'afficheur puisse appliquer
+sa logique de priorité.
+
+Si la même erreur est déjà active avec le même message, aucun changement
+n'est effectué. Cela évite de répéter inutilement les logs et les
+publications MQTT.
+
+@param code Code erreur métier : CAPTEUR_ERR, MQTT_ERR, TLS_ERR...
+@param message Message décrivant l'erreur active.
+@return True si l'état a changé, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00118}{118}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00118\ \textcolor{keyword}{def\ }signaler\_erreur(code:\ str,\ message:\ str)\ -\/>\ bool: }
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00120\ \textcolor{stringliteral}{\ \ \ \ @brief\ Signale\ une\ erreur\ active. }}
+\DoxyCodeLine{00121\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00122\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00123\ \textcolor{stringliteral}{\ \ \ \ Cette\ fonction\ ajoute\ ou\ met\ à\ jour\ une\ erreur\ active.\ Le\ code\ erreur\ est }}
+\DoxyCodeLine{00124\ \textcolor{stringliteral}{\ \ \ \ aussi\ ajouté\ dans\ les\ codes\ LED\ actifs\ afin\ que\ l'afficheur\ puisse\ appliquer }}
+\DoxyCodeLine{00125\ \textcolor{stringliteral}{\ \ \ \ sa\ logique\ de\ priorité. }}
+\DoxyCodeLine{00126\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00127\ \textcolor{stringliteral}{\ \ \ \ Si\ la\ même\ erreur\ est\ déjà\ active\ avec\ le\ même\ message,\ aucun\ changement }}
+\DoxyCodeLine{00128\ \textcolor{stringliteral}{\ \ \ \ n'est\ effectué.\ Cela\ évite\ de\ répéter\ inutilement\ les\ logs\ et\ les }}
+\DoxyCodeLine{00129\ \textcolor{stringliteral}{\ \ \ \ publications\ MQTT. }}
+\DoxyCodeLine{00130\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00131\ \textcolor{stringliteral}{\ \ \ \ @param\ code\ Code\ erreur\ métier\ :\ CAPTEUR\_ERR,\ MQTT\_ERR,\ TLS\_ERR... }}
+\DoxyCodeLine{00132\ \textcolor{stringliteral}{\ \ \ \ @param\ message\ Message\ décrivant\ l'erreur\ active. }}
+\DoxyCodeLine{00133\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ l'état\ a\ changé,\ False\ sinon. }}
+\DoxyCodeLine{00134\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00135\  }
+\DoxyCodeLine{00136\ \ \ \ \ code\ =\ normaliser\_code(code) }
+\DoxyCodeLine{00137\  }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00140\  }
+\DoxyCodeLine{00141\ \ \ \ \ message\ =\ str(message) }
+\DoxyCodeLine{00142\  }
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ERREURS\_ACTIVES.get(code)\ ==\ message: }
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00146\  }
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ ERREURS\_ACTIVES[code]\ =\ message }
+\DoxyCodeLine{00148\  }
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ CODES\_LED\_ACTIFS: }
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ CODES\_LED\_ACTIFS.append(code) }
+\DoxyCodeLine{00151\  }
+\DoxyCodeLine{00152\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ \{code\}\ :\ \{message\}"{}}) }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00154\  }
+\DoxyCodeLine{00155\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etat_a5f2be046c9c2a894b9a3034c132d001e}\index{services.etat@{services.etat}!snapshot\_etat@{snapshot\_etat}}
+\index{snapshot\_etat@{snapshot\_etat}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{snapshot\_etat()}{snapshot\_etat()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_a5f2be046c9c2a894b9a3034c132d001e} 
+ dict snapshot\+\_\+etat (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne une copie thread-safe de l'état global.
+
+@details
+Le snapshot contient uniquement l'état courant du boîtier. Les erreurs
+retournées sont des erreurs actives, pas un historique.
+
+@return Dictionnaire contenant l'état courant du boîtier.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00311}{311}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00311\ \textcolor{keyword}{def\ }snapshot\_etat()\ -\/>\ dict: }
+\DoxyCodeLine{00312\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00313\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ une\ copie\ thread-\/safe\ de\ l'état\ global. }}
+\DoxyCodeLine{00314\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00315\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00316\ \textcolor{stringliteral}{\ \ \ \ Le\ snapshot\ contient\ uniquement\ l'état\ courant\ du\ boîtier.\ Les\ erreurs }}
+\DoxyCodeLine{00317\ \textcolor{stringliteral}{\ \ \ \ retournées\ sont\ des\ erreurs\ actives,\ pas\ un\ historique. }}
+\DoxyCodeLine{00318\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00319\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ contenant\ l'état\ courant\ du\ boîtier. }}
+\DoxyCodeLine{00320\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00321\  }
+\DoxyCodeLine{00322\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{ }
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mesure\_active"{}}:\ MESURE\_ACTIVE, }
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}:\ ETALONNAGE\_EN\_COURS, }
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mqtt\_connecte"{}}:\ MQTT\_CONNECTE, }
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etat\_etalonnage\_detail"{}}:\ ETAT\_ETALONNAGE\_DETAIL, }
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}progression\_etalonnage"{}}:\ PROGRESSION\_ETALONNAGE, }
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}temps\_restant\_etalonnage\_s"{}}:\ TEMPS\_RESTANT\_ETALONNAGE\_S, }
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}status\_mesure"{}}:\ get\_status\_mesure\_sans\_lock(), }
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}erreurs\_actives"{}}:\ dict(ERREURS\_ACTIVES), }
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}codes\_led\_actifs"{}}:\ list(CODES\_LED\_ACTIFS) }
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+\label{namespaceservices_1_1etat_doc-var-members}
+\Hypertarget{namespaceservices_1_1etat_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespaceservices_1_1etat_ab0865ca9476ad4a66ac4b0f971bfb7a1}\index{services.etat@{services.etat}!CODES\_LED\_ACTIFS@{CODES\_LED\_ACTIFS}}
+\index{CODES\_LED\_ACTIFS@{CODES\_LED\_ACTIFS}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{CODES\_LED\_ACTIFS}{CODES\_LED\_ACTIFS}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_ab0865ca9476ad4a66ac4b0f971bfb7a1} 
+list services.\+etat.\+CODES\+\_\+\+LED\+\_\+\+ACTIFS = \+[$\,$]\+}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00085}{85}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+\Hypertarget{namespaceservices_1_1etat_a6abfa7d0ffa39ade9f6cb9b96c93e509}\index{services.etat@{services.etat}!ERREURS\_ACTIVES@{ERREURS\_ACTIVES}}
+\index{ERREURS\_ACTIVES@{ERREURS\_ACTIVES}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{ERREURS\_ACTIVES}{ERREURS\_ACTIVES}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_a6abfa7d0ffa39ade9f6cb9b96c93e509} 
+dict services.\+etat.\+ERREURS\+\_\+\+ACTIVES = \{\}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00084}{84}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+\Hypertarget{namespaceservices_1_1etat_a95bab132a322cdea73e75132615a9e97}\index{services.etat@{services.etat}!ETALONNAGE\_EN\_COURS@{ETALONNAGE\_EN\_COURS}}
+\index{ETALONNAGE\_EN\_COURS@{ETALONNAGE\_EN\_COURS}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{ETALONNAGE\_EN\_COURS}{ETALONNAGE\_EN\_COURS}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_a95bab132a322cdea73e75132615a9e97} 
+bool services.\+etat.\+ETALONNAGE\+\_\+\+EN\+\_\+\+COURS = False}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00076}{76}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+\Hypertarget{namespaceservices_1_1etat_ab521a446190b6196c86fb16c517c86a9}\index{services.etat@{services.etat}!ETAT\_ETALONNAGE\_DETAIL@{ETAT\_ETALONNAGE\_DETAIL}}
+\index{ETAT\_ETALONNAGE\_DETAIL@{ETAT\_ETALONNAGE\_DETAIL}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{ETAT\_ETALONNAGE\_DETAIL}{ETAT\_ETALONNAGE\_DETAIL}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_ab521a446190b6196c86fb16c517c86a9} 
+str services.\+etat.\+ETAT\+\_\+\+ETALONNAGE\+\_\+\+DETAIL = "{}aucun"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00079}{79}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+\Hypertarget{namespaceservices_1_1etat_ad64b1ebf3e487f7365deca8483735963}\index{services.etat@{services.etat}!LOCK\_ETAT@{LOCK\_ETAT}}
+\index{LOCK\_ETAT@{LOCK\_ETAT}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{LOCK\_ETAT}{LOCK\_ETAT}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_ad64b1ebf3e487f7365deca8483735963} 
+services.\+etat.\+LOCK\+\_\+\+ETAT = threading.\+Lock()}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00087}{87}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+\Hypertarget{namespaceservices_1_1etat_ac77a7600611e58efda8b0660c6cf5929}\index{services.etat@{services.etat}!MESURE\_ACTIVE@{MESURE\_ACTIVE}}
+\index{MESURE\_ACTIVE@{MESURE\_ACTIVE}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{MESURE\_ACTIVE}{MESURE\_ACTIVE}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_ac77a7600611e58efda8b0660c6cf5929} 
+bool services.\+etat.\+MESURE\+\_\+\+ACTIVE = False}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00075}{75}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+\Hypertarget{namespaceservices_1_1etat_a0aba2e9f90f1dbb79ff55ce9a6adc534}\index{services.etat@{services.etat}!MQTT\_CONNECTE@{MQTT\_CONNECTE}}
+\index{MQTT\_CONNECTE@{MQTT\_CONNECTE}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{MQTT\_CONNECTE}{MQTT\_CONNECTE}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_a0aba2e9f90f1dbb79ff55ce9a6adc534} 
+bool services.\+etat.\+MQTT\+\_\+\+CONNECTE = False}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00077}{77}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+\Hypertarget{namespaceservices_1_1etat_a3daeaea337c5da8a4b01deae77584f55}\index{services.etat@{services.etat}!PROGRESSION\_ETALONNAGE@{PROGRESSION\_ETALONNAGE}}
+\index{PROGRESSION\_ETALONNAGE@{PROGRESSION\_ETALONNAGE}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{PROGRESSION\_ETALONNAGE}{PROGRESSION\_ETALONNAGE}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_a3daeaea337c5da8a4b01deae77584f55} 
+int services.\+etat.\+PROGRESSION\+\_\+\+ETALONNAGE = 0}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00081}{81}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+
+\Hypertarget{namespaceservices_1_1etat_a5c796fc2cac70adf9c2a8ab24d5c5ef7}\index{services.etat@{services.etat}!TEMPS\_RESTANT\_ETALONNAGE\_S@{TEMPS\_RESTANT\_ETALONNAGE\_S}}
+\index{TEMPS\_RESTANT\_ETALONNAGE\_S@{TEMPS\_RESTANT\_ETALONNAGE\_S}!services.etat@{services.etat}}
+\doxysubsubsection{\texorpdfstring{TEMPS\_RESTANT\_ETALONNAGE\_S}{TEMPS\_RESTANT\_ETALONNAGE\_S}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etat_a5c796fc2cac70adf9c2a8ab24d5c5ef7} 
+int services.\+etat.\+TEMPS\+\_\+\+RESTANT\+\_\+\+ETALONNAGE\+\_\+S = 0}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etat_8py_source_l00082}{82}} du fichier \doxymbox{\hyperlink{etat_8py_source}{etat.\+py}}.
+

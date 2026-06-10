@@ -1,0 +1,182 @@
+\doxysection{Répertoire de référence de Docs/\+\+Manuel\+\_\+\+Maintenance/\+opti2\+\_\+proxmox}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d}{}\label{dir_1cb978d312102513577c82fdcd78d28d}\index{Répertoire de référence de Docs/Manuel\_Maintenance/opti2\_proxmox@{Répertoire de référence de Docs/Manuel\_Maintenance/opti2\_proxmox}}
+Graphe des dépendances de répertoires pour opti2\+\_\+proxmox:\+
+% FIG 0
+
+
+\doxysubsection{Description détaillée}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md944}{}\doxysubsection{\texorpdfstring{Serveur opti2}{Serveur opti2}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md944}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md945}{}\doxysubsection{\texorpdfstring{Présentation}{Présentation}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md945}
+Le serveur {\bfseries{opti2}} est le point central de l\textquotesingle{}infrastructure réseau locale du projet {\bfseries{QAI (Qualité de l\textquotesingle{}Air Intérieur)}}.
+
+Il assure simultanément plusieurs fonctions critiques :\+
+
+
+\begin{DoxyItemize}
+\item hyperviseur Proxmox VE ;
+\item routeur inter-\/réseaux ;
+\item passerelle Internet ;
+\item pare-\/feu principal ;
+\item serveur DHCP ;
+\item relais DNS ;
+\item point d\textquotesingle{}accès Wi-\/\+Fi ;
+\item traduction d\textquotesingle{}adresses (NAT) ;
+\item accès au site distant hébergeant vm\+Home.
+\end{DoxyItemize}
+
+L\textquotesingle{}ensemble des réseaux du projet transitent par opti2, qui applique les règles de sécurité et de segmentation nécessaires au fonctionnement de l\textquotesingle{}infrastructure.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md947}{}\doxysubsection{\texorpdfstring{Documentation disponible}{Documentation disponible}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md947}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md948}{}\doxysubsubsection{\texorpdfstring{Déploiement et reconstruction}{Déploiement et reconstruction}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md948}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__reseau__routage__et__filtrage}{\+\_\+opti2\+\_\+reseau\+\_\+routage\+\_\+et\+\_\+filtrage.md}{0}  &Procédure complète permettant de reconstruire le serveur opti2 après réinstallation de Proxmox VE.  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md950}{}\doxysubsubsection{\texorpdfstring{Configuration des services}{Configuration des services}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md950}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux}{\+\_\+opti2\+\_\+fichiers\+\_\+configuration\+\_\+reseaux.md}{0}  &Référence complète des fichiers de configuration réseau, Wi-\/\+Fi, DHCP, DNS, routage et filtrage utilisés sur opti2.  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md952}{}\doxysubsection{\texorpdfstring{Rôle dans l\textquotesingle{}architecture}{Rôle dans l\textquotesingle{}architecture}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md952}
+Le serveur opti2 assure la séparation des différents réseaux du projet.\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md953}{}\doxysubsubsection{\texorpdfstring{Réseaux gérés}{Réseaux gérés}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md953}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Adresse  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+Infrastructure  &192.\+168.\+40.\+0/\+24  &Hyperviseur Proxmox et machines virtuelles  \\
+IoT  &192.\+168.\+70.\+0/\+24  &Boîtiers Raspberry Pi QAI  \\
+Monitoring  &192.\+168.\+71.\+0/\+24  &Serveur vm\+Monitoring  \\
+Administration  &192.\+168.\+72.\+0/\+30  &Accès technicien  \\
+Public  &192.\+168.\+73.\+0/\+24  &Consultation utilisateur  \\
+Site distant  &192.\+168.\+20.\+22/\+32  &Serveur vm\+Home  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md955}{}\doxysubsection{\texorpdfstring{Services hébergés}{Services hébergés}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md955}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md956}{}\doxysubsubsection{\texorpdfstring{Réseau}{Réseau}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md956}
+
+\begin{DoxyItemize}
+\item Routage IPv4
+\item Routage inter-\/réseaux
+\item Routes statiques
+\item NAT
+\end{DoxyItemize}\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md957}{}\doxysubsubsection{\texorpdfstring{Sécurité}{Sécurité}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md957}
+
+\begin{DoxyItemize}
+\item nftables
+\item Filtrage réseau
+\item Isolation des segments
+\item Contrôle des flux inter-\/zones
+\end{DoxyItemize}\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md958}{}\doxysubsubsection{\texorpdfstring{Infrastructure}{Infrastructure}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md958}
+
+\begin{DoxyItemize}
+\item DHCP
+\item DNS
+\item Passerelle Internet
+\end{DoxyItemize}\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md959}{}\doxysubsubsection{\texorpdfstring{Wi-\/\+Fi}{Wi-\/\+Fi}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md959}
+
+\begin{DoxyItemize}
+\item SSID IoT
+\item SSID Administration
+\item SSID Public
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md961}{}\doxysubsection{\texorpdfstring{Fichiers de configuration principaux}{Fichiers de configuration principaux}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md961}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+{\ttfamily /\+etc/\+network/\+interfaces}  &Configuration réseau et routage  \\
+{\ttfamily /\+etc/\+nftables.conf}  &Pare-\/feu et NAT  \\
+{\ttfamily /\+etc/\+dnsmasq.conf}  &DHCP et DNS  \\
+{\ttfamily /\+etc/\+hostapd/\+hostapd-\/iot.conf}  &Réseau Wi-\/\+Fi IoT et administration  \\
+{\ttfamily /\+etc/\+hostapd/\+hostapd-\/clients.conf}  &Réseau Wi-\/\+Fi public  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+hostapd-\/iot.service}  &Service Wi-\/\+Fi IoT  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+hostapd-\/clients.service}  &Service Wi-\/\+Fi public  \\
+{\ttfamily /\+etc/\+sysctl.d/\+99-\/qai-\/routing.\+conf}  &Activation du routage IPv4  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md963}{}\doxysubsection{\texorpdfstring{Fonctionnement général}{Fonctionnement général}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md963}
+Le serveur applique une politique de sécurité restrictive :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{INPUT\ \ \ :\ DROP}
+\DoxyCodeLine{FORWARD\ :\ DROP}
+
+\end{DoxyCode}
+
+
+Tous les flux sont interdits par défaut.
+
+Les communications nécessaires au fonctionnement du projet sont explicitement autorisées dans la configuration nftables.
+
+Cette approche permet :\+
+
+
+\begin{DoxyItemize}
+\item l\textquotesingle{}isolation du réseau public ;
+\item la protection des équipements IoT ;
+\item la sécurisation des accès d\textquotesingle{}administration ;
+\item la limitation des mouvements latéraux ;
+\item le contrôle des flux entre les différents segments réseau.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md965}{}\doxysubsection{\texorpdfstring{Architecture Wi-\/\+Fi}{Architecture Wi-\/\+Fi}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md965}
+Trois réseaux sans fil distincts sont déployés :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}SSID  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Utilisation  \\
+mesure\+QAI  &Boîtiers de mesure QAI  \\
+mesure\+QAIAdmin  &Administration technique  \\
+mesure\+QAIClients  &Consultation publique  \\
+\end{DoxyTable}
+
+
+Les réseaux sont isolés afin d\textquotesingle{}appliquer des politiques de sécurité adaptées aux différents utilisateurs.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md967}{}\doxysubsection{\texorpdfstring{Objectifs de sécurité}{Objectifs de sécurité}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md967}
+Les configurations décrites dans ce dossier permettent :\+
+
+
+\begin{DoxyItemize}
+\item la segmentation du réseau ;
+\item le contrôle des flux ;
+\item l\textquotesingle{}accès Internet sécurisé ;
+\item la protection de l\textquotesingle{}infrastructure Proxmox ;
+\item la sécurisation des boîtiers QAI ;
+\item la séparation des usages techniques et publics ;
+\item la limitation de la surface d\textquotesingle{}attaque.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md969}{}\doxysubsection{\texorpdfstring{Organisation du dossier}{Organisation du dossier}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md969}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{opti2/}
+\DoxyCodeLine{├──\ \_opti2\_reseau\_routage\_et\_filtrage.md}
+\DoxyCodeLine{├──\ \_opti2\_fichiers\_configuration\_reseaux.md}
+\DoxyCodeLine{└──\ README.md}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md971}{}\doxysubsection{\texorpdfstring{Remarque}{Remarque}}\label{dir_1cb978d312102513577c82fdcd78d28d_autotoc_md971}
+Les mots de passe Wi-\/\+Fi, secrets VPN, certificats et autres informations sensibles ne doivent pas être intégrés dans la documentation générée par Doxygen.
+
+Les fichiers de configuration présentés dans les fiches doivent être expurgés de toute donnée confidentielle avant publication. 

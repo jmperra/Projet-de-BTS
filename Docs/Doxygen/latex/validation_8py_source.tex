@@ -1,0 +1,217 @@
+\doxysection{validation.\+py}
+\hypertarget{validation_8py_source}{}\label{validation_8py_source}\index{Code/qai\_common/qai\_common/validation.py@{Code/qai\_common/qai\_common/validation.py}}
+\doxymbox{\hyperlink{validation_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00001}\doxymbox{\hyperlink{namespaceqai__common_1_1validation}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ validation.py}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Fonctions\ de\ validation\ communes\ aux\ services\ QAI\ Monitor.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ module\ contient\ les\ contrôles\ simples\ utilisés\ par\ plusieurs\ services\ :}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00010}00010\ \textcolor{stringliteral}{normalisation\ d'adresse\ MAC,\ validation\ du\ format\ MAC,\ conversion\ d'entiers,}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00011}00011\ \textcolor{stringliteral}{nettoyage\ de\ texte,\ validation\ réseau\ et\ bornage\ de\ valeurs\ numériques.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00012}00012\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00014}00014\ \textcolor{keyword}{import}\ ipaddress}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00015}00015\ \textcolor{keyword}{import}\ re}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00018}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a41999b34d95e4dea3f1f916cbb72f2c1}{00018}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a41999b34d95e4dea3f1f916cbb72f2c1}{normaliser\_mac}}(mac:\ str)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00019}00019\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00020}00020\ \textcolor{stringliteral}{\ \ \ \ @brief\ Normalise\ une\ adresse\ MAC\ au\ format\ AA:BB:CC:DD:EE:FF.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00021}00021\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00022}00022\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ reçue\ depuis\ MQTT\ ou\ depuis\ la\ base.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00023}00023\ \textcolor{stringliteral}{\ \ \ \ @return\ Adresse\ MAC\ en\ majuscules\ avec\ séparateurs\ deux-\/points.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00024}00024\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00026}00026\ \ \ \ \ \textcolor{keywordflow}{return}\ str(mac).strip().upper().replace(\textcolor{stringliteral}{"{}-\/"{}},\ \textcolor{stringliteral}{"{}:"{}})}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00029}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a11afb4e818e7b5e0518ef7513c6c820c}{00029}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a11afb4e818e7b5e0518ef7513c6c820c}{mac\_valide}}(mac:\ str)\ -\/>\ bool:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00030}00030\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00031}00031\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ qu'une\ adresse\ MAC\ respecte\ le\ format\ AA:BB:CC:DD:EE:FF.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00032}00032\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00033}00033\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ normalisée.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00034}00034\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ la\ MAC\ est\ valide,\ False\ sinon.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00035}00035\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00037}00037\ \ \ \ \ \textcolor{keywordflow}{return}\ re.match(\textcolor{stringliteral}{r"{}\string^[0-\/9A-\/F]\{2\}(:[0-\/9A-\/F]\{2\})\{5\}\$"{}},\ mac)\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00040}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a9dc1d941b121740fe6c5765fa8452b47}{00040}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a9dc1d941b121740fe6c5765fa8452b47}{normaliser\_mac\_topic}}(mac:\ str)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00041}00041\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00042}00042\ \textcolor{stringliteral}{\ \ \ \ @brief\ Normalise\ une\ adresse\ MAC\ pour\ l'utiliser\ dans\ un\ topic\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00043}00043\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00044}00044\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ au\ format\ classique\ ou\ avec\ séparateurs\ tirets.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00045}00045\ \textcolor{stringliteral}{\ \ \ \ @return\ Adresse\ MAC\ en\ majuscules\ avec\ séparateurs\ tirets.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00046}00046\ \textcolor{stringliteral}{\ \ \ \ @throws\ ValueError\ Si\ l'adresse\ MAC\ est\ invalide.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00047}00047\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00049}00049\ \ \ \ \ mac\_normalisee\ =\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a41999b34d95e4dea3f1f916cbb72f2c1}{normaliser\_mac}}(mac)}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00050}00050\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a11afb4e818e7b5e0518ef7513c6c820c}{mac\_valide}}(mac\_normalisee):}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(f\textcolor{stringliteral}{"{}Adresse\ MAC\ invalide\ :\ \{mac\}"{}})}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00052}00052\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_normalisee.replace(\textcolor{stringliteral}{"{}:"{}},\ \textcolor{stringliteral}{"{}-\/"{}})}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00055}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a1a0ffd694fc56cc33eeb476939a236fd}{00055}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a1a0ffd694fc56cc33eeb476939a236fd}{convertir\_entier\_ou\_none}}(valeur)\ -\/>\ int\ |\ None:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00056}00056\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00057}00057\ \textcolor{stringliteral}{\ \ \ \ @brief\ Convertit\ une\ valeur\ en\ entier\ ou\ retourne\ None.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00058}00058\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00059}00059\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ à\ convertir.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00060}00060\ \textcolor{stringliteral}{\ \ \ \ @return\ Entier\ converti,\ ou\ None\ si\ la\ valeur\ est\ absente\ ou\ invalide.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00061}00061\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00063}00063\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00065}00065\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ int(valeur)}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError):}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00068}00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00071}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_ae808a0777461f0bd1421765b91841a32}{00071}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_ae808a0777461f0bd1421765b91841a32}{borner\_entier}}(valeur,\ minimum:\ int,\ maximum:\ int,\ defaut:\ int)\ -\/>\ int:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00072}00072\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00073}00073\ \textcolor{stringliteral}{\ \ \ \ @brief\ Convertit\ une\ valeur\ en\ entier\ borné.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00074}00074\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00075}00075\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ à\ convertir.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00076}00076\ \textcolor{stringliteral}{\ \ \ \ @param\ minimum\ Valeur\ minimale\ autorisée.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00077}00077\ \textcolor{stringliteral}{\ \ \ \ @param\ maximum\ Valeur\ maximale\ autorisée.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00078}00078\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ utilisée\ si\ la\ conversion\ échoue.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00079}00079\ \textcolor{stringliteral}{\ \ \ \ @return\ Entier\ converti\ et\ limité\ entre\ minimum\ et\ maximum.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00080}00080\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00082}00082\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ entier\ =\ int(valeur)}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00084}00084\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError):}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00086}00086\ \ \ \ \ \textcolor{keywordflow}{return}\ max(minimum,\ min(entier,\ maximum))}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00089}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a3527fe3238147717986ff0faeb8ebf69}{00089}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a3527fe3238147717986ff0faeb8ebf69}{nettoyer\_texte}}(valeur,\ defaut:\ str\ |\ \textcolor{keywordtype}{None},\ longueur\_max:\ int\ =\ 64)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00090}00090\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00091}00091\ \textcolor{stringliteral}{\ \ \ \ @brief\ Nettoie\ un\ champ\ texte\ reçu\ depuis\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00092}00092\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00093}00093\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ à\ nettoyer.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00094}00094\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ utilisée\ si\ le\ champ\ est\ absent\ ou\ vide.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00095}00095\ \textcolor{stringliteral}{\ \ \ \ @param\ longueur\_max\ Longueur\ maximale\ conservée.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00096}00096\ \textcolor{stringliteral}{\ \ \ \ @return\ Texte\ nettoyé,\ tronqué\ ou\ valeur\ par\ défaut.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00097}00097\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00099}00099\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00100}00100\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00101}00101\ \ \ \ \ texte\ =\ str(valeur).strip()}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00102}00102\ \ \ \ \ \textcolor{keywordflow}{if}\ texte\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00104}00104\ \ \ \ \ \textcolor{keywordflow}{return}\ texte[:longueur\_max]}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00107}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a2a48c8da7d76426051a04a7a0fb11052}{00107}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a2a48c8da7d76426051a04a7a0fb11052}{nettoyer\_hostname}}(valeur)\ -\/>\ str\ |\ None:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00108}00108\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00109}00109\ \textcolor{stringliteral}{\ \ \ \ @brief\ Nettoie\ et\ valide\ un\ nom\ d'hôte\ réseau.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00110}00110\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00111}00111\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00112}00112\ \textcolor{stringliteral}{\ \ \ \ Le\ hostname\ est\ limité\ aux\ lettres,\ chiffres,\ points\ et\ tirets.\ Il\ ne\ doit}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00113}00113\ \textcolor{stringliteral}{\ \ \ \ pas\ commencer\ ou\ finir\ par\ un\ tiret,\ ne\ doit\ pas\ commencer\ ou\ finir\ par\ un}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00114}00114\ \textcolor{stringliteral}{\ \ \ \ point,\ et\ ne\ doit\ pas\ contenir\ deux\ points\ consécutifs.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00115}00115\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00116}00116\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Nom\ d'hôte\ reçu\ depuis\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00117}00117\ \textcolor{stringliteral}{\ \ \ \ @return\ Nom\ d'hôte\ nettoyé,\ ou\ None\ si\ la\ valeur\ est\ absente\ ou\ invalide.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00118}00118\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00120}00120\ \ \ \ \ hostname\ =\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a3527fe3238147717986ff0faeb8ebf69}{nettoyer\_texte}}(valeur,\ \textcolor{keywordtype}{None},\ 64)}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00121}00121\ \ \ \ \ \textcolor{keywordflow}{if}\ hostname\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00123}00123\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00124}00124\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ re.match(\textcolor{stringliteral}{r"{}\string^[A-\/Za-\/z0-\/9.-\/]\{1,64\}\$"{}},\ hostname):}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00125}00125\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Hostname\ invalide\ ignoré\ :\ \{hostname\}"{}})}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00128}00128\ \ \ \ \ \textcolor{keywordflow}{if}\ hostname.startswith(\textcolor{stringliteral}{"{}-\/"{}})\ \textcolor{keywordflow}{or}\ hostname.endswith(\textcolor{stringliteral}{"{}-\/"{}})\ \textcolor{keywordflow}{or}\ hostname.startswith(\textcolor{stringliteral}{"{}."{}})\ \textcolor{keywordflow}{or}\ hostname.endswith(\textcolor{stringliteral}{"{}."{}})\ \textcolor{keywordflow}{or}\ \textcolor{stringliteral}{"{}.."{}}\ \textcolor{keywordflow}{in}\ hostname:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Hostname\ mal\ formé\ ignoré\ :\ \{hostname\}"{}})}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00130}00130\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00131}00131\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00132}00132\ \ \ \ \ \textcolor{keywordflow}{return}\ hostname}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00134}00134\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00135}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_af60e27b96d3b5eef52946fab610618c3}{00135}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_af60e27b96d3b5eef52946fab610618c3}{nettoyer\_ip}}(valeur)\ -\/>\ str\ |\ None:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00136}00136\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00137}00137\ \textcolor{stringliteral}{\ \ \ \ @brief\ Nettoie\ et\ valide\ une\ adresse\ IP.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00138}00138\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00139}00139\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Adresse\ IPv4\ ou\ IPv6\ reçue\ depuis\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00140}00140\ \textcolor{stringliteral}{\ \ \ \ @return\ Adresse\ IP\ normalisée,\ ou\ None\ si\ la\ valeur\ est\ absente\ ou\ invalide.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00141}00141\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00143}00143\ \ \ \ \ ip\ =\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a3527fe3238147717986ff0faeb8ebf69}{nettoyer\_texte}}(valeur,\ \textcolor{keywordtype}{None},\ 45)}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00144}00144\ \ \ \ \ \textcolor{keywordflow}{if}\ ip\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00146}00146\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00147}00147\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00148}00148\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ str(ipaddress.ip\_address(ip))}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00149}00149\ \ \ \ \ \textcolor{keywordflow}{except}\ ValueError:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00150}00150\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Adresse\ IP\ invalide\ ignorée\ :\ \{ip\}"{}})}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00151}00151\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00152}00152\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00153}00153\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00154}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a3b3b41a3335058d4dda5f9f9f6732d26}{00154}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a3b3b41a3335058d4dda5f9f9f6732d26}{verifier\_valeur\_autorisee}}(valeur,\ valeurs\_autorisees:\ list[str],\ defaut:\ str,\ nom\_champ:\ str)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00155}00155\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00156}00156\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ qu'une\ valeur\ appartient\ à\ une\ liste\ de\ valeurs\ autorisées.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00157}00157\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00158}00158\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ à\ contrôler.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00159}00159\ \textcolor{stringliteral}{\ \ \ \ @param\ valeurs\_autorisees\ Liste\ des\ valeurs\ acceptées.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00160}00160\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ retournée\ si\ la\ valeur\ est\ absente\ ou\ invalide.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00161}00161\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\_champ\ Nom\ du\ champ\ utilisé\ dans\ le\ message\ d'erreur.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00162}00162\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ validée,\ ou\ valeur\ par\ défaut.}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00163}00163\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00164}00164\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00165}00165\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00166}00166\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00167}00167\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00168}00168\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ valeurs\_autorisees:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00169}00169\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ \{nom\_champ\}\ invalide\ ignoré\ :\ \{valeur\}"{}})}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00170}00170\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00171}00171\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00172}00172\ \ \ \ \ \textcolor{keywordflow}{return}\ valeur}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00173}00173\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00174}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a905479d4257c56e8353d6653c73878fb}{00174}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a905479d4257c56e8353d6653c73878fb}{extraire\_mac\_depuis\_topic}}(topic:\ str,\ prefixe:\ str,\ suffixe:\ str)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00175}00175\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Extrait\ et\ valide\ la\ MAC\ présente\ dans\ un\ topic\ MQTT."{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00176}00176\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(topic,\ str)\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ isinstance(prefixe,\ str)\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ isinstance(suffixe,\ str):}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00177}00177\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00178}00178\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00179}00179\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ topic.startswith(prefixe)\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ topic.endswith(suffixe):}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00180}00180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00181}00181\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00182}00182\ \ \ \ \ mac\_topic\ =\ topic[len(prefixe):len(topic)\ -\/\ len(suffixe)]\ \textcolor{keywordflow}{if}\ suffixe\ \textcolor{keywordflow}{else}\ topic[len(prefixe):]}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00183}00183\ \ \ \ \ mac\_topic\ =\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a41999b34d95e4dea3f1f916cbb72f2c1}{normaliser\_mac}}(mac\_topic)}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00184}00184\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00185}00185\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_topic\ \textcolor{keywordflow}{if}\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a11afb4e818e7b5e0518ef7513c6c820c}{mac\_valide}}(mac\_topic)\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00187}00187\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00188}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a7dde1ea00f554e3b542b7ff87f4716a0}{00188}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_a7dde1ea00f554e3b542b7ff87f4716a0}{verifier\_coherence\_mac\_topic}}(topic:\ str,\ mac\_json:\ str,\ prefixe:\ str,\ suffixe:\ str)\ -\/>\ bool:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00189}00189\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Vérifie\ que\ la\ MAC\ du\ topic\ correspond\ à\ la\ MAC\ du\ JSON."{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00190}00190\ \ \ \ \ mac\_topic\ =\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a905479d4257c56e8353d6653c73878fb}{extraire\_mac\_depuis\_topic}}(topic,\ prefixe,\ suffixe)}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00191}00191\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00192}00192\ \ \ \ \ mac\_json\_normalisee\ =\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a41999b34d95e4dea3f1f916cbb72f2c1}{normaliser\_mac}}(mac\_json)}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00193}00193\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a11afb4e818e7b5e0518ef7513c6c820c}{mac\_valide}}(mac\_json\_normalisee):}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00194}00194\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00195}00195\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00196}00196\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_topic\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ mac\_topic\ ==\ mac\_json\_normalisee}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00197}00197\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00198}00198\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00199}\doxymbox{\hyperlink{namespaceqai__common_1_1validation_ad0f5ffaa3931c21b802c8157fee606fc}{00199}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1validation_ad0f5ffaa3931c21b802c8157fee606fc}{champ\_present}}(payload:\ dict,\ nom:\ str)\ -\/>\ bool:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00200}00200\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Vérifie\ qu’un\ champ\ attendu\ est\ présent\ et\ non\ vide."{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00201}00201\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(payload,\ dict)\ \textcolor{keywordflow}{or}\ nom\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ payload:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00202}00202\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00203}00203\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00204}00204\ \ \ \ \ valeur\ =\ payload[nom]}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00205}00205\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00206}00206\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00207}00207\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00208}00208\ \ \ \ \ \textcolor{keywordflow}{if}\ isinstance(valeur,\ str)\ \textcolor{keywordflow}{and}\ valeur.strip()\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00209}00209\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00210}00210\ }
+\DoxyCodeLine{\Hypertarget{validation_8py_source_l00211}00211\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True}}
+
+\end{DoxyCode}

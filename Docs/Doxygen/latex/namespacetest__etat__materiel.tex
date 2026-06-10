@@ -1,0 +1,745 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage test\+\_\+etat\+\_\+materiel}
+\hypertarget{namespacetest__etat__materiel}{}\label{namespacetest__etat__materiel}\index{test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\+\_\+titre}} (str titre)
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\+\_\+appel}} (str fonction, dict\texorpdfstring{$\vert$}{|}None attributs=None)
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_a12d2fdd2462c2aba8f468243b5ca5c21}{afficher\+\_\+snapshot}} (str contexte)
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_a2fb6622f67273bea47cce0a7056089b2}{reinitialiser\+\_\+etat}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_adbcc786d0c1cd2110a5a9dd33b02d51e}{tester\+\_\+snapshot\+\_\+etat}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_a3aec2ccf692dbddb80f006c32f8400c2}{tester\+\_\+ajout\+\_\+erreurs}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_aae255d4d7e76a54a27253778d9b049a3}{tester\+\_\+resolution\+\_\+erreurs}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_a3f780570c644361b4903baf5f54c314b}{tester\+\_\+codes\+\_\+led}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_ada6d35a54cecb7709cf8c63f879030b7}{tester\+\_\+modifications\+\_\+etat}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_aae57301e6af3453ab5ec31219c1e92ea}{thread\+\_\+test}} (int thread\+\_\+id)
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_a5d0b75ae04db2cfc3f2c1b05de7667bd}{tester\+\_\+concurrence}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_ab205a2c478edbd94653de0f71a7d9b4b}{tester\+\_\+codes\+\_\+invalides}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__etat__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacetest__etat__materiel_aabf4fd05ba6f8da86dd277791e046194}{REPERTOIRE\+\_\+\+SCRIPT}} = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent
+\item 
+\doxymbox{\hyperlink{namespacetest__etat__materiel_a2a7071254482d8f0cfb3cd44fe771c8b}{REPERTOIRE\+\_\+\+PROJET}} = REPERTOIRE\+\_\+\+SCRIPT.\+parent
+\item 
+str \doxymbox{\hyperlink{namespacetest__etat__materiel_a068f9a8d5090f776c5cf0c3e7c2bf865}{REPERTOIRE\+\_\+\+SERVICES}} = \doxymbox{\hyperlink{namespacetest__etat__materiel_a2a7071254482d8f0cfb3cd44fe771c8b}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}services"{}
+\item 
+int \doxymbox{\hyperlink{namespacetest__etat__materiel_a04689982a4a22551b1ffc20d49def537}{NB\+\_\+\+THREADS\+\_\+\+TEST}} = 5
+\item 
+int \doxymbox{\hyperlink{namespacetest__etat__materiel_a41a19e1c0f8da724407ff04f31f75ef0}{NB\+\_\+\+ITERATIONS\+\_\+\+THREAD}} = 20
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file test_etat_materiel.py
+@brief Test complet du module services/etat.py.
+
+@details
+Ce script teste :
+- les variables globales ;
+- les verrous LOCK_ETAT ;
+- les erreurs actives ;
+- les codes LED ;
+- les snapshots d'état ;
+- les transitions d'état ;
+- les accès concurrents simples.
+
+Le script affiche :
+- les fonctions appelées ;
+- les paramètres transmis ;
+- les valeurs de retour ;
+- les états internes avant/après modification.
+
+Ce test ne nécessite pas MQTT ni le capteur SGP30.
+\end{DoxyVerb}
+ 
+
+\label{namespacetest__etat__materiel_doc-func-members}
+\Hypertarget{namespacetest__etat__materiel_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacetest__etat__materiel_a31ff58c67d1eba920702dd5eaf844a7d}\index{test\_etat\_materiel@{test\_etat\_materiel}!afficher\_appel@{afficher\_appel}}
+\index{afficher\_appel@{afficher\_appel}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_appel()}{afficher\_appel()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a31ff58c67d1eba920702dd5eaf844a7d} 
+ None afficher\+\_\+appel (\begin{DoxyParamCaption}\item[{str}]{fonction}{, }\item[{dict \texorpdfstring{$\vert$}{|} None }]{attributs}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche une fonction appelée et ses attributs.
+
+@param fonction Nom de la fonction.
+@param attributs Paramètres, retours ou états.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00061}{61}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00061\ \textcolor{keyword}{def\ }afficher\_appel(fonction:\ str,\ attributs:\ dict\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00063\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ une\ fonction\ appelée\ et\ ses\ attributs. }}
+\DoxyCodeLine{00064\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00065\ \textcolor{stringliteral}{\ \ \ \ @param\ fonction\ Nom\ de\ la\ fonction. }}
+\DoxyCodeLine{00066\ \textcolor{stringliteral}{\ \ \ \ @param\ attributs\ Paramètres,\ retours\ ou\ états. }}
+\DoxyCodeLine{00067\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00068\  }
+\DoxyCodeLine{00069\ \ \ \ \ print() }
+\DoxyCodeLine{00070\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[APPEL]\ \{fonction\}"{}}) }
+\DoxyCodeLine{00071\  }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordflow}{if}\ attributs: }
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ nom,\ valeur\ \textcolor{keywordflow}{in}\ attributs.items(): }
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \{nom\}\ =\ \{valeur\}"{}}) }
+\DoxyCodeLine{00075\  }
+\DoxyCodeLine{00076\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_a12d2fdd2462c2aba8f468243b5ca5c21}\index{test\_etat\_materiel@{test\_etat\_materiel}!afficher\_snapshot@{afficher\_snapshot}}
+\index{afficher\_snapshot@{afficher\_snapshot}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_snapshot()}{afficher\_snapshot()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a12d2fdd2462c2aba8f468243b5ca5c21} 
+ None afficher\+\_\+snapshot (\begin{DoxyParamCaption}\item[{str}]{contexte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche le snapshot complet de l'état global.
+
+@param contexte Contexte d'affichage.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00077}{77}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00077\ \textcolor{keyword}{def\ }afficher\_snapshot(contexte:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00079\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ le\ snapshot\ complet\ de\ l'état\ global. }}
+\DoxyCodeLine{00080\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00081\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ d'affichage. }}
+\DoxyCodeLine{00082\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00083\  }
+\DoxyCodeLine{00084\ \ \ \ \ snapshot\ =\ etat.snapshot\_etat() }
+\DoxyCodeLine{00085\  }
+\DoxyCodeLine{00086\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ contexte, }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MESURE\_ACTIVE"{}}:\ snapshot[\textcolor{stringliteral}{"{}mesure\_active"{}}], }
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_CONNECTE"{}}:\ snapshot[\textcolor{stringliteral}{"{}mqtt\_connecte"{}}], }
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ETALONNAGE\_EN\_COURS"{}}:\ snapshot[\textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}], }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ETAT\_ETALONNAGE\_DETAIL"{}}:\ snapshot[\textcolor{stringliteral}{"{}etat\_etalonnage\_detail"{}}], }
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}PROGRESSION\_ETALONNAGE"{}}:\ snapshot[\textcolor{stringliteral}{"{}progression\_etalonnage"{}}], }
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TEMPS\_RESTANT\_ETALONNAGE\_S"{}}:\ snapshot[\textcolor{stringliteral}{"{}temps\_restant\_etalonnage\_s"{}}], }
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERREURS\_ACTIVES"{}}:\ snapshot[\textcolor{stringliteral}{"{}erreurs\_actives"{}}], }
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CODES\_LED\_ACTIFS"{}}:\ snapshot[\textcolor{stringliteral}{"{}codes\_led\_actifs"{}}], }
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}STATUS\_MESURE"{}}:\ snapshot[\textcolor{stringliteral}{"{}status\_mesure"{}}] }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00099\ \ \ \ \ ) }
+\DoxyCodeLine{00100\  }
+\DoxyCodeLine{00101\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_a499f25ed9e8922d9b82a1f69afc2782b}\index{test\_etat\_materiel@{test\_etat\_materiel}!afficher\_titre@{afficher\_titre}}
+\index{afficher\_titre@{afficher\_titre}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_titre()}{afficher\_titre()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a499f25ed9e8922d9b82a1f69afc2782b} 
+ None afficher\+\_\+titre (\begin{DoxyParamCaption}\item[{str}]{titre}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche un titre de section.
+
+@param titre Titre à afficher.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00048}{48}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00048\ \textcolor{keyword}{def\ }afficher\_titre(titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00050\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ titre\ de\ section. }}
+\DoxyCodeLine{00051\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00052\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Titre\ à\ afficher. }}
+\DoxyCodeLine{00053\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00054\  }
+\DoxyCodeLine{00055\ \ \ \ \ print() }
+\DoxyCodeLine{00056\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00057\ \ \ \ \ print(titre) }
+\DoxyCodeLine{00058\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00059\  }
+\DoxyCodeLine{00060\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}\index{test\_etat\_materiel@{test\_etat\_materiel}!main@{main}}
+\index{main@{main}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6} 
+ None main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lance tous les tests du module etat.py.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00413}{413}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00413\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain}{main}}()\ -\/>\ None: }
+\DoxyCodeLine{00414\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00415\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ tous\ les\ tests\ du\ module\ etat.py. }}
+\DoxyCodeLine{00416\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00417\  }
+\DoxyCodeLine{00418\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Démarrage\ test\ services/etat.py"{}}) }
+\DoxyCodeLine{00419\  }
+\DoxyCodeLine{00420\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ REPERTOIRE\_PROJET\ =\ \{REPERTOIRE\_PROJET\}"{}}) }
+\DoxyCodeLine{00421\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ REPERTOIRE\_SERVICES\ =\ \{REPERTOIRE\_SERVICES\}"{}}) }
+\DoxyCodeLine{00422\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ NB\_THREADS\_TEST\ =\ \{NB\_THREADS\_TEST\}"{}}) }
+\DoxyCodeLine{00423\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ NB\_ITERATIONS\_THREAD\ =\ \{NB\_ITERATIONS\_THREAD\}"{}}) }
+\DoxyCodeLine{00424\  }
+\DoxyCodeLine{00425\ \ \ \ \ reinitialiser\_etat() }
+\DoxyCodeLine{00426\  }
+\DoxyCodeLine{00427\ \ \ \ \ tester\_snapshot\_etat() }
+\DoxyCodeLine{00428\ \ \ \ \ tester\_ajout\_erreurs() }
+\DoxyCodeLine{00429\ \ \ \ \ tester\_resolution\_erreurs() }
+\DoxyCodeLine{00430\ \ \ \ \ tester\_codes\_led() }
+\DoxyCodeLine{00431\ \ \ \ \ tester\_modifications\_etat() }
+\DoxyCodeLine{00432\ \ \ \ \ tester\_concurrence() }
+\DoxyCodeLine{00433\ \ \ \ \ reinitialiser\_etat() }
+\DoxyCodeLine{00434\ \ \ \ \ tester\_codes\_invalides() }
+\DoxyCodeLine{00435\  }
+\DoxyCodeLine{00436\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Etat\ final"{}}) }
+\DoxyCodeLine{00437\  }
+\DoxyCodeLine{00438\ \ \ \ \ afficher\_snapshot(\textcolor{stringliteral}{"{}Snapshot\ final"{}}) }
+\DoxyCodeLine{00439\  }
+\DoxyCodeLine{00440\ \ \ \ \ print() }
+\DoxyCodeLine{00441\ \ \ \ \ print(\textcolor{stringliteral}{"{}[FIN]\ Test\ services/etat.py\ terminé."{}}) }
+\DoxyCodeLine{00442\  }
+\DoxyCodeLine{00443\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_a2fb6622f67273bea47cce0a7056089b2}\index{test\_etat\_materiel@{test\_etat\_materiel}!reinitialiser\_etat@{reinitialiser\_etat}}
+\index{reinitialiser\_etat@{reinitialiser\_etat}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{reinitialiser\_etat()}{reinitialiser\_etat()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a2fb6622f67273bea47cce0a7056089b2} 
+ None reinitialiser\+\_\+etat (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Réinitialise complètement l'état global.
+
+@details
+Cette fonction remet toutes les variables globales dans un état propre avant
+les tests.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00102}{102}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00102\ \textcolor{keyword}{def\ }reinitialiser\_etat()\ -\/>\ None: }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00104\ \textcolor{stringliteral}{\ \ \ \ @brief\ Réinitialise\ complètement\ l'état\ global. }}
+\DoxyCodeLine{00105\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00106\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00107\ \textcolor{stringliteral}{\ \ \ \ Cette\ fonction\ remet\ toutes\ les\ variables\ globales\ dans\ un\ état\ propre\ avant }}
+\DoxyCodeLine{00108\ \textcolor{stringliteral}{\ \ \ \ les\ tests. }}
+\DoxyCodeLine{00109\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00110\  }
+\DoxyCodeLine{00111\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Réinitialisation\ état\ global"{}}) }
+\DoxyCodeLine{00112\  }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keyword}{with}\ etat.LOCK\_ETAT: }
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ etat.MQTT\_CONNECTE\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}aucun"{}} }
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0 }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0 }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ etat.ERREURS\_ACTIVES.clear() }
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ etat.CODES\_LED\_ACTIFS.clear() }
+\DoxyCodeLine{00122\  }
+\DoxyCodeLine{00123\ \ \ \ \ afficher\_snapshot(\textcolor{stringliteral}{"{}Etat\ après\ réinitialisation"{}}) }
+\DoxyCodeLine{00124\  }
+\DoxyCodeLine{00125\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_a3aec2ccf692dbddb80f006c32f8400c2}\index{test\_etat\_materiel@{test\_etat\_materiel}!tester\_ajout\_erreurs@{tester\_ajout\_erreurs}}
+\index{tester\_ajout\_erreurs@{tester\_ajout\_erreurs}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_ajout\_erreurs()}{tester\_ajout\_erreurs()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a3aec2ccf692dbddb80f006c32f8400c2} 
+ None tester\+\_\+ajout\+\_\+erreurs (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste signaler_erreur().
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00147}{147}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00147\ \textcolor{keyword}{def\ }tester\_ajout\_erreurs()\ -\/>\ None: }
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00149\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ signaler\_erreur(). }}
+\DoxyCodeLine{00150\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00151\  }
+\DoxyCodeLine{00152\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ signaler\_erreur()"{}}) }
+\DoxyCodeLine{00153\  }
+\DoxyCodeLine{00154\ \ \ \ \ erreurs\ =\ [ }
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}WIFI\_ERR"{}},\ \textcolor{stringliteral}{"{}Wi-\/Fi\ indisponible"{}}), }
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}MQTT\_ERR"{}},\ \textcolor{stringliteral}{"{}Broker\ inaccessible"{}}), }
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}TLS\_ERR"{}},\ \textcolor{stringliteral}{"{}Certificat\ TLS\ invalide"{}}) }
+\DoxyCodeLine{00158\ \ \ \ \ ] }
+\DoxyCodeLine{00159\  }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordflow}{for}\ code,\ detail\ \textcolor{keywordflow}{in}\ erreurs: }
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etat.signaler\_erreur()"{}}, }
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}code"{}}:\ code, }
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}detail"{}}:\ detail }
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00168\  }
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ retour\ =\ etat.signaler\_erreur(code,\ detail) }
+\DoxyCodeLine{00170\  }
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ signaler\_erreur()"{}}, }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ retour }
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00177\  }
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ afficher\_snapshot(f\textcolor{stringliteral}{"{}Etat\ après\ ajout\ erreur\ \{code\}"{}}) }
+\DoxyCodeLine{00179\  }
+\DoxyCodeLine{00180\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_ab205a2c478edbd94653de0f71a7d9b4b}\index{test\_etat\_materiel@{test\_etat\_materiel}!tester\_codes\_invalides@{tester\_codes\_invalides}}
+\index{tester\_codes\_invalides@{tester\_codes\_invalides}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_codes\_invalides()}{tester\_codes\_invalides()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_ab205a2c478edbd94653de0f71a7d9b4b} 
+ None tester\+\_\+codes\+\_\+invalides (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste les cas invalides.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00371}{371}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00371\ \textcolor{keyword}{def\ }tester\_codes\_invalides()\ -\/>\ None: }
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00373\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ les\ cas\ invalides. }}
+\DoxyCodeLine{00374\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00375\  }
+\DoxyCodeLine{00376\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ valeurs\ invalides"{}}) }
+\DoxyCodeLine{00377\  }
+\DoxyCodeLine{00378\ \ \ \ \ tests\ =\ [ }
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}}, }
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ \ "{}} }
+\DoxyCodeLine{00382\ \ \ \ \ ] }
+\DoxyCodeLine{00383\  }
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{keywordflow}{for}\ valeur\ \textcolor{keywordflow}{in}\ tests: }
+\DoxyCodeLine{00385\  }
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etat.ajouter\_code\_led(valeur\_invalide)"{}}, }
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00389\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}valeur"{}}:\ valeur }
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00392\  }
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \ \ \ \ retour\ =\ etat.ajouter\_code\_led(valeur) }
+\DoxyCodeLine{00395\  }
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat"{}}, }
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ retour }
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00402\  }
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}exception"{}}, }
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}type"{}}:\ type(erreur).\_\_name\_\_, }
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}message"{}}:\ str(erreur) }
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00411\  }
+\DoxyCodeLine{00412\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_a3f780570c644361b4903baf5f54c314b}\index{test\_etat\_materiel@{test\_etat\_materiel}!tester\_codes\_led@{tester\_codes\_led}}
+\index{tester\_codes\_led@{tester\_codes\_led}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_codes\_led()}{tester\_codes\_led()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a3f780570c644361b4903baf5f54c314b} 
+ None tester\+\_\+codes\+\_\+led (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste ajouter_code_led() et retirer_code_led().
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00214}{214}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00214\ \textcolor{keyword}{def\ }tester\_codes\_led()\ -\/>\ None: }
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00216\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ ajouter\_code\_led()\ et\ retirer\_code\_led(). }}
+\DoxyCodeLine{00217\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00218\  }
+\DoxyCodeLine{00219\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ gestion\ codes\ LED"{}}) }
+\DoxyCodeLine{00220\  }
+\DoxyCodeLine{00221\ \ \ \ \ codes\ =\ [ }
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MESURE\_OK"{}}, }
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}AIR\_MOYEN"{}}, }
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_ERR"{}}, }
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ETALONNAGE"{}} }
+\DoxyCodeLine{00226\ \ \ \ \ ] }
+\DoxyCodeLine{00227\  }
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{keywordflow}{for}\ code\ \textcolor{keywordflow}{in}\ codes: }
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etat.ajouter\_code\_led()"{}}, }
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}code"{}}:\ code }
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00235\  }
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ retour\ =\ etat.ajouter\_code\_led(code) }
+\DoxyCodeLine{00237\  }
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ ajouter\_code\_led()"{}}, }
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ retour }
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00244\  }
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ afficher\_snapshot(f\textcolor{stringliteral}{"{}Etat\ après\ ajout\ code\ LED\ \{code\}"{}}) }
+\DoxyCodeLine{00246\  }
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{keywordflow}{for}\ code\ \textcolor{keywordflow}{in}\ codes: }
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etat.retirer\_code\_led()"{}}, }
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}code"{}}:\ code }
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00254\  }
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ retour\ =\ etat.retirer\_code\_led(code) }
+\DoxyCodeLine{00256\  }
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ retirer\_code\_led()"{}}, }
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ retour }
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00263\  }
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ afficher\_snapshot(f\textcolor{stringliteral}{"{}Etat\ après\ retrait\ code\ LED\ \{code\}"{}}) }
+\DoxyCodeLine{00265\  }
+\DoxyCodeLine{00266\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_a5d0b75ae04db2cfc3f2c1b05de7667bd}\index{test\_etat\_materiel@{test\_etat\_materiel}!tester\_concurrence@{tester\_concurrence}}
+\index{tester\_concurrence@{tester\_concurrence}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_concurrence()}{tester\_concurrence()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a5d0b75ae04db2cfc3f2c1b05de7667bd} 
+ None tester\+\_\+concurrence (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste les accès concurrents au module etat.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00321}{321}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00321\ \textcolor{keyword}{def\ }tester\_concurrence()\ -\/>\ None: }
+\DoxyCodeLine{00322\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00323\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ les\ accès\ concurrents\ au\ module\ etat. }}
+\DoxyCodeLine{00324\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00325\  }
+\DoxyCodeLine{00326\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ concurrence\ LOCK\_ETAT"{}}) }
+\DoxyCodeLine{00327\  }
+\DoxyCodeLine{00328\ \ \ \ \ threads\ =\ [] }
+\DoxyCodeLine{00329\  }
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{keywordflow}{for}\ index\ \textcolor{keywordflow}{in}\ range(NB\_THREADS\_TEST): }
+\DoxyCodeLine{00331\  }
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}threading.Thread()"{}}, }
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}thread\_id"{}}:\ index }
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00338\  }
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ thread\ =\ threading.Thread( }
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ target=thread\_test, }
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ args=(index,), }
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ daemon=\textcolor{keyword}{True} }
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00344\  }
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ threads.append(thread) }
+\DoxyCodeLine{00346\  }
+\DoxyCodeLine{00347\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}démarrage\ threads"{}}, }
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}nombre\_threads"{}}:\ len(threads) }
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00352\ \ \ \ \ ) }
+\DoxyCodeLine{00353\  }
+\DoxyCodeLine{00354\ \ \ \ \ \textcolor{keywordflow}{for}\ thread\ \textcolor{keywordflow}{in}\ threads: }
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ thread.start() }
+\DoxyCodeLine{00356\  }
+\DoxyCodeLine{00357\ \ \ \ \ \textcolor{keywordflow}{for}\ thread\ \textcolor{keywordflow}{in}\ threads: }
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ thread.join() }
+\DoxyCodeLine{00359\  }
+\DoxyCodeLine{00360\ \ \ \ \ afficher\_snapshot(\textcolor{stringliteral}{"{}Etat\ après\ test\ concurrence"{}}) }
+\DoxyCodeLine{00361\  }
+\DoxyCodeLine{00362\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ concurrence"{}}, }
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}codes\_led\_restants"{}}:\ len(etat.CODES\_LED\_ACTIFS), }
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}erreurs\_restantes"{}}:\ len(etat.ERREURS\_ACTIVES) }
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00368\ \ \ \ \ ) }
+\DoxyCodeLine{00369\  }
+\DoxyCodeLine{00370\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_ada6d35a54cecb7709cf8c63f879030b7}\index{test\_etat\_materiel@{test\_etat\_materiel}!tester\_modifications\_etat@{tester\_modifications\_etat}}
+\index{tester\_modifications\_etat@{tester\_modifications\_etat}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_modifications\_etat()}{tester\_modifications\_etat()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_ada6d35a54cecb7709cf8c63f879030b7} 
+ None tester\+\_\+modifications\+\_\+etat (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste les modifications directes des variables globales.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00267}{267}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00267\ \textcolor{keyword}{def\ }tester\_modifications\_etat()\ -\/>\ None: }
+\DoxyCodeLine{00268\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00269\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ les\ modifications\ directes\ des\ variables\ globales. }}
+\DoxyCodeLine{00270\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00271\  }
+\DoxyCodeLine{00272\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ modifications\ état\ global"{}}) }
+\DoxyCodeLine{00273\  }
+\DoxyCodeLine{00274\ \ \ \ \ afficher\_snapshot(\textcolor{stringliteral}{"{}Etat\ initial"{}}) }
+\DoxyCodeLine{00275\  }
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keyword}{with}\ etat.LOCK\_ETAT: }
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ etat.MQTT\_CONNECTE\ =\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}} }
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 42 }
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 120 }
+\DoxyCodeLine{00283\  }
+\DoxyCodeLine{00284\ \ \ \ \ afficher\_snapshot(\textcolor{stringliteral}{"{}Etat\ après\ modifications"{}}) }
+\DoxyCodeLine{00285\  }
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{keyword}{with}\ etat.LOCK\_ETAT: }
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ etat.MQTT\_CONNECTE\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}aucun"{}} }
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0 }
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0 }
+\DoxyCodeLine{00293\  }
+\DoxyCodeLine{00294\ \ \ \ \ afficher\_snapshot(\textcolor{stringliteral}{"{}Etat\ après\ retour\ valeurs\ normales"{}}) }
+\DoxyCodeLine{00295\  }
+\DoxyCodeLine{00296\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_aae255d4d7e76a54a27253778d9b049a3}\index{test\_etat\_materiel@{test\_etat\_materiel}!tester\_resolution\_erreurs@{tester\_resolution\_erreurs}}
+\index{tester\_resolution\_erreurs@{tester\_resolution\_erreurs}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_resolution\_erreurs()}{tester\_resolution\_erreurs()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_aae255d4d7e76a54a27253778d9b049a3} 
+ None tester\+\_\+resolution\+\_\+erreurs (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste resoudre_erreur().
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00181}{181}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00181\ \textcolor{keyword}{def\ }tester\_resolution\_erreurs()\ -\/>\ None: }
+\DoxyCodeLine{00182\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00183\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ resoudre\_erreur(). }}
+\DoxyCodeLine{00184\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00185\  }
+\DoxyCodeLine{00186\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ resoudre\_erreur()"{}}) }
+\DoxyCodeLine{00187\  }
+\DoxyCodeLine{00188\ \ \ \ \ erreurs\ =\ [ }
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_ERR"{}}, }
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TLS\_ERR"{}}, }
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}WIFI\_ERR"{}} }
+\DoxyCodeLine{00192\ \ \ \ \ ] }
+\DoxyCodeLine{00193\  }
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordflow}{for}\ code\ \textcolor{keywordflow}{in}\ erreurs: }
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etat.resoudre\_erreur()"{}}, }
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}code"{}}:\ code }
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00201\  }
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ retour\ =\ etat.resoudre\_erreur(code) }
+\DoxyCodeLine{00203\  }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ resoudre\_erreur()"{}}, }
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ retour }
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00210\  }
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ afficher\_snapshot(f\textcolor{stringliteral}{"{}Etat\ après\ suppression\ erreur\ \{code\}"{}}) }
+\DoxyCodeLine{00212\  }
+\DoxyCodeLine{00213\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_adbcc786d0c1cd2110a5a9dd33b02d51e}\index{test\_etat\_materiel@{test\_etat\_materiel}!tester\_snapshot\_etat@{tester\_snapshot\_etat}}
+\index{tester\_snapshot\_etat@{tester\_snapshot\_etat}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_snapshot\_etat()}{tester\_snapshot\_etat()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_adbcc786d0c1cd2110a5a9dd33b02d51e} 
+ None tester\+\_\+snapshot\+\_\+etat (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste snapshot_etat().
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00126}{126}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00126\ \textcolor{keyword}{def\ }tester\_snapshot\_etat()\ -\/>\ None: }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00128\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ snapshot\_etat(). }}
+\DoxyCodeLine{00129\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00130\  }
+\DoxyCodeLine{00131\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ snapshot\_etat()"{}}) }
+\DoxyCodeLine{00132\  }
+\DoxyCodeLine{00133\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}etat.snapshot\_etat()"{}}) }
+\DoxyCodeLine{00134\ \ \ \ \ snapshot\ =\ etat.snapshot\_etat() }
+\DoxyCodeLine{00135\  }
+\DoxyCodeLine{00136\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ snapshot\_etat()"{}}, }
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}type"{}}:\ type(snapshot).\_\_name\_\_, }
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cles"{}}:\ list(snapshot.keys()) }
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00142\ \ \ \ \ ) }
+\DoxyCodeLine{00143\  }
+\DoxyCodeLine{00144\ \ \ \ \ afficher\_snapshot(\textcolor{stringliteral}{"{}Snapshot\ complet"{}}) }
+\DoxyCodeLine{00145\  }
+\DoxyCodeLine{00146\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__etat__materiel_aae57301e6af3453ab5ec31219c1e92ea}\index{test\_etat\_materiel@{test\_etat\_materiel}!thread\_test@{thread\_test}}
+\index{thread\_test@{thread\_test}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{thread\_test()}{thread\_test()}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_aae57301e6af3453ab5ec31219c1e92ea} 
+ None thread\+\_\+test (\begin{DoxyParamCaption}\item[{int}]{thread\+\_\+id}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Thread de test concurrent.
+
+@param thread_id Identifiant du thread.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00297}{297}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00297\ \textcolor{keyword}{def\ }thread\_test(thread\_id:\ int)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00298\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00299\ \textcolor{stringliteral}{\ \ \ \ @brief\ Thread\ de\ test\ concurrent. }}
+\DoxyCodeLine{00300\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00301\ \textcolor{stringliteral}{\ \ \ \ @param\ thread\_id\ Identifiant\ du\ thread. }}
+\DoxyCodeLine{00302\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00303\  }
+\DoxyCodeLine{00304\ \ \ \ \ \textcolor{keywordflow}{for}\ iteration\ \textcolor{keywordflow}{in}\ range(NB\_ITERATIONS\_THREAD): }
+\DoxyCodeLine{00305\  }
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ code\_led\ =\ f\textcolor{stringliteral}{"{}THREAD\_LED\_\{thread\_id\}"{}} }
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ erreur\ =\ f\textcolor{stringliteral}{"{}THREAD\_ERR\_\{thread\_id\}"{}} }
+\DoxyCodeLine{00308\  }
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ etat.ajouter\_code\_led(code\_led) }
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ etat.signaler\_erreur(erreur,\ f\textcolor{stringliteral}{"{}Erreur\ thread\ \{thread\_id\}"{}}) }
+\DoxyCodeLine{00311\  }
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ etat.LOCK\_ETAT: }
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ iteration }
+\DoxyCodeLine{00314\  }
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ time.sleep(0.01) }
+\DoxyCodeLine{00316\  }
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ etat.retirer\_code\_led(code\_led) }
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ etat.resoudre\_erreur(erreur) }
+\DoxyCodeLine{00319\  }
+\DoxyCodeLine{00320\  }
+
+\end{DoxyCode}
+
+
+\label{namespacetest__etat__materiel_doc-var-members}
+\Hypertarget{namespacetest__etat__materiel_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacetest__etat__materiel_a41a19e1c0f8da724407ff04f31f75ef0}\index{test\_etat\_materiel@{test\_etat\_materiel}!NB\_ITERATIONS\_THREAD@{NB\_ITERATIONS\_THREAD}}
+\index{NB\_ITERATIONS\_THREAD@{NB\_ITERATIONS\_THREAD}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{NB\_ITERATIONS\_THREAD}{NB\_ITERATIONS\_THREAD}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a41a19e1c0f8da724407ff04f31f75ef0} 
+int test\+\_\+etat\+\_\+materiel.\+NB\+\_\+\+ITERATIONS\+\_\+\+THREAD = 20}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00045}{45}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__etat__materiel_a04689982a4a22551b1ffc20d49def537}\index{test\_etat\_materiel@{test\_etat\_materiel}!NB\_THREADS\_TEST@{NB\_THREADS\_TEST}}
+\index{NB\_THREADS\_TEST@{NB\_THREADS\_TEST}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{NB\_THREADS\_TEST}{NB\_THREADS\_TEST}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a04689982a4a22551b1ffc20d49def537} 
+int test\+\_\+etat\+\_\+materiel.\+NB\+\_\+\+THREADS\+\_\+\+TEST = 5}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00044}{44}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__etat__materiel_a2a7071254482d8f0cfb3cd44fe771c8b}\index{test\_etat\_materiel@{test\_etat\_materiel}!REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}}
+\index{REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_PROJET}{REPERTOIRE\_PROJET}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a2a7071254482d8f0cfb3cd44fe771c8b} 
+test\+\_\+etat\+\_\+materiel.\+REPERTOIRE\+\_\+\+PROJET = REPERTOIRE\+\_\+\+SCRIPT.\+parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00034}{34}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__etat__materiel_aabf4fd05ba6f8da86dd277791e046194}\index{test\_etat\_materiel@{test\_etat\_materiel}!REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}}
+\index{REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_SCRIPT}{REPERTOIRE\_SCRIPT}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_aabf4fd05ba6f8da86dd277791e046194} 
+test\+\_\+etat\+\_\+materiel.\+REPERTOIRE\+\_\+\+SCRIPT = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00033}{33}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__etat__materiel_a068f9a8d5090f776c5cf0c3e7c2bf865}\index{test\_etat\_materiel@{test\_etat\_materiel}!REPERTOIRE\_SERVICES@{REPERTOIRE\_SERVICES}}
+\index{REPERTOIRE\_SERVICES@{REPERTOIRE\_SERVICES}!test\_etat\_materiel@{test\_etat\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_SERVICES}{REPERTOIRE\_SERVICES}}
+{\footnotesize\ttfamily \label{namespacetest__etat__materiel_a068f9a8d5090f776c5cf0c3e7c2bf865} 
+str test\+\_\+etat\+\_\+materiel.\+REPERTOIRE\+\_\+\+SERVICES = \doxymbox{\hyperlink{namespacetest__etat__materiel_a2a7071254482d8f0cfb3cd44fe771c8b}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}services"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__etat__materiel_8py_source_l00035}{35}} du fichier \doxymbox{\hyperlink{test__etat__materiel_8py_source}{test\+\_\+etat\+\_\+materiel.\+py}}.
+

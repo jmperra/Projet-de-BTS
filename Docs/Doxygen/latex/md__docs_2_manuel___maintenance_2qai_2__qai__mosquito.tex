@@ -1,0 +1,368 @@
+\chapter{Configuration et vérification MQTT du boîtier QAI }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito}\index{Configuration et vérification MQTT du boîtier QAI@{Configuration et vérification MQTT du boîtier QAI}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1100}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1100}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1101}{}\doxysection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1101}
+Cette procédure décrit l\textquotesingle{}installation, la configuration et la vérification du client MQTT utilisé par le boîtier QAI pour communiquer avec le serveur de supervision {\bfseries{vmmonitoring}}.
+
+Le boîtier utilise :\+
+
+
+\begin{DoxyItemize}
+\item MQTT sur TLS (port 8883)
+\item Authentification par identifiant et mot de passe
+\item Vérification du certificat du serveur MQTT
+\end{DoxyItemize}
+
+Serveur MQTT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+
+
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{8883}
+
+\end{DoxyCode}
+
+
+Utilisateur MQTT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{boitier\_qai}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1103}{}\doxysection{\texorpdfstring{Installation des outils MQTT}{Installation des outils MQTT}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1103}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1104}{}\doxysubsection{\texorpdfstring{Mise à jour du système}{Mise à jour du système}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1104}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+\DoxyCodeLine{sudo\ apt\ upgrade\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1105}{}\doxysubsection{\texorpdfstring{Installation des clients MQTT}{Installation des clients MQTT}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1105}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ mosquitto-\/clients\ -\/y}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ -\/-\/help}
+\DoxyCodeLine{mosquitto\_sub\ -\/-\/help}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1107}{}\doxysection{\texorpdfstring{Installation du certificat TLS}{Installation du certificat TLS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1107}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1108}{}\doxysubsection{\texorpdfstring{Création du répertoire}{Création du répertoire}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1108}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mkdir\ -\/p\ /etc/mosquitto/certs}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1109}{}\doxysubsection{\texorpdfstring{Copie du certificat depuis vmmonitoring}{Copie du certificat depuis vmmonitoring}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1109}
+Depuis le serveur (attention à la configuration de SSH qui a pu être vérouillée) :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{scp\ /etc/mosquitto/certs/server.crt\ adminmonitor@IP\_BOITIER:/tmp/}
+
+\end{DoxyCode}
+
+
+Sur le Raspberry :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ cp\ /tmp/server.crt\ /etc/mosquitto/certs/server.crt}
+\DoxyCodeLine{sudo\ chmod\ 660\ /etc/mosquitto/certs/server.crt}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1111}{}\doxysection{\texorpdfstring{Configuration MQTT}{Configuration MQTT}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1111}
+Le fichier de configuration est situé dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai/scripts/config/.env}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /opt/qai/scripts/config/.env}
+
+\end{DoxyCode}
+
+
+Configuration attendue :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MQTT\_BROKER=vmmonitoring.eryann.lan}
+\DoxyCodeLine{MQTT\_PORT=8883}
+\DoxyCodeLine{MQTT\_USER=boitier\_qai}
+\DoxyCodeLine{MQTT\_PASSWORD=xxxxxxxx}
+\DoxyCodeLine{MQTT\_CERT=/etc/mosquitto/certs/server.crt}
+\DoxyCodeLine{}
+\DoxyCodeLine{MQTT\_KEEPALIVE=60}
+\DoxyCodeLine{MQTT\_RECONNECT\_MIN\_DELAY=5}
+\DoxyCodeLine{MQTT\_RECONNECT\_MAX\_DELAY=60}
+\DoxyCodeLine{MQTT\_QOS=1}
+\DoxyCodeLine{MQTT\_PUBLISH\_TIMEOUT=5}
+\DoxyCodeLine{}
+\DoxyCodeLine{MQTT\_TOPIC\_ANNONCE=qai/boitiers/annonce}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1113}{}\doxysection{\texorpdfstring{Vérification du certificat}{Vérification du certificat}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1113}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1114}{}\doxysubsection{\texorpdfstring{Présence du certificat}{Présence du certificat}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1114}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/l\ /etc/mosquitto/certs/server.crt}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/rw-\/rw-\/-\/-\/-\/\ adminmonitor\ adminmonitor\ server.crt}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1115}{}\doxysubsection{\texorpdfstring{Vérification du certificat}{Vérification du certificat}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1115}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{openssl\ x509\ -\/in\ /etc/mosquitto/certs/server.crt\ -\/text\ -\/noout}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1116}{}\doxysubsection{\texorpdfstring{Vérification de la date d\textquotesingle{}expiration}{Vérification de la date d\textquotesingle{}expiration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1116}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{openssl\ x509\ -\/enddate\ -\/noout\ -\/in\ /etc/mosquitto/certs/server.crt}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{notAfter=May\ 6\ 09:19:09\ 2036\ GMT}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1118}{}\doxysection{\texorpdfstring{Vérification réseau}{Vérification réseau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1118}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1119}{}\doxysubsection{\texorpdfstring{Résolution DNS}{Résolution DNS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1119}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{getent\ hosts\ vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.71.10\ vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1120}{}\doxysubsection{\texorpdfstring{Test de connectivité}{Test de connectivité}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1120}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ -\/c\ 4\ vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1121}{}\doxysubsection{\texorpdfstring{Vérification du port MQTT}{Vérification du port MQTT}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1121}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nc\ -\/vz\ vmmonitoring.eryann.lan\ 8883}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Connection\ to\ vmmonitoring.eryann.lan\ 8883\ port\ [tcp/*]\ succeeded!}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1123}{}\doxysection{\texorpdfstring{Vérification TLS}{Vérification TLS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1123}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{openssl\ s\_client\ \(\backslash\)}
+\DoxyCodeLine{-\/connect\ vmmonitoring.eryann.lan:8883\ \(\backslash\)}
+\DoxyCodeLine{-\/CAfile\ /etc/mosquitto/certs/server.crt}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Verification:\ OK}
+\DoxyCodeLine{Verify\ return\ code:\ 0\ (ok)}
+
+\end{DoxyCode}
+
+
+Le certificat présenté par le broker est alors reconnu comme valide.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1125}{}\doxysection{\texorpdfstring{Vérification MQTT}{Vérification MQTT}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1125}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1126}{}\doxysubsection{\texorpdfstring{Publication d\textquotesingle{}un message de test}{Publication d\textquotesingle{}un message de test}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1126}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ boitier\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MOT\_DE\_PASSE'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ qai/boitiers/annonce\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}test"{}:"{}ok"{}\}'\ \(\backslash\)}
+\DoxyCodeLine{-\/d}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Client\ xxxx\ sending\ CONNECT}
+\DoxyCodeLine{Client\ xxxx\ received\ CONNACK\ (0)}
+\DoxyCodeLine{Client\ xxxx\ sending\ PUBLISH}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1128}{}\doxysubsection{\texorpdfstring{Vérification depuis le serveur}{Vérification depuis le serveur}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1128}
+Sur vmmonitoring :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ localhost\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MOT\_DE\_PASSE'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ '\#'}
+
+\end{DoxyCode}
+
+
+Le message de test doit apparaître.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1130}{}\doxysection{\texorpdfstring{Topics MQTT utilisés}{Topics MQTT utilisés}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1130}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Topic  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Direction  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+{\ttfamily qai/\+boitiers/\+annonce}  &Boîtier → Serveur  &Annonce du boîtier  \\
+{\ttfamily qai/\+boitiers/\+\texorpdfstring{$<$}{<}mac\texorpdfstring{$>$}{>}/\+status}  &Boîtier → Serveur  &État du boîtier  \\
+{\ttfamily qai/\+mesures/\+\texorpdfstring{$<$}{<}mac\texorpdfstring{$>$}{>}}  &Boîtier → Serveur  &Mesures de qualité d\textquotesingle{}air  \\
+{\ttfamily qai/\+boitiers/\+\texorpdfstring{$<$}{<}mac\texorpdfstring{$>$}{>}/\+config}  &Serveur → Boîtier  &Configuration du boîtier  \\
+{\ttfamily qai/\+boitiers/\+\texorpdfstring{$<$}{<}mac\texorpdfstring{$>$}{>}/\+cmd}  &Serveur → Boîtier  &Commandes envoyées au boîtier  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1132}{}\doxysection{\texorpdfstring{Vérification des paquets installés}{Vérification des paquets installés}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1132}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dpkg\ -\/l\ |\ grep\ mosquitto}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{libmosquitto1}
+\DoxyCodeLine{mosquitto-\/clients}
+
+\end{DoxyCode}
+
+
+La présence du paquet {\ttfamily mosquitto} n\textquotesingle{}est pas nécessaire au fonctionnement du boîtier car celui-\/ci agit uniquement comme client MQTT.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1134}{}\doxysection{\texorpdfstring{Vérification du service QAI}{Vérification du service QAI}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1134}
+Contrôle du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ status\ qai}
+
+\end{DoxyCode}
+
+
+Suivi des journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ journalctl\ -\/u\ qai\ -\/f}
+
+\end{DoxyCode}
+
+
+Au démarrage du service, les publications suivantes doivent être observées sur le broker :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai/boitiers/annonce}
+\DoxyCodeLine{qai/boitiers/<mac>/status}
+\DoxyCodeLine{qai/mesures/<mac>}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1136}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito_autotoc_md1136}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+opt/\+qai/\+scripts/\+config/\+.env}  &Configuration MQTT  \\
+{\ttfamily /\+etc/\+mosquitto/\+certs/\+server.crt}  &Certificat TLS du serveur  \\
+{\ttfamily /\+opt/\+qai/\+scripts/\+main.py}  &Programme principal  \\
+{\ttfamily /\+opt/\+qai/\+scripts/\+modules/\+}  &Modules du projet  \\
+{\ttfamily /\+var/\+log/\+syslog}  &Journaux système  \\
+&\\
+Cette procédure permet de valider la configuration réseau, TLS et MQTT du boîtier QAI avant son déploiement.  &\\
+\end{DoxyTable}

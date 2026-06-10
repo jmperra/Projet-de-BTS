@@ -1,0 +1,809 @@
+\chapter{Fiche installation de Python 3.\+15 et des bibliothèques QAI sur la VM de monitoring }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python}\index{Fiche installation de Python 3.15 et des bibliothèques QAI sur la VM de monitoring@{Fiche installation de Python 3.15 et des bibliothèques QAI sur la VM de monitoring}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2174}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2174}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2175}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2175}
+La VM de monitoring du projet QAI héberge la partie serveur de l\textquotesingle{}application. Elle exécute les scripts Python qui reçoivent les annonces des boîtiers, les mesures, les statuts et la surveillance des mesures.
+
+Le système conserve son Python Debian. Une version spécifique de Python est installée séparément dans {\ttfamily /\+opt/\+python/\+3.15}. Le projet serveur utilise ensuite un environnement virtuel dédié situé dans {\ttfamily /\+opt/\+qaimonitor/\+venv}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2177}{}\doxysection{\texorpdfstring{Objectifs}{Objectifs}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2177}
+Cette installation permet :\+
+
+
+\begin{DoxyItemize}
+\item de conserver le Python système sans modifier {\ttfamily /\+usr/\+bin/\+python3} ;
+\item d\textquotesingle{}utiliser Python 3.\+15 pour les scripts du serveur QAI ;
+\item d\textquotesingle{}isoler les bibliothèques du projet dans un environnement virtuel ;
+\item d\textquotesingle{}exécuter les traitements Python via des services systemd ;
+\item de faciliter les contrôles, les redémarrages et le dépannage.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2179}{}\doxysection{\texorpdfstring{Arborescence observée dans {\ttfamily /\+opt}}{Arborescence observée dans {\ttfamily /\+opt}}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2179}
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ /opt}
+\DoxyCodeLine{tree\ -\/d}
+
+\end{DoxyCode}
+
+
+Éléments principaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt}
+\DoxyCodeLine{├──\ nodered}
+\DoxyCodeLine{├──\ nodered-\/public}
+\DoxyCodeLine{├──\ python}
+\DoxyCodeLine{│\ \ \ └──\ 3.15}
+\DoxyCodeLine{├──\ qai\_common}
+\DoxyCodeLine{└──\ qaimonitor}
+\DoxyCodeLine{\ \ \ \ ├──\ scripts}
+\DoxyCodeLine{\ \ \ \ │\ \ \ ├──\ config}
+\DoxyCodeLine{\ \ \ \ │\ \ \ ├──\ logs}
+\DoxyCodeLine{\ \ \ \ │\ \ \ └──\ \_\_pycache\_\_}
+\DoxyCodeLine{\ \ \ \ └──\ venv}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ├──\ bin}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ├──\ include}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ └──\ lib}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ └──\ python3.15}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ └──\ site-\/packages}
+
+\end{DoxyCode}
+
+
+Le serveur Python du projet QAI est installé dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}environnement virtuel utilisé par les scripts serveur est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor/venv}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2181}{}\doxysection{\texorpdfstring{Vérification du Python système}{Vérification du Python système}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2181}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python3\ -\/-\/version}
+\DoxyCodeLine{which\ python3}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/bin/python3}
+
+\end{DoxyCode}
+
+
+Le Python système doit rester celui fourni par Debian. Il ne doit pas être remplacé.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2183}{}\doxysection{\texorpdfstring{Python 3.\+15 installé dans {\ttfamily /\+opt}}{Python 3.\+15 installé dans {\ttfamily /\+opt}}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2183}
+Python 3.\+15 est installé dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15}
+
+\end{DoxyCode}
+
+
+Commande de contrôle :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15/bin/python3.15\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Python\ 3.15.0b1}
+
+\end{DoxyCode}
+
+
+Cette installation est indépendante du Python système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2185}{}\doxysection{\texorpdfstring{Pourquoi ne pas remplacer le Python système ?}{Pourquoi ne pas remplacer le Python système ?}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2185}
+Sur Debian, Python est utilisé par plusieurs composants système :\+
+
+
+\begin{DoxyItemize}
+\item gestionnaire de paquets ;
+\item scripts d\textquotesingle{}administration ;
+\item services système ;
+\item outils réseau ;
+\item modules installés avec {\ttfamily apt}.
+\end{DoxyItemize}
+
+Modifier {\ttfamily /\+usr/\+bin/\+python3} pourrait provoquer des erreurs système. La solution retenue consiste donc à installer Python 3.\+15 dans {\ttfamily /\+opt/\+python/\+3.15}, puis à utiliser un environnement virtuel dédié au serveur QAI.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2187}{}\doxysection{\texorpdfstring{Création de l\textquotesingle{}environnement virtuel serveur}{Création de l\textquotesingle{}environnement virtuel serveur}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2187}
+Créer le répertoire du projet serveur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mkdir\ -\/p\ /opt/qaimonitor}
+
+\end{DoxyCode}
+
+
+Créer l\textquotesingle{}environnement virtuel :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15/bin/python3.15\ -\/m\ venv\ /opt/qaimonitor/venv}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}environnement virtuel est installé dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor/venv}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2189}{}\doxysection{\texorpdfstring{Vérification de l\textquotesingle{}environnement virtuel}{Vérification de l\textquotesingle{}environnement virtuel}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2189}
+Activer l\textquotesingle{}environnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qaimonitor/venv/bin/activate}
+
+\end{DoxyCode}
+
+
+Contrôler le Python utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{which\ python}
+\DoxyCodeLine{python\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor/venv/bin/python}
+\DoxyCodeLine{Python\ 3.15.0b1}
+
+\end{DoxyCode}
+
+
+Désactiver l\textquotesingle{}environnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2191}{}\doxysection{\texorpdfstring{Récupération du code du projet}{Récupération du code du projet}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2191}
+Le code source du projet est disponible sur Git\+Lab dans les releases :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{https://gitlab.com/jeanmichel.perra/e6mqa/-\//releases}
+
+\end{DoxyCode}
+
+
+Le code serveur est placé dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor/scripts}
+
+\end{DoxyCode}
+
+
+La bibliothèque commune du projet est placée dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qai\_common}
+
+\end{DoxyCode}
+
+
+Arborescence utile :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt}
+\DoxyCodeLine{├──\ python/3.15}
+\DoxyCodeLine{├──\ qai\_common}
+\DoxyCodeLine{└──\ qaimonitor}
+\DoxyCodeLine{\ \ \ \ ├──\ scripts}
+\DoxyCodeLine{\ \ \ \ │\ \ \ ├──\ config}
+\DoxyCodeLine{\ \ \ \ │\ \ \ └──\ logs}
+\DoxyCodeLine{\ \ \ \ └──\ venv}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2193}{}\doxysection{\texorpdfstring{Installation des bibliothèques Python serveur}{Installation des bibliothèques Python serveur}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2193}
+Activer l\textquotesingle{}environnement virtuel :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qaimonitor/venv/bin/activate}
+
+\end{DoxyCode}
+
+
+Mettre à jour les outils Python :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ -\/-\/upgrade\ pip\ setuptools}
+
+\end{DoxyCode}
+
+
+Installer les bibliothèques nécessaires au serveur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ paho-\/mqtt\ python-\/dotenv\ mysql-\/connector-\/python}
+
+\end{DoxyCode}
+
+
+Installer la bibliothèque commune du projet :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ -\/e\ /opt/qai\_common}
+
+\end{DoxyCode}
+
+
+Désactiver l\textquotesingle{}environnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2195}{}\doxysection{\texorpdfstring{Bibliothèques installées}{Bibliothèques installées}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2195}
+Commande de contrôle :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qaimonitor/venv/bin/activate}
+\DoxyCodeLine{pip\ list}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+
+
+Bibliothèques principales observées dans l\textquotesingle{}environnement virtuel :\+
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Bibliothèque  &\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}Version observée  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily paho-\/mqtt}  &\SetCell{r}2.\+1.\+0  &Réception des messages MQTT des boîtiers  \\
+{\ttfamily python-\/dotenv}  &\SetCell{r}1.\+2.\+2  &Chargement des paramètres depuis les fichiers {\ttfamily .env}  \\
+{\ttfamily mysql-\/connector-\/python}  &\SetCell{r}9.\+7.\+0  &Connexion à Maria\+DB/\+\+My\+SQL  \\
+{\ttfamily qai-\/common}  &\SetCell{r}0.\+1.\+0  &Fonctions communes du projet QAI  \\
+{\ttfamily pip}  &\SetCell{r}26.\+1.\+1  &Gestion des paquets Python  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2197}{}\doxysection{\texorpdfstring{Vérification des imports Python}{Vérification des imports Python}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2197}
+Activer l\textquotesingle{}environnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qaimonitor/venv/bin/activate}
+
+\end{DoxyCode}
+
+
+Tester les bibliothèques principales :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ -\/c\ "{}import\ paho.mqtt.client;\ print('paho-\/mqtt\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ dotenv;\ print('python-\/dotenv\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ mysql.connector;\ print('mysql-\/connector-\/python\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ qai\_common;\ print('qai-\/common\ OK')"{}}
+
+\end{DoxyCode}
+
+
+Désactiver :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+
+
+Aucune erreur ne doit apparaître.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2199}{}\doxysection{\texorpdfstring{Scripts Python du serveur de monitoring}{Scripts Python du serveur de monitoring}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2199}
+Les scripts du serveur sont placés dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor/scripts}
+
+\end{DoxyCode}
+
+
+Scripts lancés par systemd :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Script  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily \doxylink{reception__annonce__boitier_8py}{reception\+\_\+annonce\+\_\+boitier.\+py}}  &Réception des annonces MQTT des boîtiers  \\
+{\ttfamily \doxylink{reception__mesures_8py}{reception\+\_\+mesures.\+py}}  &Réception des mesures QAI  \\
+{\ttfamily \doxylink{reception__status__boitier_8py}{reception\+\_\+status\+\_\+boitier.\+py}}  &Réception des statuts des boîtiers  \\
+{\ttfamily \doxylink{surveillance__mesures_8py}{surveillance\+\_\+mesures.\+py}}  &Surveillance de la fraîcheur des mesures  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2201}{}\doxysection{\texorpdfstring{Services systemd du serveur}{Services systemd du serveur}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2201}
+Le serveur utilise plusieurs services systemd, un par traitement Python.
+
+Services observés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qaimonitor-\/annonces.service}
+\DoxyCodeLine{qaimonitor-\/mesures.service}
+\DoxyCodeLine{qaimonitor-\/status.service}
+\DoxyCodeLine{qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Processus observés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor/venv/bin/python\ -\/u\ /opt/qaimonitor/scripts/reception\_annonce\_boitier.py}
+\DoxyCodeLine{/opt/qaimonitor/venv/bin/python\ -\/u\ /opt/qaimonitor/scripts/reception\_mesures.py}
+\DoxyCodeLine{/opt/qaimonitor/venv/bin/python\ -\/u\ /opt/qaimonitor/scripts/reception\_status\_boitier.py}
+\DoxyCodeLine{/opt/qaimonitor/venv/bin/python\ /opt/qaimonitor/scripts/surveillance\_mesures.py}
+
+\end{DoxyCode}
+
+
+Les services utilisent explicitement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor/venv/bin/python}
+
+\end{DoxyCode}
+
+
+Ils n\textquotesingle{}utilisent donc pas le Python système {\ttfamily /\+usr/\+bin/\+python3}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2203}{}\doxysection{\texorpdfstring{Exemple de service systemd}{Exemple de service systemd}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2203}
+Exemple pour le service de réception des annonces :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Unit]}
+\DoxyCodeLine{Description=QAI\ Monitor\ -\/\ réception\ des\ annonces\ boîtiers}
+\DoxyCodeLine{After=network-\/online.target\ mariadb.service\ mosquitto.service}
+\DoxyCodeLine{Wants=network-\/online.target}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Service]}
+\DoxyCodeLine{Type=simple}
+\DoxyCodeLine{User=adminmonitor}
+\DoxyCodeLine{Group=adminmonitor}
+\DoxyCodeLine{WorkingDirectory=/opt/qaimonitor/scripts}
+\DoxyCodeLine{ExecStart=/opt/qaimonitor/venv/bin/python\ -\/u\ /opt/qaimonitor/scripts/reception\_annonce\_boitier.py}
+\DoxyCodeLine{Restart=always}
+\DoxyCodeLine{RestartSec=10}
+\DoxyCodeLine{StandardOutput=journal}
+\DoxyCodeLine{StandardError=journal}
+\DoxyCodeLine{SyslogIdentifier=qaimonitor-\/annonces}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Install]}
+\DoxyCodeLine{WantedBy=multi-\/user.target}
+
+\end{DoxyCode}
+
+
+Le même principe est appliqué aux autres scripts serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2205}{}\doxysection{\texorpdfstring{Activation et redémarrage des services}{Activation et redémarrage des services}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2205}
+Recharger systemd après modification d\textquotesingle{}un service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ daemon-\/reload}
+
+\end{DoxyCode}
+
+
+Activer les services au démarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ enable\ qaimonitor-\/annonces.service}
+\DoxyCodeLine{sudo\ systemctl\ enable\ qaimonitor-\/mesures.service}
+\DoxyCodeLine{sudo\ systemctl\ enable\ qaimonitor-\/status.service}
+\DoxyCodeLine{sudo\ systemctl\ enable\ qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Démarrer les services :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ start\ qaimonitor-\/annonces.service}
+\DoxyCodeLine{sudo\ systemctl\ start\ qaimonitor-\/mesures.service}
+\DoxyCodeLine{sudo\ systemctl\ start\ qaimonitor-\/status.service}
+\DoxyCodeLine{sudo\ systemctl\ start\ qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Redémarrer les services :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ restart\ qaimonitor-\/annonces.service}
+\DoxyCodeLine{sudo\ systemctl\ restart\ qaimonitor-\/mesures.service}
+\DoxyCodeLine{sudo\ systemctl\ restart\ qaimonitor-\/status.service}
+\DoxyCodeLine{sudo\ systemctl\ restart\ qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2207}{}\doxysection{\texorpdfstring{Contrôle des services}{Contrôle des services}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2207}
+Contrôler un service précis :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/annonces.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/status.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Afficher la configuration complète d\textquotesingle{}un service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ cat\ qaimonitor-\/annonces.service}
+\DoxyCodeLine{sudo\ systemctl\ cat\ qaimonitor-\/mesures.service}
+\DoxyCodeLine{sudo\ systemctl\ cat\ qaimonitor-\/status.service}
+\DoxyCodeLine{sudo\ systemctl\ cat\ qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Afficher tous les services QAI détectés dans l\textquotesingle{}état systemd :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ |\ grep\ qai}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qaimonitor-\/annonces.service}
+\DoxyCodeLine{qaimonitor-\/mesures.service}
+\DoxyCodeLine{qaimonitor-\/status.service}
+\DoxyCodeLine{qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2209}{}\doxysection{\texorpdfstring{Correction de commande}{Correction de commande}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2209}
+La commande suivante est incorrecte :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ |\ qai}
+
+\end{DoxyCode}
+
+
+Elle provoque l\textquotesingle{}erreur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{bash:\ qai\ :\ commande\ introuvable}
+
+\end{DoxyCode}
+
+
+Explication :\+ après le caractère {\ttfamily \texorpdfstring{$\vert$}{|}}, le shell attend une commande. Ici, {\ttfamily qai} est interprété comme une commande, mais elle n\textquotesingle{}existe pas.
+
+La bonne commande est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ |\ grep\ qai}
+
+\end{DoxyCode}
+
+
+On peut aussi utiliser :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ list-\/units\ '*qai*'}
+\DoxyCodeLine{systemctl\ list-\/units\ 'qaimonitor-\/*'}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2211}{}\doxysection{\texorpdfstring{Journaux des services}{Journaux des services}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2211}
+Afficher les journaux d\textquotesingle{}un service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/annonces.service}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/mesures.service}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/status.service}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Suivre les journaux en direct :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/annonces.service\ -\/f}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/mesures.service\ -\/f}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/status.service\ -\/f}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/surveillance-\/mesures.service\ -\/f}
+
+\end{DoxyCode}
+
+
+Afficher les journaux récents de tous les services QAI Monitor :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/annonces.service\ -\/u\ qaimonitor-\/mesures.service\ -\/u\ qaimonitor-\/status.service\ -\/u\ qaimonitor-\/surveillance-\/mesures.service\ -\/n\ 100}
+
+\end{DoxyCode}
+
+
+Suivre tous les journaux QAI Monitor en direct :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/annonces.service\ -\/u\ qaimonitor-\/mesures.service\ -\/u\ qaimonitor-\/status.service\ -\/u\ qaimonitor-\/surveillance-\/mesures.service\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2213}{}\doxysection{\texorpdfstring{Éléments de contrôle attendus}{Éléments de contrôle attendus}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2213}
+Le bon fonctionnement est confirmé si :\+
+
+
+\begin{DoxyItemize}
+\item les services {\ttfamily qaimonitor-\/\texorpdfstring{$\ast$}{*}} sont actifs ;
+\item les processus utilisent {\ttfamily /\+opt/\+qaimonitor/\+venv/\+bin/\+python} ;
+\item les scripts du répertoire {\ttfamily /\+opt/\+qaimonitor/\+scripts} sont lancés ;
+\item les imports Python ne génèrent aucune erreur ;
+\item les messages MQTT des boîtiers sont reçus ;
+\item les mesures sont enregistrées en base ;
+\item les statuts des boîtiers sont mis à jour ;
+\item la surveillance des mesures fonctionne.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2215}{}\doxysection{\texorpdfstring{Commandes de contrôle récapitulatives}{Commandes de contrôle récapitulatives}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2215}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2216}{}\doxysubsection{\texorpdfstring{Python système}{Python système}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2216}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python3\ -\/-\/version}
+\DoxyCodeLine{which\ python3}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2217}{}\doxysubsection{\texorpdfstring{Python 3.\+15 installé dans {\ttfamily /\+opt}}{Python 3.\+15 installé dans {\ttfamily /\+opt}}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2217}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15/bin/python3.15\ -\/-\/version}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2218}{}\doxysubsection{\texorpdfstring{Environnement virtuel serveur}{Environnement virtuel serveur}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2218}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qaimonitor/venv/bin/activate}
+\DoxyCodeLine{which\ python}
+\DoxyCodeLine{python\ -\/-\/version}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2219}{}\doxysubsection{\texorpdfstring{Bibliothèques serveur}{Bibliothèques serveur}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2219}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qaimonitor/venv/bin/activate}
+\DoxyCodeLine{pip\ list}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2220}{}\doxysubsection{\texorpdfstring{Imports Python}{Imports Python}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2220}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qaimonitor/venv/bin/activate}
+\DoxyCodeLine{python\ -\/c\ "{}import\ paho.mqtt.client;\ print('paho-\/mqtt\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ dotenv;\ print('python-\/dotenv\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ mysql.connector;\ print('mysql-\/connector-\/python\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ qai\_common;\ print('qai-\/common\ OK')"{}}
+\DoxyCodeLine{deactivate}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2221}{}\doxysubsection{\texorpdfstring{Services QAI Monitor}{Services QAI Monitor}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2221}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ |\ grep\ qai}
+\DoxyCodeLine{systemctl\ list-\/units\ '*qai*'}
+\DoxyCodeLine{systemctl\ list-\/units\ 'qaimonitor-\/*'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2222}{}\doxysubsection{\texorpdfstring{Journaux}{Journaux}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2222}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/annonces.service\ -\/f}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/mesures.service\ -\/f}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/status.service\ -\/f}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/surveillance-\/mesures.service\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2224}{}\doxysection{\texorpdfstring{Procédure de dépannage}{Procédure de dépannage}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2224}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Problème  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Vérification  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Correction possible  \\
+Mauvais Python utilisé  &{\ttfamily which python}  &Activer {\ttfamily /\+opt/\+qaimonitor/\+venv}  \\
+Python système modifié  &{\ttfamily which python3}  &Ne pas modifier {\ttfamily /\+usr/\+bin/\+python3}  \\
+Bibliothèque absente  &{\ttfamily pip list}  &Réinstaller dans le venv serveur  \\
+Erreur d\textquotesingle{}import  &{\ttfamily python -\/c "{}import module"{}}  &Installer le module manquant  \\
+Service arrêté  &{\ttfamily systemctl status qaimonitor-\/...}  &{\ttfamily sudo systemctl restart qaimonitor-\/...}  \\
+Erreur au démarrage  &{\ttfamily journalctl -\/u qaimonitor-\/...}  &Lire les journaux du service concerné  \\
+Service non activé  &{\ttfamily systemctl is-\/enabled qaimonitor-\/...}  &{\ttfamily sudo systemctl enable qaimonitor-\/...}  \\
+Commande avec pipe incorrecte  &{\ttfamily systemctl status \textbackslash{}\texorpdfstring{$\vert$}{|} qai}  &Utiliser {\ttfamily systemctl status \textbackslash{}\texorpdfstring{$\vert$}{|} grep qai}  \\
+Base de données inaccessible  &logs du service mesures  &Vérifier Maria\+DB/\+\+My\+SQL et la configuration  \\
+Broker MQTT inaccessible  &logs annonces/\+mesures/\+status  &Vérifier Mosquitto et les paramètres MQTT  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2226}{}\doxysection{\texorpdfstring{Fichiers et répertoires importants}{Fichiers et répertoires importants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2226}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Chemin  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+usr/\+bin/\+python3}  &Python système Debian  \\
+{\ttfamily /\+opt/\+python/\+3.15}  &Installation indépendante de Python 3.\+15  \\
+{\ttfamily /\+opt/\+python/\+3.15/\+bin/\+python3.\+15}  &Exécutable Python 3.\+15  \\
+{\ttfamily /\+opt/\+qaimonitor}  &Répertoire principal du serveur QAI Monitor  \\
+{\ttfamily /\+opt/\+qaimonitor/\+venv}  &Environnement virtuel Python du serveur  \\
+{\ttfamily /\+opt/\+qaimonitor/\+venv/\+bin/\+python}  &Python utilisé par les services serveur  \\
+{\ttfamily /\+opt/\+qaimonitor/\+scripts}  &Scripts Python du serveur  \\
+{\ttfamily /\+opt/\+qaimonitor/\+scripts/\+config}  &Configuration des scripts serveur  \\
+{\ttfamily /\+opt/\+qaimonitor/\+scripts/\+logs}  &Répertoire de logs applicatifs si utilisé  \\
+{\ttfamily /\+opt/\+qai\+\_\+common}  &Bibliothèque commune du projet  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+qaimonitor-\/annonces.service}  &Service de réception des annonces  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+qaimonitor-\/mesures.service}  &Service de réception des mesures  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+qaimonitor-\/status.service}  &Service de réception des statuts  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+qaimonitor-\/surveillance-\/mesures.service}  &Service de surveillance des mesures  \\
+{\ttfamily /\+var/\+log/\+journal}  &Journaux systemd  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2228}{}\doxysection{\texorpdfstring{Synthèse}{Synthèse}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python_autotoc_md2228}
+La VM de monitoring conserve le Python système Debian :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/bin/python3}
+
+\end{DoxyCode}
+
+
+Une version indépendante de Python est installée dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/python/3.15}
+
+\end{DoxyCode}
+
+
+Le serveur QAI Monitor utilise l\textquotesingle{}environnement virtuel :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor/venv}
+
+\end{DoxyCode}
+
+
+Les services systemd lancent les scripts avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/qaimonitor/venv/bin/python}
+
+\end{DoxyCode}
+
+
+Les services actifs observés sont :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qaimonitor-\/annonces.service}
+\DoxyCodeLine{qaimonitor-\/mesures.service}
+\DoxyCodeLine{qaimonitor-\/status.service}
+\DoxyCodeLine{qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Cette organisation isole les traitements Python du serveur QAI du système Debian, tout en assurant un démarrage automatique et une supervision par systemd. 

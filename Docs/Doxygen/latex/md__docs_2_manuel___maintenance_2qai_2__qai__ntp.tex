@@ -1,0 +1,322 @@
+\chapter{Fiche configuration de la synchronisation horaire NTP }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp}\index{Fiche configuration de la synchronisation horaire NTP@{Fiche configuration de la synchronisation horaire NTP}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1137}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1137}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1138}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1138}
+La synchronisation horaire du boîtier QAI est assurée par le service {\bfseries{systemd-\/timesyncd}} intégré à Debian.
+
+Ce service permet de maintenir l\textquotesingle{}horloge système à l\textquotesingle{}heure en interrogeant périodiquement un serveur NTP ({\itshape Network Time Protocol}).
+
+Dans le projet QAI, la synchronisation horaire est indispensable afin de garantir la cohérence :\+
+
+
+\begin{DoxyItemize}
+\item des mesures de qualité de l\textquotesingle{}air ;
+\item des journaux système ;
+\item des échanges MQTT ;
+\item de la supervision Zabbix ;
+\item des événements de sécurité enregistrés par Auditd et Fail2\+Ban.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1140}{}\doxysection{\texorpdfstring{2. Service utilisé}{2. Service utilisé}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1140}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1141}{}\doxysubsection{\texorpdfstring{Vérifier l\textquotesingle{}état du service}{Vérifier l\textquotesingle{}état du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1141}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ systemd-\/timesyncd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1142}{}\doxysubsection{\texorpdfstring{Vérifier son activation au démarrage}{Vérifier son activation au démarrage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1142}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ systemd-\/timesyncd}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1144}{}\doxysection{\texorpdfstring{3. Fichier de configuration}{3. Fichier de configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1144}
+Le service est configuré dans le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/timesyncd.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1146}{}\doxysection{\texorpdfstring{4. Configuration du serveur NTP}{4. Configuration du serveur NTP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1146}
+Éditer le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nano\ /etc/systemd/timesyncd.conf}
+
+\end{DoxyCode}
+
+
+Configuration utilisée sur le boîtier QAI :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Time]}
+\DoxyCodeLine{NTP=ntp.eryann.lan}
+\DoxyCodeLine{FallbackNTP=pool.ntp.org}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1147}{}\doxysubsection{\texorpdfstring{Explications}{Explications}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1147}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+NTP  &Serveur NTP principal  \\
+Fallback\+NTP  &Serveur de secours utilisé en cas d\textquotesingle{}indisponibilité du serveur principal  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1148}{}\doxysubsection{\texorpdfstring{Serveur principal}{Serveur principal}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1148}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ntp.eryann.lan}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1149}{}\doxysubsection{\texorpdfstring{Serveur de secours}{Serveur de secours}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1149}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pool.ntp.org}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1151}{}\doxysection{\texorpdfstring{5. Application de la configuration}{5. Application de la configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1151}
+Après modification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ systemd-\/timesyncd}
+
+\end{DoxyCode}
+
+
+Vérifier que le service est actif :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ systemd-\/timesyncd}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1153}{}\doxysection{\texorpdfstring{6. Vérification de la synchronisation}{6. Vérification de la synchronisation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1153}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1154}{}\doxysubsection{\texorpdfstring{Vérification générale}{Vérification générale}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1154}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timedatectl}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{System\ clock\ synchronized:\ yes}
+\DoxyCodeLine{NTP\ service:\ active}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1155}{}\doxysubsection{\texorpdfstring{Vérification détaillée}{Vérification détaillée}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1155}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timedatectl\ timesync-\/status}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Server:\ 192.168.71.10\ (ntp.eryann.lan)}
+\DoxyCodeLine{Poll\ interval:\ 34min\ 8s}
+\DoxyCodeLine{Leap:\ normal}
+\DoxyCodeLine{Stratum:\ 2}
+
+\end{DoxyCode}
+
+
+Cette commande permet de vérifier :\+
+
+
+\begin{DoxyItemize}
+\item le serveur NTP utilisé ;
+\item la qualité de la synchronisation ;
+\item le délai réseau ;
+\item l\textquotesingle{}offset de l\textquotesingle{}horloge.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1157}{}\doxysection{\texorpdfstring{7. Vérification de la configuration active}{7. Vérification de la configuration active}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1157}
+Afficher les paramètres chargés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timedatectl\ show-\/timesync\ -\/-\/all}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ServerName=ntp.eryann.lan}
+\DoxyCodeLine{ServerAddress=192.168.71.10}
+\DoxyCodeLine{FallbackNTPServers=pool.ntp.org}
+
+\end{DoxyCode}
+
+
+Cette sortie confirme le serveur réellement utilisé par le système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1159}{}\doxysection{\texorpdfstring{8. Vérification de la résolution DNS}{8. Vérification de la résolution DNS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1159}
+Le serveur NTP étant configuré par son nom DNS, il est nécessaire de vérifier sa résolution.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1160}{}\doxysubsection{\texorpdfstring{Vérification DNS}{Vérification DNS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1160}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{getent\ hosts\ ntp.eryann.lan}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.71.10\ ntp.eryann.lan}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1161}{}\doxysubsection{\texorpdfstring{Test réseau}{Test réseau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1161}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ -\/c\ 4\ ntp.eryann.lan}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1163}{}\doxysection{\texorpdfstring{9. Consultation des journaux}{9. Consultation des journaux}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1163}
+Afficher les événements liés à la synchronisation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ systemd-\/timesyncd}
+
+\end{DoxyCode}
+
+
+Afficher les derniers événements :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ systemd-\/timesyncd\ -\/n\ 50}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1165}{}\doxysection{\texorpdfstring{10. Procédure de dépannage}{10. Procédure de dépannage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1165}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1166}{}\doxysubsection{\texorpdfstring{Vérifier la connectivité réseau}{Vérifier la connectivité réseau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1166}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ -\/c\ 4\ ntp.eryann.lan}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1167}{}\doxysubsection{\texorpdfstring{Vérifier la résolution DNS}{Vérifier la résolution DNS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1167}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{getent\ hosts\ ntp.eryann.lan}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1168}{}\doxysubsection{\texorpdfstring{Vérifier le service}{Vérifier le service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1168}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ systemd-\/timesyncd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1169}{}\doxysubsection{\texorpdfstring{Redémarrer le service}{Redémarrer le service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1169}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ systemd-\/timesyncd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1170}{}\doxysubsection{\texorpdfstring{Vérifier la synchronisation}{Vérifier la synchronisation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1170}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timedatectl\ timesync-\/status}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1172}{}\doxysection{\texorpdfstring{11. Procédure de contrôle périodique}{11. Procédure de contrôle périodique}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1172}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1173}{}\doxysubsection{\texorpdfstring{Vérifier que l\textquotesingle{}horloge est synchronisée}{Vérifier que l\textquotesingle{}horloge est synchronisée}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1173}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timedatectl}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{System\ clock\ synchronized:\ yes}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1174}{}\doxysubsection{\texorpdfstring{Vérifier le serveur utilisé}{Vérifier le serveur utilisé}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1174}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timedatectl\ timesync-\/status}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Server:\ 192.168.71.10\ (ntp.eryann.lan)}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1175}{}\doxysubsection{\texorpdfstring{Vérifier les journaux}{Vérifier les journaux}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1175}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ systemd-\/timesyncd\ -\/n\ 20}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1177}{}\doxysection{\texorpdfstring{12. Intérêt dans le projet QAI}{12. Intérêt dans le projet QAI}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ntp_autotoc_md1177}
+La synchronisation horaire garantit :\+
+
+
+\begin{DoxyItemize}
+\item l\textquotesingle{}horodatage exact des mesures de qualité de l\textquotesingle{}air ;
+\item la cohérence des journaux système ;
+\item la corrélation des événements de supervision ;
+\item la traçabilité des opérations d\textquotesingle{}administration ;
+\item le bon fonctionnement des mécanismes de sécurité.
+\end{DoxyItemize}
+
+L\textquotesingle{}utilisation du serveur interne {\bfseries{ntp.\+eryann.\+lan}} permet également de conserver une source de temps commune à l\textquotesingle{}ensemble de l\textquotesingle{}infrastructure du projet. 

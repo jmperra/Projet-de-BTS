@@ -1,0 +1,638 @@
+\chapter{Fiche configuration et durcissement du service SSH }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd}\index{Fiche configuration et durcissement du service SSH@{Fiche configuration et durcissement du service SSH}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1309}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1309}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1310}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1310}
+Le protocole {\bfseries{SSH}} (Secure Shell) permet l\textquotesingle{}administration distante sécurisée d\textquotesingle{}un système Linux. Il est utilisé sur le serveur QAI pour réaliser les opérations de maintenance, de supervision et d\textquotesingle{}administration sans nécessiter d\textquotesingle{}accès physique à la machine.
+
+Par défaut, certaines options du serveur SSH peuvent représenter un risque de sécurité. Une configuration de durcissement a donc été mise en place afin de limiter les possibilités d\textquotesingle{}attaque et de renforcer la protection des accès distants.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1312}{}\doxysection{\texorpdfstring{1. Installation du service SSH}{1. Installation du service SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1312}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1313}{}\doxysubsection{\texorpdfstring{Installation du paquet Open\+SSH}{Installation du paquet Open\+SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1313}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ openssh-\/server\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1314}{}\doxysubsection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1314}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ssh}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{●\ ssh.service\ -\/\ OpenBSD\ Secure\ Shell\ server}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+Le service SSH est activé au démarrage du système et écoute sur le port TCP 22.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1316}{}\doxysection{\texorpdfstring{2. Mise en place de l\textquotesingle{}authentification par clé SSH}{2. Mise en place de l\textquotesingle{}authentification par clé SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1316}
+Afin de renforcer la sécurité des accès distants, le serveur QAI utilise une authentification par clé publique SSH. Cette méthode remplace l\textquotesingle{}utilisation des mots de passe et réduit fortement les risques d\textquotesingle{}attaque par force brute.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1317}{}\doxysubsection{\texorpdfstring{Génération de la paire de clés}{Génération de la paire de clés}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1317}
+Depuis le poste d\textquotesingle{}administration, une paire de clés ED25519 est générée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh-\/keygen\ -\/t\ ed25519\ -\/a\ 100}
+
+\end{DoxyCode}
+
+
+Cette commande crée les fichiers :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\string~/.ssh/id\_ed25519}
+\DoxyCodeLine{\string~/.ssh/id\_ed25519.pub}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily id\+\_\+ed25519} :\+ clé privée conservée sur le poste d\textquotesingle{}administration ;
+\item {\ttfamily id\+\_\+ed25519.\+pub} :\+ clé publique à transmettre au serveur.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1319}{}\doxysubsection{\texorpdfstring{Copie de la clé publique sur le serveur}{Copie de la clé publique sur le serveur}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1319}
+La clé publique est installée sur le compte d\textquotesingle{}administration à l\textquotesingle{}aide de la commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh-\/copy-\/id\ adminmonitor@192.168.70.13}
+
+\end{DoxyCode}
+
+
+La clé est automatiquement ajoutée dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/home/adminmonitor/.ssh/authorized\_keys}
+
+\end{DoxyCode}
+
+
+Une fois la copie effectuée, l\textquotesingle{}utilisateur peut se connecter au serveur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh\ adminmonitor@192.168.70.13}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1321}{}\doxysubsection{\texorpdfstring{Vérification de l\textquotesingle{}authentification}{Vérification de l\textquotesingle{}authentification}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1321}
+Les journaux SSH indiquent :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Accepted\ publickey\ for\ adminmonitor}
+
+\end{DoxyCode}
+
+
+Cette entrée confirme que l\textquotesingle{}utilisateur a été authentifié à l\textquotesingle{}aide de sa clé publique.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1323}{}\doxysection{\texorpdfstring{3. Organisation de la configuration}{3. Organisation de la configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1323}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1324}{}\doxysubsection{\texorpdfstring{Fichier principal}{Fichier principal}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1324}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1325}{}\doxysubsection{\texorpdfstring{Fichiers complémentaires}{Fichiers complémentaires}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1325}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/50-\/cloud-\/init.conf}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/98-\/banner.conf}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/99-\/rpi-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1326}{}\doxysubsubsection{\texorpdfstring{Rôle des fichiers}{Rôle des fichiers}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1326}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+50-\/cloud-\/init.\+conf  &Paramètres générés automatiquement par Cloud-\/\+Init  \\
+98-\/banner.\+conf  &Affichage de la bannière légale  \\
+99-\/rpi-\/e6-\/hardening.\+conf  &Paramètres de durcissement SSH du projet QAI  \\
+\end{DoxyTable}
+
+
+Le durcissement du service SSH est centralisé dans le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/99-\/rpi-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1328}{}\doxysection{\texorpdfstring{4. Configuration de sécurité appliquée}{4. Configuration de sécurité appliquée}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1328}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1329}{}\doxysubsection{\texorpdfstring{Interdiction de la connexion directe de root}{Interdiction de la connexion directe de root}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1329}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PermitRootLogin\ no}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1330}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1330}
+Le compte root ne peut pas se connecter directement via SSH.
+
+L\textquotesingle{}administrateur doit d\textquotesingle{}abord ouvrir une session avec son compte personnel puis utiliser :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo}
+
+\end{DoxyCode}
+
+
+Cette mesure réduit les risques liés aux attaques ciblant directement le compte administrateur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1332}{}\doxysubsection{\texorpdfstring{Authentification par clé publique obligatoire}{Authentification par clé publique obligatoire}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1332}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PubkeyAuthentication\ yes}
+\DoxyCodeLine{PasswordAuthentication\ no}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1333}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1333}
+L\textquotesingle{}authentification par mot de passe est désactivée.
+
+Seules les clés SSH autorisées permettent d\textquotesingle{}accéder au serveur.
+
+Cette configuration protège efficacement contre :\+
+
+
+\begin{DoxyItemize}
+\item les attaques par force brute ;
+\item les attaques par dictionnaire ;
+\item le vol de mots de passe.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1335}{}\doxysubsection{\texorpdfstring{Interdiction des mots de passe vides}{Interdiction des mots de passe vides}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1335}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PermitEmptyPasswords\ no}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1336}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1336}
+Les comptes possédant un mot de passe vide ne peuvent pas être utilisés pour ouvrir une session SSH.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1338}{}\doxysubsection{\texorpdfstring{Désactivation de l\textquotesingle{}authentification interactive}{Désactivation de l\textquotesingle{}authentification interactive}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1338}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{KbdInteractiveAuthentication\ no}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1339}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1339}
+L\textquotesingle{}authentification interactive PAM est désactivée.
+
+Le serveur n\textquotesingle{}accepte que l\textquotesingle{}authentification par clé publique.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1341}{}\doxysubsection{\texorpdfstring{Restriction des utilisateurs autorisés}{Restriction des utilisateurs autorisés}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1341}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowUsers\ adminmonitor}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1342}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1342}
+L\textquotesingle{}accès SSH est limité au seul compte d\textquotesingle{}administration du projet QAI.
+
+Même si un nouvel utilisateur est créé sur le système, il ne pourra pas ouvrir de session SSH tant qu\textquotesingle{}il n\textquotesingle{}est pas explicitement autorisé.
+
+Cette mesure applique le principe du moindre privilège.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1344}{}\doxysubsection{\texorpdfstring{Limitation des tentatives d\textquotesingle{}authentification}{Limitation des tentatives d\textquotesingle{}authentification}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1344}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MaxAuthTries\ 3}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1345}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1345}
+Après trois tentatives échouées, la connexion est automatiquement fermée.
+
+Cette mesure ralentit les attaques automatisées.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1347}{}\doxysubsection{\texorpdfstring{Limitation des sessions simultanées}{Limitation des sessions simultanées}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1347}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MaxSessions\ 2}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1348}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1348}
+Chaque connexion SSH est limitée à deux sessions simultanées.
+
+Cette restriction réduit certains abus liés au multiplexage des connexions.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1350}{}\doxysubsection{\texorpdfstring{Limitation des connexions simultanées non authentifiées}{Limitation des connexions simultanées non authentifiées}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1350}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MaxStartups\ 3:50:6}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1351}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1351}
+Cette directive limite le nombre de connexions SSH en attente d\textquotesingle{}authentification.
+
+Elle réduit l\textquotesingle{}impact des attaques automatisées visant à saturer le service SSH.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1353}{}\doxysubsection{\texorpdfstring{Réduction du délai d\textquotesingle{}authentification}{Réduction du délai d\textquotesingle{}authentification}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1353}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LoginGraceTime\ 30}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1354}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1354}
+L\textquotesingle{}utilisateur dispose de 30 secondes pour s\textquotesingle{}authentifier.
+
+Passé ce délai, la connexion est automatiquement fermée.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1356}{}\doxysubsection{\texorpdfstring{Fermeture automatique des sessions inactives}{Fermeture automatique des sessions inactives}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1356}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ClientAliveInterval\ 300}
+\DoxyCodeLine{ClientAliveCountMax\ 2}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1357}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1357}
+Le serveur vérifie toutes les cinq minutes que le client est toujours actif.
+
+Après deux absences de réponse, la session est fermée.
+
+La déconnexion intervient après environ dix minutes d\textquotesingle{}inactivité.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1359}{}\doxysubsection{\texorpdfstring{Désactivation du TCP Keep\+Alive}{Désactivation du TCP Keep\+Alive}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1359}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{TCPKeepAlive\ no}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1360}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1360}
+Les paquets TCP Keep\+Alive sont désactivés afin d\textquotesingle{}éviter certaines sessions persistantes inutiles.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1362}{}\doxysubsection{\texorpdfstring{Désactivation des mécanismes de redirection}{Désactivation des mécanismes de redirection}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1362}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DisableForwarding\ yes}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1363}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1363}
+Cette directive désactive l\textquotesingle{}ensemble des mécanismes de redirection proposés par SSH :\+
+
+
+\begin{DoxyItemize}
+\item transfert TCP ;
+\item transfert X11 ;
+\item transfert d\textquotesingle{}agent SSH ;
+\item transfert de sockets Unix.
+\end{DoxyItemize}
+
+Ces fonctionnalités n\textquotesingle{}étant pas nécessaires au fonctionnement du projet QAI, leur désactivation réduit la surface d\textquotesingle{}attaque du serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1365}{}\doxysubsection{\texorpdfstring{Journalisation renforcée}{Journalisation renforcée}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1365}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LogLevel\ VERBOSE}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1366}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1366}
+Le serveur enregistre davantage d\textquotesingle{}informations concernant les connexions :\+
+
+
+\begin{DoxyItemize}
+\item adresse IP source ;
+\item utilisateur connecté ;
+\item clé publique utilisée ;
+\item tentatives d\textquotesingle{}authentification.
+\end{DoxyItemize}
+
+Cette journalisation facilite les audits de sécurité.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1368}{}\doxysection{\texorpdfstring{5. Bannière légale}{5. Bannière légale}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1368}
+Le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/issue.net}
+
+\end{DoxyCode}
+
+
+est affiché avant l\textquotesingle{}authentification grâce à la directive :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Banner\ /etc/issue.net}
+
+\end{DoxyCode}
+
+
+Message affiché :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Accès\ réservé\ aux\ utilisateurs\ autorisés.}
+\DoxyCodeLine{Toutes\ les\ connexions\ sont\ journalisées.}
+
+\end{DoxyCode}
+
+
+Cette bannière informe les utilisateurs du caractère contrôlé et surveillé du système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1370}{}\doxysection{\texorpdfstring{6. Vérification de la configuration}{6. Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1370}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1371}{}\doxysubsection{\texorpdfstring{Vérification de la syntaxe}{Vérification de la syntaxe}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1371}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/t}
+
+\end{DoxyCode}
+
+
+Si aucune erreur n\textquotesingle{}est affichée, la configuration est valide.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1373}{}\doxysubsection{\texorpdfstring{Rechargement du service}{Rechargement du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1373}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ reload\ ssh}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1375}{}\doxysubsection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1375}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ssh}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+Le service SSH fonctionne correctement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1377}{}\doxysubsection{\texorpdfstring{Vérification de la configuration effective}{Vérification de la configuration effective}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1377}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/T}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{logingracetime\ 30}
+\DoxyCodeLine{maxauthtries\ 3}
+\DoxyCodeLine{maxsessions\ 2}
+\DoxyCodeLine{clientaliveinterval\ 300}
+\DoxyCodeLine{clientalivecountmax\ 2}
+\DoxyCodeLine{permitrootlogin\ no}
+\DoxyCodeLine{pubkeyauthentication\ yes}
+\DoxyCodeLine{passwordauthentication\ no}
+\DoxyCodeLine{kbdinteractiveauthentication\ no}
+\DoxyCodeLine{tcpkeepalive\ no}
+\DoxyCodeLine{permitemptypasswords\ no}
+\DoxyCodeLine{disableforwarding\ yes}
+\DoxyCodeLine{loglevel\ VERBOSE}
+\DoxyCodeLine{allowusers\ adminmonitor}
+\DoxyCodeLine{maxstartups\ 3:50:6}
+
+\end{DoxyCode}
+
+
+Ces résultats confirment que les paramètres de durcissement sont correctement appliqués.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1379}{}\doxysubsection{\texorpdfstring{Vérification des connexions}{Vérification des connexions}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1379}
+Consultation des journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ssh}
+
+\end{DoxyCode}
+
+
+Exemple observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Accepted\ publickey\ for\ adminmonitor}
+
+\end{DoxyCode}
+
+
+Cette entrée confirme :\+
+
+
+\begin{DoxyItemize}
+\item l\textquotesingle{}utilisation d\textquotesingle{}une clé SSH ;
+\item l\textquotesingle{}authentification réussie ;
+\item l\textquotesingle{}identification de l\textquotesingle{}utilisateur connecté.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1381}{}\doxysection{\texorpdfstring{7. Protections complémentaires}{7. Protections complémentaires}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1381}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1382}{}\doxysubsection{\texorpdfstring{Protection contre les attaques par force brute}{Protection contre les attaques par force brute}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1382}
+Le service Fail2ban est actif :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+Fail2ban surveille les journaux SSH et bloque automatiquement les adresses IP réalisant plusieurs tentatives d\textquotesingle{}authentification échouées.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1384}{}\doxysubsection{\texorpdfstring{Filtrage réseau}{Filtrage réseau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1384}
+Le pare-\/feu UFW est activé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/tcp\ \ \ \ \ ALLOW\ \ \ \ 192.168.72.0/30}
+\DoxyCodeLine{10050/tcp\ \ ALLOW\ \ \ \ 192.168.20.22}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}accès SSH est limité au réseau d\textquotesingle{}administration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.72.0/30}
+
+\end{DoxyCode}
+
+
+Les équipements situés en dehors de ce sous-\/réseau ne peuvent pas établir de connexion SSH vers le serveur QAI.
+
+Cette restriction constitue une mesure de sécurité particulièrement efficace puisqu\textquotesingle{}elle empêche l\textquotesingle{}accès au service avant même la phase d\textquotesingle{}authentification.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1386}{}\doxysection{\texorpdfstring{Intérêt pour la sécurité}{Intérêt pour la sécurité}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1386}
+Les mesures mises en œuvre permettent :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}interdire la connexion directe du compte root ;
+\item d\textquotesingle{}imposer l\textquotesingle{}utilisation de clés SSH ;
+\item de supprimer l\textquotesingle{}authentification par mot de passe ;
+\item de limiter les utilisateurs autorisés ;
+\item de limiter les tentatives de connexion ;
+\item de fermer automatiquement les sessions inactives ;
+\item de désactiver les mécanismes de redirection SSH ;
+\item d\textquotesingle{}améliorer la traçabilité des accès ;
+\item de réduire la surface d\textquotesingle{}attaque du serveur.
+\end{DoxyItemize}
+
+Cette configuration contribue au maintien en condition de sécurité du système QAI.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1388}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1388}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1389}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1389}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/50-\/cloud-\/init.conf}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/98-\/banner.conf}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/99-\/rpi-\/e6-\/hardening.conf}
+\DoxyCodeLine{/etc/issue.net}
+\DoxyCodeLine{/home/adminmonitor/.ssh/authorized\_keys}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1390}{}\doxysubsection{\texorpdfstring{Commandes utiles}{Commandes utiles}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1390}
+Vérification de la syntaxe :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/t}
+
+\end{DoxyCode}
+
+
+Afficher la configuration appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/T}
+
+\end{DoxyCode}
+
+
+Recharger le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ reload\ ssh}
+
+\end{DoxyCode}
+
+
+Vérifier le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ssh}
+
+\end{DoxyCode}
+
+
+Copie de la clé publique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh-\/copy-\/id\ adminmonitor@192.168.70.13}
+
+\end{DoxyCode}
+
+
+Consulter les journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ssh}
+
+\end{DoxyCode}
+
+
+Vérifier Fail2ban :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+
+
+Vérifier le pare-\/feu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1392}{}\doxysection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sshd_autotoc_md1392}
+Le serveur SSH du système QAI a été durci selon le principe du moindre privilège. L\textquotesingle{}accès est limité au compte d\textquotesingle{}administration autorisé, l\textquotesingle{}authentification par mot de passe est désactivée au profit des clés publiques, les mécanismes de redirection SSH ont été supprimés et l\textquotesingle{}accès réseau est restreint au sous-\/réseau d\textquotesingle{}administration. Associées à Fail2ban et au pare-\/feu UFW, ces mesures permettent de sécuriser efficacement l\textquotesingle{}administration distante du serveur. 

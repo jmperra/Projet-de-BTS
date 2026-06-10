@@ -1,0 +1,666 @@
+\chapter{T11 — Étalonnage non bloquant et reprise après interruption }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant}\index{T11 — Étalonnage non bloquant et reprise après interruption@{T11 — Étalonnage non bloquant et reprise après interruption}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3667}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3667}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3668}{}\doxysection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3668}
+Vérifier le fonctionnement complet de l’étalonnage du boîtier QAI.
+
+Le test doit confirmer que :\+
+
+
+\begin{DoxyItemize}
+\item l’étalonnage est lancé via MQTT ;
+\item le boîtier reste communicant pendant l’étalonnage ;
+\item le status MQTT continue d’être publié ;
+\item Maria\+DB et Node-\/\+RED continuent d’être mis à jour ;
+\item les baselines SGP30 sont sauvegardées ;
+\item une interruption brutale est détectée correctement ;
+\item le boîtier redémarre sans blocage après interruption.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3670}{}\doxysection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3670}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3671}{}\doxysection{\texorpdfstring{2.\+1 Services serveur}{2.\+1 Services serveur}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3671}
+Sur la VM :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/status.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3672}{}\doxysection{\texorpdfstring{2.\+2 Service boîtier}{2.\+2 Service boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3672}
+Sur le Raspberry Pi :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ qai.service}
+
+\end{DoxyCode}
+
+
+Observer les logs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3673}{}\doxysection{\texorpdfstring{2.\+3 Variables MQTT}{2.\+3 Variables MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3673}
+Sur la VM :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{set\ -\/a}
+\DoxyCodeLine{source\ /opt/qaimonitor/scripts/config/.env}
+\DoxyCodeLine{set\ +a}
+
+\end{DoxyCode}
+
+
+Si nécessaire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ sed\ -\/i\ 's/\(\backslash\)r\$//'\ /opt/qaimonitor/scripts/config/.env}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3675}{}\doxysection{\texorpdfstring{3. Données du test}{3. Données du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3675}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+MAC Wi-\/\+Fi  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+MAC topic  &{\ttfamily D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+Topic commande  &{\ttfamily qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+cmd}  \\
+Topic status  &{\ttfamily qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+status}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3677}{}\doxysection{\texorpdfstring{4. Procédure de test}{4. Procédure de test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3677}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3679}{}\doxysubsection{\texorpdfstring{Étape 1 — Lancer un étalonnage}{Étape 1 — Lancer un étalonnage}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3679}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3680}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3680}
+Envoyer une commande d’étalonnage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}commande"{}:"{}ETALONNAGE"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}duree\_s"{}:30\}'}
+
+\end{DoxyCode}
+
+
+Adapter le nom réel de la commande si nécessaire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ETALONNAGE}
+\DoxyCodeLine{CALIBRATION}
+\DoxyCodeLine{START\_ETALONNAGE}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3682}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3682}
+Le boîtier reçoit la commande et démarre l’étalonnage.
+
+Logs attendus :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd}
+\DoxyCodeLine{[ETALONNAGE]\ Début\ 30\ seconde(s)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3684}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3684}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ay\ 15\ 22:58:32\ qai\ python[2259]:\ [MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd}
+\DoxyCodeLine{May\ 15\ 22:58:32\ qai\ python[2259]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T20:58:32.643817+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}etalonnage"{},\ "{}campagne\_active"{}:\ false,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ null,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}demande"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 30,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:30"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}NON\_APPAIRE"{},\ "{}ETALONNAGE"{}]\}}
+\DoxyCodeLine{May\ 15\ 22:58:32\ qai\ python[2259]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T20:58:32.645785+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}etalonnage"{},\ "{}campagne\_active"{}:\ false,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ null,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}etalonnage\_en\_cours"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 30,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:30"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}NON\_APPAIRE"{},\ "{}ETALONNAGE"{}]\}}
+\DoxyCodeLine{May\ 15\ 22:58:32\ qai\ python[2259]:\ [ETALONNAGE]\ Début\ 30\ seconde(s)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3686}{}\doxysubsection{\texorpdfstring{Conclusion étape 1}{Conclusion étape 1}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3686}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 1\ ok}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3688}{}\doxysubsection{\texorpdfstring{Étape 2 — Vérifier que l’étalonnage est non bloquant}{Étape 2 — Vérifier que l’étalonnage est non bloquant}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3688}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3689}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3689}
+Observer les logs du boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+Observer le status MQTT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3691}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3691}
+Le boîtier continue de fonctionner pendant l’étalonnage :\+
+
+
+\begin{DoxyItemize}
+\item MQTT reste connecté ;
+\item les status continuent ;
+\item la progression évolue ;
+\item le programme ne se bloque pas.
+\end{DoxyItemize}
+
+Exemple attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}mqtt\_connecte"{}:\ true,}
+\DoxyCodeLine{\ \ "{}etat\_etalonnage\_detail"{}:\ "{}en\_cours"{},}
+\DoxyCodeLine{\ \ "{}progression\_etalonnage"{}:\ 25,}
+\DoxyCodeLine{\ \ "{}temps\_restant\_etalonnage\_s"{}:\ 180}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3693}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3693}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#\ mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:00:14.587566+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}etalonnage"{},\ "{}campagne\_active"{}:\ false,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ null,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}etalonnage\_en\_cours"{},\ "{}progression\_etalonnage"{}:\ 30,\ "{}temps\_restant\_etalonnage\_s"{}:\ 21,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:21"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}ETALONNAGE"{}]\}}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:00:15.714225+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}etalonnage"{},\ "{}campagne\_active"{}:\ false,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ null,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}etalonnage\_en\_cours"{},\ "{}progression\_etalonnage"{}:\ 33,\ "{}temps\_restant\_etalonnage\_s"{}:\ 20,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:20"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}ETALONNAGE"{}]\}}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:00:16.840822+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}etalonnage"{},\ "{}campagne\_active"{}:\ false,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ null,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}etalonnage\_en\_cours"{},\ "{}progression\_etalonnage"{}:\ 36,\ "{}temps\_restant\_etalonnage\_s"{}:\ 19,\ "{}te}
+\DoxyCodeLine{}
+\DoxyCodeLine{La\ commande\ étalonnage\ ne\ bloque\ pas\ les\ logs}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3695}{}\doxysubsection{\texorpdfstring{Conclusion étape 2}{Conclusion étape 2}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3695}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 2\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3697}{}\doxysubsection{\texorpdfstring{Étape 3 — Vérifier la mise à jour Maria\+DB}{Étape 3 — Vérifier la mise à jour Maria\+DB}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3697}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3698}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3698}
+Dans Maria\+DB :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ etat\_etalonnage,}
+\DoxyCodeLine{\ \ \ \ progression\_etalonnage,}
+\DoxyCodeLine{\ \ \ \ temps\_restant\_etalonnage\_s,}
+\DoxyCodeLine{\ \ \ \ baseline\_eco2,}
+\DoxyCodeLine{\ \ \ \ baseline\_tvoc,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3700}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3700}
+Les informations d’étalonnage sont mises à jour.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+{\ttfamily etat\+\_\+etalonnage}  &état actif  \\
+{\ttfamily progression\+\_\+etalonnage}  &progression évolutive  \\
+{\ttfamily temps\+\_\+restant\+\_\+etalonnage\+\_\+s}  &temps restant cohérent  \\
+{\ttfamily date\+\_\+dernier\+\_\+contact}  &date récente  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3702}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3702}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ mac\_wifi,}
+\DoxyCodeLine{ps\_restant\_etalo\ \ \ \ -\/>\ \ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ etat\_etalonnage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ progression\_etalonnage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ temps\_restant\_etalonnage\_s,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ baseline\_eco2,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ baseline\_tvoc,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ boitier\_qai}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ mac\_wifi\ =\ 'D8:3A:DD:DD:16:44';}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ mac\_wifi\ \ \ \ \ \ \ \ \ \ |\ status\_mesure\ |\ etat\_etalonnage\ \ \ \ |\ progression\_etalonnage\ |\ temps\_restant\_etalonnage\_s\ |\ baseline\_eco2\ |\ baseline\_tvoc\ |\ date\_dernier\_contact\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ D8:3A:DD:DD:16:44\ |\ stop\ \ \ \ \ \ \ \ \ \ |\ etalonnage\_termine\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 100\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0\ |\ \ \ \ \ \ \ \ \ 40097\ |\ \ \ \ \ \ \ \ \ 40076\ |\ 2026-\/05-\/15\ 21:00:56\ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3704}{}\doxysubsection{\texorpdfstring{Conclusion étape 3}{Conclusion étape 3}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3704}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 3\ ok}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3706}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3706}
+
+\begin{DoxyCode}{0}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3708}{}\doxysubsection{\texorpdfstring{Conclusion étape 4}{Conclusion étape 4}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3708}
+
+\begin{DoxyCode}{0}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3710}{}\doxysubsection{\texorpdfstring{Étape 5 — Vérifier la fin normale de l’étalonnage}{Étape 5 — Vérifier la fin normale de l’étalonnage}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3710}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3711}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3711}
+Attendre la fin du cycle puis vérifier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+Puis :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ etat\_etalonnage,}
+\DoxyCodeLine{\ \ \ \ progression\_etalonnage,}
+\DoxyCodeLine{\ \ \ \ temps\_restant\_etalonnage\_s,}
+\DoxyCodeLine{\ \ \ \ baseline\_eco2,}
+\DoxyCodeLine{\ \ \ \ baseline\_tvoc}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3713}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3713}
+En fin d’étalonnage :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+{\ttfamily etat\+\_\+etalonnage}  &{\ttfamily aucun}, {\ttfamily termine} ou équivalent  \\
+{\ttfamily progression\+\_\+etalonnage}  &{\ttfamily 100} ou {\ttfamily 0}  \\
+{\ttfamily temps\+\_\+restant\+\_\+etalonnage\+\_\+s}  &{\ttfamily 0}  \\
+{\ttfamily baseline\+\_\+eco2}  &baseline sauvegardée  \\
+{\ttfamily baseline\+\_\+tvoc}  &baseline sauvegardée  \\
+\end{DoxyTable}
+
+
+Le boîtier doit rester fonctionnel.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3715}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3715}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{May\ 15\ 23:00:34\ qai\ python[2259]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:00:34.866389+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}etalonnage"{},\ "{}campagne\_active"{}:\ false,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ null,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}etalonnage\_en\_cours"{},\ "{}progression\_etalonnage"{}:\ 96,\ "{}temps\_restant\_etalonnage\_s"{}:\ 1,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:01"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}ETALONNAGE"{}]\}}
+\DoxyCodeLine{May\ 15\ 23:00:34\ qai\ python[2259]:\ [2026-\/05-\/15\ 23:00:34]\ T+00:00:29\ |\ progression=96\%\ |\ reste=1s\ |\ lecture=True\ |\ CO2=859\ ppm\ |\ TVOC=700\ ppb\ |\ baseline\_eCO2=40097\ |\ baseline\_TVOC=40076}
+\DoxyCodeLine{May\ 15\ 23:00:35\ qai\ python[2259]:\ ================================================================================}
+\DoxyCodeLine{May\ 15\ 23:00:35\ qai\ python[2259]:\ Sauvegarde\ finale\ de\ la\ baseline}
+\DoxyCodeLine{May\ 15\ 23:00:35\ qai\ python[2259]:\ ================================================================================}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{FROM\ boitier\_qai}
+\DoxyCodeLine{WHERE\ mac\_wifi\ =\ 'D8\ \ \ \ -\/>\ \ \ \ \ mac\_wifi,}
+\DoxyCodeLine{:3A:DD:DD:16:44'\ \ \ \ -\/>\ \ \ \ \ etat\_etalonnage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ progression\_etalonnage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ temps\_restant\_etalonnage\_s,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ baseline\_eco2,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ baseline\_tvoc}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ boitier\_qai}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ mac\_wifi\ =\ 'D8:3A:DD:DD:16:44';}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ mac\_wifi\ \ \ \ \ \ \ \ \ \ |\ etat\_etalonnage\ \ \ \ |\ progression\_etalonnage\ |\ temps\_restant\_etalonnage\_s\ |\ baseline\_eco2\ |\ baseline\_tvoc\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ D8:3A:DD:DD:16:44\ |\ etalonnage\_termine\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 100\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0\ |\ \ \ \ \ \ \ \ \ 40097\ |\ \ \ \ \ \ \ \ \ 40076\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3717}{}\doxysubsection{\texorpdfstring{Conclusion étape 5}{Conclusion étape 5}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3717}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 5\ ok}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3719}{}\doxysection{\texorpdfstring{5. Test interruption pendant étalonnage}{5. Test interruption pendant étalonnage}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3719}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3721}{}\doxysubsection{\texorpdfstring{Étape 6 — Relancer un étalonnage}{Étape 6 — Relancer un étalonnage}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3721}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3722}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3722}
+Relancer une nouvelle procédure d’étalonnage.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3724}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3724}
+Le boîtier repasse en état d’étalonnage actif.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3726}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3726}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{une\ relance\ d'un\ deuxième\ étalonnage\ ne\ perturbe\ pas\ le\ premier\ étalonnage\ lancé.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3728}{}\doxysubsection{\texorpdfstring{Conclusion étape 6}{Conclusion étape 6}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3728}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 6\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3730}{}\doxysubsection{\texorpdfstring{Étape 7 — Redémarrage brutal du boîtier}{Étape 7 — Redémarrage brutal du boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3730}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3731}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3731}
+Pendant l’étalonnage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ reboot\ -\/f}
+
+\end{DoxyCode}
+
+
+ou coupure électrique contrôlée.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3733}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3733}
+Le Raspberry Pi redémarre brutalement avant la fin du cycle.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3735}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3735}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[sudo]\ password\ for\ adminmonitor:}
+\DoxyCodeLine{Sorry,\ try\ again.}
+\DoxyCodeLine{[sudo]\ password\ for\ adminmonitor:}
+\DoxyCodeLine{root@qai:/home/adminmonitor\#\ journalctl\ -\/u\ qai.service\ -\/f}
+\DoxyCodeLine{May\ 15\ 23:05:22\ qai\ python[987]:\ [SGP30]\ Baseline\ appliquée\ au\ capteur}
+\DoxyCodeLine{May\ 15\ 23:05:22\ qai\ python[987]:\ [MQTT]\ Initialisé}
+\DoxyCodeLine{May\ 15\ 23:05:22\ qai\ python[987]:\ [ETALONNAGE]\ Interruption\ détectée}
+\DoxyCodeLine{May\ 15\ 23:05:22\ qai\ python[987]:\ [ERREUR]\ ETALONNAGE\_ERR\ :\ Etalonnage\ interrompu}
+\DoxyCodeLine{May\ 15\ 23:05:22\ qai\ python[987]:\ [ERREUR]\ MQTT\_ERR\ :\ Client\ MQTT\ non\ connecté}
+\DoxyCodeLine{May\ 15\ 23:05:23\ qai\ python[987]:\ [INFO]\ Erreur\ résolue\ :\ MQTT\_ERR}
+\DoxyCodeLine{May\ 15\ 23:05:23\ qai\ python[987]:\ [MQTT]\ Connecté}
+\DoxyCodeLine{May\ 15\ 23:05:23\ qai\ python[987]:\ [ANNONCE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:05:23.036049+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}etat"{}:\ "{}stop"{},\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}etat\_etalonnage"{}:\ "{}etalonnage\_interrompu"{},\ "{}etat\_connexion"{}:\ "{}connecte\_mqtt"{},\ "{}qualite\_signal\_wifi"{}:\ 100\}}
+\DoxyCodeLine{May\ 15\ 23:05:23\ qai\ python[987]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:05:23.036942+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ false,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ null,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}etalonnage\_interrompu"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{"{}ETALONNAGE\_ERR"{}:\ "{}Etalonnage\ interrompu"{}\},\ "{}codes\_led\_actifs"{}:\ ["{}ETALONNAGE\_ERR"{}]\}}
+\DoxyCodeLine{May\ 15\ 23:05:23\ qai\ python[987]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:05:23.242476+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ false,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ null,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}etalonnage\_interrompu"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{"{}ETALONNAGE\_ERR"{}:\ "{}Etalonnage\ interrompu"{}\},\ "{}codes\_led\_actifs"{}:\ ["{}ETALONNAGE\_ERR"{}]\}}
+\DoxyCodeLine{May\ 15\ 23:07:42\ qai\ python[987]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:07:42.886}
+\DoxyCodeLine{}
+\DoxyCodeLine{Le\ boîtier\ détecte\ bien\ qu’un\ étalonnage\ a\ été\ interrompu\ par\ un\ redémarrage.}
+\DoxyCodeLine{Le\ programme\ ne\ reste\ pas\ bloqué,\ MQTT\ se\ reconnecte\ automatiquement,\ l’annonce\ et\ le\ status\ sont\ republiés.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3737}{}\doxysubsection{\texorpdfstring{Conclusion étape 7}{Conclusion étape 7}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3737}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 7\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+
+
+\DoxyHorRuler{0}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3741}{}\doxysubsection{\texorpdfstring{Étape 8 — Vérifier {\ttfamily etat\+\_\+etalonnage.\+json}}{Étape 8 — Vérifier {\ttfamily etat\+\_\+etalonnage.\+json}}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3741}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3742}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3742}
+Afficher le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /opt/qai/scripts/config/etat\_etalonnage.json}
+
+\end{DoxyCode}
+
+
+Adapter le chemin réel si nécessaire.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3744}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3744}
+Le fichier doit refléter une interruption ou un état réinitialisé cohérent.
+
+Exemples acceptés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}etat"{}:\ "{}interrompu"{}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Le boîtier ne doit pas rester bloqué en faux étalonnage actif.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3746}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3746}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ cat\ /opt/qai/scripts/config/etat\_etalonnage.json}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ "{}en\_cours"{}:\ false,}
+\DoxyCodeLine{\ \ \ \ "{}date\_debut"{}:\ "{}2026-\/05-\/15T23:06:26"{},}
+\DoxyCodeLine{\ \ \ \ "{}date\_fin"{}:\ "{}2026-\/05-\/15T23:05:22"{},}
+\DoxyCodeLine{\ \ \ \ "{}duree\_s"{}:\ 30,}
+\DoxyCodeLine{\ \ \ \ "{}resultat"{}:\ "{}interrompu"{}}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{si\ je\ relance\ l'étalonnage,\ ça\ repars.}
+\DoxyCodeLine{}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ cat\ /opt/qai/scripts/config/etat\_etalonnage.json}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ "{}en\_cours"{}:\ false,}
+\DoxyCodeLine{\ \ \ \ "{}date\_debut"{}:\ "{}2026-\/05-\/15T23:06:26"{},}
+\DoxyCodeLine{\ \ \ \ "{}date\_fin"{}:\ "{}2026-\/05-\/15T23:05:22"{},}
+\DoxyCodeLine{\ \ \ \ "{}duree\_s"{}:\ 30,}
+\DoxyCodeLine{\ \ \ \ "{}resultat"{}:\ "{}interrompu"{}}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\}adminmonitor@qai:\string~\ \$\ cat\ /opt/qai/scripts/config/etat\_etalonnage.json}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ "{}en\_cours"{}:\ false,}
+\DoxyCodeLine{\ \ \ \ "{}date\_debut"{}:\ "{}2026-\/05-\/15T23:10:14"{},}
+\DoxyCodeLine{\ \ \ \ "{}date\_fin"{}:\ "{}2026-\/05-\/15T23:10:44"{},}
+\DoxyCodeLine{\ \ \ \ "{}duree\_s"{}:\ 30,}
+\DoxyCodeLine{\ \ \ \ "{}resultat"{}:\ "{}succes"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3748}{}\doxysubsection{\texorpdfstring{Conclusion étape 9}{Conclusion étape 9}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3748}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 9\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3750}{}\doxysubsection{\texorpdfstring{Étape 10 — Vérifier le status MQTT après reboot}{Étape 10 — Vérifier le status MQTT après reboot}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3750}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3751}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3751}
+Observer le status :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3753}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3753}
+Le status MQTT reste cohérent après interruption.
+
+Exemples acceptés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}mqtt\_connecte"{}:\ true,}
+\DoxyCodeLine{\ \ "{}etat\_etalonnage\_detail"{}:\ "{}interrompu"{}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3755}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3755}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:08:13.673275+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ false,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ null,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}etalonnage\_interrompu"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{"{}ETALONNAGE\_ERR"{}:\ "{}Etalonnage\ interrompu"{}\},\ "{}codes\_led\_actifs"{}:\ ["{}ETALONNAGE\_ERR"{},\ "{}NON\_APPAIRE"{}]\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3757}{}\doxysubsection{\texorpdfstring{Conclusion étape 10}{Conclusion étape 10}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3757}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 10\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3759}{}\doxysection{\texorpdfstring{6. Validation finale}{6. Validation finale}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3759}
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item l’étalonnage démarre correctement ;
+\item le boîtier reste communicant pendant l’étalonnage ;
+\item MQTT continue ;
+\item Maria\+DB continue d’être mise à jour ;
+\item Node-\/\+RED affiche la progression ;
+\item les baselines sont sauvegardées ;
+\item une interruption brutale est détectée ;
+\item le redémarrage ne bloque pas le programme ;
+\item le status MQTT reste cohérent après reboot.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3761}{}\doxysection{\texorpdfstring{7. Critères d’échec}{7. Critères d’échec}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3761}
+Le test est en échec si :\+
+
+
+\begin{DoxyItemize}
+\item le boîtier ne reçoit pas la commande ;
+\item MQTT cesse complètement ;
+\item le service reste bloqué ;
+\item l’étalonnage reste figé après reboot ;
+\item les baselines ne sont pas sauvegardées ;
+\item {\ttfamily etat\+\_\+etalonnage.\+json} devient incohérent ;
+\item le status MQTT devient faux ou invalide.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3763}{}\doxysection{\texorpdfstring{8. Résultat du test}{8. Résultat du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t11___etalonnage___non___bloquant_autotoc_md3763}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Test réalisé par  &JMP  \\
+Date  &15/\+05/\+2026  \\
+Résultat global  &ok  \\
+Observations  &\\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+ 

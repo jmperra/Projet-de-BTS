@@ -1,0 +1,489 @@
+\chapter{Fiche installation de Zabbix 7.\+4 sous Docker sur VMHome }
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix}{}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix}\index{Fiche installation de Zabbix 7.4 sous Docker sur VMHome@{Fiche installation de Zabbix 7.4 sous Docker sur VMHome}}
+\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1814}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1814}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1815}{}\doxysection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1815}
+Cette procédure décrit l\textquotesingle{}installation de la plateforme de supervision {\bfseries{Zabbix 7.\+4}} sur le serveur {\bfseries{VMHome}} à l\textquotesingle{}aide de Docker Compose.
+
+L\textquotesingle{}objectif est de disposer d\textquotesingle{}une solution centralisée permettant de superviser les serveurs, équipements réseau et applications de l\textquotesingle{}infrastructure.
+
+L\textquotesingle{}interface web est publiée en HTTPS via Apache grâce à un reverse proxy.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1817}{}\doxysection{\texorpdfstring{Présentation de l\textquotesingle{}architecture}{Présentation de l\textquotesingle{}architecture}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1817}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Client}
+\DoxyCodeLine{\ \ |}
+\DoxyCodeLine{\ \ |\ HTTPS\ 443}
+\DoxyCodeLine{\ \ v}
+\DoxyCodeLine{Apache2\ (VMHome)}
+\DoxyCodeLine{\ \ |}
+\DoxyCodeLine{\ \ +-\/-\/>\ Zabbix\ Web\ :\ http://127.0.0.1:8081}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ +-\/-\/>\ Conteneur\ zabbix-\/web-\/nginx-\/mysql}
+\DoxyCodeLine{}
+\DoxyCodeLine{Docker}
+\DoxyCodeLine{\ \ |}
+\DoxyCodeLine{\ \ +-\/-\/>\ mysql-\/server}
+\DoxyCodeLine{\ \ |}
+\DoxyCodeLine{\ \ +-\/-\/>\ zabbix-\/server}
+\DoxyCodeLine{\ \ |}
+\DoxyCodeLine{\ \ +-\/-\/>\ zabbix-\/web-\/nginx-\/mysql}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1819}{}\doxysection{\texorpdfstring{Prérequis}{Prérequis}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1819}
+Système utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Debian\ 13\ (Trixie)}
+
+\end{DoxyCode}
+
+
+Logiciels nécessaires :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Docker}
+\DoxyCodeLine{Docker\ Compose}
+\DoxyCodeLine{Apache2}
+\DoxyCodeLine{OpenSSL}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ -\/-\/version}
+\DoxyCodeLine{docker\ compose\ version}
+\DoxyCodeLine{systemctl\ status\ apache2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1821}{}\doxysection{\texorpdfstring{Récupération du dépôt officiel}{Récupération du dépôt officiel}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1821}
+Le projet officiel Zabbix Docker est récupéré depuis Git\+Hub :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{git\ clone\ https://github.com/zabbix/zabbix-\/docker.git\ /opt/zabbix}
+\DoxyCodeLine{cd\ /opt/zabbix}
+
+\end{DoxyCode}
+
+
+Le dépôt contient les fichiers Docker Compose officiels ainsi que les modèles de configuration nécessaires au déploiement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1823}{}\doxysection{\texorpdfstring{Configuration de l\textquotesingle{}environnement}{Configuration de l\textquotesingle{}environnement}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1823}
+Fichier utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/zabbix/.env}
+
+\end{DoxyCode}
+
+
+Version installée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{OS=alpine}
+\DoxyCodeLine{ZBX\_VERSION=7.4}
+\DoxyCodeLine{ZBX\_IMAGE\_TAG=alpine-\/7.4-\/latest}
+
+\end{DoxyCode}
+
+
+Images utilisées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ZABBIX\_SERVER\_MYSQL\_IMAGE=zabbix/zabbix-\/server-\/mysql}
+\DoxyCodeLine{ZABBIX\_WEB\_NGINX\_MYSQL\_IMAGE=zabbix/zabbix-\/web-\/nginx-\/mysql}
+\DoxyCodeLine{MYSQL\_IMAGE=mysql}
+\DoxyCodeLine{MYSQL\_IMAGE\_TAG=8.4-\/oracle}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1825}{}\doxysection{\texorpdfstring{Configuration réseau}{Configuration réseau}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1825}
+Ports utilisés :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port  \\
+Zabbix Server  &10051  \\
+Interface Web HTTP  &8081  \\
+Interface Web HTTPS  &8443  \\
+\end{DoxyTable}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ZABBIX\_SERVER\_PORT=10051}
+\DoxyCodeLine{ZABBIX\_WEB\_NGINX\_HTTP\_PORT=8081}
+\DoxyCodeLine{ZABBIX\_WEB\_NGINX\_HTTPS\_PORT=8443}
+
+\end{DoxyCode}
+
+
+Réseaux Docker :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{FRONTEND\_SUBNET=172.16.238.0/24}
+\DoxyCodeLine{BACKEND\_SUBNET=172.16.239.0/24}
+\DoxyCodeLine{ADD\_TOOLS\_SUBNET=172.16.240.0/24}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1827}{}\doxysection{\texorpdfstring{Gestion des secrets}{Gestion des secrets}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1827}
+Les identifiants My\+SQL ne sont pas stockés dans le fichier {\ttfamily .env}.
+
+Le répertoire utilisé est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/zabbix/env\_vars/}
+
+\end{DoxyCode}
+
+
+Fichiers utilisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{.MYSQL\_USER}
+\DoxyCodeLine{.MYSQL\_PASSWORD}
+\DoxyCodeLine{.MYSQL\_ROOT\_USER}
+\DoxyCodeLine{.MYSQL\_ROOT\_PASSWORD}
+
+\end{DoxyCode}
+
+
+Cette méthode permet de séparer les secrets de la configuration générale.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1829}{}\doxysection{\texorpdfstring{Déploiement de la base de données}{Déploiement de la base de données}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1829}
+Initialisation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ up\ server-\/db-\/init}
+
+\end{DoxyCode}
+
+
+Une fois le schéma créé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ up\ -\/d\ \(\backslash\)}
+\DoxyCodeLine{mysql-\/server\ \(\backslash\)}
+\DoxyCodeLine{zabbix-\/server\ \(\backslash\)}
+\DoxyCodeLine{zabbix-\/web-\/nginx-\/mysql}
+
+\end{DoxyCode}
+
+
+Le conteneur d\textquotesingle{}initialisation crée automatiquement la base de données Zabbix.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1831}{}\doxysection{\texorpdfstring{Conteneurs déployés}{Conteneurs déployés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1831}
+Services réellement utilisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mysql-\/server}
+\DoxyCodeLine{server-\/db-\/init}
+\DoxyCodeLine{zabbix-\/server}
+\DoxyCodeLine{zabbix-\/web-\/nginx-\/mysql}
+
+\end{DoxyCode}
+
+
+État observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mysql-\/server\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Up\ (healthy)}
+\DoxyCodeLine{zabbix-\/server\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Up}
+\DoxyCodeLine{zabbix-\/web-\/nginx-\/mysql\ \ \ \ \ \ \ \ \ \ Up\ (healthy)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1833}{}\doxysection{\texorpdfstring{Vérification des conteneurs}{Vérification des conteneurs}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1833}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ ps}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix-\/mysql-\/server-\/1}
+\DoxyCodeLine{zabbix-\/zabbix-\/server-\/1}
+\DoxyCodeLine{zabbix-\/zabbix-\/web-\/nginx-\/mysql-\/1}
+
+\end{DoxyCode}
+
+
+Publication des ports :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{10051\ -\/>\ 10051/tcp}
+\DoxyCodeLine{8081\ \ -\/>\ 8080/tcp}
+\DoxyCodeLine{8443\ \ -\/>\ 8443/tcp}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1835}{}\doxysection{\texorpdfstring{Vérification locale}{Vérification locale}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1835}
+Test HTTP local :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{curl\ http://127.0.0.1:8081}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{<title>Composed\ installation:\ Zabbix</title>}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1837}{}\doxysection{\texorpdfstring{Publication HTTPS via Apache}{Publication HTTPS via Apache}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1837}
+L\textquotesingle{}accès utilisateur ne se fait pas directement sur le port Docker.
+
+Apache publie l\textquotesingle{}interface Zabbix en HTTPS.
+
+Virtual\+Host utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{<VirtualHost\ *:443>}
+\DoxyCodeLine{\ \ \ \ ServerName\ zabbix.eryann.lan}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ SSLEngine\ On}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ SSLCertificateFile\ /etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{\ \ \ \ SSLCertificateKeyFile\ /etc/ssl/private/vmhome.eryann.lan.key}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ ProxyPreserveHost\ On}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ ProxyPass\ /\ http://127.0.0.1:8081/}
+\DoxyCodeLine{\ \ \ \ ProxyPassReverse\ /\ http://127.0.0.1:8081/}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ RequestHeader\ set\ X-\/Forwarded-\/Proto\ "{}https"{}}
+\DoxyCodeLine{\ \ \ \ RequestHeader\ set\ X-\/Forwarded-\/Port\ "{}443"{}}
+\DoxyCodeLine{</VirtualHost>}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}application est accessible à l\textquotesingle{}adresse :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{https://zabbix.eryann.lan}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1839}{}\doxysection{\texorpdfstring{Première connexion}{Première connexion}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1839}
+Identifiants par défaut :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Utilisateur\ :\ Admin}
+\DoxyCodeLine{Mot\ de\ passe\ :\ zabbix}
+
+\end{DoxyCode}
+
+
+Après la première connexion, le mot de passe administrateur doit être modifié.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1841}{}\doxysection{\texorpdfstring{Installation de l\textquotesingle{}agent sur VMHome}{Installation de l\textquotesingle{}agent sur VMHome}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1841}
+Installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ zabbix-\/agent2}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Server=127.0.0.1}
+\DoxyCodeLine{ServerActive=127.0.0.1}
+\DoxyCodeLine{Hostname=VMHome}
+
+\end{DoxyCode}
+
+
+Validation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix\_agent2\ -\/T\ -\/c\ /etc/zabbix/zabbix\_agent2.conf}
+
+\end{DoxyCode}
+
+
+Test :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix\_agent2\ -\/t\ agent.ping}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{agent.ping\ [s|1]}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1843}{}\doxysection{\texorpdfstring{Sauvegarde}{Sauvegarde}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1843}
+Éléments à sauvegarder :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/zabbix/.env}
+\DoxyCodeLine{/opt/zabbix/env\_vars/}
+\DoxyCodeLine{/opt/zabbix/zbx\_env/}
+
+\end{DoxyCode}
+
+
+Sauvegarde de la base :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ exec\ mysql-\/server\ \(\backslash\)}
+\DoxyCodeLine{mysqldump\ -\/u\ root\ -\/p\ zabbix\ >\ zabbix.sql}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1845}{}\doxysection{\texorpdfstring{Maintenance}{Maintenance}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1845}
+Démarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ up\ -\/d}
+
+\end{DoxyCode}
+
+
+Arrêt :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ down}
+
+\end{DoxyCode}
+
+
+Redémarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ restart}
+
+\end{DoxyCode}
+
+
+Consultation des journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ logs\ zabbix-\/server}
+\DoxyCodeLine{docker\ compose\ logs\ zabbix-\/web-\/nginx-\/mysql}
+\DoxyCodeLine{docker\ compose\ logs\ mysql-\/server}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1847}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1847}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/zabbix/.env}
+\DoxyCodeLine{}
+\DoxyCodeLine{/opt/zabbix/compose.yaml}
+\DoxyCodeLine{/opt/zabbix/compose\_zabbix\_components.yaml}
+\DoxyCodeLine{/opt/zabbix/compose\_databases.yaml}
+\DoxyCodeLine{}
+\DoxyCodeLine{/opt/zabbix/env\_vars/.MYSQL\_USER}
+\DoxyCodeLine{/opt/zabbix/env\_vars/.MYSQL\_PASSWORD}
+\DoxyCodeLine{/opt/zabbix/env\_vars/.MYSQL\_ROOT\_USER}
+\DoxyCodeLine{/opt/zabbix/env\_vars/.MYSQL\_ROOT\_PASSWORD}
+\DoxyCodeLine{}
+\DoxyCodeLine{/etc/apache2/sites-\/available/zabbix.conf}
+\DoxyCodeLine{/etc/apache2/sites-\/enabled/zabbix.conf}
+\DoxyCodeLine{}
+\DoxyCodeLine{/etc/zabbix/zabbix\_agent2.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1849}{}\doxysection{\texorpdfstring{Résumé}{Résumé}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix_autotoc_md1849}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Solution  &Zabbix  \\
+Version  &7.\+4  \\
+Mode de déploiement  &Docker Compose  \\
+Base de données  &My\+SQL 8.\+4  \\
+Frontend  &Nginx  \\
+URL  &\href{https://zabbix.eryann.lan}{\texttt{https:\+/\+/\+zabbix.\+eryann.\+lan}}  \\
+Reverse proxy  &Apache2  \\
+Port serveur Zabbix  &10051  \\
+Port web local  &8081  \\
+Système  &Debian 13  \\
+Répertoire d\textquotesingle{}installation  &/\+opt/\+zabbix  \\
+Gestion des secrets  &fichiers secrets Docker  \\
+\end{DoxyTable}

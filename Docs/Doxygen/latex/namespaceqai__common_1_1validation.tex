@@ -1,0 +1,469 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage qai\+\_\+common.\+validation}
+\hypertarget{namespaceqai__common_1_1validation}{}\label{namespaceqai__common_1_1validation}\index{qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a41999b34d95e4dea3f1f916cbb72f2c1}{normaliser\+\_\+mac}} (str mac)
+\item 
+bool \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a11afb4e818e7b5e0518ef7513c6c820c}{mac\+\_\+valide}} (str mac)
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a9dc1d941b121740fe6c5765fa8452b47}{normaliser\+\_\+mac\+\_\+topic}} (str mac)
+\item 
+int\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a1a0ffd694fc56cc33eeb476939a236fd}{convertir\+\_\+entier\+\_\+ou\+\_\+none}} (valeur)
+\item 
+int \doxymbox{\hyperlink{namespaceqai__common_1_1validation_ae808a0777461f0bd1421765b91841a32}{borner\+\_\+entier}} (valeur, int minimum, int maximum, int defaut)
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a3527fe3238147717986ff0faeb8ebf69}{nettoyer\+\_\+texte}} (valeur, str\texorpdfstring{$\vert$}{|}None defaut, int longueur\+\_\+max=64)
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a2a48c8da7d76426051a04a7a0fb11052}{nettoyer\+\_\+hostname}} (valeur)
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespaceqai__common_1_1validation_af60e27b96d3b5eef52946fab610618c3}{nettoyer\+\_\+ip}} (valeur)
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a3b3b41a3335058d4dda5f9f9f6732d26}{verifier\+\_\+valeur\+\_\+autorisee}} (valeur, list\+[str]\+ valeurs\+\_\+autorisees, str defaut, str nom\+\_\+champ)
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a905479d4257c56e8353d6653c73878fb}{extraire\+\_\+mac\+\_\+depuis\+\_\+topic}} (str topic, str prefixe, str suffixe)
+\item 
+bool \doxymbox{\hyperlink{namespaceqai__common_1_1validation_a7dde1ea00f554e3b542b7ff87f4716a0}{verifier\+\_\+coherence\+\_\+mac\+\_\+topic}} (str topic, str mac\+\_\+json, str prefixe, str suffixe)
+\item 
+bool \doxymbox{\hyperlink{namespaceqai__common_1_1validation_ad0f5ffaa3931c21b802c8157fee606fc}{champ\+\_\+present}} (dict payload, str nom)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file validation.py
+@brief Fonctions de validation communes aux services QAI Monitor.
+
+@details
+Ce module contient les contrôles simples utilisés par plusieurs services :
+normalisation d'adresse MAC, validation du format MAC, conversion d'entiers,
+nettoyage de texte, validation réseau et bornage de valeurs numériques.
+\end{DoxyVerb}
+ 
+
+\label{namespaceqai__common_1_1validation_doc-func-members}
+\Hypertarget{namespaceqai__common_1_1validation_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespaceqai__common_1_1validation_ae808a0777461f0bd1421765b91841a32}\index{qai\_common.validation@{qai\_common.validation}!borner\_entier@{borner\_entier}}
+\index{borner\_entier@{borner\_entier}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{borner\_entier()}{borner\_entier()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_ae808a0777461f0bd1421765b91841a32} 
+ int borner\+\_\+entier (\begin{DoxyParamCaption}\item[{}]{valeur}{, }\item[{int}]{minimum}{, }\item[{int}]{maximum}{, }\item[{int}]{defaut}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Convertit une valeur en entier borné.
+
+@param valeur Valeur à convertir.
+@param minimum Valeur minimale autorisée.
+@param maximum Valeur maximale autorisée.
+@param defaut Valeur utilisée si la conversion échoue.
+@return Entier converti et limité entre minimum et maximum.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00071}{71}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00071\ \textcolor{keyword}{def\ }borner\_entier(valeur,\ minimum:\ int,\ maximum:\ int,\ defaut:\ int)\ -\/>\ int:}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00073\ \textcolor{stringliteral}{\ \ \ \ @brief\ Convertit\ une\ valeur\ en\ entier\ borné.}}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00075\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ à\ convertir.}}
+\DoxyCodeLine{00076\ \textcolor{stringliteral}{\ \ \ \ @param\ minimum\ Valeur\ minimale\ autorisée.}}
+\DoxyCodeLine{00077\ \textcolor{stringliteral}{\ \ \ \ @param\ maximum\ Valeur\ maximale\ autorisée.}}
+\DoxyCodeLine{00078\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ utilisée\ si\ la\ conversion\ échoue.}}
+\DoxyCodeLine{00079\ \textcolor{stringliteral}{\ \ \ \ @return\ Entier\ converti\ et\ limité\ entre\ minimum\ et\ maximum.}}
+\DoxyCodeLine{00080\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ entier\ =\ int(valeur)}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError):}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{return}\ max(minimum,\ min(entier,\ maximum))}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_ad0f5ffaa3931c21b802c8157fee606fc}\index{qai\_common.validation@{qai\_common.validation}!champ\_present@{champ\_present}}
+\index{champ\_present@{champ\_present}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{champ\_present()}{champ\_present()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_ad0f5ffaa3931c21b802c8157fee606fc} 
+ bool champ\+\_\+present (\begin{DoxyParamCaption}\item[{dict}]{payload}{, }\item[{str}]{nom}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Vérifie qu’un champ attendu est présent et non vide.\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00199}{199}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00199\ \textcolor{keyword}{def\ }champ\_present(payload:\ dict,\ nom:\ str)\ -\/>\ bool:}
+\DoxyCodeLine{00200\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Vérifie\ qu’un\ champ\ attendu\ est\ présent\ et\ non\ vide."{}"{}"{}}}
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(payload,\ dict)\ \textcolor{keywordflow}{or}\ nom\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ payload:}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ valeur\ =\ payload[nom]}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{keywordflow}{if}\ isinstance(valeur,\ str)\ \textcolor{keywordflow}{and}\ valeur.strip()\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True}}
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_a1a0ffd694fc56cc33eeb476939a236fd}\index{qai\_common.validation@{qai\_common.validation}!convertir\_entier\_ou\_none@{convertir\_entier\_ou\_none}}
+\index{convertir\_entier\_ou\_none@{convertir\_entier\_ou\_none}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{convertir\_entier\_ou\_none()}{convertir\_entier\_ou\_none()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_a1a0ffd694fc56cc33eeb476939a236fd} 
+ int \texorpdfstring{$\vert$}{|} None convertir\+\_\+entier\+\_\+ou\+\_\+none (\begin{DoxyParamCaption}\item[{}]{valeur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Convertit une valeur en entier ou retourne None.
+
+@param valeur Valeur à convertir.
+@return Entier converti, ou None si la valeur est absente ou invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00055}{55}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00055\ \textcolor{keyword}{def\ }convertir\_entier\_ou\_none(valeur)\ -\/>\ int\ |\ None:}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00057\ \textcolor{stringliteral}{\ \ \ \ @brief\ Convertit\ une\ valeur\ en\ entier\ ou\ retourne\ None.}}
+\DoxyCodeLine{00058\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00059\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ à\ convertir.}}
+\DoxyCodeLine{00060\ \textcolor{stringliteral}{\ \ \ \ @return\ Entier\ converti,\ ou\ None\ si\ la\ valeur\ est\ absente\ ou\ invalide.}}
+\DoxyCodeLine{00061\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ int(valeur)}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError):}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_a905479d4257c56e8353d6653c73878fb}\index{qai\_common.validation@{qai\_common.validation}!extraire\_mac\_depuis\_topic@{extraire\_mac\_depuis\_topic}}
+\index{extraire\_mac\_depuis\_topic@{extraire\_mac\_depuis\_topic}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{extraire\_mac\_depuis\_topic()}{extraire\_mac\_depuis\_topic()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_a905479d4257c56e8353d6653c73878fb} 
+ str \texorpdfstring{$\vert$}{|} None extraire\+\_\+mac\+\_\+depuis\+\_\+topic (\begin{DoxyParamCaption}\item[{str}]{topic}{, }\item[{str}]{prefixe}{, }\item[{str}]{suffixe}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Extrait et valide la MAC présente dans un topic MQTT.\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00174}{174}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00174\ \textcolor{keyword}{def\ }extraire\_mac\_depuis\_topic(topic:\ str,\ prefixe:\ str,\ suffixe:\ str)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Extrait\ et\ valide\ la\ MAC\ présente\ dans\ un\ topic\ MQTT."{}"{}"{}}}
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(topic,\ str)\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ isinstance(prefixe,\ str)\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ isinstance(suffixe,\ str):}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ topic.startswith(prefixe)\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ topic.endswith(suffixe):}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ mac\_topic\ =\ topic[len(prefixe):len(topic)\ -\/\ len(suffixe)]\ \textcolor{keywordflow}{if}\ suffixe\ \textcolor{keywordflow}{else}\ topic[len(prefixe):]}
+\DoxyCodeLine{00183\ \ \ \ \ mac\_topic\ =\ normaliser\_mac(mac\_topic)}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_topic\ \textcolor{keywordflow}{if}\ mac\_valide(mac\_topic)\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_a11afb4e818e7b5e0518ef7513c6c820c}\index{qai\_common.validation@{qai\_common.validation}!mac\_valide@{mac\_valide}}
+\index{mac\_valide@{mac\_valide}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{mac\_valide()}{mac\_valide()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_a11afb4e818e7b5e0518ef7513c6c820c} 
+ bool mac\+\_\+valide (\begin{DoxyParamCaption}\item[{str}]{mac}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie qu'une adresse MAC respecte le format AA:BB:CC:DD:EE:FF.
+
+@param mac Adresse MAC normalisée.
+@return True si la MAC est valide, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00029}{29}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00029\ \textcolor{keyword}{def\ }mac\_valide(mac:\ str)\ -\/>\ bool:}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00031\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ qu'une\ adresse\ MAC\ respecte\ le\ format\ AA:BB:CC:DD:EE:FF.}}
+\DoxyCodeLine{00032\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00033\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ normalisée.}}
+\DoxyCodeLine{00034\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ la\ MAC\ est\ valide,\ False\ sinon.}}
+\DoxyCodeLine{00035\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordflow}{return}\ re.match(\textcolor{stringliteral}{r"{}\string^[0-\/9A-\/F]\{2\}(:[0-\/9A-\/F]\{2\})\{5\}\$"{}},\ mac)\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_a2a48c8da7d76426051a04a7a0fb11052}\index{qai\_common.validation@{qai\_common.validation}!nettoyer\_hostname@{nettoyer\_hostname}}
+\index{nettoyer\_hostname@{nettoyer\_hostname}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{nettoyer\_hostname()}{nettoyer\_hostname()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_a2a48c8da7d76426051a04a7a0fb11052} 
+ str \texorpdfstring{$\vert$}{|} None nettoyer\+\_\+hostname (\begin{DoxyParamCaption}\item[{}]{valeur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Nettoie et valide un nom d'hôte réseau.
+
+@details
+Le hostname est limité aux lettres, chiffres, points et tirets. Il ne doit
+pas commencer ou finir par un tiret, ne doit pas commencer ou finir par un
+point, et ne doit pas contenir deux points consécutifs.
+
+@param valeur Nom d'hôte reçu depuis MQTT.
+@return Nom d'hôte nettoyé, ou None si la valeur est absente ou invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00107}{107}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00107\ \textcolor{keyword}{def\ }nettoyer\_hostname(valeur)\ -\/>\ str\ |\ None:}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00109\ \textcolor{stringliteral}{\ \ \ \ @brief\ Nettoie\ et\ valide\ un\ nom\ d'hôte\ réseau.}}
+\DoxyCodeLine{00110\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00111\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00112\ \textcolor{stringliteral}{\ \ \ \ Le\ hostname\ est\ limité\ aux\ lettres,\ chiffres,\ points\ et\ tirets.\ Il\ ne\ doit}}
+\DoxyCodeLine{00113\ \textcolor{stringliteral}{\ \ \ \ pas\ commencer\ ou\ finir\ par\ un\ tiret,\ ne\ doit\ pas\ commencer\ ou\ finir\ par\ un}}
+\DoxyCodeLine{00114\ \textcolor{stringliteral}{\ \ \ \ point,\ et\ ne\ doit\ pas\ contenir\ deux\ points\ consécutifs.}}
+\DoxyCodeLine{00115\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00116\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Nom\ d'hôte\ reçu\ depuis\ MQTT.}}
+\DoxyCodeLine{00117\ \textcolor{stringliteral}{\ \ \ \ @return\ Nom\ d'hôte\ nettoyé,\ ou\ None\ si\ la\ valeur\ est\ absente\ ou\ invalide.}}
+\DoxyCodeLine{00118\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ hostname\ =\ nettoyer\_texte(valeur,\ \textcolor{keywordtype}{None},\ 64)}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordflow}{if}\ hostname\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ re.match(\textcolor{stringliteral}{r"{}\string^[A-\/Za-\/z0-\/9.-\/]\{1,64\}\$"{}},\ hostname):}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Hostname\ invalide\ ignoré\ :\ \{hostname\}"{}})}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordflow}{if}\ hostname.startswith(\textcolor{stringliteral}{"{}-\/"{}})\ \textcolor{keywordflow}{or}\ hostname.endswith(\textcolor{stringliteral}{"{}-\/"{}})\ \textcolor{keywordflow}{or}\ hostname.startswith(\textcolor{stringliteral}{"{}."{}})\ \textcolor{keywordflow}{or}\ hostname.endswith(\textcolor{stringliteral}{"{}."{}})\ \textcolor{keywordflow}{or}\ \textcolor{stringliteral}{"{}.."{}}\ \textcolor{keywordflow}{in}\ hostname:}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Hostname\ mal\ formé\ ignoré\ :\ \{hostname\}"{}})}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordflow}{return}\ hostname}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_af60e27b96d3b5eef52946fab610618c3}\index{qai\_common.validation@{qai\_common.validation}!nettoyer\_ip@{nettoyer\_ip}}
+\index{nettoyer\_ip@{nettoyer\_ip}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{nettoyer\_ip()}{nettoyer\_ip()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_af60e27b96d3b5eef52946fab610618c3} 
+ str \texorpdfstring{$\vert$}{|} None nettoyer\+\_\+ip (\begin{DoxyParamCaption}\item[{}]{valeur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Nettoie et valide une adresse IP.
+
+@param valeur Adresse IPv4 ou IPv6 reçue depuis MQTT.
+@return Adresse IP normalisée, ou None si la valeur est absente ou invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00135}{135}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00135\ \textcolor{keyword}{def\ }nettoyer\_ip(valeur)\ -\/>\ str\ |\ None:}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00137\ \textcolor{stringliteral}{\ \ \ \ @brief\ Nettoie\ et\ valide\ une\ adresse\ IP.}}
+\DoxyCodeLine{00138\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00139\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Adresse\ IPv4\ ou\ IPv6\ reçue\ depuis\ MQTT.}}
+\DoxyCodeLine{00140\ \textcolor{stringliteral}{\ \ \ \ @return\ Adresse\ IP\ normalisée,\ ou\ None\ si\ la\ valeur\ est\ absente\ ou\ invalide.}}
+\DoxyCodeLine{00141\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \ \ ip\ =\ nettoyer\_texte(valeur,\ \textcolor{keywordtype}{None},\ 45)}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordflow}{if}\ ip\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ str(ipaddress.ip\_address(ip))}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordflow}{except}\ ValueError:}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Adresse\ IP\ invalide\ ignorée\ :\ \{ip\}"{}})}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_a3527fe3238147717986ff0faeb8ebf69}\index{qai\_common.validation@{qai\_common.validation}!nettoyer\_texte@{nettoyer\_texte}}
+\index{nettoyer\_texte@{nettoyer\_texte}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{nettoyer\_texte()}{nettoyer\_texte()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_a3527fe3238147717986ff0faeb8ebf69} 
+ str \texorpdfstring{$\vert$}{|} None nettoyer\+\_\+texte (\begin{DoxyParamCaption}\item[{}]{valeur}{, }\item[{str \texorpdfstring{$\vert$}{|} None}]{defaut}{, }\item[{int }]{longueur\+\_\+max}{ = {\ttfamily 64}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Nettoie un champ texte reçu depuis MQTT.
+
+@param valeur Valeur à nettoyer.
+@param defaut Valeur utilisée si le champ est absent ou vide.
+@param longueur_max Longueur maximale conservée.
+@return Texte nettoyé, tronqué ou valeur par défaut.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00089}{89}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00089\ \textcolor{keyword}{def\ }nettoyer\_texte(valeur,\ defaut:\ str\ |\ \textcolor{keywordtype}{None},\ longueur\_max:\ int\ =\ 64)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00091\ \textcolor{stringliteral}{\ \ \ \ @brief\ Nettoie\ un\ champ\ texte\ reçu\ depuis\ MQTT.}}
+\DoxyCodeLine{00092\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00093\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ à\ nettoyer.}}
+\DoxyCodeLine{00094\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ utilisée\ si\ le\ champ\ est\ absent\ ou\ vide.}}
+\DoxyCodeLine{00095\ \textcolor{stringliteral}{\ \ \ \ @param\ longueur\_max\ Longueur\ maximale\ conservée.}}
+\DoxyCodeLine{00096\ \textcolor{stringliteral}{\ \ \ \ @return\ Texte\ nettoyé,\ tronqué\ ou\ valeur\ par\ défaut.}}
+\DoxyCodeLine{00097\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{00101\ \ \ \ \ texte\ =\ str(valeur).strip()}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordflow}{if}\ texte\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordflow}{return}\ texte[:longueur\_max]}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_a41999b34d95e4dea3f1f916cbb72f2c1}\index{qai\_common.validation@{qai\_common.validation}!normaliser\_mac@{normaliser\_mac}}
+\index{normaliser\_mac@{normaliser\_mac}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{normaliser\_mac()}{normaliser\_mac()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_a41999b34d95e4dea3f1f916cbb72f2c1} 
+ str normaliser\+\_\+mac (\begin{DoxyParamCaption}\item[{str}]{mac}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Normalise une adresse MAC au format AA:BB:CC:DD:EE:FF.
+
+@param mac Adresse MAC reçue depuis MQTT ou depuis la base.
+@return Adresse MAC en majuscules avec séparateurs deux-points.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00018}{18}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00018\ \textcolor{keyword}{def\ }normaliser\_mac(mac:\ str)\ -\/>\ str:}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00020\ \textcolor{stringliteral}{\ \ \ \ @brief\ Normalise\ une\ adresse\ MAC\ au\ format\ AA:BB:CC:DD:EE:FF.}}
+\DoxyCodeLine{00021\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00022\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ reçue\ depuis\ MQTT\ ou\ depuis\ la\ base.}}
+\DoxyCodeLine{00023\ \textcolor{stringliteral}{\ \ \ \ @return\ Adresse\ MAC\ en\ majuscules\ avec\ séparateurs\ deux-\/points.}}
+\DoxyCodeLine{00024\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordflow}{return}\ str(mac).strip().upper().replace(\textcolor{stringliteral}{"{}-\/"{}},\ \textcolor{stringliteral}{"{}:"{}})}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_a9dc1d941b121740fe6c5765fa8452b47}\index{qai\_common.validation@{qai\_common.validation}!normaliser\_mac\_topic@{normaliser\_mac\_topic}}
+\index{normaliser\_mac\_topic@{normaliser\_mac\_topic}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{normaliser\_mac\_topic()}{normaliser\_mac\_topic()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_a9dc1d941b121740fe6c5765fa8452b47} 
+ str normaliser\+\_\+mac\+\_\+topic (\begin{DoxyParamCaption}\item[{str}]{mac}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Normalise une adresse MAC pour l'utiliser dans un topic MQTT.
+
+@param mac Adresse MAC au format classique ou avec séparateurs tirets.
+@return Adresse MAC en majuscules avec séparateurs tirets.
+@throws ValueError Si l'adresse MAC est invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00040}{40}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00040\ \textcolor{keyword}{def\ }normaliser\_mac\_topic(mac:\ str)\ -\/>\ str:}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00042\ \textcolor{stringliteral}{\ \ \ \ @brief\ Normalise\ une\ adresse\ MAC\ pour\ l'utiliser\ dans\ un\ topic\ MQTT.}}
+\DoxyCodeLine{00043\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00044\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ au\ format\ classique\ ou\ avec\ séparateurs\ tirets.}}
+\DoxyCodeLine{00045\ \textcolor{stringliteral}{\ \ \ \ @return\ Adresse\ MAC\ en\ majuscules\ avec\ séparateurs\ tirets.}}
+\DoxyCodeLine{00046\ \textcolor{stringliteral}{\ \ \ \ @throws\ ValueError\ Si\ l'adresse\ MAC\ est\ invalide.}}
+\DoxyCodeLine{00047\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ mac\_normalisee\ =\ normaliser\_mac(mac)}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac\_valide(mac\_normalisee):}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(f\textcolor{stringliteral}{"{}Adresse\ MAC\ invalide\ :\ \{mac\}"{}})}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_normalisee.replace(\textcolor{stringliteral}{"{}:"{}},\ \textcolor{stringliteral}{"{}-\/"{}})}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_a7dde1ea00f554e3b542b7ff87f4716a0}\index{qai\_common.validation@{qai\_common.validation}!verifier\_coherence\_mac\_topic@{verifier\_coherence\_mac\_topic}}
+\index{verifier\_coherence\_mac\_topic@{verifier\_coherence\_mac\_topic}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{verifier\_coherence\_mac\_topic()}{verifier\_coherence\_mac\_topic()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_a7dde1ea00f554e3b542b7ff87f4716a0} 
+ bool verifier\+\_\+coherence\+\_\+mac\+\_\+topic (\begin{DoxyParamCaption}\item[{str}]{topic}{, }\item[{str}]{mac\+\_\+json}{, }\item[{str}]{prefixe}{, }\item[{str}]{suffixe}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Vérifie que la MAC du topic correspond à la MAC du JSON.\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00188}{188}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00188\ \textcolor{keyword}{def\ }verifier\_coherence\_mac\_topic(topic:\ str,\ mac\_json:\ str,\ prefixe:\ str,\ suffixe:\ str)\ -\/>\ bool:}
+\DoxyCodeLine{00189\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Vérifie\ que\ la\ MAC\ du\ topic\ correspond\ à\ la\ MAC\ du\ JSON."{}"{}"{}}}
+\DoxyCodeLine{00190\ \ \ \ \ mac\_topic\ =\ extraire\_mac\_depuis\_topic(topic,\ prefixe,\ suffixe)}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \ \ \ \ mac\_json\_normalisee\ =\ normaliser\_mac(mac\_json)}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac\_valide(mac\_json\_normalisee):}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_topic\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ mac\_topic\ ==\ mac\_json\_normalisee}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1validation_a3b3b41a3335058d4dda5f9f9f6732d26}\index{qai\_common.validation@{qai\_common.validation}!verifier\_valeur\_autorisee@{verifier\_valeur\_autorisee}}
+\index{verifier\_valeur\_autorisee@{verifier\_valeur\_autorisee}!qai\_common.validation@{qai\_common.validation}}
+\doxysubsubsection{\texorpdfstring{verifier\_valeur\_autorisee()}{verifier\_valeur\_autorisee()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1validation_a3b3b41a3335058d4dda5f9f9f6732d26} 
+ str verifier\+\_\+valeur\+\_\+autorisee (\begin{DoxyParamCaption}\item[{}]{valeur}{, }\item[{list\+[str]\+}]{valeurs\+\_\+autorisees}{, }\item[{str}]{defaut}{, }\item[{str}]{nom\+\_\+champ}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie qu'une valeur appartient à une liste de valeurs autorisées.
+
+@param valeur Valeur à contrôler.
+@param valeurs_autorisees Liste des valeurs acceptées.
+@param defaut Valeur retournée si la valeur est absente ou invalide.
+@param nom_champ Nom du champ utilisé dans le message d'erreur.
+@return Valeur validée, ou valeur par défaut.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{validation_8py_source_l00154}{154}} du fichier \doxymbox{\hyperlink{validation_8py_source}{validation.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00154\ \textcolor{keyword}{def\ }verifier\_valeur\_autorisee(valeur,\ valeurs\_autorisees:\ list[str],\ defaut:\ str,\ nom\_champ:\ str)\ -\/>\ str:}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00156\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ qu'une\ valeur\ appartient\ à\ une\ liste\ de\ valeurs\ autorisées.}}
+\DoxyCodeLine{00157\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00158\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ à\ contrôler.}}
+\DoxyCodeLine{00159\ \textcolor{stringliteral}{\ \ \ \ @param\ valeurs\_autorisees\ Liste\ des\ valeurs\ acceptées.}}
+\DoxyCodeLine{00160\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ retournée\ si\ la\ valeur\ est\ absente\ ou\ invalide.}}
+\DoxyCodeLine{00161\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\_champ\ Nom\ du\ champ\ utilisé\ dans\ le\ message\ d'erreur.}}
+\DoxyCodeLine{00162\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ validée,\ ou\ valeur\ par\ défaut.}}
+\DoxyCodeLine{00163\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ valeurs\_autorisees:}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ \{nom\_champ\}\ invalide\ ignoré\ :\ \{valeur\}"{}})}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keywordflow}{return}\ valeur}
+\DoxyCodeLine{00173\ }
+
+\end{DoxyCode}

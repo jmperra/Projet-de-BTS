@@ -1,0 +1,431 @@
+\chapter{Fiche installation de Raspberry Pi OS (Debian 13) }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os}\index{Fiche installation de Raspberry Pi OS (Debian 13)@{Fiche installation de Raspberry Pi OS (Debian 13)}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1030}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1030}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1031}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1031}
+Cette fiche décrit l\textquotesingle{}installation du système d\textquotesingle{}exploitation Raspberry Pi OS basé sur Debian 13 sur un Raspberry Pi utilisé dans le projet QAI.
+
+L\textquotesingle{}objectif est d\textquotesingle{}obtenir un système minimal, stable et prêt à recevoir les services de mesure et de supervision.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1033}{}\doxysection{\texorpdfstring{Matériel nécessaire}{Matériel nécessaire}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1033}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1034}{}\doxysubsection{\texorpdfstring{Équipements}{Équipements}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1034}
+
+\begin{DoxyItemize}
+\item Raspberry Pi 4 ou Raspberry Pi 5 ;
+\item alimentation officielle Raspberry Pi ;
+\item carte micro\+SD de 32 Go minimum ;
+\item ordinateur de préparation ;
+\item connexion réseau Ethernet ou Wi-\/\+Fi.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1036}{}\doxysection{\texorpdfstring{Téléchargement de Raspberry Pi Imager}{Téléchargement de Raspberry Pi Imager}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1036}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1037}{}\doxysubsection{\texorpdfstring{Téléchargement}{Téléchargement}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1037}
+Télécharger Raspberry Pi Imager :\+
+
+\href{https://www.raspberrypi.com/software/}{\texttt{https:\+/\+/\+www.\+raspberrypi.\+com/\+software/\+}}
+
+Installer l\textquotesingle{}application sur le poste de préparation.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1039}{}\doxysection{\texorpdfstring{Préparation de la carte micro\+SD}{Préparation de la carte micro\+SD}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1039}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1040}{}\doxysubsection{\texorpdfstring{Sélection du système}{Sélection du système}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1040}
+Lancer Raspberry Pi Imager.
+
+Sélectionner :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Raspberry\ Pi\ OS\ Lite\ (64-\/bit)}
+\DoxyCodeLine{Debian\ GNU/Linux\ 13\ (Trixie)}
+
+\end{DoxyCode}
+
+
+La version Lite est privilégiée car le projet QAI ne nécessite pas d\textquotesingle{}interface graphique.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1042}{}\doxysubsection{\texorpdfstring{Sélection du stockage}{Sélection du stockage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1042}
+Choisir la carte micro\+SD destinée au Raspberry Pi.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1044}{}\doxysubsection{\texorpdfstring{Paramètres avancés}{Paramètres avancés}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1044}
+Avant l\textquotesingle{}écriture, ouvrir les options avancées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CTRL\ +\ SHIFT\ +\ X}
+
+\end{DoxyCode}
+
+
+Configurer :\+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1045}{}\doxysubsubsection{\texorpdfstring{Nom d\textquotesingle{}hôte}{Nom d\textquotesingle{}hôte}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1045}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1046}{}\doxysubsubsection{\texorpdfstring{Utilisateur}{Utilisateur}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1046}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Utilisateur\ :\ adminqai}
+\DoxyCodeLine{Mot\ de\ passe\ :\ ********}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1047}{}\doxysubsubsection{\texorpdfstring{Configuration SSH}{Configuration SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1047}
+Cocher :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Enable\ SSH}
+
+\end{DoxyCode}
+
+
+Choisir :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Allow\ public-\/key\ authentication\ only}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Use\ password\ authentication}
+
+\end{DoxyCode}
+
+
+selon la phase de déploiement.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1048}{}\doxysubsubsection{\texorpdfstring{Fuseau horaire}{Fuseau horaire}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1048}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Europe/Paris}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1049}{}\doxysubsubsection{\texorpdfstring{Clavier}{Clavier}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1049}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fr}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1050}{}\doxysubsubsection{\texorpdfstring{Réseau Wi-\/\+Fi}{Réseau Wi-\/\+Fi}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1050}
+Si nécessaire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SSID\ :\ reseau\_wifi}
+\DoxyCodeLine{Mot\ de\ passe\ :\ ********}
+\DoxyCodeLine{Pays\ :\ FR}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1052}{}\doxysubsection{\texorpdfstring{Écriture de la carte}{Écriture de la carte}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1052}
+Cliquer sur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{WRITE}
+
+\end{DoxyCode}
+
+
+Attendre la fin de l\textquotesingle{}écriture.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1054}{}\doxysection{\texorpdfstring{Premier démarrage}{Premier démarrage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1054}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1055}{}\doxysubsection{\texorpdfstring{Insertion de la carte}{Insertion de la carte}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1055}
+Insérer la carte micro\+SD dans le Raspberry Pi.
+
+Brancher :\+
+
+
+\begin{DoxyItemize}
+\item alimentation ;
+\item réseau Ethernet si disponible.
+\end{DoxyItemize}
+
+Attendre le démarrage complet.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1057}{}\doxysubsection{\texorpdfstring{Vérification de l\textquotesingle{}adresse IP}{Vérification de l\textquotesingle{}adresse IP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1057}
+Depuis un autre poste :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ qai.local}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ qai}
+
+\end{DoxyCode}
+
+
+Selon la configuration réseau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1059}{}\doxysection{\texorpdfstring{Première connexion SSH}{Première connexion SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1059}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1060}{}\doxysubsection{\texorpdfstring{Connexion}{Connexion}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1060}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh\ adminqai@qai}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh\ adminqai@adresse\_ip}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1062}{}\doxysubsection{\texorpdfstring{Vérification de la version du système}{Vérification de la version du système}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1062}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/os-\/release}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PRETTY\_NAME="{}Debian\ GNU/Linux\ 13\ (trixie)"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1064}{}\doxysection{\texorpdfstring{Mise à jour du système}{Mise à jour du système}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1064}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1065}{}\doxysubsection{\texorpdfstring{Actualisation des dépôts}{Actualisation des dépôts}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1065}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1067}{}\doxysubsection{\texorpdfstring{Mise à niveau}{Mise à niveau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1067}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ full-\/upgrade\ -\/y}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1069}{}\doxysubsection{\texorpdfstring{Nettoyage}{Nettoyage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1069}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ autoremove\ -\/y}
+\DoxyCodeLine{sudo\ apt\ autoclean}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1071}{}\doxysection{\texorpdfstring{Vérification du matériel}{Vérification du matériel}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1071}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1072}{}\doxysubsection{\texorpdfstring{Version du noyau}{Version du noyau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1072}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{uname\ -\/a}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1074}{}\doxysubsection{\texorpdfstring{Informations processeur}{Informations processeur}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1074}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{lscpu}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1076}{}\doxysubsection{\texorpdfstring{Mémoire}{Mémoire}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1076}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{free\ -\/h}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1078}{}\doxysubsection{\texorpdfstring{Stockage}{Stockage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1078}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{lsblk}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1080}{}\doxysection{\texorpdfstring{Installation des outils de base}{Installation des outils de base}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1080}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1081}{}\doxysubsection{\texorpdfstring{Paquets recommandés}{Paquets recommandés}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1081}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ -\/y\ \(\backslash\)}
+\DoxyCodeLine{sudo\ \(\backslash\)}
+\DoxyCodeLine{curl\ \(\backslash\)}
+\DoxyCodeLine{wget\ \(\backslash\)}
+\DoxyCodeLine{vim\ \(\backslash\)}
+\DoxyCodeLine{git\ \(\backslash\)}
+\DoxyCodeLine{net-\/tools\ \(\backslash\)}
+\DoxyCodeLine{dnsutils\ \(\backslash\)}
+\DoxyCodeLine{openssh-\/server\ \(\backslash\)}
+\DoxyCodeLine{htop\ \(\backslash\)}
+\DoxyCodeLine{python3\ \(\backslash\)}
+\DoxyCodeLine{python3-\/pip\ \(\backslash\)}
+\DoxyCodeLine{python3-\/venv}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1083}{}\doxysection{\texorpdfstring{Vérification réseau}{Vérification réseau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1083}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1084}{}\doxysubsection{\texorpdfstring{Interfaces réseau}{Interfaces réseau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1084}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ address}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1086}{}\doxysubsection{\texorpdfstring{Passerelle}{Passerelle}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1086}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ route}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1088}{}\doxysubsection{\texorpdfstring{Résolution DNS}{Résolution DNS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1088}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nslookup\ debian.org}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1090}{}\doxysection{\texorpdfstring{Vérification SSH}{Vérification SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1090}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1091}{}\doxysubsection{\texorpdfstring{État du service}{État du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1091}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ status\ ssh}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1093}{}\doxysubsection{\texorpdfstring{Activation automatique}{Activation automatique}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1093}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ enable\ ssh}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1095}{}\doxysection{\texorpdfstring{Vérifications finales}{Vérifications finales}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1095}
+Contrôler :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{hostnamectl}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ address}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ssh}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{df\ -\/h}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{free\ -\/h}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1097}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1097}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/os-\/release}
+\DoxyCodeLine{/etc/hostname}
+\DoxyCodeLine{/etc/hosts}
+\DoxyCodeLine{/etc/ssh/sshd\_config}
+\DoxyCodeLine{/etc/ssh/}
+\DoxyCodeLine{/etc/network/}
+\DoxyCodeLine{/etc/resolv.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1099}{}\doxysection{\texorpdfstring{Étapes suivantes}{Étapes suivantes}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os_autotoc_md1099}
+Une fois Raspberry Pi OS installé :\+
+
+
+\begin{DoxyEnumerate}
+\item Configurer le nom d\textquotesingle{}hôte du boîtier QAI ;
+\item Configurer le réseau ;
+\item Configurer NTP ;
+\item Mettre en place le durcissement du système ;
+\item Installer Python et les dépendances du projet ;
+\item Déployer les scripts QAI ;
+\item Configurer les services systemd.
+\end{DoxyEnumerate}
+
+Voir les fiches :\+
+
+
+\begin{DoxyItemize}
+\item Configuration du nom d\textquotesingle{}hôte QAI ;
+\item Configuration réseau ;
+\item Configuration NTP ;
+\item Configuration SSH ;
+\item Configuration UFW ;
+\item Configuration Fail2\+Ban ;
+\item Configuration Python ;
+\item Durcissement complémentaire. 
+\end{DoxyItemize}

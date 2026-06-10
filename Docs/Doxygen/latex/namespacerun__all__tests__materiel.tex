@@ -1,0 +1,247 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage run\+\_\+all\+\_\+tests\+\_\+materiel}
+\hypertarget{namespacerun__all__tests__materiel}{}\label{namespacerun__all__tests__materiel}\index{run\_all\_tests\_materiel@{run\_all\_tests\_materiel}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str \doxymbox{\hyperlink{namespacerun__all__tests__materiel_aa170a58f81dbca1b62933dca34dfb46b}{horodatage}} ()
+\item 
+dict \doxymbox{\hyperlink{namespacerun__all__tests__materiel_aa21c2d3d5d26aefd54d5909f1dbeb489}{lancer\+\_\+test}} (str nom\+\_\+test)
+\item 
+None \doxymbox{\hyperlink{namespacerun__all__tests__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacerun__all__tests__materiel_a77a8fc183f39334e0072a40c90e1ffff}{REPERTOIRE\+\_\+\+TESTS}} = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent
+\item 
+str \doxymbox{\hyperlink{namespacerun__all__tests__materiel_ac02939563d6e69e2722c36b2aa7582cb}{REPERTOIRE\+\_\+\+RESULTATS}} = \doxymbox{\hyperlink{namespacerun__all__tests__materiel_a77a8fc183f39334e0072a40c90e1ffff}{REPERTOIRE\+\_\+\+TESTS}} /\+ "{}resultats\+\_\+tests"{}
+\item 
+list \doxymbox{\hyperlink{namespacerun__all__tests__materiel_a1257da5006c35e07b97f28e5460e6200}{TESTS}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file run_all_tests_materiel.py
+@brief Lance tous les tests matériels du boîtier QAI.
+
+@details
+Chaque test est exécuté séparément. La sortie standard et les erreurs sont
+enregistrées dans un fichier individuel dans le dossier resultats_tests.
+
+Attention : ce script lance de vrais tests matériels. Il faut arrêter le service
+principal QAI avant exécution.
+\end{DoxyVerb}
+ 
+
+\label{namespacerun__all__tests__materiel_doc-func-members}
+\Hypertarget{namespacerun__all__tests__materiel_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacerun__all__tests__materiel_aa170a58f81dbca1b62933dca34dfb46b}\index{run\_all\_tests\_materiel@{run\_all\_tests\_materiel}!horodatage@{horodatage}}
+\index{horodatage@{horodatage}!run\_all\_tests\_materiel@{run\_all\_tests\_materiel}}
+\doxysubsubsection{\texorpdfstring{horodatage()}{horodatage()}}
+{\footnotesize\ttfamily \label{namespacerun__all__tests__materiel_aa170a58f81dbca1b62933dca34dfb46b} 
+ str horodatage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne un horodatage compatible avec un nom de fichier.
+
+@return Horodatage au format AAAAMMJJ_HHMMSS.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{run__all__tests__materiel_8py_source_l00037}{37}} du fichier \doxymbox{\hyperlink{run__all__tests__materiel_8py_source}{run\+\_\+all\+\_\+tests\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00037\ \textcolor{keyword}{def\ }horodatage()\ -\/>\ str: }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00039\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ un\ horodatage\ compatible\ avec\ un\ nom\ de\ fichier. }}
+\DoxyCodeLine{00040\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00041\ \textcolor{stringliteral}{\ \ \ \ @return\ Horodatage\ au\ format\ AAAAMMJJ\_HHMMSS. }}
+\DoxyCodeLine{00042\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00043\  }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordflow}{return}\ datetime.now().strftime(\textcolor{stringliteral}{"{}\%Y\%m\%d\_\%H\%M\%S"{}}) }
+\DoxyCodeLine{00045\  }
+\DoxyCodeLine{00046\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacerun__all__tests__materiel_aa21c2d3d5d26aefd54d5909f1dbeb489}\index{run\_all\_tests\_materiel@{run\_all\_tests\_materiel}!lancer\_test@{lancer\_test}}
+\index{lancer\_test@{lancer\_test}!run\_all\_tests\_materiel@{run\_all\_tests\_materiel}}
+\doxysubsubsection{\texorpdfstring{lancer\_test()}{lancer\_test()}}
+{\footnotesize\ttfamily \label{namespacerun__all__tests__materiel_aa21c2d3d5d26aefd54d5909f1dbeb489} 
+ dict lancer\+\_\+test (\begin{DoxyParamCaption}\item[{str}]{nom\+\_\+test}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lance un test matériel et enregistre son résultat.
+
+@param nom_test Nom du fichier Python de test.
+@return Dictionnaire contenant le nom du test, le code retour et le fichier résultat.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{run__all__tests__materiel_8py_source_l00047}{47}} du fichier \doxymbox{\hyperlink{run__all__tests__materiel_8py_source}{run\+\_\+all\+\_\+tests\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00047\ \textcolor{keyword}{def\ }lancer\_test(nom\_test:\ str)\ -\/>\ dict: }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00049\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ un\ test\ matériel\ et\ enregistre\ son\ résultat. }}
+\DoxyCodeLine{00050\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00051\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\_test\ Nom\ du\ fichier\ Python\ de\ test. }}
+\DoxyCodeLine{00052\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ contenant\ le\ nom\ du\ test,\ le\ code\ retour\ et\ le\ fichier\ résultat. }}
+\DoxyCodeLine{00053\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00054\  }
+\DoxyCodeLine{00055\ \ \ \ \ chemin\_test\ =\ REPERTOIRE\_TESTS\ /\ nom\_test }
+\DoxyCodeLine{00056\ \ \ \ \ fichier\_resultat\ =\ REPERTOIRE\_RESULTATS\ /\ f\textcolor{stringliteral}{"{}\{chemin\_test.stem\}\_\{horodatage()\}.log"{}} }
+\DoxyCodeLine{00057\  }
+\DoxyCodeLine{00058\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00059\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[TEST]\ \{nom\_test\}"{}}) }
+\DoxyCodeLine{00060\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[RESULTAT]\ \{fichier\_resultat\}"{}}) }
+\DoxyCodeLine{00061\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00062\  }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ chemin\_test.exists(): }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ message\ =\ f\textcolor{stringliteral}{"{}[ERREUR]\ Fichier\ de\ test\ introuvable\ :\ \{chemin\_test\}\(\backslash\)n"{}} }
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ fichier\_resultat.write\_text(message,\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}}) }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ print(message) }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{\textcolor{stringliteral}{"{}test"{}}:\ nom\_test,\ \textcolor{stringliteral}{"{}code"{}}:\ 127,\ \textcolor{stringliteral}{"{}fichier"{}}:\ fichier\_resultat\} }
+\DoxyCodeLine{00068\  }
+\DoxyCodeLine{00069\ \ \ \ \ debut\ =\ datetime.now() }
+\DoxyCodeLine{00070\  }
+\DoxyCodeLine{00071\ \ \ \ \ processus\ =\ subprocess.run( }
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ [\textcolor{stringliteral}{"{}python"{}},\ str(chemin\_test)], }
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ cwd=REPERTOIRE\_TESTS.parent, }
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ capture\_output=\textcolor{keyword}{True}, }
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ text=\textcolor{keyword}{True}, }
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ check=\textcolor{keyword}{False} }
+\DoxyCodeLine{00077\ \ \ \ \ ) }
+\DoxyCodeLine{00078\  }
+\DoxyCodeLine{00079\ \ \ \ \ fin\ =\ datetime.now() }
+\DoxyCodeLine{00080\  }
+\DoxyCodeLine{00081\ \ \ \ \ contenu\ =\ [] }
+\DoxyCodeLine{00082\ \ \ \ \ contenu.append(f\textcolor{stringliteral}{"{}TEST=\{nom\_test\}\(\backslash\)n"{}}) }
+\DoxyCodeLine{00083\ \ \ \ \ contenu.append(f\textcolor{stringliteral}{"{}DEBUT=\{debut.isoformat(timespec='seconds')\}\(\backslash\)n"{}}) }
+\DoxyCodeLine{00084\ \ \ \ \ contenu.append(f\textcolor{stringliteral}{"{}FIN=\{fin.isoformat(timespec='seconds')\}\(\backslash\)n"{}}) }
+\DoxyCodeLine{00085\ \ \ \ \ contenu.append(f\textcolor{stringliteral}{"{}CODE\_RETOUR=\{processus.returncode\}\(\backslash\)n"{}}) }
+\DoxyCodeLine{00086\ \ \ \ \ contenu.append(\textcolor{stringliteral}{"{}\(\backslash\)n=====\ STDOUT\ =====\(\backslash\)n"{}}) }
+\DoxyCodeLine{00087\ \ \ \ \ contenu.append(processus.stdout) }
+\DoxyCodeLine{00088\ \ \ \ \ contenu.append(\textcolor{stringliteral}{"{}\(\backslash\)n=====\ STDERR\ =====\(\backslash\)n"{}}) }
+\DoxyCodeLine{00089\ \ \ \ \ contenu.append(processus.stderr) }
+\DoxyCodeLine{00090\  }
+\DoxyCodeLine{00091\ \ \ \ \ fichier\_resultat.write\_text(\textcolor{stringliteral}{"{}"{}}.join(contenu),\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}}) }
+\DoxyCodeLine{00092\  }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordflow}{if}\ processus.returncode\ ==\ 0: }
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[OK]\ \{nom\_test\}"{}}) }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordflow}{else}: }
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ECHEC]\ \{nom\_test\}\ |\ code=\{processus.returncode\}"{}}) }
+\DoxyCodeLine{00097\  }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{return}\ \{\textcolor{stringliteral}{"{}test"{}}:\ nom\_test,\ \textcolor{stringliteral}{"{}code"{}}:\ processus.returncode,\ \textcolor{stringliteral}{"{}fichier"{}}:\ fichier\_resultat\} }
+\DoxyCodeLine{00099\  }
+\DoxyCodeLine{00100\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacerun__all__tests__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}\index{run\_all\_tests\_materiel@{run\_all\_tests\_materiel}!main@{main}}
+\index{main@{main}!run\_all\_tests\_materiel@{run\_all\_tests\_materiel}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacerun__all__tests__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6} 
+ None main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lance tous les tests et écrit un résumé global.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{run__all__tests__materiel_8py_source_l00101}{101}} du fichier \doxymbox{\hyperlink{run__all__tests__materiel_8py_source}{run\+\_\+all\+\_\+tests\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00101\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain}{main}}()\ -\/>\ None: }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00103\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ tous\ les\ tests\ et\ écrit\ un\ résumé\ global. }}
+\DoxyCodeLine{00104\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00105\  }
+\DoxyCodeLine{00106\ \ \ \ \ REPERTOIRE\_RESULTATS.mkdir(parents=\textcolor{keyword}{True},\ exist\_ok=\textcolor{keyword}{True}) }
+\DoxyCodeLine{00107\  }
+\DoxyCodeLine{00108\ \ \ \ \ print(\textcolor{stringliteral}{"{}[DEMARRAGE]\ Lancement\ de\ tous\ les\ tests\ matériels\ QAI"{}}) }
+\DoxyCodeLine{00109\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[DOSSIER\ TESTS]\ \{REPERTOIRE\_TESTS\}"{}}) }
+\DoxyCodeLine{00110\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[DOSSIER\ RESULTATS]\ \{REPERTOIRE\_RESULTATS\}"{}}) }
+\DoxyCodeLine{00111\ \ \ \ \ print(\textcolor{stringliteral}{"{}[INFO]\ Arrêter\ le\ service\ principal\ QAI\ avant\ de\ lancer\ ces\ tests."{}}) }
+\DoxyCodeLine{00112\  }
+\DoxyCodeLine{00113\ \ \ \ \ resultats\ =\ [] }
+\DoxyCodeLine{00114\  }
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordflow}{for}\ nom\_test\ \textcolor{keywordflow}{in}\ TESTS: }
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ resultat\ =\ lancer\_test(nom\_test) }
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ resultats.append(resultat) }
+\DoxyCodeLine{00118\  }
+\DoxyCodeLine{00119\ \ \ \ \ fichier\_resume\ =\ REPERTOIRE\_RESULTATS\ /\ f\textcolor{stringliteral}{"{}resume\_tests\_\{horodatage()\}.txt"{}} }
+\DoxyCodeLine{00120\  }
+\DoxyCodeLine{00121\ \ \ \ \ lignes\ =\ [] }
+\DoxyCodeLine{00122\ \ \ \ \ lignes.append(\textcolor{stringliteral}{"{}RESUME\ TESTS\ MATERIELS\ QAI\(\backslash\)n"{}}) }
+\DoxyCodeLine{00123\ \ \ \ \ lignes.append(\textcolor{stringliteral}{"{}="{}}\ *\ 80\ +\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}) }
+\DoxyCodeLine{00124\  }
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordflow}{for}\ resultat\ \textcolor{keywordflow}{in}\ resultats: }
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ statut\ =\ \textcolor{stringliteral}{"{}OK"{}}\ \textcolor{keywordflow}{if}\ resultat[\textcolor{stringliteral}{"{}code"{}}]\ ==\ 0\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{"{}ECHEC"{}} }
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ lignes.append(f\textcolor{stringliteral}{"{}\{statut\}\ |\ code=\{resultat['code']\}\ |\ \{resultat['test']\}\ |\ \{resultat['fichier']\}\(\backslash\)n"{}}) }
+\DoxyCodeLine{00128\  }
+\DoxyCodeLine{00129\ \ \ \ \ fichier\_resume.write\_text(\textcolor{stringliteral}{"{}"{}}.join(lignes),\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}}) }
+\DoxyCodeLine{00130\  }
+\DoxyCodeLine{00131\ \ \ \ \ print() }
+\DoxyCodeLine{00132\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00133\ \ \ \ \ print(\textcolor{stringliteral}{"{}[RESUME]"{}}) }
+\DoxyCodeLine{00134\ \ \ \ \ print(fichier\_resume.read\_text(encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})) }
+\DoxyCodeLine{00135\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00136\  }
+\DoxyCodeLine{00137\ \ \ \ \ nb\_echecs\ =\ sum(1\ \textcolor{keywordflow}{for}\ resultat\ \textcolor{keywordflow}{in}\ resultats\ \textcolor{keywordflow}{if}\ resultat[\textcolor{stringliteral}{"{}code"{}}]\ !=\ 0) }
+\DoxyCodeLine{00138\  }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordflow}{if}\ nb\_echecs\ >\ 0: }
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ SystemExit(1) }
+\DoxyCodeLine{00141\  }
+\DoxyCodeLine{00142\  }
+
+\end{DoxyCode}
+
+
+\label{namespacerun__all__tests__materiel_doc-var-members}
+\Hypertarget{namespacerun__all__tests__materiel_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacerun__all__tests__materiel_ac02939563d6e69e2722c36b2aa7582cb}\index{run\_all\_tests\_materiel@{run\_all\_tests\_materiel}!REPERTOIRE\_RESULTATS@{REPERTOIRE\_RESULTATS}}
+\index{REPERTOIRE\_RESULTATS@{REPERTOIRE\_RESULTATS}!run\_all\_tests\_materiel@{run\_all\_tests\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_RESULTATS}{REPERTOIRE\_RESULTATS}}
+{\footnotesize\ttfamily \label{namespacerun__all__tests__materiel_ac02939563d6e69e2722c36b2aa7582cb} 
+str run\+\_\+all\+\_\+tests\+\_\+materiel.\+REPERTOIRE\+\_\+\+RESULTATS = \doxymbox{\hyperlink{namespacerun__all__tests__materiel_a77a8fc183f39334e0072a40c90e1ffff}{REPERTOIRE\+\_\+\+TESTS}} /\+ "{}resultats\+\_\+tests"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{run__all__tests__materiel_8py_source_l00022}{22}} du fichier \doxymbox{\hyperlink{run__all__tests__materiel_8py_source}{run\+\_\+all\+\_\+tests\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacerun__all__tests__materiel_a77a8fc183f39334e0072a40c90e1ffff}\index{run\_all\_tests\_materiel@{run\_all\_tests\_materiel}!REPERTOIRE\_TESTS@{REPERTOIRE\_TESTS}}
+\index{REPERTOIRE\_TESTS@{REPERTOIRE\_TESTS}!run\_all\_tests\_materiel@{run\_all\_tests\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_TESTS}{REPERTOIRE\_TESTS}}
+{\footnotesize\ttfamily \label{namespacerun__all__tests__materiel_a77a8fc183f39334e0072a40c90e1ffff} 
+run\+\_\+all\+\_\+tests\+\_\+materiel.\+REPERTOIRE\+\_\+\+TESTS = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{run__all__tests__materiel_8py_source_l00021}{21}} du fichier \doxymbox{\hyperlink{run__all__tests__materiel_8py_source}{run\+\_\+all\+\_\+tests\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacerun__all__tests__materiel_a1257da5006c35e07b97f28e5460e6200}\index{run\_all\_tests\_materiel@{run\_all\_tests\_materiel}!TESTS@{TESTS}}
+\index{TESTS@{TESTS}!run\_all\_tests\_materiel@{run\_all\_tests\_materiel}}
+\doxysubsubsection{\texorpdfstring{TESTS}{TESTS}}
+{\footnotesize\ttfamily \label{namespacerun__all__tests__materiel_a1257da5006c35e07b97f28e5460e6200} 
+list run\+\_\+all\+\_\+tests\+\_\+materiel.\+TESTS}
+
+{\bfseries Valeur initiale :\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ [}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}test\_afficheurLED\_materiel.py"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}test\_capteurSGP30\_materiel.py"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}test\_carteReseau\_materiel.py"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}test\_configuration\_materiel.py"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}test\_etat\_materiel.py"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}test\_etalonnage\_service\_materiel.py"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}test\_mesure\_service\_materiel.py"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}test\_mqtt\_service\_materiel.py"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}test\_main\_integration\_materiel.py"{}}}
+\DoxyCodeLine{]}
+
+\end{DoxyCode}
+
+
+Définition à la ligne \doxymbox{\hyperlink{run__all__tests__materiel_8py_source_l00024}{24}} du fichier \doxymbox{\hyperlink{run__all__tests__materiel_8py_source}{run\+\_\+all\+\_\+tests\+\_\+materiel.\+py}}.
+

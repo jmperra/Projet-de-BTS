@@ -147,7 +147,10 @@ pages:
     - |
       if [ -d Docs/Doxygen/latex ]; then
         cd Docs/Doxygen/latex
-        make
+        xelatex -interaction=nonstopmode refman.tex
+        makeindex refman.idx || true
+        xelatex -interaction=nonstopmode refman.tex
+        xelatex -interaction=nonstopmode refman.tex
         cd ../../..
         mkdir -p public/pdf
         cp Docs/Doxygen/latex/refman.pdf public/pdf/documentation-technique-e6mqa.pdf

@@ -1,0 +1,25 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage carte\+Reseau}
+\hypertarget{namespacecarte_reseau}{}\label{namespacecarte_reseau}\index{carteReseau@{carteReseau}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{Carte\+Reseau}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file carteReseau.py
+@brief Gestion simple de la carte réseau du boîtier QAI.
+
+@details
+Cette classe permet de :
+- détecter une interface Wi-Fi présente ;
+- conserver la MAC Wi-Fi comme identifiant stable du capteur ;
+- détecter si le boîtier possède au moins une adresse IP ;
+- récupérer l'adresse IP active ;
+- récupérer la qualité du signal Wi-Fi si le Wi-Fi est connecté.
+
+Le projet QAI repose sur l'adresse MAC Wi-Fi comme identifiant stable du boîtier.
+L'absence d'interface Wi-Fi est donc considérée comme une erreur critique.
+\end{DoxyVerb}
+ 

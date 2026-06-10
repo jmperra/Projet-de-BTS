@@ -1,0 +1,564 @@
+\chapter{Fiche – Installation et configuration du serveur DNS local DNSMasq sur VMMonitoring }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq}\index{Fiche – Installation et configuration du serveur DNS local DNSMasq sur VMMonitoring@{Fiche – Installation et configuration du serveur DNS local DNSMasq sur VMMonitoring}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1883}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1883}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1884}{}\doxysection{\texorpdfstring{1. Objectif}{1. Objectif}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1884}
+Le serveur {\bfseries{VMMonitoring}} héberge un service DNS local basé sur {\bfseries{DNSMasq}}.
+
+Ce service permet :\+
+
+
+\begin{DoxyItemize}
+\item la résolution des noms internes du domaine {\ttfamily eryann.\+lan} ;
+\item la mise en cache des requêtes DNS ;
+\item la résolution des services de l\textquotesingle{}infrastructure QAI ;
+\item la transmission des requêtes Internet vers des serveurs DNS publics.
+\end{DoxyItemize}
+
+Le serveur DNS constitue un élément central de l\textquotesingle{}infrastructure en permettant aux équipements de communiquer à l\textquotesingle{}aide de noms plutôt que d\textquotesingle{}adresses IP.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1886}{}\doxysection{\texorpdfstring{2. Présentation de DNSMasq}{2. Présentation de DNSMasq}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1886}
+DNSMasq est un serveur DNS léger permettant :\+
+
+
+\begin{DoxyItemize}
+\item la résolution DNS locale ;
+\item le cache DNS ;
+\item le transfert vers des serveurs DNS externes ;
+\item la création d\textquotesingle{}enregistrements DNS statiques.
+\end{DoxyItemize}
+
+Version installée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{2.91-\/1+deb13u1}
+
+\end{DoxyCode}
+
+
+Paquets installés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dnsmasq}
+\DoxyCodeLine{dnsmasq-\/base}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1888}{}\doxysection{\texorpdfstring{3. Installation}{3. Installation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1888}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1889}{}\doxysubsection{\texorpdfstring{Installation du paquet}{Installation du paquet}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1889}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ dnsmasq\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1890}{}\doxysubsection{\texorpdfstring{Vérification de l\textquotesingle{}installation}{Vérification de l\textquotesingle{}installation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1890}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dpkg\ -\/l\ |\ grep\ dnsmasq}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ii\ dnsmasq\ \ \ \ \ \ 2.91-\/1+deb13u1}
+\DoxyCodeLine{ii\ dnsmasq-\/base\ 2.91-\/1+deb13u1}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1892}{}\doxysection{\texorpdfstring{4. Activation du service}{4. Activation du service}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1892}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1893}{}\doxysubsection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1893}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ dnsmasq}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1894}{}\doxysubsection{\texorpdfstring{Vérification du démarrage automatique}{Vérification du démarrage automatique}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1894}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ dnsmasq}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1896}{}\doxysection{\texorpdfstring{5. Configuration du serveur DNS}{5. Configuration du serveur DNS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1896}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1897}{}\doxysubsection{\texorpdfstring{Fichier principal}{Fichier principal}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1897}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/dnsmasq.conf}
+
+\end{DoxyCode}
+
+
+Ce fichier conserve la configuration par défaut du service.
+
+La configuration spécifique du projet QAI est stockée dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/dnsmasq.d/qai.conf}
+
+\end{DoxyCode}
+
+
+Contenu observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{listen-\/address=192.168.71.10,127.0.0.1}
+\DoxyCodeLine{}
+\DoxyCodeLine{domain=eryann.lan}
+\DoxyCodeLine{local=/eryann.lan/}
+\DoxyCodeLine{}
+\DoxyCodeLine{host-\/record=vmmonitoring.eryann.lan,192.168.71.10}
+\DoxyCodeLine{host-\/record=mqtt.eryann.lan,192.168.71.10}
+\DoxyCodeLine{host-\/record=ntp.eryann.lan,192.168.71.10}
+\DoxyCodeLine{}
+\DoxyCodeLine{host-\/record=vmhome.eryann.lan,192.168.20.22}
+\DoxyCodeLine{}
+\DoxyCodeLine{host-\/record=glpi.eryann.lan,192.168.40.1}
+\DoxyCodeLine{host-\/record=zabbix.eryann.lan,192.168.40.1}
+\DoxyCodeLine{host-\/record=ipsec.eryann.lan,192.168.40.1}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1899}{}\doxysection{\texorpdfstring{6. Explication de la configuration}{6. Explication de la configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1899}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1900}{}\doxysubsection{\texorpdfstring{Interfaces d\textquotesingle{}écoute}{Interfaces d\textquotesingle{}écoute}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1900}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{listen-\/address=192.168.71.10,127.0.0.1}
+
+\end{DoxyCode}
+
+
+Le serveur DNS écoute :\+
+
+
+\begin{DoxyItemize}
+\item sur son adresse réseau ;
+\item sur l\textquotesingle{}interface locale.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1902}{}\doxysubsection{\texorpdfstring{Domaine interne}{Domaine interne}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1902}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{domain=eryann.lan}
+
+\end{DoxyCode}
+
+
+Déclaration du domaine local utilisé dans l\textquotesingle{}infrastructure.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1904}{}\doxysubsection{\texorpdfstring{Zone locale}{Zone locale}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1904}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{local=/eryann.lan/}
+
+\end{DoxyCode}
+
+
+Les requêtes concernant ce domaine sont traitées localement par DNSMasq.
+
+Elles ne sont jamais transmises vers Internet.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1906}{}\doxysubsection{\texorpdfstring{Enregistrements DNS statiques}{Enregistrements DNS statiques}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1906}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1907}{}\doxysubsubsection{\texorpdfstring{Serveur principal}{Serveur principal}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1907}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{host-\/record=vmmonitoring.eryann.lan,192.168.71.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1908}{}\doxysubsubsection{\texorpdfstring{Broker MQTT}{Broker MQTT}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1908}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{host-\/record=mqtt.eryann.lan,192.168.71.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1909}{}\doxysubsubsection{\texorpdfstring{Serveur NTP}{Serveur NTP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1909}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{host-\/record=ntp.eryann.lan,192.168.71.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1910}{}\doxysubsubsection{\texorpdfstring{Site distant}{Site distant}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1910}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{host-\/record=vmhome.eryann.lan,192.168.20.22}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1911}{}\doxysubsubsection{\texorpdfstring{Services d\textquotesingle{}administration}{Services d\textquotesingle{}administration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1911}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{host-\/record=glpi.eryann.lan,192.168.40.1}
+\DoxyCodeLine{host-\/record=zabbix.eryann.lan,192.168.40.1}
+\DoxyCodeLine{host-\/record=ipsec.eryann.lan,192.168.40.1}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1913}{}\doxysection{\texorpdfstring{7. DNS amont}{7. DNS amont}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1913}
+DNSMasq utilise les serveurs DNS définis dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/resolv.conf}
+
+\end{DoxyCode}
+
+
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nameserver\ 127.0.0.1}
+\DoxyCodeLine{search\ eryann.lan}
+\DoxyCodeLine{nameserver\ 1.1.1.1}
+\DoxyCodeLine{nameserver\ 8.8.8.8}
+
+\end{DoxyCode}
+
+
+Serveurs DNS utilisés :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fournisseur  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Adresse  \\
+Cloudflare  &1.\+1.\+1.\+1  \\
+Google DNS  &8.\+8.\+8.\+8  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1915}{}\doxysection{\texorpdfstring{8. Écoute réseau}{8. Écoute réseau}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1915}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tulpn\ |\ grep\ dnsmasq}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{udp\ 0.0.0.0:53}
+\DoxyCodeLine{udp\ [::]:53}
+\DoxyCodeLine{}
+\DoxyCodeLine{tcp\ 0.0.0.0:53}
+\DoxyCodeLine{tcp\ [::]:53}
+
+\end{DoxyCode}
+
+
+Ports utilisés :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port  \\
+DNS UDP  &53  \\
+DNS TCP  &53  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1917}{}\doxysection{\texorpdfstring{9. Configuration du pare-\/feu}{9. Configuration du pare-\/feu}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1917}
+Les requêtes DNS sont autorisées depuis les réseaux de l\textquotesingle{}infrastructure.
+
+Règles observées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{53/udp\ ALLOW\ 192.168.70.0/24}
+\DoxyCodeLine{53/tcp\ ALLOW\ 192.168.70.0/24}
+\DoxyCodeLine{}
+\DoxyCodeLine{53/udp\ ALLOW\ 192.168.71.0/24}
+\DoxyCodeLine{53/tcp\ ALLOW\ 192.168.71.0/24}
+\DoxyCodeLine{}
+\DoxyCodeLine{53/udp\ ALLOW\ 192.168.72.0/30}
+\DoxyCodeLine{53/tcp\ ALLOW\ 192.168.72.0/30}
+\DoxyCodeLine{}
+\DoxyCodeLine{53/udp\ ALLOW\ 192.168.73.0/24}
+\DoxyCodeLine{53/tcp\ ALLOW\ 192.168.73.0/24}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1919}{}\doxysection{\texorpdfstring{10. Validation de la configuration}{10. Validation de la configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1919}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1920}{}\doxysubsection{\texorpdfstring{Vérification syntaxique}{Vérification syntaxique}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1920}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dnsmasq\ -\/-\/test}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dnsmasq:\ vérification\ de\ syntaxe\ OK.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1922}{}\doxysection{\texorpdfstring{11. Tests de résolution}{11. Tests de résolution}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1922}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1923}{}\doxysubsection{\texorpdfstring{Résolution du serveur principal}{Résolution du serveur principal}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1923}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dig\ @127.0.0.1\ vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.71.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1925}{}\doxysubsection{\texorpdfstring{Résolution du broker MQTT}{Résolution du broker MQTT}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1925}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dig\ @127.0.0.1\ mqtt.eryann.lan}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.71.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1927}{}\doxysubsection{\texorpdfstring{Résolution du serveur NTP}{Résolution du serveur NTP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1927}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dig\ @127.0.0.1\ ntp.eryann.lan}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.71.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1929}{}\doxysubsection{\texorpdfstring{Résolution du site distant}{Résolution du site distant}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1929}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dig\ @127.0.0.1\ vmhome.eryann.lan}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1931}{}\doxysubsection{\texorpdfstring{Résolution Internet}{Résolution Internet}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1931}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dig\ @127.0.0.1\ google.com}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{google.com\ -\/>\ 142.251.39.206}
+
+\end{DoxyCode}
+
+
+La résolution externe fonctionne correctement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1933}{}\doxysection{\texorpdfstring{12. Journalisation}{12. Journalisation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1933}
+Consultation des journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ dnsmasq}
+
+\end{DoxyCode}
+
+
+Exemples observés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{using\ only\ locally-\/known\ addresses\ for\ eryann.lan}
+\DoxyCodeLine{utilise\ le\ serveur\ de\ nom\ 1.1.1.1\#53}
+\DoxyCodeLine{utilise\ le\ serveur\ de\ nom\ 8.8.8.8\#53}
+\DoxyCodeLine{read\ /etc/hosts}
+
+\end{DoxyCode}
+
+
+Ces événements confirment :\+
+
+
+\begin{DoxyItemize}
+\item le chargement de la configuration ;
+\item l\textquotesingle{}utilisation des DNS publics ;
+\item la prise en compte du domaine local.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1935}{}\doxysection{\texorpdfstring{13. Procédure de contrôle}{13. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1935}
+Vérifier le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ dnsmasq}
+
+\end{DoxyCode}
+
+
+Vérifier le démarrage automatique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ dnsmasq}
+
+\end{DoxyCode}
+
+
+Tester la configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dnsmasq\ -\/-\/test}
+
+\end{DoxyCode}
+
+
+Afficher les ports ouverts :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tulpn\ |\ grep\ dnsmasq}
+
+\end{DoxyCode}
+
+
+Tester la résolution locale :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dig\ @127.0.0.1\ vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+
+
+Tester la résolution Internet :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dig\ @127.0.0.1\ google.com}
+
+\end{DoxyCode}
+
+
+Afficher les journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ dnsmasq\ -\/n\ 50}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1937}{}\doxysection{\texorpdfstring{14. Fichiers importants}{14. Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1937}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+dnsmasq.conf}  &Configuration principale  \\
+{\ttfamily /\+etc/\+dnsmasq.d/\+qai.\+conf}  &Configuration du projet QAI  \\
+{\ttfamily /\+etc/\+hosts}  &Résolution locale  \\
+{\ttfamily /\+etc/\+resolv.conf}  &DNS amont  \\
+{\ttfamily /\+var/\+log/\+syslog}  &Journaux système  \\
+{\ttfamily journalctl -\/u dnsmasq}  &Journaux DNSMasq  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1939}{}\doxysection{\texorpdfstring{15. Validation}{15. Validation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq_autotoc_md1939}
+Les vérifications réalisées montrent que :\+
+
+
+\begin{DoxyItemize}
+\item DNSMasq est installé ;
+\item le service est actif ;
+\item le démarrage automatique est activé ;
+\item le domaine {\ttfamily eryann.\+lan} est opérationnel ;
+\item les enregistrements DNS internes sont correctement résolus ;
+\item les requêtes Internet sont transférées vers Cloudflare et Google DNS ;
+\item les règles UFW protègent l\textquotesingle{}accès au service ;
+\item la syntaxe de configuration est valide.
+\end{DoxyItemize}
+
+Le serveur DNS DNSMasq de VMMonitoring assure correctement la résolution des noms internes et externes nécessaires au fonctionnement de l\textquotesingle{}infrastructure QAI. 

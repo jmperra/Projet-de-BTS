@@ -1,0 +1,426 @@
+\doxysection{test\+\_\+capteur\+SGP30\+\_\+materiel.\+py}
+\hypertarget{test__capteur_s_g_p30__materiel_8py_source}{}\label{test__capteur_s_g_p30__materiel_8py_source}\index{Code/qai/scripts/testsunitaires/test\_capteurSGP30\_materiel.py@{Code/qai/scripts/testsunitaires/test\_capteurSGP30\_materiel.py}}
+\doxymbox{\hyperlink{test__capteur_s_g_p30__materiel_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00001}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ test\_capteurSGP30\_materiel.py}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Test\ matériel\ réel\ de\ la\ bibliothèque\ capteurSGP30.py.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ script\ teste\ le\ capteur\ SGP30\ réel\ branché\ au\ Raspberry\ Pi.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00010}00010\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00011}00011\ \textcolor{stringliteral}{Il\ affiche\ :}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00012}00012\ \textcolor{stringliteral}{-\/\ les\ méthodes\ appelées\ ;}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00013}00013\ \textcolor{stringliteral}{-\/\ les\ paramètres\ transmis\ ;}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00014}00014\ \textcolor{stringliteral}{-\/\ les\ valeurs\ de\ retour\ ;}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00015}00015\ \textcolor{stringliteral}{-\/\ les\ attributs\ internes\ de\ CapteurSGP30\ ;}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00016}00016\ \textcolor{stringliteral}{-\/\ les\ valeurs\ eCO2,\ TVOC\ et\ baseline\ ;}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00017}00017\ \textcolor{stringliteral}{-\/\ le\ contenu\ du\ fichier\ baseline.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00018}00018\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00019}00019\ \textcolor{stringliteral}{Le\ script\ doit\ être\ exécuté\ sur\ le\ Raspberry\ Pi\ avec\ le\ capteur\ SGP30\ branché}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00020}00020\ \textcolor{stringliteral}{et\ l'I2C\ activé.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00021}00021\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00023}00023\ \textcolor{keyword}{import}\ json}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00024}00024\ \textcolor{keyword}{import}\ sys}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00025}00025\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00026}00026\ \textcolor{keyword}{from}\ pathlib\ \textcolor{keyword}{import}\ Path}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00029}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_af0f307fea7888bef4f3f90f3e1552205}{00029}}\ REPERTOIRE\_SCRIPT\ =\ Path(\_\_file\_\_).resolve().parent}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00030}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ad1b2eefa6076779b0931095a6a838fef}{00030}}\ REPERTOIRE\_PROJET\ =\ REPERTOIRE\_SCRIPT.parent}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00031}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a66d7d412d5e6fcb52615db2da89fd27b}{00031}}\ REPERTOIRE\_MODULES\ =\ REPERTOIRE\_PROJET\ /\ \textcolor{stringliteral}{"{}modules"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00032}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a3f114960f8827b1cf83ce26577fa91ae}{00032}}\ REPERTOIRE\_SERVICES\ =\ REPERTOIRE\_PROJET\ /\ \textcolor{stringliteral}{"{}services"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00033}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a4049d3159f7bd011bc1210d2fd484660}{00033}}\ FICHIER\_BASELINE\ =\ REPERTOIRE\_PROJET\ /\ \textcolor{stringliteral}{"{}config"{}}\ /\ \textcolor{stringliteral}{"{}sgp30\_baseline.json"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00035}00035\ \textcolor{keywordflow}{for}\ chemin\ \textcolor{keywordflow}{in}\ [REPERTOIRE\_PROJET,\ REPERTOIRE\_MODULES,\ REPERTOIRE\_SERVICES]:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00036}00036\ \ \ \ \ \textcolor{keywordflow}{if}\ str(chemin)\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ sys.path:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ sys.path.insert(0,\ str(chemin))}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00039}00039\ \textcolor{keyword}{from}\ capteurSGP30\ \textcolor{keyword}{import}\ CapteurSGP30}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00042}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a713bb66406afb3a6100f420447028f23}{00042}}\ NB\_LECTURES\ =\ 10}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00043}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ac2451b3250aa056f7471ac86d3325b4c}{00043}}\ DELAI\_ENTRE\_LECTURES\ =\ 1}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00044}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ad95f1c58567633eb37289cc15675e22a}{00044}}\ DUREE\_ETALONNAGE\_TEST\_HEURES\ =\ 0.002}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00045}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a90a8c0113738d92781b014942ac81f82}{00045}}\ INTERVALLE\_LECTURE\_ETALONNAGE\ =\ 1}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00046}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a0ddbb2d7a30140805c3b77ddb2081f42}{00046}}\ INTERVALLE\_SAUVEGARDE\_ETALONNAGE\ =\ 3}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00049}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{00049}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00050}00050\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00051}00051\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ titre\ de\ section.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00052}00052\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00053}00053\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Titre\ à\ afficher.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00054}00054\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00056}00056\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00057}00057\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00058}00058\ \ \ \ \ print(titre)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00059}00059\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00062}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{00062}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(methode:\ str,\ attributs:\ dict\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00063}00063\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00064}00064\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ une\ méthode\ appelée\ et\ les\ attributs\ associés.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00065}00065\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00066}00066\ \textcolor{stringliteral}{\ \ \ \ @param\ methode\ Nom\ de\ la\ méthode\ appelée.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00067}00067\ \textcolor{stringliteral}{\ \ \ \ @param\ attributs\ Dictionnaire\ des\ paramètres,\ retours\ ou\ attributs.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00068}00068\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00070}00070\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00071}00071\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[APPEL]\ \{methode\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00073}00073\ \ \ \ \ \textcolor{keywordflow}{if}\ attributs:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ nom,\ valeur\ \textcolor{keywordflow}{in}\ attributs.items():}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \{nom\}\ =\ \{valeur\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00078}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae2b99bc3633e891339a0d9d36fc035ba}{00078}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae2b99bc3633e891339a0d9d36fc035ba}{afficher\_attributs\_capteur}}(capteur:\ CapteurSGP30,\ contexte:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00079}00079\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00080}00080\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ attributs\ internes\ importants\ de\ CapteurSGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00081}00081\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00082}00082\ \textcolor{stringliteral}{\ \ \ \ @param\ capteur\ Instance\ de\ CapteurSGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00083}00083\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Texte\ décrivant\ le\ moment\ de\ l'affichage.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00084}00084\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00086}00086\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00087}00087\ \ \ \ \ \ \ \ \ contexte,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00088}00088\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.capteur"{}}:\ type(capteur.capteur).\_\_name\_\_\ \textcolor{keywordflow}{if}\ capteur.capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00090}00090\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.eco2"{}}:\ capteur.eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00091}00091\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.tvoc"{}}:\ capteur.tvoc,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.actif"{}}:\ capteur.actif,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_eco2"{}}:\ capteur.baseline\_eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_tvoc"{}}:\ capteur.baseline\_tvoc,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.fichier\_baseline"{}}:\ capteur.fichier\_baseline}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00097}00097\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00100}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a495e1d026ecc30cf3e7527cfebc31590}{00100}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a495e1d026ecc30cf3e7527cfebc31590}{afficher\_fichier\_baseline}}(contexte:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00101}00101\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00102}00102\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ le\ contenu\ du\ fichier\ baseline\ s'il\ existe.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00103}00103\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00104}00104\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Texte\ décrivant\ le\ moment\ de\ l'affichage.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00105}00105\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00107}00107\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(contexte)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00108}00108\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}lecture\ fichier\ baseline"{}},\ \{\textcolor{stringliteral}{"{}FICHIER\_BASELINE"{}}:\ FICHIER\_BASELINE\})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00110}00110\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ FICHIER\_BASELINE.exists():}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00111}00111\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[INFO]\ Fichier\ baseline\ absent."{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00112}00112\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00114}00114\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00115}00115\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(FICHIER\_BASELINE,\ \textcolor{stringliteral}{"{}r"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ donnees\ =\ json.load(fichier)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[FICHIER]\ Contenu\ actuel\ de\ la\ baseline\ :"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ print(json.dumps(donnees,\ indent=4,\ ensure\_ascii=\textcolor{keyword}{False}))}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00121}00121\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[AVERTISSEMENT]\ Lecture\ fichier\ baseline\ impossible\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00123}00123\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00125}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_af9ce07d603a216f27d48c6882bf7920d}{00125}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_af9ce07d603a216f27d48c6882bf7920d}{tester\_initialisation}}()\ -\/>\ CapteurSGP30:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00126}00126\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00127}00127\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ l'instanciation\ et\ l'initialisation\ du\ capteur.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00128}00128\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00129}00129\ \textcolor{stringliteral}{\ \ \ \ @return\ Instance\ initialisée\ de\ CapteurSGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00130}00130\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ capteur\ n'est\ pas\ actif.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00131}00131\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00132}00132\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00133}00133\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Initialisation\ du\ capteur\ SGP30"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00134}00134\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00135}00135\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}CapteurSGP30()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00136}00136\ \ \ \ \ capteur\ =\ \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30}{CapteurSGP30}}()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00138}00138\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae2b99bc3633e891339a0d9d36fc035ba}{afficher\_attributs\_capteur}}(capteur,\ \textcolor{stringliteral}{"{}attributs\ après\ CapteurSGP30()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00139}00139\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00140}00140\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00141}00141\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.estActif()"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00142}00142\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ capteur.estActif(),}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.actif"{}}:\ capteur.actif}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00146}00146\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00148}00148\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00149}00149\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.getBaselineEco2()\ /\ capteur.getBaselineTvoc()"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00150}00150\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00151}00151\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}getBaselineEco2()"{}}:\ capteur.getBaselineEco2(),}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}getBaselineTvoc()"{}}:\ capteur.getBaselineTvoc()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00153}00153\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00154}00154\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00156}00156\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ capteur.estActif():}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00157}00157\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00158}00158\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Capteur\ SGP30\ non\ actif.\ Vérifier\ le\ branchement\ I2C,\ "{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00159}00159\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}l'adresse\ du\ capteur\ et\ l'activation\ I2C."{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00160}00160\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00161}00161\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00162}00162\ \ \ \ \ print(\textcolor{stringliteral}{"{}[OK]\ Capteur\ initialisé"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00163}00163\ \ \ \ \ \textcolor{keywordflow}{return}\ capteur}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00164}00164\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00165}00165\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00166}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a5d208e1360e0d1a6e463eb017c655108}{00166}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a5d208e1360e0d1a6e463eb017c655108}{tester\_initialiser\_explicitement}}(capteur:\ CapteurSGP30)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00167}00167\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00168}00168\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ un\ appel\ explicite\ à\ initialiser().}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00169}00169\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00170}00170\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00171}00171\ \textcolor{stringliteral}{\ \ \ \ Le\ constructeur\ appelle\ déjà\ initialiser().\ Cet\ appel\ vérifie\ que\ la\ méthode}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00172}00172\ \textcolor{stringliteral}{\ \ \ \ peut\ être\ relancée\ et\ que\ les\ attributs\ restent\ cohérents.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00173}00173\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00174}00174\ \textcolor{stringliteral}{\ \ \ \ @param\ capteur\ Instance\ de\ CapteurSGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00175}00175\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00176}00176\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00177}00177\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Appel\ explicite\ initialiser()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00178}00178\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00179}00179\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae2b99bc3633e891339a0d9d36fc035ba}{afficher\_attributs\_capteur}}(capteur,\ \textcolor{stringliteral}{"{}attributs\ avant\ capteur.initialiser()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00180}00180\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}capteur.initialiser()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00181}00181\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00182}00182\ \ \ \ \ retour\ =\ capteur.initialiser()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00183}00183\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00184}00184\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ capteur.initialiser()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00185}00185\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae2b99bc3633e891339a0d9d36fc035ba}{afficher\_attributs\_capteur}}(capteur,\ \textcolor{stringliteral}{"{}attributs\ après\ capteur.initialiser()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00187}00187\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00188}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae39279ff204b6624b807f352d3df1c77}{00188}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae39279ff204b6624b807f352d3df1c77}{tester\_chargement\_baseline}}(capteur:\ CapteurSGP30)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00189}00189\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00190}00190\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ explicitement\ charger\_baseline().}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00191}00191\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00192}00192\ \textcolor{stringliteral}{\ \ \ \ @param\ capteur\ Instance\ de\ CapteurSGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00193}00193\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00195}00195\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Chargement\ baseline"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00196}00196\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00197}00197\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a495e1d026ecc30cf3e7527cfebc31590}{afficher\_fichier\_baseline}}(\textcolor{stringliteral}{"{}Fichier\ baseline\ avant\ chargement"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00198}00198\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae2b99bc3633e891339a0d9d36fc035ba}{afficher\_attributs\_capteur}}(capteur,\ \textcolor{stringliteral}{"{}attributs\ avant\ capteur.charger\_baseline()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00199}00199\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00200}00200\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}capteur.charger\_baseline()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00201}00201\ \ \ \ \ retour\ =\ capteur.charger\_baseline()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00202}00202\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00203}00203\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00204}00204\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ capteur.charger\_baseline()"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00205}00205\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ retour,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_eco2"{}}:\ capteur.baseline\_eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00208}00208\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_tvoc"{}}:\ capteur.baseline\_tvoc}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00209}00209\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00210}00210\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00211}00211\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00212}00212\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae2b99bc3633e891339a0d9d36fc035ba}{afficher\_attributs\_capteur}}(capteur,\ \textcolor{stringliteral}{"{}attributs\ après\ capteur.charger\_baseline()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00213}00213\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00214}00214\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00215}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ad4e127ab9626ce53d5686b5ec534ee18}{00215}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ad4e127ab9626ce53d5686b5ec534ee18}{tester\_lectures}}(capteur:\ CapteurSGP30)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00216}00216\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00217}00217\ \textcolor{stringliteral}{\ \ \ \ @brief\ Effectue\ plusieurs\ lectures\ eCO2\ et\ TVOC.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00218}00218\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00219}00219\ \textcolor{stringliteral}{\ \ \ \ @param\ capteur\ Instance\ de\ CapteurSGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00220}00220\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ aucune\ lecture\ valide\ n'est\ obtenue.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00221}00221\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00222}00222\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00223}00223\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Lectures\ eCO2\ /\ TVOC"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00224}00224\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00225}00225\ \ \ \ \ lectures\_ok\ =\ 0}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00226}00226\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00227}00227\ \ \ \ \ \textcolor{keywordflow}{for}\ numero\ \textcolor{keywordflow}{in}\ range(1,\ NB\_LECTURES\ +\ 1):}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00228}00228\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00229}00229\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.lire\_mesure()"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00230}00230\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00231}00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lecture\_numero"{}}:\ numero,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00232}00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}avant\ capteur.eco2"{}}:\ capteur.eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00233}00233\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}avant\ capteur.tvoc"{}}:\ capteur.tvoc,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00234}00234\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}avant\ capteur.actif"{}}:\ capteur.actif}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00235}00235\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00236}00236\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00237}00237\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00238}00238\ \ \ \ \ \ \ \ \ retour\ =\ capteur.lire\_mesure()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00239}00239\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00240}00240\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ capteur.lire\_mesure()"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00242}00242\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00243}00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ retour,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00244}00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}après\ capteur.eco2"{}}:\ capteur.eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00245}00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}après\ capteur.tvoc"{}}:\ capteur.tvoc,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00246}00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}après\ capteur.actif"{}}:\ capteur.actif}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00247}00247\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00248}00248\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00249}00249\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00250}00250\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00251}00251\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.getCO2()\ /\ capteur.getTVOC()"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00252}00252\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00253}00253\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}getCO2()"{}}:\ capteur.getCO2(),}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00254}00254\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}getTVOC()"{}}:\ capteur.getTVOC()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00255}00255\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00256}00256\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00257}00257\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00258}00258\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ retour:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00259}00259\ \ \ \ \ \ \ \ \ \ \ \ \ lectures\_ok\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00260}00260\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00261}00261\ \ \ \ \ \ \ \ \ time.sleep(DELAI\_ENTRE\_LECTURES)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00262}00262\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00263}00263\ \ \ \ \ \textcolor{keywordflow}{if}\ lectures\_ok\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00264}00264\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(\textcolor{stringliteral}{"{}Aucune\ lecture\ valide\ obtenue\ sur\ le\ capteur\ SGP30."{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00265}00265\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00266}00266\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[OK]\ Lectures\ valides\ :\ \{lectures\_ok\}/\{NB\_LECTURES\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00267}00267\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00268}00268\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00269}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a1fdbbe28869e8d7e0b49f1ce51739775}{00269}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a1fdbbe28869e8d7e0b49f1ce51739775}{tester\_sauvegarde\_baseline}}(capteur:\ CapteurSGP30)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00270}00270\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00271}00271\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ sauvegarde\ de\ la\ baseline\ SGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00272}00272\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00273}00273\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00274}00274\ \textcolor{stringliteral}{\ \ \ \ La\ baseline\ peut\ ne\ pas\ être\ immédiatement\ disponible\ selon\ l'état}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00275}00275\ \textcolor{stringliteral}{\ \ \ \ d'échauffement\ du\ capteur.\ Dans\ ce\ cas,\ l'échec\ est\ informatif.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00276}00276\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00277}00277\ \textcolor{stringliteral}{\ \ \ \ @param\ capteur\ Instance\ de\ CapteurSGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00278}00278\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00279}00279\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00280}00280\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Sauvegarde\ baseline"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00281}00281\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00282}00282\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae2b99bc3633e891339a0d9d36fc035ba}{afficher\_attributs\_capteur}}(capteur,\ \textcolor{stringliteral}{"{}attributs\ avant\ capteur.sauvegarder\_baseline()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00283}00283\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00284}00284\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00285}00285\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.sauvegarder\_baseline()"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00286}00286\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00287}00287\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}fichier\_baseline"{}}:\ capteur.fichier\_baseline,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00288}00288\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}avant\ capteur.baseline\_eco2"{}}:\ capteur.baseline\_eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00289}00289\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}avant\ capteur.baseline\_tvoc"{}}:\ capteur.baseline\_tvoc}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00290}00290\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00291}00291\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00292}00292\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00293}00293\ \ \ \ \ retour\ =\ capteur.sauvegarder\_baseline()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00294}00294\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00295}00295\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00296}00296\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ capteur.sauvegarder\_baseline()"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00297}00297\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00298}00298\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ retour,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00299}00299\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}après\ capteur.baseline\_eco2"{}}:\ capteur.baseline\_eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00300}00300\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}après\ capteur.baseline\_tvoc"{}}:\ capteur.baseline\_tvoc}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00301}00301\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00302}00302\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00303}00303\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00304}00304\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a495e1d026ecc30cf3e7527cfebc31590}{afficher\_fichier\_baseline}}(\textcolor{stringliteral}{"{}Fichier\ baseline\ après\ sauvegarder\_baseline()"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00305}00305\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00306}00306\ \ \ \ \ \textcolor{keywordflow}{if}\ retour:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00307}00307\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[OK]\ Baseline\ sauvegardée"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00308}00308\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00309}00309\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[INFO]\ Baseline\ non\ sauvegardée.\ Possible\ si\ le\ capteur\ n'a\ pas\ encore\ fourni\ de\ baseline\ stable."{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00310}00310\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00311}00311\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00312}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a84818c6919987801037bd34d5db728b5}{00312}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a84818c6919987801037bd34d5db728b5}{callback\_progression}}(progression,\ temps\_restant,\ co2,\ tvoc,\ baseline\_eco2,\ baseline\_tvoc)\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00313}00313\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00314}00314\ \textcolor{stringliteral}{\ \ \ \ @brief\ Callback\ utilisé\ pendant\ le\ mini-\/étalonnage\ de\ test.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00315}00315\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00316}00316\ \textcolor{stringliteral}{\ \ \ \ @param\ progression\ Progression\ en\ pourcentage.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00317}00317\ \textcolor{stringliteral}{\ \ \ \ @param\ temps\_restant\ Temps\ restant\ en\ secondes.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00318}00318\ \textcolor{stringliteral}{\ \ \ \ @param\ co2\ Dernière\ valeur\ eCO2.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00319}00319\ \textcolor{stringliteral}{\ \ \ \ @param\ tvoc\ Dernière\ valeur\ TVOC.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00320}00320\ \textcolor{stringliteral}{\ \ \ \ @param\ baseline\_eco2\ Baseline\ eCO2\ actuelle.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00321}00321\ \textcolor{stringliteral}{\ \ \ \ @param\ baseline\_tvoc\ Baseline\ TVOC\ actuelle.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00322}00322\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00323}00323\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00324}00324\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00325}00325\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}callback\_progression(...)"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00326}00326\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00327}00327\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}progression"{}}:\ progression,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00328}00328\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}temps\_restant"{}}:\ temps\_restant,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00329}00329\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}co2"{}}:\ co2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00330}00330\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}tvoc"{}}:\ tvoc,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00331}00331\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}baseline\_eco2"{}}:\ baseline\_eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00332}00332\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}baseline\_tvoc"{}}:\ baseline\_tvoc}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00333}00333\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00334}00334\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00335}00335\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00336}00336\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00337}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ace5052fe9c18205da3edbed5a607853b}{00337}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ace5052fe9c18205da3edbed5a607853b}{tester\_mini\_etalonnage}}(capteur:\ CapteurSGP30)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00338}00338\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00339}00339\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ un\ étalonnage\ court\ pour\ valider\ etalonner().}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00340}00340\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00341}00341\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00342}00342\ \textcolor{stringliteral}{\ \ \ \ Ce\ test\ ne\ remplace\ pas\ l'étalonnage\ réel\ de\ plusieurs\ heures.\ Il\ sert\ à}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00343}00343\ \textcolor{stringliteral}{\ \ \ \ vérifier\ la\ boucle\ d'étalonnage,\ les\ lectures,\ le\ callback\ et\ la\ sauvegarde.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00344}00344\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00345}00345\ \textcolor{stringliteral}{\ \ \ \ @param\ capteur\ Instance\ de\ CapteurSGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00346}00346\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00347}00347\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00348}00348\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Mini-\/étalonnage\ de\ test"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00349}00349\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00350}00350\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae2b99bc3633e891339a0d9d36fc035ba}{afficher\_attributs\_capteur}}(capteur,\ \textcolor{stringliteral}{"{}attributs\ avant\ capteur.etalonner(...)"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00351}00351\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00352}00352\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00353}00353\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.etalonner(...)"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00354}00354\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00355}00355\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}duree\_heures"{}}:\ DUREE\_ETALONNAGE\_TEST\_HEURES,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00356}00356\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}intervalle\_lecture"{}}:\ INTERVALLE\_LECTURE\_ETALONNAGE,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00357}00357\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}intervalle\_sauvegarde"{}}:\ INTERVALLE\_SAUVEGARDE\_ETALONNAGE,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00358}00358\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}callback\_progression"{}}:\ \textcolor{stringliteral}{"{}callback\_progression"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00359}00359\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00360}00360\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00361}00361\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00362}00362\ \ \ \ \ retour\ =\ capteur.etalonner(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00363}00363\ \ \ \ \ \ \ \ \ duree\_heures=DUREE\_ETALONNAGE\_TEST\_HEURES,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00364}00364\ \ \ \ \ \ \ \ \ intervalle\_lecture=INTERVALLE\_LECTURE\_ETALONNAGE,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00365}00365\ \ \ \ \ \ \ \ \ intervalle\_sauvegarde=INTERVALLE\_SAUVEGARDE\_ETALONNAGE,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00366}00366\ \ \ \ \ \ \ \ \ callback\_progression=callback\_progression}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00367}00367\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00368}00368\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00369}00369\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00370}00370\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ capteur.etalonner(...)"{}},}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00371}00371\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00372}00372\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}retour"{}}:\ retour,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00373}00373\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.eco2"{}}:\ capteur.eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00374}00374\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.tvoc"{}}:\ capteur.tvoc,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00375}00375\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_eco2"{}}:\ capteur.baseline\_eco2,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00376}00376\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_tvoc"{}}:\ capteur.baseline\_tvoc,}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00377}00377\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.actif"{}}:\ capteur.actif}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00378}00378\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00379}00379\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00380}00380\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00381}00381\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a495e1d026ecc30cf3e7527cfebc31590}{afficher\_fichier\_baseline}}(\textcolor{stringliteral}{"{}Fichier\ baseline\ après\ mini-\/étalonnage"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00382}00382\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00383}00383\ \ \ \ \ \textcolor{keywordflow}{if}\ retour:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00384}00384\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[OK]\ Mini-\/étalonnage\ terminé"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00385}00385\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00386}00386\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[INFO]\ Mini-\/étalonnage\ terminé\ avec\ échec\ de\ sauvegarde\ finale\ ou\ interruption."{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00387}00387\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00388}00388\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00389}\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{00389}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00390}00390\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00391}00391\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ tous\ les\ tests\ matériels\ du\ capteur\ SGP30.}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00392}00392\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00393}00393\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00394}00394\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Démarrage\ test\ matériel\ CapteurSGP30"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00395}00395\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00396}00396\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Répertoire\ projet\ :\ \{REPERTOIRE\_PROJET\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00397}00397\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Répertoire\ modules\ :\ \{REPERTOIRE\_MODULES\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00398}00398\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Répertoire\ services\ :\ \{REPERTOIRE\_SERVICES\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00399}00399\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Fichier\ baseline\ :\ \{FICHIER\_BASELINE\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00400}00400\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ NB\_LECTURES\ :\ \{NB\_LECTURES\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00401}00401\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ DELAI\_ENTRE\_LECTURES\ :\ \{DELAI\_ENTRE\_LECTURES\}\ s"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00402}00402\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ DUREE\_ETALONNAGE\_TEST\_HEURES\ :\ \{DUREE\_ETALONNAGE\_TEST\_HEURES\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00403}00403\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ INTERVALLE\_LECTURE\_ETALONNAGE\ :\ \{INTERVALLE\_LECTURE\_ETALONNAGE\}\ s"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00404}00404\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ INTERVALLE\_SAUVEGARDE\_ETALONNAGE\ :\ \{INTERVALLE\_SAUVEGARDE\_ETALONNAGE\}\ s"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00405}00405\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00406}00406\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a495e1d026ecc30cf3e7527cfebc31590}{afficher\_fichier\_baseline}}(\textcolor{stringliteral}{"{}Fichier\ baseline\ avant\ les\ tests"{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00407}00407\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00408}00408\ \ \ \ \ capteur\ =\ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_af9ce07d603a216f27d48c6882bf7920d}{tester\_initialisation}}()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00409}00409\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a5d208e1360e0d1a6e463eb017c655108}{tester\_initialiser\_explicitement}}(capteur)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00410}00410\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ae39279ff204b6624b807f352d3df1c77}{tester\_chargement\_baseline}}(capteur)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00411}00411\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ad4e127ab9626ce53d5686b5ec534ee18}{tester\_lectures}}(capteur)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00412}00412\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_a1fdbbe28869e8d7e0b49f1ce51739775}{tester\_sauvegarde\_baseline}}(capteur)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00413}00413\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__capteur_s_g_p30__materiel_ace5052fe9c18205da3edbed5a607853b}{tester\_mini\_etalonnage}}(capteur)}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00414}00414\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00415}00415\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00416}00416\ \ \ \ \ print(\textcolor{stringliteral}{"{}[FIN]\ Test\ matériel\ CapteurSGP30\ terminé."{}})}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00417}00417\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00418}00418\ }
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00419}00419\ \textcolor{keywordflow}{if}\ \_\_name\_\_\ ==\ \textcolor{stringliteral}{"{}\_\_main\_\_"{}}:}
+\DoxyCodeLine{\Hypertarget{test__capteur_s_g_p30__materiel_8py_source_l00420}00420\ \ \ \ \ \doxymbox{\hyperlink{namespacemain}{main}}()}
+
+\end{DoxyCode}

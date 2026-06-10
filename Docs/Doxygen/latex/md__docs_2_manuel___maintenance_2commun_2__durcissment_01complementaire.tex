@@ -1,0 +1,296 @@
+\chapter{Fiche durcissement complémentaire du système }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire}{}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire}\index{Fiche durcissement complémentaire du système@{Fiche durcissement complémentaire du système}}
+\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md462}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md462}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md463}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md463}
+Cette fiche présente plusieurs mécanismes de sécurité complémentaires mis en œuvre sur le serveur QAI afin de réduire la surface d\textquotesingle{}attaque du système et renforcer la détection d\textquotesingle{}incidents.
+
+Ces éléments ne sont pas couverts dans les autres fiches de durcissement du projet.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md465}{}\doxysection{\texorpdfstring{Suppression des services inutiles}{Suppression des services inutiles}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md465}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md466}{}\doxysubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md466}
+Réduire le nombre de services actifs et supprimer les composants non utilisés.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md468}{}\doxysubsection{\texorpdfstring{Suppression d\textquotesingle{}Exim4}{Suppression d\textquotesingle{}Exim4}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md468}
+Exim4 est un serveur de messagerie installé par défaut sur certaines distributions Debian.
+
+Le projet QAI n\textquotesingle{}utilisant aucun serveur SMTP local, ce composant est supprimé.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md469}{}\doxysubsubsection{\texorpdfstring{Désinstallation}{Désinstallation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md469}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ purge\ -\/y\ 'exim4*'}
+\DoxyCodeLine{sudo\ apt\ autoremove\ -\/-\/purge\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md470}{}\doxysubsubsection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md470}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dpkg\ -\/l\ |\ grep\ exim4}
+
+\end{DoxyCode}
+
+
+Aucun paquet Exim4 ne doit être présent.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md472}{}\doxysubsection{\texorpdfstring{Suppression d\textquotesingle{}Avahi}{Suppression d\textquotesingle{}Avahi}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md472}
+Avahi implémente le protocole m\+DNS permettant la découverte automatique des équipements sur le réseau local.
+
+Cette fonctionnalité n\textquotesingle{}est pas utilisée dans le projet QAI.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md473}{}\doxysubsubsection{\texorpdfstring{Désactivation}{Désactivation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md473}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ disable\ -\/-\/now\ avahi-\/daemon}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md474}{}\doxysubsubsection{\texorpdfstring{Désinstallation}{Désinstallation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md474}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ purge\ -\/y\ avahi-\/daemon}
+\DoxyCodeLine{sudo\ apt\ autoremove\ -\/-\/purge\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md475}{}\doxysubsubsection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md475}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ avahi-\/daemon}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md477}{}\doxysection{\texorpdfstring{Désactivation de protocoles réseau rarement utilisés}{Désactivation de protocoles réseau rarement utilisés}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md477}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md478}{}\doxysubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md478}
+Empêcher le chargement de protocoles réseau inutilisés afin de réduire la surface d\textquotesingle{}attaque du noyau Linux.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md480}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md480}
+Créer le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ nano\ /etc/modprobe.d/disable-\/rare-\/net-\/protocols.conf}
+
+\end{DoxyCode}
+
+
+Ajouter :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{install\ dccp\ /bin/false}
+\DoxyCodeLine{install\ sctp\ /bin/false}
+\DoxyCodeLine{install\ rds\ /bin/false}
+\DoxyCodeLine{install\ tipc\ /bin/false}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md482}{}\doxysubsection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md482}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{modprobe\ dccp}
+
+\end{DoxyCode}
+
+
+Le chargement doit être refusé.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md484}{}\doxysubsection{\texorpdfstring{Fichier important}{Fichier important}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md484}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/modprobe.d/disable-\/rare-\/net-\/protocols.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md486}{}\doxysection{\texorpdfstring{Mise en place d\textquotesingle{}App\+Armor}{Mise en place d\textquotesingle{}App\+Armor}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md486}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md487}{}\doxysubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md487}
+Limiter les actions autorisées des applications grâce à un mécanisme de contrôle d\textquotesingle{}accès obligatoire.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md489}{}\doxysubsection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md489}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ -\/y\ apparmor\ apparmor-\/utils}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md491}{}\doxysubsection{\texorpdfstring{Activation}{Activation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md491}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ enable\ apparmor}
+\DoxyCodeLine{sudo\ systemctl\ start\ apparmor}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md493}{}\doxysubsection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md493}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ aa-\/status}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md495}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md495}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apparmor/}
+\DoxyCodeLine{/etc/apparmor.d/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md497}{}\doxysection{\texorpdfstring{Mise en place d\textquotesingle{}AIDE}{Mise en place d\textquotesingle{}AIDE}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md497}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md498}{}\doxysubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md498}
+Détecter les modifications non autorisées des fichiers du système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md500}{}\doxysubsection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md500}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ -\/y\ aide}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md502}{}\doxysubsection{\texorpdfstring{Initialisation}{Initialisation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md502}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ aideinit}
+\DoxyCodeLine{sudo\ cp\ /var/lib/aide/aide.db.new\ /var/lib/aide/aide.db}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md504}{}\doxysubsection{\texorpdfstring{Contrôle d\textquotesingle{}intégrité}{Contrôle d\textquotesingle{}intégrité}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md504}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ aide\ -\/-\/check}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md506}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md506}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/aide/}
+\DoxyCodeLine{/var/lib/aide/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md508}{}\doxysection{\texorpdfstring{Outils complémentaires de surveillance}{Outils complémentaires de surveillance}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md508}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md509}{}\doxysubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md509}
+Ajouter des mécanismes de détection et de contrôle supplémentaires.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md511}{}\doxysubsection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md511}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ -\/y\ \(\backslash\)}
+\DoxyCodeLine{rkhunter\ \(\backslash\)}
+\DoxyCodeLine{debsums\ \(\backslash\)}
+\DoxyCodeLine{needrestart\ \(\backslash\)}
+\DoxyCodeLine{apt-\/listchanges\ \(\backslash\)}
+\DoxyCodeLine{apt-\/listbugs\ \(\backslash\)}
+\DoxyCodeLine{sysstat}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md513}{}\doxysubsection{\texorpdfstring{RKHunter}{RKHunter}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md513}
+Permet la détection de rootkits connus.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md514}{}\doxysubsubsection{\texorpdfstring{Initialisation}{Initialisation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md514}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/update}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/propupd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md515}{}\doxysubsubsection{\texorpdfstring{Analyse}{Analyse}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md515}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/check}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md517}{}\doxysubsection{\texorpdfstring{Debsums}{Debsums}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md517}
+Permet de vérifier l\textquotesingle{}intégrité des fichiers installés par les paquets Debian.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md518}{}\doxysubsubsection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md518}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ debsums\ -\/s}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md520}{}\doxysubsection{\texorpdfstring{Needrestart}{Needrestart}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md520}
+Identifie les services nécessitant un redémarrage après une mise à jour.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md521}{}\doxysubsubsection{\texorpdfstring{Exécution}{Exécution}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md521}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ needrestart}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md523}{}\doxysubsection{\texorpdfstring{Apt-\/listchanges}{Apt-\/listchanges}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md523}
+Affiche les changements importants avant l\textquotesingle{}installation des mises à jour.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md525}{}\doxysubsection{\texorpdfstring{Apt-\/listbugs}{Apt-\/listbugs}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md525}
+Signale les bogues critiques connus avant installation.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md527}{}\doxysubsection{\texorpdfstring{Sysstat}{Sysstat}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md527}
+Collecte des statistiques système permettant le suivi des performances.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md528}{}\doxysubsubsection{\texorpdfstring{Activation}{Activation}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md528}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ enable\ sysstat}
+\DoxyCodeLine{sudo\ systemctl\ start\ sysstat}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md530}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md530}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/modprobe.d/disable-\/rare-\/net-\/protocols.conf}
+\DoxyCodeLine{/etc/apparmor/}
+\DoxyCodeLine{/etc/apparmor.d/}
+\DoxyCodeLine{/etc/aide/}
+\DoxyCodeLine{/var/lib/aide/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md532}{}\doxysection{\texorpdfstring{À retenir}{À retenir}}\label{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire_autotoc_md532}
+
+\begin{DoxyItemize}
+\item Exim4 et Avahi sont supprimés car inutiles dans l\textquotesingle{}architecture QAI.
+\item Les protocoles réseau rarement utilisés sont désactivés.
+\item App\+Armor ajoute une couche de confinement des applications.
+\item AIDE permet la surveillance de l\textquotesingle{}intégrité du système.
+\item RKHunter détecte les rootkits connus.
+\item Debsums vérifie l\textquotesingle{}intégrité des paquets Debian.
+\item Needrestart identifie les services nécessitant un redémarrage.
+\item Sysstat permet la collecte de statistiques système. 
+\end{DoxyItemize}

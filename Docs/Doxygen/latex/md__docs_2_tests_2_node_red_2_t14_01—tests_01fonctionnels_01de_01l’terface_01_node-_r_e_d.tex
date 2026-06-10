@@ -1,0 +1,297 @@
+\chapter{T14 — Tests fonctionnels de l’interface Node-\/\+RED }
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d}{}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d}\index{T14 — Tests fonctionnels de l’interface Node-\/RED@{T14 — Tests fonctionnels de l’interface Node-\/RED}}
+\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3909}%
+\Hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3909}%
+
+
+Nota :\+ le présent document est accompagné du fichier T14 — Tests fonctionnels de l’interface Node-\/\+RED -\/ capture ecran.\+docx\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3910}{}\doxysection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3910}
+Vérifier que l’interface Node-\/\+RED permet de piloter correctement le système QAI depuis le tableau de bord technicien.
+
+Le test doit confirmer que Node-\/\+RED permet :\+
+
+
+\begin{DoxyItemize}
+\item l’authentification du technicien ;
+\item la consultation des boîtiers QAI ;
+\item la création ou sélection d’une campagne ;
+\item l’association d’un boîtier à une pièce ;
+\item l’envoi de la configuration MQTT ;
+\item le lancement d’une campagne de mesure ;
+\item l’arrêt d’une campagne ;
+\item la visualisation des mesures ;
+\item l’affichage de l’état du boîtier ;
+\item l’export des données.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3912}{}\doxysection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3912}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3913}{}\doxysubsection{\texorpdfstring{2.\+1 Services serveur}{2.\+1 Services serveur}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3913}
+Sur la VM monitoring, vérifier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ nodered}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/annonces.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/status.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3914}{}\doxysubsection{\texorpdfstring{2.\+2 Boîtier QAI}{2.\+2 Boîtier QAI}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3914}
+Le boîtier doit être démarré et connecté :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ qai.service}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3915}{}\doxysubsection{\texorpdfstring{2.\+3 Accès interface}{2.\+3 Accès interface}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3915}
+Depuis un navigateur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{https://vmmonitoring.eryann.lan/dashboard/login}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3917}{}\doxysection{\texorpdfstring{3. Données du test}{3. Données du test}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3917}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+MAC boîtier  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+MAC topic  &{\ttfamily D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+IP boîtier  &{\ttfamily 192.\+168.\+70.\+13}  \\
+Base  &{\ttfamily qai\+\_\+db}  \\
+Campagne de test  &{\ttfamily Campagne test Node-\/\+RED}  \\
+Pièce de test  &{\ttfamily Pièce test Node-\/\+RED}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3919}{}\doxysection{\texorpdfstring{4. Procédure de test}{4. Procédure de test}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3919}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3920}{}\doxysubsection{\texorpdfstring{Étape 1 — Connexion technicien}{Étape 1 — Connexion technicien}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3920}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3921}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3921}
+Ouvrir l’interface Node-\/\+RED et se connecter avec un compte technicien.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3922}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3922}
+L’utilisateur accède au tableau de bord technicien.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Point vérifié  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+Authentification  &OK  \\
+faire une sauvegarde  &OK  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3923}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3923}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{La\ connexion\ fonctionne.}
+\DoxyCodeLine{J'ai\ réussi\ a\ faire\ une\ sauvegarde}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3924}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 1}{Conclusion étape 1}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3924}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Étape\ 1\ :\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3926}{}\doxysubsection{\texorpdfstring{Étape 2 — Vérification des boîtiers}{Étape 2 — Vérification des boîtiers}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3926}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3927}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3927}
+Afficher la liste des boîtiers dans Node-\/\+RED.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3928}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3928}
+Le boîtier QAI apparaît dans la liste.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+MAC  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+Hostname  &{\ttfamily qai}  \\
+IP  &{\ttfamily 192.\+168.\+70.\+13}  \\
+État connexion  &{\ttfamily connecte\+\_\+mqtt}  \\
+Status mesure  &{\ttfamily stop}, {\ttfamily start} ou {\ttfamily etalonnage}  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3929}{}\doxysubsubsection{\texorpdfstring{Vérification SQL}{Vérification SQL}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3929}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ mac\_wifi,\ hostname,\ ip,\ etat\_connexion,\ status\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3930}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3930}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{La\ liste\ des\ boitiers\ s'affiche\ dans\ nodered.\ l'affichageest\ cohérent\ entre\ NodeRed\ et\ MariaDB}
+
+\end{DoxyCode}
+ \hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3931}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 2}{Conclusion étape 2}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3931}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Étape\ 2\ :\ OK}
+
+\end{DoxyCode}
+ \DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3933}{}\doxysubsection{\texorpdfstring{Étape 3 — Création campagne}{Étape 3 — Création campagne}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3933}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3934}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3934}
+Créer une campagne dans Node-\/\+RED.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3935}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3935}
+La campagne est insérée dans Maria\+DB.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3936}{}\doxysubsubsection{\texorpdfstring{Vérification SQL}{Vérification SQL}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3936}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ id\_campagne,\ nom,\ frequence\_echantillonnage,\ active}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ campagne\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ id\_campagne\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{5};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3937}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3937}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Campagne\ créée\ et\ conforme\ dans\ Maridb}
+
+\end{DoxyCode}
+ \hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3938}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 3}{Conclusion étape 3}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3938}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Étape\ 3\ :\ OK}
+
+\end{DoxyCode}
+ \DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3940}{}\doxysubsection{\texorpdfstring{Étape 4 — Appairage du boîtier}{Étape 4 — Appairage du boîtier}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3940}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3941}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3941}
+Créer une pièce et associer le boîtier à une pièce.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3942}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3942}
+Le boîtier est associé à la pièce dans Maria\+DB.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3943}{}\doxysubsubsection{\texorpdfstring{Vérification SQL}{Vérification SQL}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3943}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ p.id\_piece,}
+\DoxyCodeLine{\ \ \ \ p.nom,}
+\DoxyCodeLine{\ \ \ \ p.mac\_wifi\_boitier,}
+\DoxyCodeLine{\ \ \ \ b.hostname,}
+\DoxyCodeLine{\ \ \ \ b.status\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ piece\ p}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ boitier\_qai\ b\ \textcolor{keyword}{ON}\ b.mac\_wifi\ =\ p.mac\_wifi\_boitier}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3944}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3944}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Pièce\ crée\ et\ boitier\ appairé\ à\ la\ pièce.}
+
+\end{DoxyCode}
+ \hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3945}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 4}{Conclusion étape 4}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3945}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Étape\ 4\ :\ OK}
+
+\end{DoxyCode}
+ \DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3947}{}\doxysubsection{\texorpdfstring{Étape 5 — Lancement des mesures}{Étape 5 — Lancement des mesures}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3947}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3948}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3948}
+Lancer les mesures depuis Node-\/\+RED.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3949}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3949}
+Node-\/\+RED publie les topics MQTT {\ttfamily config} et {\ttfamily cmd}.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3950}{}\doxysubsubsection{\texorpdfstring{Observation MQTT}{Observation MQTT}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3950}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sur\ boitier\ QAI\ :\ \ journalctl\ -\/u\ qai\ -\/f}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3951}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3951}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Config\ et\ start\ envoyés.}
+
+\end{DoxyCode}
+ \hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3952}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 4}{Conclusion étape 4}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3952}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Étape\ 4\ :\ OK}
+
+\end{DoxyCode}
+ \DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3954}{}\doxysubsection{\texorpdfstring{Étape 6 — Vérification des mesures}{Étape 6 — Vérification des mesures}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3954}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3955}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3955}
+Consulter les mesures dans Node-\/\+RED.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3956}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3956}
+Les valeurs CO₂ et TVOC apparaissent et se mettent à jour.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3957}{}\doxysubsubsection{\texorpdfstring{Vérification SQL}{Vérification SQL}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3957}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ id\_mesure,}
+\DoxyCodeLine{\ \ \ \ timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ co2,}
+\DoxyCodeLine{\ \ \ \ tvoc,}
+\DoxyCodeLine{\ \ \ \ qualite\_air}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ id\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{10};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3958}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3958}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Des\ mesures\ sont\ présentes\ dans\ la\ BDD}
+
+\end{DoxyCode}
+ \hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3959}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 6}{Conclusion étape 6}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3959}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Étape\ 6\ :\ OK}
+
+\end{DoxyCode}
+ \DoxyHorRuler{0}
+ \DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3961}{}\doxysubsection{\texorpdfstring{Étape 7 — Arrêt des mesures}{Étape 7 — Arrêt des mesures}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3961}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3962}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3962}
+Cliquer sur le bouton STOP.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3963}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3963}
+Les publications MQTT cessent.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3964}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3964}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Les\ mesures\ se\ sont\ arretées}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3965}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 7}{Conclusion étape 7}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3965}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Étape\ 7\ :\ OK}
+
+\end{DoxyCode}
+ \DoxyHorRuler{0}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3968}{}\doxysubsection{\texorpdfstring{Étape 8 — Vérification du journal technicien}{Étape 8 — Vérification du journal technicien}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3968}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3969}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3969}
+Contrôler les actions historisées.\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3970}{}\doxysubsubsection{\texorpdfstring{Vérification SQL}{Vérification SQL}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3970}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ id\_journal,}
+\DoxyCodeLine{\ \ \ \ timestamp\_action,}
+\DoxyCodeLine{\ \ \ \ action,}
+\DoxyCodeLine{\ \ \ \ detail}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ journal\_technicien}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ id\_journal\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{20};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3971}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3971}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Les\ commande\ start\ et\ stop\ apparaissent\ dans\ le\ journal\ technicien}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3973}{}\doxysection{\texorpdfstring{5. Résultat global}{5. Résultat global}}\label{md__docs_2_tests_2_node_red_2_t14_01—tests_01fonctionnels_01de_01l’terface_01_node-_r_e_d_autotoc_md3973}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Test réalisé par  &JMP  \\
+Date  &22/\+05/\+2026  \\
+Résultat global  &OK  \\
+Observations  &À compléter  \\
+\end{DoxyTable}

@@ -1,0 +1,583 @@
+\chapter{Fiche politique de mots de passe }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses}{}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses}\index{Fiche politique de mots de passe@{Fiche politique de mots de passe}}
+\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md558}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md558}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md559}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md559}
+La politique de mots de passe permet de définir les règles de sécurité appliquées aux comptes utilisateurs d\textquotesingle{}un système Linux.
+
+Son objectif est de limiter les risques liés :\+
+
+
+\begin{DoxyItemize}
+\item aux mots de passe faibles ;
+\item aux attaques par dictionnaire ;
+\item aux attaques par force brute ;
+\item à la compromission des comptes utilisateurs.
+\end{DoxyItemize}
+
+Dans le cadre du projet QAI, une politique de mots de passe renforcée a été mise en place afin d\textquotesingle{}améliorer la sécurité des accès locaux au système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md561}{}\doxysection{\texorpdfstring{1. Installation du module de contrôle des mots de passe}{1. Installation du module de contrôle des mots de passe}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md561}
+Le contrôle de la complexité des mots de passe est assuré par le module PAM :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pam\_pwquality}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md562}{}\doxysubsection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md562}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ libpam-\/pwquality\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md563}{}\doxysubsection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md563}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dpkg\ -\/l\ |\ grep\ libpam-\/pwquality}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ii\ \ libpam-\/pwquality}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md565}{}\doxysection{\texorpdfstring{2. Configuration de la complexité des mots de passe}{2. Configuration de la complexité des mots de passe}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md565}
+Le fichier de configuration utilisé est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/security/pwquality.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md566}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md566}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{minlen\ =\ 12}
+\DoxyCodeLine{dcredit\ =\ -\/1}
+\DoxyCodeLine{ucredit\ =\ -\/1}
+\DoxyCodeLine{lcredit\ =\ -\/1}
+\DoxyCodeLine{ocredit\ =\ -\/1}
+\DoxyCodeLine{retry\ =\ 3}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md568}{}\doxysubsection{\texorpdfstring{Longueur minimale}{Longueur minimale}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md568}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{minlen\ =\ 12}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md569}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md569}
+Le mot de passe doit contenir au minimum :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{12\ caractères}
+
+\end{DoxyCode}
+
+
+Une longueur importante augmente considérablement le nombre de combinaisons possibles.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md571}{}\doxysubsection{\texorpdfstring{Présence obligatoire d\textquotesingle{}un chiffre}{Présence obligatoire d\textquotesingle{}un chiffre}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md571}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dcredit\ =\ -\/1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md572}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md572}
+Le mot de passe doit contenir au moins :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1\ chiffre}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md574}{}\doxysubsection{\texorpdfstring{Présence obligatoire d\textquotesingle{}une lettre majuscule}{Présence obligatoire d\textquotesingle{}une lettre majuscule}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md574}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ucredit\ =\ -\/1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md575}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md575}
+Le mot de passe doit contenir au moins :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1\ lettre\ majuscule}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md577}{}\doxysubsection{\texorpdfstring{Présence obligatoire d\textquotesingle{}une lettre minuscule}{Présence obligatoire d\textquotesingle{}une lettre minuscule}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md577}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{lcredit\ =\ -\/1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md578}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md578}
+Le mot de passe doit contenir au moins :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1\ lettre\ minuscule}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md580}{}\doxysubsection{\texorpdfstring{Présence obligatoire d\textquotesingle{}un caractère spécial}{Présence obligatoire d\textquotesingle{}un caractère spécial}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md580}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ocredit\ =\ -\/1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md581}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md581}
+Le mot de passe doit contenir au moins :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1\ caractère\ spécial}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Qai2026!}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md583}{}\doxysubsection{\texorpdfstring{Nombre de tentatives autorisées}{Nombre de tentatives autorisées}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md583}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{retry\ =\ 3}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md584}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md584}
+L\textquotesingle{}utilisateur dispose de trois tentatives pour saisir un mot de passe conforme aux règles de sécurité.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md586}{}\doxysection{\texorpdfstring{3. Configuration PAM}{3. Configuration PAM}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md586}
+Le contrôle des mots de passe est intégré au système PAM.
+
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/pam.d/common-\/password}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md587}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md587}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{password\ requisite\ pam\_pwquality.so\ retry=3}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md588}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md588}
+Lors d\textquotesingle{}un changement de mot de passe, PAM vérifie automatiquement que celui-\/ci respecte les règles définies dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/security/pwquality.conf}
+
+\end{DoxyCode}
+
+
+Si les critères ne sont pas respectés, le changement est refusé.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md590}{}\doxysection{\texorpdfstring{4. Sécurisation du stockage des mots de passe}{4. Sécurisation du stockage des mots de passe}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md590}
+Le même fichier PAM contient :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{password\ [success=1\ default=ignore]\ pam\_unix.so\ obscure\ use\_authtok\ try\_first\_pass\ yescrypt}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md592}{}\doxysubsection{\texorpdfstring{Utilisation de Yescrypt}{Utilisation de Yescrypt}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md592}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{yescrypt}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md593}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md593}
+Les mots de passe ne sont jamais enregistrés en clair.
+
+Ils sont transformés en empreintes cryptographiques à l\textquotesingle{}aide de l\textquotesingle{}algorithme :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{YESCRYPT}
+
+\end{DoxyCode}
+
+
+Cet algorithme moderne offre :\+
+
+
+\begin{DoxyItemize}
+\item une meilleure résistance aux attaques par dictionnaire ;
+\item une meilleure résistance aux attaques GPU ;
+\item une sécurité supérieure aux anciens algorithmes SHA-\/512.
+\end{DoxyItemize}
+
+Les mots de passe sont stockés dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/shadow}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md595}{}\doxysection{\texorpdfstring{5. Politique d\textquotesingle{}expiration des mots de passe}{5. Politique d\textquotesingle{}expiration des mots de passe}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md595}
+Les paramètres globaux sont définis dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/login.defs}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md596}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md596}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PASS\_MAX\_DAYS\ \ \ 365}
+\DoxyCodeLine{PASS\_MIN\_DAYS\ \ \ 1}
+\DoxyCodeLine{PASS\_WARN\_AGE\ \ \ 14}
+\DoxyCodeLine{ENCRYPT\_METHOD\ \ YESCRYPT}
+\DoxyCodeLine{UMASK\ \ \ \ \ \ \ \ \ \ \ 027}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md598}{}\doxysubsection{\texorpdfstring{Durée maximale de validité}{Durée maximale de validité}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md598}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PASS\_MAX\_DAYS\ 365}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md599}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md599}
+Un mot de passe reste valide pendant :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{365\ jours}
+
+\end{DoxyCode}
+
+
+Au-\/delà de cette période, il doit être renouvelé.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md601}{}\doxysubsection{\texorpdfstring{Délai minimum entre deux changements}{Délai minimum entre deux changements}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md601}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PASS\_MIN\_DAYS\ 1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md602}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md602}
+Un utilisateur doit attendre au minimum :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1\ jour}
+
+\end{DoxyCode}
+
+
+avant de pouvoir modifier à nouveau son mot de passe.
+
+Cette mesure évite certains contournements des politiques de renouvellement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md604}{}\doxysubsection{\texorpdfstring{Avertissement avant expiration}{Avertissement avant expiration}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md604}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PASS\_WARN\_AGE\ 14}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md605}{}\doxysubsubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md605}
+L\textquotesingle{}utilisateur reçoit un avertissement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{14\ jours}
+
+\end{DoxyCode}
+
+
+avant l\textquotesingle{}expiration de son mot de passe.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md607}{}\doxysection{\texorpdfstring{6. Permissions par défaut}{6. Permissions par défaut}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md607}
+La configuration suivante est appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{UMASK\ 027}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md609}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md609}
+Lors de la création d\textquotesingle{}un nouveau fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{666\ -\/\ 027\ =\ 640}
+
+\end{DoxyCode}
+
+
+Permissions obtenues :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rw-\/r-\/-\/-\/-\/-\/}
+
+\end{DoxyCode}
+
+
+Lors de la création d\textquotesingle{}un nouveau répertoire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{777\ -\/\ 027\ =\ 750}
+
+\end{DoxyCode}
+
+
+Permissions obtenues :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rwxr-\/x-\/-\/-\/}
+
+\end{DoxyCode}
+
+
+Cette configuration limite l\textquotesingle{}accès aux nouveaux fichiers créés sur le système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md611}{}\doxysection{\texorpdfstring{7. Application de la politique à un compte}{7. Application de la politique à un compte}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md611}
+Après la création d\textquotesingle{}un utilisateur, la politique peut être appliquée avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chage\ -\/M\ 365\ -\/m\ 1\ -\/W\ 14\ utilisateur}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md612}{}\doxysubsubsection{\texorpdfstring{Signification}{Signification}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md612}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Option  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+-\/M 365  &Expiration après 365 jours  \\
+-\/m 1  &Délai minimum d\textquotesingle{}un jour  \\
+-\/W 14  &Avertissement 14 jours avant expiration  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md614}{}\doxysection{\texorpdfstring{8. Vérification de la configuration}{8. Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md614}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md615}{}\doxysubsection{\texorpdfstring{Vérification de pwquality}{Vérification de pwquality}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md615}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/security/pwquality.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md617}{}\doxysubsection{\texorpdfstring{Vérification de PAM}{Vérification de PAM}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md617}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ pam\_pwquality\ /etc/pam.d/common-\/password}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{password\ requisite\ pam\_pwquality.so\ retry=3}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md619}{}\doxysubsection{\texorpdfstring{Vérification de l\textquotesingle{}algorithme de hachage}{Vérification de l\textquotesingle{}algorithme de hachage}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md619}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ pam\_unix\ /etc/pam.d/common-\/password}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{password\ [success=1\ default=ignore]\ pam\_unix.so\ obscure\ use\_authtok\ try\_first\_pass\ yescrypt}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md621}{}\doxysubsection{\texorpdfstring{Vérification de la politique globale}{Vérification de la politique globale}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md621}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ -\/E\ 'PASS\_MAX\_DAYS|PASS\_MIN\_DAYS|PASS\_WARN\_AGE|ENCRYPT\_METHOD|UMASK'\ /etc/login.defs}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PASS\_MAX\_DAYS\ \ \ 365}
+\DoxyCodeLine{PASS\_MIN\_DAYS\ \ \ 1}
+\DoxyCodeLine{PASS\_WARN\_AGE\ \ \ 14}
+\DoxyCodeLine{ENCRYPT\_METHOD\ \ YESCRYPT}
+\DoxyCodeLine{UMASK\ \ \ \ \ \ \ \ \ \ \ 027}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md623}{}\doxysubsection{\texorpdfstring{Vérification d\textquotesingle{}un compte}{Vérification d\textquotesingle{}un compte}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md623}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chage\ -\/l\ utilisateur}
+
+\end{DoxyCode}
+
+
+Exemple de résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Password\ expires\ :\ May\ 07,\ 2027}
+\DoxyCodeLine{Minimum\ number\ of\ days\ between\ password\ change\ :\ 1}
+\DoxyCodeLine{Maximum\ number\ of\ days\ between\ password\ change\ :\ 365}
+\DoxyCodeLine{Number\ of\ days\ of\ warning\ before\ password\ expires\ :\ 14}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md625}{}\doxysection{\texorpdfstring{Intérêt pour la sécurité}{Intérêt pour la sécurité}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md625}
+La politique mise en œuvre permet :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}imposer des mots de passe robustes ;
+\item de limiter les mots de passe trop courts ;
+\item d\textquotesingle{}obliger l\textquotesingle{}utilisation de plusieurs catégories de caractères ;
+\item de protéger le stockage des mots de passe grâce à Yescrypt ;
+\item de limiter les attaques par dictionnaire ;
+\item de réduire l\textquotesingle{}efficacité des attaques par force brute ;
+\item d\textquotesingle{}améliorer la confidentialité des fichiers créés par les utilisateurs.
+\end{DoxyItemize}
+
+Cette politique complète les autres mesures de sécurité du projet QAI :\+
+
+
+\begin{DoxyItemize}
+\item SSH durci ;
+\item UFW ;
+\item Fail2ban ;
+\item Auditd ;
+\item Sysctl ;
+\item Unattended-\/\+Upgrades.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md627}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md627}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md628}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md628}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/security/pwquality.conf}
+\DoxyCodeLine{/etc/pam.d/common-\/password}
+\DoxyCodeLine{/etc/login.defs}
+\DoxyCodeLine{/etc/shadow}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md629}{}\doxysubsection{\texorpdfstring{Commandes utiles}{Commandes utiles}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md629}
+Vérifier la configuration pwquality :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/security/pwquality.conf}
+
+\end{DoxyCode}
+
+
+Vérifier PAM :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ pam\_pwquality\ /etc/pam.d/common-\/password}
+
+\end{DoxyCode}
+
+
+Vérifier l\textquotesingle{}algorithme de hachage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ pam\_unix\ /etc/pam.d/common-\/password}
+
+\end{DoxyCode}
+
+
+Vérifier la politique globale :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ -\/E\ 'PASS\_MAX\_DAYS|PASS\_MIN\_DAYS|PASS\_WARN\_AGE|ENCRYPT\_METHOD|UMASK'\ /etc/login.defs}
+
+\end{DoxyCode}
+
+
+Afficher les informations d\textquotesingle{}un compte :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chage\ -\/l\ utilisateur}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md631}{}\doxysection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses_autotoc_md631}
+La politique de mots de passe mise en œuvre sur le serveur QAI impose une longueur minimale de douze caractères, l\textquotesingle{}utilisation de caractères variés et un stockage sécurisé à l\textquotesingle{}aide de l\textquotesingle{}algorithme YESCRYPT. Associée aux autres mécanismes de durcissement du système, elle contribue à renforcer la sécurité des comptes utilisateurs et à limiter les risques de compromission. 

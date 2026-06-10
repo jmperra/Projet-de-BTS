@@ -1,0 +1,786 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage services.\+etalonnage\+\_\+service}
+\hypertarget{namespaceservices_1_1etalonnage__service}{}\label{namespaceservices_1_1etalonnage__service}\index{services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a73ab77dbec375e5e6f3275ad947959a7}{initialiser\+\_\+etalonnage}} (dict contexte)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{afficher\+\_\+codes\+\_\+actifs}} ()
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a152a3da674ec7229a18a39f025cbd923}{get\+\_\+etat\+\_\+etalonnage\+\_\+defaut}} (str resultat="{}aucun"{})
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a08c7160d89572006d3956daf4e7d5c61}{valider\+\_\+etat\+\_\+etalonnage}} (dict etat)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb}{sauvegarder\+\_\+etat\+\_\+etalonnage}} (dict etat)
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_adc852e04aa3d39475f541cc360176757}{charger\+\_\+etat\+\_\+etalonnage}} ()
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_aa53a298b28002a0f248a9c8886e66b75}{marquer\+\_\+etalonnage\+\_\+demarre}} (int duree\+\_\+s)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_aeb0181c6f84537a08cb4c14c6a94328b}{marquer\+\_\+etalonnage\+\_\+termine}} (str resultat)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a0b6171a6a07e30b6cd906a518c2cebfc}{detecter\+\_\+etalonnage\+\_\+interrompu}} ()
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a43be7b3a5afc587111b083e891c774a6}{sauvegarder\+\_\+baseline\+\_\+periodique}} ()
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_ab46787dc2c4b568120df931fb2e73383}{reset\+\_\+baseline}} ()
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a128b92cfc88e3b8a4149aaad6a645a87}{maj\+\_\+progression\+\_\+etalonnage}} (int progression, int temps\+\_\+restant, int eco2, int tvoc, baseline\+\_\+eco2, baseline\+\_\+tvoc)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a4969b134b040feb78ebe569c3d677eca}{thread\+\_\+etalonnage}} (int duree\+\_\+s)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a22bab7204e6383f6fccbc62f6dc400c4}{lancer\+\_\+etalonnage}} (int duree\+\_\+s)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_ac924a5e6228871d5367bfce22b38ff83}{CONTEXTE}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file etalonnage_service.py
+@brief Gestion de l'étalonnage et des baselines SGP30.
+
+@details
+Ce module centralise l'état persistant d'étalonnage, la détection des
+étalonnages interrompus, le lancement de l'étalonnage dans un thread séparé, la
+progression de l'étalonnage, la sauvegarde périodique de la baseline SGP30 et
+le reset de la baseline.
+
+Les erreurs actives sont signalées à etat.py. Elles sont ensuite utilisées pour
+le status MQTT et l'affichage LED prioritaire.
+\end{DoxyVerb}
+ 
+
+\label{namespaceservices_1_1etalonnage__service_doc-func-members}
+\Hypertarget{namespaceservices_1_1etalonnage__service_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}\index{services.etalonnage\_service@{services.etalonnage\_service}!afficher\_codes\_actifs@{afficher\_codes\_actifs}}
+\index{afficher\_codes\_actifs@{afficher\_codes\_actifs}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{afficher\_codes\_actifs()}{afficher\_codes\_actifs()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494} 
+ None afficher\+\_\+codes\+\_\+actifs (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Met à jour l'affichage LED à partir de l'état global.
+
+@details
+La méthode lit les codes LED actifs depuis snapshot_etat() puis délègue
+l'affichage prioritaire à AfficheurLED. Une erreur d'affichage ne bloque pas
+le service d'étalonnage.
+
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00046}{46}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00046\ \textcolor{keyword}{def\ }afficher\_codes\_actifs()\ -\/>\ None: }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00048\ \textcolor{stringliteral}{\ \ \ \ @brief\ Met\ à\ jour\ l'affichage\ LED\ à\ partir\ de\ l'état\ global. }}
+\DoxyCodeLine{00049\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00050\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00051\ \textcolor{stringliteral}{\ \ \ \ La\ méthode\ lit\ les\ codes\ LED\ actifs\ depuis\ snapshot\_etat()\ puis\ délègue }}
+\DoxyCodeLine{00052\ \textcolor{stringliteral}{\ \ \ \ l'affichage\ prioritaire\ à\ AfficheurLED.\ Une\ erreur\ d'affichage\ ne\ bloque\ pas }}
+\DoxyCodeLine{00053\ \textcolor{stringliteral}{\ \ \ \ le\ service\ d'étalonnage. }}
+\DoxyCodeLine{00054\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00055\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00056\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00057\  }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00060\  }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1etat}{services.etat}}\ \textcolor{keyword}{import}\ snapshot\_etat }
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ CONTEXTE[\textcolor{stringliteral}{"{}afficheur"{}}].afficherCodePrioritaire(snapshot\_etat()[\textcolor{stringliteral}{"{}codes\_led\_actifs"{}}]) }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ affichage\ LED\ étalonnage\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00066\  }
+\DoxyCodeLine{00067\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_adc852e04aa3d39475f541cc360176757}\index{services.etalonnage\_service@{services.etalonnage\_service}!charger\_etat\_etalonnage@{charger\_etat\_etalonnage}}
+\index{charger\_etat\_etalonnage@{charger\_etat\_etalonnage}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{charger\_etat\_etalonnage()}{charger\_etat\_etalonnage()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_adc852e04aa3d39475f541cc360176757} 
+ dict charger\+\_\+etat\+\_\+etalonnage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Charge l'état persistant d'étalonnage.
+
+@details
+Si le fichier est absent, illisible ou invalide, un état propre est recréé.
+Cette réparation est locale : elle n'est pas publiée comme erreur active car
+le défaut est corrigé immédiatement par le service.
+
+@return Dictionnaire d'état d'étalonnage valide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00124}{124}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00124\ \textcolor{keyword}{def\ }charger\_etat\_etalonnage()\ -\/>\ dict: }
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00126\ \textcolor{stringliteral}{\ \ \ \ @brief\ Charge\ l'état\ persistant\ d'étalonnage. }}
+\DoxyCodeLine{00127\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00128\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00129\ \textcolor{stringliteral}{\ \ \ \ Si\ le\ fichier\ est\ absent,\ illisible\ ou\ invalide,\ un\ état\ propre\ est\ recréé. }}
+\DoxyCodeLine{00130\ \textcolor{stringliteral}{\ \ \ \ Cette\ réparation\ est\ locale\ :\ elle\ n'est\ pas\ publiée\ comme\ erreur\ active\ car }}
+\DoxyCodeLine{00131\ \textcolor{stringliteral}{\ \ \ \ le\ défaut\ est\ corrigé\ immédiatement\ par\ le\ service. }}
+\DoxyCodeLine{00132\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00133\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ d'état\ d'étalonnage\ valide. }}
+\DoxyCodeLine{00134\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00135\  }
+\DoxyCodeLine{00136\ \ \ \ \ etat\_defaut\ =\ get\_etat\_etalonnage\_defaut() }
+\DoxyCodeLine{00137\  }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ FICHIER\_ETAT\_ETALONNAGE.exists(): }
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ sauvegarder\_etat\_etalonnage(etat\_defaut) }
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ etat\_defaut }
+\DoxyCodeLine{00141\  }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(FICHIER\_ETAT\_ETALONNAGE,\ \textcolor{stringliteral}{"{}r"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier: }
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ etat\ =\ json.load(fichier) }
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ETALONNAGE]\ Etat\ illisible,\ réinitialisation\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ etat\_reinitialise\ =\ get\_etat\_etalonnage\_defaut(\textcolor{stringliteral}{"{}erreur\_lecture"{}}) }
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ sauvegarder\_etat\_etalonnage(etat\_reinitialise) }
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ etat\_reinitialise }
+\DoxyCodeLine{00150\  }
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ valider\_etat\_etalonnage(etat): }
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ETALONNAGE]\ Etat\ invalide,\ réinitialisation"{}}) }
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ etat\_reinitialise\ =\ get\_etat\_etalonnage\_defaut(\textcolor{stringliteral}{"{}reinitialise"{}}) }
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ sauvegarder\_etat\_etalonnage(etat\_reinitialise) }
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ etat\_reinitialise }
+\DoxyCodeLine{00156\  }
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordflow}{return}\ etat }
+\DoxyCodeLine{00158\  }
+\DoxyCodeLine{00159\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a0b6171a6a07e30b6cd906a518c2cebfc}\index{services.etalonnage\_service@{services.etalonnage\_service}!detecter\_etalonnage\_interrompu@{detecter\_etalonnage\_interrompu}}
+\index{detecter\_etalonnage\_interrompu@{detecter\_etalonnage\_interrompu}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{detecter\_etalonnage\_interrompu()}{detecter\_etalonnage\_interrompu()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a0b6171a6a07e30b6cd906a518c2cebfc} 
+ None detecter\+\_\+etalonnage\+\_\+interrompu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Détecte un étalonnage interrompu au démarrage.
+
+@details
+Si un étalonnage était marqué en cours avant un arrêt du boîtier, il est
+clôturé avec le résultat interrompu et une erreur active ETALONNAGE_ERR est
+signalée.
+
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00196}{196}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00196\ \textcolor{keyword}{def\ }detecter\_etalonnage\_interrompu()\ -\/>\ None: }
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00198\ \textcolor{stringliteral}{\ \ \ \ @brief\ Détecte\ un\ étalonnage\ interrompu\ au\ démarrage. }}
+\DoxyCodeLine{00199\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00200\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00201\ \textcolor{stringliteral}{\ \ \ \ Si\ un\ étalonnage\ était\ marqué\ en\ cours\ avant\ un\ arrêt\ du\ boîtier,\ il\ est }}
+\DoxyCodeLine{00202\ \textcolor{stringliteral}{\ \ \ \ clôturé\ avec\ le\ résultat\ interrompu\ et\ une\ erreur\ active\ ETALONNAGE\_ERR\ est }}
+\DoxyCodeLine{00203\ \textcolor{stringliteral}{\ \ \ \ signalée. }}
+\DoxyCodeLine{00204\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00205\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00206\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00207\  }
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat }
+\DoxyCodeLine{00209\  }
+\DoxyCodeLine{00210\ \ \ \ \ etat\_persistant\ =\ charger\_etat\_etalonnage() }
+\DoxyCodeLine{00211\  }
+\DoxyCodeLine{00212\ \ \ \ \ \textcolor{keywordflow}{if}\ etat\_persistant.get(\textcolor{stringliteral}{"{}en\_cours"{}})\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keyword}{True}: }
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00214\  }
+\DoxyCodeLine{00215\ \ \ \ \ print(\textcolor{stringliteral}{"{}[ETALONNAGE]\ Interruption\ détectée"{}}) }
+\DoxyCodeLine{00216\  }
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}etalonnage\_interrompu"{}} }
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0 }
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0 }
+\DoxyCodeLine{00221\  }
+\DoxyCodeLine{00222\ \ \ \ \ marquer\_etalonnage\_termine(\textcolor{stringliteral}{"{}interrompu"{}}) }
+\DoxyCodeLine{00223\ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ \textcolor{stringliteral}{"{}Etalonnage\ interrompu"{}}) }
+\DoxyCodeLine{00224\ \ \ \ \ afficher\_codes\_actifs() }
+\DoxyCodeLine{00225\ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00226\  }
+\DoxyCodeLine{00227\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a152a3da674ec7229a18a39f025cbd923}\index{services.etalonnage\_service@{services.etalonnage\_service}!get\_etat\_etalonnage\_defaut@{get\_etat\_etalonnage\_defaut}}
+\index{get\_etat\_etalonnage\_defaut@{get\_etat\_etalonnage\_defaut}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{get\_etat\_etalonnage\_defaut()}{get\_etat\_etalonnage\_defaut()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a152a3da674ec7229a18a39f025cbd923} 
+ dict get\+\_\+etat\+\_\+etalonnage\+\_\+defaut (\begin{DoxyParamCaption}\item[{str }]{resultat}{ = {\ttfamily "{}aucun"{}}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne un état d'étalonnage par défaut.
+
+@param resultat Résultat initial placé dans l'état persistant.
+@return Dictionnaire représentant un état d'étalonnage propre.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00068}{68}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00068\ \textcolor{keyword}{def\ }get\_etat\_etalonnage\_defaut(resultat:\ str\ =\ \textcolor{stringliteral}{"{}aucun"{}})\ -\/>\ dict: }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00070\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ un\ état\ d'étalonnage\ par\ défaut. }}
+\DoxyCodeLine{00071\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00072\ \textcolor{stringliteral}{\ \ \ \ @param\ resultat\ Résultat\ initial\ placé\ dans\ l'état\ persistant. }}
+\DoxyCodeLine{00073\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ représentant\ un\ état\ d'étalonnage\ propre. }}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00075\  }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordflow}{return}\ \{ }
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}en\_cours"{}}:\ \textcolor{keyword}{False}, }
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_debut"{}}:\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_fin"{}}:\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}duree\_s"{}}:\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}resultat"{}}:\ resultat }
+\DoxyCodeLine{00082\ \ \ \ \ \} }
+\DoxyCodeLine{00083\  }
+\DoxyCodeLine{00084\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a73ab77dbec375e5e6f3275ad947959a7}\index{services.etalonnage\_service@{services.etalonnage\_service}!initialiser\_etalonnage@{initialiser\_etalonnage}}
+\index{initialiser\_etalonnage@{initialiser\_etalonnage}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{initialiser\_etalonnage()}{initialiser\_etalonnage()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a73ab77dbec375e5e6f3275ad947959a7} 
+ None initialiser\+\_\+etalonnage (\begin{DoxyParamCaption}\item[{dict}]{contexte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialise le contexte matériel utilisé par le service.
+
+@details
+Le contexte contient les objets partagés du boîtier, notamment le capteur
+SGP30 et l'afficheur LED.
+
+@param contexte Contexte matériel fourni par mesure_service.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00030}{30}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00030\ \textcolor{keyword}{def\ }initialiser\_etalonnage(contexte:\ dict)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00032\ \textcolor{stringliteral}{\ \ \ \ @brief\ Initialise\ le\ contexte\ matériel\ utilisé\ par\ le\ service. }}
+\DoxyCodeLine{00033\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00034\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00035\ \textcolor{stringliteral}{\ \ \ \ Le\ contexte\ contient\ les\ objets\ partagés\ du\ boîtier,\ notamment\ le\ capteur }}
+\DoxyCodeLine{00036\ \textcolor{stringliteral}{\ \ \ \ SGP30\ et\ l'afficheur\ LED. }}
+\DoxyCodeLine{00037\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00038\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel\ fourni\ par\ mesure\_service. }}
+\DoxyCodeLine{00039\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00040\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00041\  }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{global}\ CONTEXTE }
+\DoxyCodeLine{00043\ \ \ \ \ CONTEXTE\ =\ contexte }
+\DoxyCodeLine{00044\  }
+\DoxyCodeLine{00045\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a22bab7204e6383f6fccbc62f6dc400c4}\index{services.etalonnage\_service@{services.etalonnage\_service}!lancer\_etalonnage@{lancer\_etalonnage}}
+\index{lancer\_etalonnage@{lancer\_etalonnage}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{lancer\_etalonnage()}{lancer\_etalonnage()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a22bab7204e6383f6fccbc62f6dc400c4} 
+ None lancer\+\_\+etalonnage (\begin{DoxyParamCaption}\item[{int}]{duree\+\_\+s}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lance un étalonnage dans un thread séparé.
+
+@details
+La fonction vérifie la durée demandée, refuse un lancement si un étalonnage
+est déjà en cours, marque l'état comme démarré puis crée le thread.
+
+@param duree_s Durée de l'étalonnage en secondes.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00401}{401}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00401\ \textcolor{keyword}{def\ }lancer\_etalonnage(duree\_s:\ int)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00403\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ un\ étalonnage\ dans\ un\ thread\ séparé. }}
+\DoxyCodeLine{00404\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00405\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00406\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ vérifie\ la\ durée\ demandée,\ refuse\ un\ lancement\ si\ un\ étalonnage }}
+\DoxyCodeLine{00407\ \textcolor{stringliteral}{\ \ \ \ est\ déjà\ en\ cours,\ marque\ l'état\ comme\ démarré\ puis\ crée\ le\ thread. }}
+\DoxyCodeLine{00408\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00409\ \textcolor{stringliteral}{\ \ \ \ @param\ duree\_s\ Durée\ de\ l'étalonnage\ en\ secondes. }}
+\DoxyCodeLine{00410\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00411\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00412\  }
+\DoxyCodeLine{00413\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat }
+\DoxyCodeLine{00414\  }
+\DoxyCodeLine{00415\ \ \ \ \ \textcolor{keywordflow}{if}\ duree\_s\ <=\ 0: }
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ \textcolor{stringliteral}{"{}Durée\ étalonnage\ invalide"{}}) }
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ afficher\_codes\_actifs() }
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00420\  }
+\DoxyCodeLine{00421\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Contexte\ étalonnage\ non\ initialisé"{}}) }
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00425\  }
+\DoxyCodeLine{00426\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ etat.ETALONNAGE\_EN\_COURS: }
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ETALONNAGE]\ Déjà\ en\ cours"{}}) }
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00430\  }
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}demande"{}} }
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0 }
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ duree\_s }
+\DoxyCodeLine{00436\  }
+\DoxyCodeLine{00437\ \ \ \ \ marquer\_etalonnage\_demarre(duree\_s) }
+\DoxyCodeLine{00438\ \ \ \ \ ajouter\_code\_led(\textcolor{stringliteral}{"{}ETALONNAGE"{}}) }
+\DoxyCodeLine{00439\ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}}) }
+\DoxyCodeLine{00440\ \ \ \ \ afficher\_codes\_actifs() }
+\DoxyCodeLine{00441\ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00442\  }
+\DoxyCodeLine{00443\ \ \ \ \ thread\ =\ threading.Thread(target=thread\_etalonnage,\ args=(duree\_s,),\ daemon=\textcolor{keyword}{True}) }
+\DoxyCodeLine{00444\ \ \ \ \ thread.start()}
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a128b92cfc88e3b8a4149aaad6a645a87}\index{services.etalonnage\_service@{services.etalonnage\_service}!maj\_progression\_etalonnage@{maj\_progression\_etalonnage}}
+\index{maj\_progression\_etalonnage@{maj\_progression\_etalonnage}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{maj\_progression\_etalonnage()}{maj\_progression\_etalonnage()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a128b92cfc88e3b8a4149aaad6a645a87} 
+ None maj\+\_\+progression\+\_\+etalonnage (\begin{DoxyParamCaption}\item[{int}]{progression}{, }\item[{int}]{temps\+\_\+restant}{, }\item[{int}]{eco2}{, }\item[{int}]{tvoc}{, }\item[{}]{baseline\+\_\+eco2}{, }\item[{}]{baseline\+\_\+tvoc}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Met à jour la progression de l'étalonnage.
+
+@param progression Pourcentage de progression.
+@param temps_restant Temps restant estimé en secondes.
+@param eco2 Dernière valeur eCO2 lue.
+@param tvoc Dernière valeur TVOC lue.
+@param baseline_eco2 Baseline eCO2 courante.
+@param baseline_tvoc Baseline TVOC courante.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00303}{303}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00310\ )\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00311\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00312\ \textcolor{stringliteral}{\ \ \ \ @brief\ Met\ à\ jour\ la\ progression\ de\ l'étalonnage. }}
+\DoxyCodeLine{00313\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00314\ \textcolor{stringliteral}{\ \ \ \ @param\ progression\ Pourcentage\ de\ progression. }}
+\DoxyCodeLine{00315\ \textcolor{stringliteral}{\ \ \ \ @param\ temps\_restant\ Temps\ restant\ estimé\ en\ secondes. }}
+\DoxyCodeLine{00316\ \textcolor{stringliteral}{\ \ \ \ @param\ eco2\ Dernière\ valeur\ eCO2\ lue. }}
+\DoxyCodeLine{00317\ \textcolor{stringliteral}{\ \ \ \ @param\ tvoc\ Dernière\ valeur\ TVOC\ lue. }}
+\DoxyCodeLine{00318\ \textcolor{stringliteral}{\ \ \ \ @param\ baseline\_eco2\ Baseline\ eCO2\ courante. }}
+\DoxyCodeLine{00319\ \textcolor{stringliteral}{\ \ \ \ @param\ baseline\_tvoc\ Baseline\ TVOC\ courante. }}
+\DoxyCodeLine{00320\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00321\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00322\  }
+\DoxyCodeLine{00323\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat }
+\DoxyCodeLine{00324\  }
+\DoxyCodeLine{00325\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ int(progression) }
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ int(temps\_restant) }
+\DoxyCodeLine{00328\  }
+\DoxyCodeLine{00329\ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00330\  }
+\DoxyCodeLine{00331\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_aa53a298b28002a0f248a9c8886e66b75}\index{services.etalonnage\_service@{services.etalonnage\_service}!marquer\_etalonnage\_demarre@{marquer\_etalonnage\_demarre}}
+\index{marquer\_etalonnage\_demarre@{marquer\_etalonnage\_demarre}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{marquer\_etalonnage\_demarre()}{marquer\_etalonnage\_demarre()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_aa53a298b28002a0f248a9c8886e66b75} 
+ None marquer\+\_\+etalonnage\+\_\+demarre (\begin{DoxyParamCaption}\item[{int}]{duree\+\_\+s}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Marque un étalonnage comme démarré dans le fichier persistant.
+
+@param duree_s Durée prévue de l'étalonnage en secondes.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00160}{160}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00160\ \textcolor{keyword}{def\ }marquer\_etalonnage\_demarre(duree\_s:\ int)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00162\ \textcolor{stringliteral}{\ \ \ \ @brief\ Marque\ un\ étalonnage\ comme\ démarré\ dans\ le\ fichier\ persistant. }}
+\DoxyCodeLine{00163\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00164\ \textcolor{stringliteral}{\ \ \ \ @param\ duree\_s\ Durée\ prévue\ de\ l'étalonnage\ en\ secondes. }}
+\DoxyCodeLine{00165\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00166\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00167\  }
+\DoxyCodeLine{00168\ \ \ \ \ sauvegarder\_etat\_etalonnage(\{ }
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}en\_cours"{}}:\ \textcolor{keyword}{True}, }
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_debut"{}}:\ horodatage\_utc\_iso(), }
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_fin"{}}:\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}duree\_s"{}}:\ duree\_s, }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}resultat"{}}:\ \textcolor{stringliteral}{"{}en\_cours"{}} }
+\DoxyCodeLine{00174\ \ \ \ \ \}) }
+\DoxyCodeLine{00175\  }
+\DoxyCodeLine{00176\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_aeb0181c6f84537a08cb4c14c6a94328b}\index{services.etalonnage\_service@{services.etalonnage\_service}!marquer\_etalonnage\_termine@{marquer\_etalonnage\_termine}}
+\index{marquer\_etalonnage\_termine@{marquer\_etalonnage\_termine}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{marquer\_etalonnage\_termine()}{marquer\_etalonnage\_termine()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_aeb0181c6f84537a08cb4c14c6a94328b} 
+ None marquer\+\_\+etalonnage\+\_\+termine (\begin{DoxyParamCaption}\item[{str}]{resultat}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Marque un étalonnage comme terminé dans le fichier persistant.
+
+@param resultat Résultat final : succes, erreur ou interrompu.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00177}{177}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00177\ \textcolor{keyword}{def\ }marquer\_etalonnage\_termine(resultat:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00179\ \textcolor{stringliteral}{\ \ \ \ @brief\ Marque\ un\ étalonnage\ comme\ terminé\ dans\ le\ fichier\ persistant. }}
+\DoxyCodeLine{00180\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00181\ \textcolor{stringliteral}{\ \ \ \ @param\ resultat\ Résultat\ final\ :\ succes,\ erreur\ ou\ interrompu. }}
+\DoxyCodeLine{00182\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00183\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00184\  }
+\DoxyCodeLine{00185\ \ \ \ \ etat\ =\ charger\_etat\_etalonnage() }
+\DoxyCodeLine{00186\  }
+\DoxyCodeLine{00187\ \ \ \ \ sauvegarder\_etat\_etalonnage(\{ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}en\_cours"{}}:\ \textcolor{keyword}{False}, }
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_debut"{}}:\ etat.get(\textcolor{stringliteral}{"{}date\_debut"{}}), }
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_fin"{}}:\ horodatage\_utc\_iso(), }
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}duree\_s"{}}:\ etat.get(\textcolor{stringliteral}{"{}duree\_s"{}}), }
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}resultat"{}}:\ resultat }
+\DoxyCodeLine{00193\ \ \ \ \ \}) }
+\DoxyCodeLine{00194\  }
+\DoxyCodeLine{00195\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_ab46787dc2c4b568120df931fb2e73383}\index{services.etalonnage\_service@{services.etalonnage\_service}!reset\_baseline@{reset\_baseline}}
+\index{reset\_baseline@{reset\_baseline}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{reset\_baseline()}{reset\_baseline()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_ab46787dc2c4b568120df931fb2e73383} 
+ None reset\+\_\+baseline (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Supprime la baseline locale du capteur SGP30.
+
+@details
+La mesure est arrêtée, le fichier local de baseline est supprimé, puis le
+capteur recharge son état baseline.
+
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00262}{262}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00262\ \textcolor{keyword}{def\ }reset\_baseline()\ -\/>\ None: }
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00264\ \textcolor{stringliteral}{\ \ \ \ @brief\ Supprime\ la\ baseline\ locale\ du\ capteur\ SGP30. }}
+\DoxyCodeLine{00265\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00266\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00267\ \textcolor{stringliteral}{\ \ \ \ La\ mesure\ est\ arrêtée,\ le\ fichier\ local\ de\ baseline\ est\ supprimé,\ puis\ le }}
+\DoxyCodeLine{00268\ \textcolor{stringliteral}{\ \ \ \ capteur\ recharge\ son\ état\ baseline. }}
+\DoxyCodeLine{00269\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00270\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00271\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00272\  }
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat }
+\DoxyCodeLine{00274\  }
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Contexte\ étalonnage\ non\ initialisé"{}}) }
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00279\  }
+\DoxyCodeLine{00280\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}baseline\_reset"{}} }
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0 }
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0 }
+\DoxyCodeLine{00285\  }
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ FICHIER\_BASELINE.exists(): }
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ FICHIER\_BASELINE.unlink() }
+\DoxyCodeLine{00289\  }
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ CONTEXTE[\textcolor{stringliteral}{"{}capteur"{}}].charger\_baseline() }
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}}) }
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[BASELINE]\ Reset\ baseline"{}}) }
+\DoxyCodeLine{00293\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ reset\ baseline\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00295\  }
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}erreur\_reset\_baseline"{}} }
+\DoxyCodeLine{00298\  }
+\DoxyCodeLine{00299\ \ \ \ \ afficher\_codes\_actifs() }
+\DoxyCodeLine{00300\ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00301\  }
+\DoxyCodeLine{00302\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a43be7b3a5afc587111b083e891c774a6}\index{services.etalonnage\_service@{services.etalonnage\_service}!sauvegarder\_baseline\_periodique@{sauvegarder\_baseline\_periodique}}
+\index{sauvegarder\_baseline\_periodique@{sauvegarder\_baseline\_periodique}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{sauvegarder\_baseline\_periodique()}{sauvegarder\_baseline\_periodique()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a43be7b3a5afc587111b083e891c774a6} 
+ None sauvegarder\+\_\+baseline\+\_\+periodique (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Sauvegarde périodiquement la baseline SGP30.
+
+@details
+La baseline n'est pas sauvegardée pendant un étalonnage afin d'éviter de
+conserver une valeur intermédiaire non stabilisée.
+
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00228}{228}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00228\ \textcolor{keyword}{def\ }sauvegarder\_baseline\_periodique()\ -\/>\ None: }
+\DoxyCodeLine{00229\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00230\ \textcolor{stringliteral}{\ \ \ \ @brief\ Sauvegarde\ périodiquement\ la\ baseline\ SGP30. }}
+\DoxyCodeLine{00231\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00232\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00233\ \textcolor{stringliteral}{\ \ \ \ La\ baseline\ n'est\ pas\ sauvegardée\ pendant\ un\ étalonnage\ afin\ d'éviter\ de }}
+\DoxyCodeLine{00234\ \textcolor{stringliteral}{\ \ \ \ conserver\ une\ valeur\ intermédiaire\ non\ stabilisée. }}
+\DoxyCodeLine{00235\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00236\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00237\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00238\  }
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1etat}{services.etat}}\ \textcolor{keyword}{import}\ snapshot\_etat }
+\DoxyCodeLine{00240\  }
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Contexte\ étalonnage\ non\ initialisé"{}}) }
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00245\  }
+\DoxyCodeLine{00246\ \ \ \ \ \textcolor{keywordflow}{if}\ snapshot\_etat()[\textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}]: }
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00248\  }
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE[\textcolor{stringliteral}{"{}capteur"{}}].sauvegarder\_baseline(): }
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[BASELINE]\ Baseline\ sauvegardée"{}}) }
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}}) }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}: }
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Sauvegarde\ baseline\ impossible"{}}) }
+\DoxyCodeLine{00255\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ baseline\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00257\  }
+\DoxyCodeLine{00258\ \ \ \ \ afficher\_codes\_actifs() }
+\DoxyCodeLine{00259\ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00260\  }
+\DoxyCodeLine{00261\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb}\index{services.etalonnage\_service@{services.etalonnage\_service}!sauvegarder\_etat\_etalonnage@{sauvegarder\_etat\_etalonnage}}
+\index{sauvegarder\_etat\_etalonnage@{sauvegarder\_etat\_etalonnage}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{sauvegarder\_etat\_etalonnage()}{sauvegarder\_etat\_etalonnage()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb} 
+ None sauvegarder\+\_\+etat\+\_\+etalonnage (\begin{DoxyParamCaption}\item[{dict}]{etat}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Sauvegarde l'état persistant d'étalonnage.
+
+@param etat État à écrire dans etat_etalonnage.json.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00110}{110}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00110\ \textcolor{keyword}{def\ }sauvegarder\_etat\_etalonnage(etat:\ dict)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00112\ \textcolor{stringliteral}{\ \ \ \ @brief\ Sauvegarde\ l'état\ persistant\ d'étalonnage. }}
+\DoxyCodeLine{00113\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00114\ \textcolor{stringliteral}{\ \ \ \ @param\ etat\ État\ à\ écrire\ dans\ etat\_etalonnage.json. }}
+\DoxyCodeLine{00115\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00116\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00117\  }
+\DoxyCodeLine{00118\ \ \ \ \ FICHIER\_ETAT\_ETALONNAGE.parent.mkdir(parents=\textcolor{keyword}{True},\ exist\_ok=\textcolor{keyword}{True}) }
+\DoxyCodeLine{00119\  }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keyword}{with}\ open(FICHIER\_ETAT\_ETALONNAGE,\ \textcolor{stringliteral}{"{}w"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier: }
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ json.dump(etat,\ fichier,\ indent=4,\ ensure\_ascii=\textcolor{keyword}{False}) }
+\DoxyCodeLine{00122\  }
+\DoxyCodeLine{00123\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a4969b134b040feb78ebe569c3d677eca}\index{services.etalonnage\_service@{services.etalonnage\_service}!thread\_etalonnage@{thread\_etalonnage}}
+\index{thread\_etalonnage@{thread\_etalonnage}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{thread\_etalonnage()}{thread\_etalonnage()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a4969b134b040feb78ebe569c3d677eca} 
+ None thread\+\_\+etalonnage (\begin{DoxyParamCaption}\item[{int}]{duree\+\_\+s}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Exécute l'étalonnage dans un thread séparé.
+
+@details
+La fonction arrête temporairement les mesures, lance l'étalonnage du capteur
+SGP30, met à jour l'état global et publie le status final.
+
+@param duree_s Durée de l'étalonnage en secondes.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00332}{332}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00332\ \textcolor{keyword}{def\ }thread\_etalonnage(duree\_s:\ int)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00333\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00334\ \textcolor{stringliteral}{\ \ \ \ @brief\ Exécute\ l'étalonnage\ dans\ un\ thread\ séparé. }}
+\DoxyCodeLine{00335\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00336\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00337\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ arrête\ temporairement\ les\ mesures,\ lance\ l'étalonnage\ du\ capteur }}
+\DoxyCodeLine{00338\ \textcolor{stringliteral}{\ \ \ \ SGP30,\ met\ à\ jour\ l'état\ global\ et\ publie\ le\ status\ final. }}
+\DoxyCodeLine{00339\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00340\ \textcolor{stringliteral}{\ \ \ \ @param\ duree\_s\ Durée\ de\ l'étalonnage\ en\ secondes. }}
+\DoxyCodeLine{00341\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00342\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00343\  }
+\DoxyCodeLine{00344\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat }
+\DoxyCodeLine{00345\  }
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Contexte\ étalonnage\ non\ initialisé"{}}) }
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00350\  }
+\DoxyCodeLine{00351\ \ \ \ \ ajouter\_code\_led(\textcolor{stringliteral}{"{}ETALONNAGE"{}}) }
+\DoxyCodeLine{00352\ \ \ \ \ retirer\_code\_led(\textcolor{stringliteral}{"{}CAMPAGNE\_INACTIVE"{}}) }
+\DoxyCodeLine{00353\ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}}) }
+\DoxyCodeLine{00354\ \ \ \ \ afficher\_codes\_actifs() }
+\DoxyCodeLine{00355\  }
+\DoxyCodeLine{00356\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}} }
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0 }
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ duree\_s }
+\DoxyCodeLine{00362\  }
+\DoxyCodeLine{00363\ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00364\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ETALONNAGE]\ Début\ \{duree\_s\}\ seconde(s)"{}}) }
+\DoxyCodeLine{00365\  }
+\DoxyCodeLine{00366\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ resultat\ =\ CONTEXTE[\textcolor{stringliteral}{"{}capteur"{}}].etalonner( }
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ duree\_heures=duree\_s\ /\ 3600, }
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ \ \ \ \ intervalle\_lecture=parametres.QAI\_ETALONNAGE\_INTERVALLE\_LECTURE, }
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ \ \ \ \ intervalle\_sauvegarde=parametres.QAI\_ETALONNAGE\_INTERVALLE\_SAUVEGARDE, }
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ \ \ \ \ callback\_progression=maj\_progression\_etalonnage }
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00373\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ étalonnage\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ resultat\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00376\  }
+\DoxyCodeLine{00377\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT: }
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0 }
+\DoxyCodeLine{00380\  }
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ resultat: }
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}etalonnage\_termine"{}} }
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 100 }
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ \ \ \ \ resultat\_persistant\ =\ \textcolor{stringliteral}{"{}succes"{}} }
+\DoxyCodeLine{00385\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}: }
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}etalonnage\_erreur"{}} }
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \ \ \ \ resultat\_persistant\ =\ \textcolor{stringliteral}{"{}erreur"{}} }
+\DoxyCodeLine{00388\  }
+\DoxyCodeLine{00389\ \ \ \ \ retirer\_code\_led(\textcolor{stringliteral}{"{}ETALONNAGE"{}}) }
+\DoxyCodeLine{00390\  }
+\DoxyCodeLine{00391\ \ \ \ \ \textcolor{keywordflow}{if}\ resultat: }
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}}) }
+\DoxyCodeLine{00393\ \ \ \ \ \textcolor{keywordflow}{else}: }
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ \textcolor{stringliteral}{"{}Etalonnage\ échoué"{}}) }
+\DoxyCodeLine{00395\  }
+\DoxyCodeLine{00396\ \ \ \ \ marquer\_etalonnage\_termine(resultat\_persistant) }
+\DoxyCodeLine{00397\ \ \ \ \ afficher\_codes\_actifs() }
+\DoxyCodeLine{00398\ \ \ \ \ publier\_status() }
+\DoxyCodeLine{00399\  }
+\DoxyCodeLine{00400\  }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1etalonnage__service_a08c7160d89572006d3956daf4e7d5c61}\index{services.etalonnage\_service@{services.etalonnage\_service}!valider\_etat\_etalonnage@{valider\_etat\_etalonnage}}
+\index{valider\_etat\_etalonnage@{valider\_etat\_etalonnage}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{valider\_etat\_etalonnage()}{valider\_etat\_etalonnage()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_a08c7160d89572006d3956daf4e7d5c61} 
+ bool valider\+\_\+etat\+\_\+etalonnage (\begin{DoxyParamCaption}\item[{dict}]{etat}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie le format d'un état d'étalonnage.
+
+@details
+La validation évite qu'un ancien fichier, un JSON incomplet ou une baseline
+soit interprété comme un état d'étalonnage valide.
+
+@param etat Dictionnaire à vérifier.
+@return True si le format est valide, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00085}{85}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00085\ \textcolor{keyword}{def\ }valider\_etat\_etalonnage(etat:\ dict)\ -\/>\ bool: }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00087\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ le\ format\ d'un\ état\ d'étalonnage. }}
+\DoxyCodeLine{00088\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00089\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00090\ \textcolor{stringliteral}{\ \ \ \ La\ validation\ évite\ qu'un\ ancien\ fichier,\ un\ JSON\ incomplet\ ou\ une\ baseline }}
+\DoxyCodeLine{00091\ \textcolor{stringliteral}{\ \ \ \ soit\ interprété\ comme\ un\ état\ d'étalonnage\ valide. }}
+\DoxyCodeLine{00092\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00093\ \textcolor{stringliteral}{\ \ \ \ @param\ etat\ Dictionnaire\ à\ vérifier. }}
+\DoxyCodeLine{00094\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ le\ format\ est\ valide,\ False\ sinon. }}
+\DoxyCodeLine{00095\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00096\  }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(etat,\ dict): }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00099\  }
+\DoxyCodeLine{00100\ \ \ \ \ cles\ =\ [\textcolor{stringliteral}{"{}en\_cours"{}},\ \textcolor{stringliteral}{"{}date\_debut"{}},\ \textcolor{stringliteral}{"{}date\_fin"{}},\ \textcolor{stringliteral}{"{}duree\_s"{}},\ \textcolor{stringliteral}{"{}resultat"{}}] }
+\DoxyCodeLine{00101\ \ \ \ \ resultats\ =\ [\textcolor{stringliteral}{"{}aucun"{}},\ \textcolor{stringliteral}{"{}en\_cours"{}},\ \textcolor{stringliteral}{"{}succes"{}},\ \textcolor{stringliteral}{"{}erreur"{}},\ \textcolor{stringliteral}{"{}interrompu"{}},\ \textcolor{stringliteral}{"{}erreur\_lecture"{}},\ \textcolor{stringliteral}{"{}reinitialise"{}}] }
+\DoxyCodeLine{00102\  }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordflow}{for}\ cle\ \textcolor{keywordflow}{in}\ cles: }
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ cle\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ etat: }
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00106\  }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordflow}{return}\ isinstance(etat[\textcolor{stringliteral}{"{}en\_cours"{}}],\ bool)\ \textcolor{keywordflow}{and}\ etat[\textcolor{stringliteral}{"{}resultat"{}}]\ \textcolor{keywordflow}{in}\ resultats }
+\DoxyCodeLine{00108\  }
+\DoxyCodeLine{00109\  }
+
+\end{DoxyCode}
+
+
+\label{namespaceservices_1_1etalonnage__service_doc-var-members}
+\Hypertarget{namespaceservices_1_1etalonnage__service_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespaceservices_1_1etalonnage__service_ac924a5e6228871d5367bfce22b38ff83}\index{services.etalonnage\_service@{services.etalonnage\_service}!CONTEXTE@{CONTEXTE}}
+\index{CONTEXTE@{CONTEXTE}!services.etalonnage\_service@{services.etalonnage\_service}}
+\doxysubsubsection{\texorpdfstring{CONTEXTE}{CONTEXTE}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1etalonnage__service_ac924a5e6228871d5367bfce22b38ff83} 
+services.\+etalonnage\+\_\+service.\+CONTEXTE = None}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{etalonnage__service_8py_source_l00027}{27}} du fichier \doxymbox{\hyperlink{etalonnage__service_8py_source}{etalonnage\+\_\+service.\+py}}.
+

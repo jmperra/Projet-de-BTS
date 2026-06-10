@@ -1,0 +1,413 @@
+\chapter{Procédure de test d’intégration global }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i}\index{Procédure de test d’intégration global@{Procédure de test d’intégration global}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2990}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2990}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2991}{}\doxysection{\texorpdfstring{T01 — Démarrage complet du boîtier QAI}{T01 — Démarrage complet du boîtier QAI}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2991}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2993}{}\doxysection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2993}
+Vérifier qu’un boîtier QAI démarre correctement et réalise l’ensemble des opérations suivantes :\+
+
+
+\begin{DoxyItemize}
+\item initialisation matérielle ;
+\item connexion réseau ;
+\item connexion MQTT TLS ;
+\item annonce automatique vers le serveur ;
+\item publication du status ;
+\item mise à jour de la base Maria\+DB ;
+\item affichage cohérent des LEDs.
+\end{DoxyItemize}
+
+Ce test valide le bon fonctionnement global de la chaîne :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Boîtier\ QAI\ →\ MQTT\ →\ Services\ Python\ →\ MariaDB}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2995}{}\doxysection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2995}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2996}{}\doxysubsection{\texorpdfstring{2.\+1 Infrastructure serveur}{2.\+1 Infrastructure serveur}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2996}
+La VM de monitoring doit être démarrée avec :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}État attendu  \\
+Maria\+DB  &actif  \\
+Mosquitto  &actif  \\
+Node-\/\+RED  &actif  \\
+\doxylink{reception__annonce__boitier_8py}{reception\+\_\+annonce\+\_\+boitier.\+py}  &actif  \\
+\doxylink{reception__status__boitier_8py}{reception\+\_\+status\+\_\+boitier.\+py}  &actif  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2998}{}\doxysubsection{\texorpdfstring{2.\+2 Boîtier QAI}{2.\+2 Boîtier QAI}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md2998}
+Le Raspberry Pi doit disposer :\+
+
+
+\begin{DoxyItemize}
+\item du capteur Grove SGP30 connecté ;
+\item des LEDs connectées ;
+\item d’un accès réseau Wi-\/\+Fi ;
+\item des certificats MQTT TLS installés ;
+\item du fichier {\ttfamily .env} correctement configuré.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3000}{}\doxysection{\texorpdfstring{3. Matériel nécessaire}{3. Matériel nécessaire}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3000}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Matériel  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Quantité  \\
+Raspberry Pi QAI  &1  \\
+Capteur SGP30  &1  \\
+LEDs d’état  &1 ensemble  \\
+VM Debian monitoring  &1  \\
+Réseau Wi-\/\+Fi  &1  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3002}{}\doxysection{\texorpdfstring{4. Procédure de test}{4. Procédure de test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3002}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3004}{}\doxysubsection{\texorpdfstring{Étape 1 — Démarrage du service du boîtier}{Étape 1 — Démarrage du service du boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3004}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3005}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3005}
+Démarrer le service principal du boîtier QAI.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3006}{}\doxysubsubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3006}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ restart\ qai.service}
+
+\end{DoxyCode}
+
+
+ou manuellement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ /opt/qai/scripts}
+\DoxyCodeLine{python3\ main.py}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3008}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3008}
+Le programme :\+
+
+
+\begin{DoxyItemize}
+\item charge la configuration ;
+\item initialise le réseau ;
+\item initialise le capteur SGP30 ;
+\item initialise les LEDs ;
+\item initialise MQTT TLS ;
+\item démarre les threads/\+services internes.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3010}{}\doxysubsection{\texorpdfstring{Étape 2 — Vérification des logs locaux}{Étape 2 — Vérification des logs locaux}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3010}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3011}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3011}
+Observer les logs du boîtier.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3012}{}\doxysubsubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3012}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+ou :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python3\ main.py}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3014}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3014}
+Présence de messages similaires :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Initialisation\ MQTT\ OK}
+\DoxyCodeLine{Connexion\ réseau\ OK}
+\DoxyCodeLine{Capteur\ SGP30\ détecté}
+\DoxyCodeLine{Annonce\ du\ boîtier\ envoyée}
+\DoxyCodeLine{Publication\ status\ MQTT}
+
+\end{DoxyCode}
+
+
+Aucune exception critique ne doit apparaître.
+
+\DoxyHorRuler{0}
+
+
+Résultats obtenus :\+
+
+Le T01 est globalement réussi côté boîtier.
+
+À reporter dans le fichier de test :\+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3016}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3016}
+Le service {\ttfamily qai.\+service} démarre correctement.
+
+Le capteur SGP30 est initialisé et une baseline est appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Initialisation\ capteur...}
+\DoxyCodeLine{[SGP30]\ Baseline\ appliquée\ au\ capteur}
+
+\end{DoxyCode}
+ Le client MQTT rencontre une déconnexion initiale temporaire :\+
+
+\+[ERREUR]\+ MQTT\+\_\+\+ERR :\+ Déconnexion MQTT :\+ Unspecified error \+[ERREUR]\+ MQTT\+\_\+\+ERR :\+ Client MQTT non connecté
+
+Cette erreur est ensuite résolue automatiquement après environ 5 secondes :\+
+
+\+[INFO]\+ Erreur résolue :\+ MQTT\+\_\+\+ERR \+[MQTT]\+ Connecté
+
+Le boîtier publie ensuite correctement son annonce :\+
+
+\+[ANNONCE]\+ mac=D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 hostname=qai ip=192.\+168.\+70.\+13 etat\+\_\+connexion=connecte\+\_\+mqtt
+
+Le boîtier publie également son status :\+
+
+\+[STATUS]\+ mqtt\+\_\+connecte=true status\+\_\+mesure=stop campagne\+\_\+active=false mesure\+\_\+active=false
+
+Le code LED actif est :\+
+
+codes\+\_\+led\+\_\+actifs=\+["{}\+NON\+\_\+\+APPAIRE"{}]\+
+
+Ce comportement est cohérent :\+ le boîtier est bien démarré, connecté au MQTT, mais il n’est pas encore appairé à une campagne.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3017}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3017}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Point vérifié  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat  \\
+Initialisation capteur  &OK  \\
+Application baseline  &OK  \\
+Initialisation MQTT  &OK  \\
+Reconnexion MQTT automatique  &OK  \\
+Publication annonce  &OK  \\
+Publication status  &OK  \\
+État mesure initial  &OK — {\ttfamily stop}  \\
+Campagne active  &OK — {\ttfamily false}  \\
+LED active  &OK — {\ttfamily NON\+\_\+\+APPAIRE}  \\
+\end{DoxyTable}
+
+
+Remarque à noter :\+ une erreur MQTT temporaire apparaît au démarrage, mais elle est automatiquement résolue. Ce n’es
+
+Etape 2 OK\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3018}{}\doxysubsection{\texorpdfstring{Étape 3 — Vérification de l’annonce MQTT}{Étape 3 — Vérification de l’annonce MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3018}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3019}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3019}
+Observer les publications MQTT sur la VM.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3020}{}\doxysubsubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3020}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/annonce"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3022}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3022}
+Réception d’un message JSON similaire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ "{}mac\_wifi"{}:\ "{}AA:BB:CC:DD:EE:FF"{},}
+\DoxyCodeLine{\ \ \ \ "{}hostname"{}:\ "{}qai-\/bureau"{},}
+\DoxyCodeLine{\ \ \ \ "{}ip"{}:\ "{}192.168.1.25"{},}
+\DoxyCodeLine{\ \ \ \ "{}version"{}:\ "{}1.0"{},}
+\DoxyCodeLine{\ \ \ \ "{}timestamp"{}:\ "{}2026-\/05-\/15T14:00:00Z"{}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3024}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3024}
+root@vmmonitoring:\+/\+home/\+adminmonitor\# mosquitto\+\_\+sub \textbackslash{} -\/h vmmonitoring.\+eryann.\+lan \textbackslash{} -\/p 8883 \textbackslash{} -\/u serveur\+\_\+qai \textbackslash{} -\/P \textquotesingle{}Mot\+De\+Passe\+Serveur\textquotesingle{} \textbackslash{} --cafile /\+etc/\+mosquitto/\+certs/\+server.crt \textbackslash{} -\/t "{}qai/\+boitiers/\+annonce"{} \textbackslash{} -\/v qai/\+boitiers/\+annonce \{"{}timestamp"{}:\+ "{}2026-\/05-\/15\+T14:\+12:\+50.\+070139+00:\+00"{}, "{}mac"{}:\+ "{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{}, "{}mac\+\_\+topic"{}:\+ "{}\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{}, "{}hostname"{}:\+ "{}qai"{}, "{}ip"{}:\+ "{}192.\+168.\+70.\+13"{}, "{}etat"{}:\+ "{}stop"{}, "{}status\+\_\+mesure"{}:\+ "{}stop"{}, "{}etat\+\_\+etalonnage"{}:\+ "{}aucun"{}, "{}etat\+\_\+connexion"{}:\+ "{}connecte\+\_\+mqtt"{}, "{}qualite\+\_\+signal\+\_\+wifi"{}:\+ 100\}
+
+L\textquotesingle{}annonce est bien reçue sur le topic qai/\+boitiers/\+annonce et le message contien les informations attendues.
+
+Etape 3 OK\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3025}{}\doxysubsection{\texorpdfstring{Étape 4 — Vérification du status MQTT}{Étape 4 — Vérification du status MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3025}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3026}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3026}
+Observer les messages status du boîtier.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3027}{}\doxysubsubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3027}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotdePasse'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/+/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3029}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3029}
+Réception d’un status similaire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ "{}mac\_wifi"{}:\ "{}AA:BB:CC:DD:EE:FF"{},}
+\DoxyCodeLine{\ \ \ \ "{}etat\_connexion"{}:\ "{}connecte"{},}
+\DoxyCodeLine{\ \ \ \ "{}status\_mesure"{}:\ "{}stop"{},}
+\DoxyCodeLine{\ \ \ \ "{}erreurs"{}:\ [],}
+\DoxyCodeLine{\ \ \ \ "{}timestamp"{}:\ "{}2026-\/05-\/15T14:00:05Z"{}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3030}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3030}
+root@vmmonitoring:\+/\+home/\+adminmonitor\# mosquitto\+\_\+sub \textbackslash{} -\/h vmmonitoring.\+eryann.\+lan \textbackslash{} -\/p 8883 \textbackslash{} -\/u serveur\+\_\+qai \textbackslash{} -\/P \textquotesingle{}Mot\+De\+Passe\+Serveur\textquotesingle{} \textbackslash{} --cafile /\+etc/\+mosquitto/\+certs/\+server.crt \textbackslash{} -\/t "{}qai/\+boitiers/\++/\+status"{} \textbackslash{} -\/v qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+status \{"{}timestamp"{}:\+ "{}2026-\/05-\/15\+T14:\+16:\+55.\+351492+00:\+00"{}, "{}mac"{}:\+ "{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{}, "{}mac\+\_\+topic"{}:\+ "{}\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{}, "{}hostname"{}:\+ "{}qai"{}, "{}ip"{}:\+ "{}192.\+168.\+70.\+13"{}, "{}mqtt\+\_\+connecte"{}:\+ true, "{}status\+\_\+mesure"{}:\+ "{}stop"{}, "{}campagne\+\_\+active"{}:\+ false, "{}mesure\+\_\+active"{}:\+ false, "{}campagne\+\_\+id"{}:\+ null, "{}baseline\+\_\+eco2"{}:\+ 40097, "{}baseline\+\_\+tvoc"{}:\+ 40076, "{}etat\+\_\+etalonnage\+\_\+detail"{}:\+ "{}aucun"{}, "{}progression\+\_\+etalonnage"{}:\+ 0, "{}temps\+\_\+restant\+\_\+etalonnage\+\_\+s"{}:\+ 0, "{}temps\+\_\+restant\+\_\+etalonnage\+\_\+hms"{}:\+ "{}00:\+00:\+00"{}, "{}erreurs\+\_\+actives"{}:\+ \{\}, "{}codes\+\_\+led\+\_\+actifs"{}:\+ \+["{}\+NON\+\_\+\+APPAIRE"{}]\+\}
+
+Le boîtier publie bien son status sur le topic :\+ qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+status
+
+Le status MQTT est cohérent :\+ 
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat  \\
+Topic avec MAC  &OK  \\
+MQTT connecté  &OK  \\
+Boîtier identifié  &OK  \\
+Mesure arrêtée  &OK  \\
+Aucune campagne active  &OK  \\
+Aucune erreur active  &OK  \\
+Code LED  &{\ttfamily NON\+\_\+\+APPAIRE}  \\
+\end{DoxyTable}
+
+
+Résultat étape 4 :\+ OK
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3032}{}\doxysubsection{\texorpdfstring{Étape 5 — Vérification Maria\+DB}{Étape 5 — Vérification Maria\+DB}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3032}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3033}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3033}
+Vérifier l’enregistrement du boîtier dans la base.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3034}{}\doxysubsubsection{\texorpdfstring{Commande SQL}{Commande SQL}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3034}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ hostname,}
+\DoxyCodeLine{\ \ \ \ ip,}
+\DoxyCodeLine{\ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai;}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3036}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3036}
+Le boîtier apparaît dans la table avec :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+mac\+\_\+wifi  &MAC correcte  \\
+hostname  &hostname valide  \\
+ip  &adresse IP correcte  \\
+etat\+\_\+connexion  &{\ttfamily connecte}  \\
+status\+\_\+mesure  &{\ttfamily stop} ou {\ttfamily idle}  \\
+date\+\_\+dernier\+\_\+contact  &date récente  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3038}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3038}
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} mac\+\_\+wifi, -\/\texorpdfstring{$>$}{>} hostname, -\/\texorpdfstring{$>$}{>} ip, -\/\texorpdfstring{$>$}{>} etat\+\_\+connexion, -\/\texorpdfstring{$>$}{>} status\+\_\+mesure, -\/\texorpdfstring{$>$}{>} date\+\_\+dernier\+\_\+contact -\/\texorpdfstring{$>$}{>} FROM boitier\+\_\+qai -\/\texorpdfstring{$>$}{>} WHERE mac\+\_\+wifi = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{}; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} mac\+\_\+wifi \texorpdfstring{$\vert$}{|} hostname \texorpdfstring{$\vert$}{|} ip \texorpdfstring{$\vert$}{|} etat\+\_\+connexion \texorpdfstring{$\vert$}{|} status\+\_\+mesure \texorpdfstring{$\vert$}{|} date\+\_\+dernier\+\_\+contact \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} qai \texorpdfstring{$\vert$}{|} 192.\+168.\+70.\+13 \texorpdfstring{$\vert$}{|} connecte\+\_\+mqtt \texorpdfstring{$\vert$}{|} stop \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 14:\+18:\+58 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,001 sec)
+
+La table boitier\+\_\+qai est correctement mise à jour par les services serveur.
+
+Champ Résultat MAC Wi-\/\+Fi OK Hostname OK IP OK État connexion OK — connecte\+\_\+mqtt Status mesure OK — stop Dernier contact OK — date récente
+
+Remarque :\+ la date {\ttfamily date\+\_\+dernier\+\_\+contact} est stockée en UTC dans Maria\+DB. L’écart de 2 heures avec l’heure affichée par {\ttfamily journalctl} est normal car la machine est en heure locale Europe/\+\+Paris, soit UTC+2 au mois de mai.
+
+Résultat étape 5 :\+ OK\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3039}{}\doxysubsection{\texorpdfstring{Étape 6 — Vérification LEDs}{Étape 6 — Vérification LEDs}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3039}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3040}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3040}
+Observer les LEDs du boîtier.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3042}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3042}
+Les LEDs affichent un état cohérent :\+ Le status MQTT indique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{"{}mqtt\_connecte"{}:\ true,}
+\DoxyCodeLine{"{}status\_mesure"{}:\ "{}stop"{},}
+\DoxyCodeLine{"{}campagne\_active"{}:\ false,}
+\DoxyCodeLine{"{}mesure\_active"{}:\ false,}
+\DoxyCodeLine{"{}erreurs\_actives"{}:\ \{\},}
+\DoxyCodeLine{"{}codes\_led\_actifs"{}:\ ["{}NON\_APPAIRE"{}]}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur attendue  \\
+Erreur active  &aucune  \\
+Code LED actif  &{\ttfamily NON\+\_\+\+APPAIRE}  \\
+LED verte  &éteinte  \\
+LED rouge  &éteinte  \\
+LED orange  &clignotement lent, environ 1 Hz  \\
+Signification  &boîtier fonctionnel, connecté MQTT, mais non appairé  \\
+\end{DoxyTable}
+
+
+Le test est validé si la LED orange clignote à 1Hz (lentement) et si aucune LED rouge n’indique une erreur.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3043}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3043}
+La led orange cligonotte à 1Hz, les deux autres sont éteintes.
+
+Résultat étape 6 :\+ OK\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3044}{}\doxysection{\texorpdfstring{5. Critères de réussite}{5. Critères de réussite}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3044}
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item le boîtier démarre sans erreur critique ;
+\item l’annonce MQTT est reçue ;
+\item le status MQTT est reçu ;
+\item Maria\+DB est mise à jour ;
+\item les LEDs correspondent à l’état réel ;
+\item aucune exception bloquante n’apparaît dans les logs.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3046}{}\doxysection{\texorpdfstring{6. Critères d’échec}{6. Critères d’échec}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3046}
+Le test est considéré en échec si :\+
+
+
+\begin{DoxyItemize}
+\item le capteur n’est pas détecté ;
+\item MQTT ne se connecte pas ;
+\item aucun message n’est publié ;
+\item la base n’est pas mise à jour ;
+\item les LEDs affichent un état incohérent ;
+\item le programme quitte brutalement.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3048}{}\doxysection{\texorpdfstring{7. Résultat du test}{7. Résultat du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t01___demarrage___complet___boitier___q_a_i_autotoc_md3048}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat  \\
+Test réalisé par  &JMP  \\
+Date  &15/\+05/\+2026  \\
+\end{DoxyTable}
+
+
+\texorpdfstring{$\vert$}{|} Résultat global \texorpdfstring{$\vert$}{|} SUCCÈS \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} Observations \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|}
+
+\DoxyHorRuler{0}
+ 

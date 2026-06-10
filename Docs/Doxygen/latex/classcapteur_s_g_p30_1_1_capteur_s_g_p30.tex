@@ -1,0 +1,730 @@
+\doxysection{Référence de la classe capteur\+SGP30.\+Capteur\+SGP30}
+\hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30}{}\label{classcapteur_s_g_p30_1_1_capteur_s_g_p30}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection*{Fonctions membres publiques}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_aab92b6a731012edb78673861a378e74a}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\item 
+bool \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_adfb6aa96d37489219e11b6f45b62fbef}{initialiser}} (self)
+\item 
+bool \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_ab380b5f79ec2ad9e461a62c001f2dfd9}{lire\+\_\+mesure}} (self)
+\item 
+int \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_ae9de7aa66c179ba71a55eff90cede906}{get\+CO2}} (self)
+\item 
+int \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_aa21aec2c4ad87e25fadaf47ec03049ac}{get\+TVOC}} (self)
+\item 
+bool \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a6ab1ae3aa2aae4f095c815729d359bea}{est\+Actif}} (self)
+\item 
+bool \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a0cb506d4cddb753a4e6792905763c1cd}{charger\+\_\+baseline}} (self)
+\item 
+bool \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a664c94eda49e8a1fa7b0ba5f8d44a686}{sauvegarder\+\_\+baseline}} (self)
+\item 
+\doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a8b058647a45448841d88789c91a13af0}{get\+Baseline\+Eco2}} (self)
+\item 
+\doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_adccfac918d95b72dc3e14a1942e0dde4}{get\+Baseline\+Tvoc}} (self)
+\item 
+bool \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a9b18f84e810640c18bf238a8e62573e0}{etalonner}} (self, float duree\+\_\+heures=12, int intervalle\+\_\+lecture=1, int intervalle\+\_\+sauvegarde=30, callback\+\_\+progression=None)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributs publics}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_aa956990c4c97bf4e6ccd4a40230e85d3}{capteur}} = None
+\item 
+int \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_ab8b59978e6f3ad4d69793b2f2d2aa1ff}{eco2}} = 0
+\item 
+int \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a091d2d325ea596c4adb5e08e951855b2}{tvoc}} = 0
+\item 
+bool \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_abc1394a77f6258338cb95e531d58b498}{actif}} = False
+\item 
+\doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a29cd315051147dfc905cfd1076f2c444}{baseline\+\_\+eco2}} = None
+\item 
+\doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a0c4aa5c96825f64c0d4db37bd2336320}{baseline\+\_\+tvoc}} = None
+\item 
+\doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a1c6cb7c8e3cdf1af1bca348c5c1891ce}{fichier\+\_\+baseline}} = FICHIER\+\_\+\+BASELINE
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions membres privées}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a39847414eccc8aead53eb6184f207fa6}{\+\_\+\+\_\+mettre\+\_\+a\+\_\+jour\+\_\+baseline\+\_\+locale}} (self)
+\item 
+None \doxymbox{\hyperlink{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a14bf9ab0b3c7f910e76706c4af30fe7c}{\+\_\+\+\_\+creer\+\_\+fichier\+\_\+baseline}} (self)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@class CapteurSGP30
+@brief Gère le capteur SGP30 du boîtier QAI.
+
+@details
+La classe encapsule l'accès matériel au capteur, les dernières valeurs lues,
+l'état actif du capteur et la baseline utilisée par l'algorithme SGP30.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00028}{28}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+
+\label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_doc-constructors}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_doc-constructors}
+\doxysubsection{Documentation des constructeurs et destructeur}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_aab92b6a731012edb78673861a378e74a}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_aab92b6a731012edb78673861a378e74a} 
+capteur\+SGP30.\+Capteur\+SGP30.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialise les attributs et tente l'initialisation du capteur.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00038}{38}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self): }
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00040\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Initialise\ les\ attributs\ et\ tente\ l'initialisation\ du\ capteur. }}
+\DoxyCodeLine{00041\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00042\  }
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ self.capteur\ =\ \textcolor{keywordtype}{None} }
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ self.eco2\ =\ 0 }
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ self.tvoc\ =\ 0 }
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ self.actif\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ self.baseline\_eco2\ =\ \textcolor{keywordtype}{None} }
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ self.baseline\_tvoc\ =\ \textcolor{keywordtype}{None} }
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ self.fichier\_baseline\ =\ FICHIER\_BASELINE }
+\DoxyCodeLine{00050\  }
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ self.initialiser() }
+\DoxyCodeLine{00052\  }
+
+\end{DoxyCode}
+
+
+\label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_doc-func-members}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_doc-func-members}
+\doxysubsection{Documentation des fonctions membres}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a14bf9ab0b3c7f910e76706c4af30fe7c}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!\_\_creer\_fichier\_baseline@{\_\_creer\_fichier\_baseline}}
+\index{\_\_creer\_fichier\_baseline@{\_\_creer\_fichier\_baseline}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{\_\_creer\_fichier\_baseline()}{\_\_creer\_fichier\_baseline()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a14bf9ab0b3c7f910e76706c4af30fe7c} 
+ None capteur\+SGP30.\+Capteur\+SGP30.\+\_\+\+\_\+creer\+\_\+fichier\+\_\+baseline (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Crée un fichier JSON de baseline vide si absent.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00350}{350}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00350\ \ \ \ \ \textcolor{keyword}{def\ }\_\_creer\_fichier\_baseline(self)\ -\/>\ None: }
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00352\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Crée\ un\ fichier\ JSON\ de\ baseline\ vide\ si\ absent. }}
+\DoxyCodeLine{00353\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00354\  }
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ donnees\ =\ \{\textcolor{stringliteral}{"{}baselineEco2"{}}:\ \textcolor{keywordtype}{None},\ \textcolor{stringliteral}{"{}baselineTvoc"{}}:\ \textcolor{keywordtype}{None},\ \textcolor{stringliteral}{"{}dateSauvegarde"{}}:\ \textcolor{keywordtype}{None}\} }
+\DoxyCodeLine{00356\  }
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ self.fichier\_baseline.parent.mkdir(parents=\textcolor{keyword}{True},\ exist\_ok=\textcolor{keyword}{True}) }
+\DoxyCodeLine{00358\  }
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(self.fichier\_baseline,\ \textcolor{stringliteral}{"{}w"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier: }
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ json.dump(donnees,\ fichier,\ indent=4,\ ensure\_ascii=\textcolor{keyword}{False})}
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a39847414eccc8aead53eb6184f207fa6}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!\_\_mettre\_a\_jour\_baseline\_locale@{\_\_mettre\_a\_jour\_baseline\_locale}}
+\index{\_\_mettre\_a\_jour\_baseline\_locale@{\_\_mettre\_a\_jour\_baseline\_locale}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{\_\_mettre\_a\_jour\_baseline\_locale()}{\_\_mettre\_a\_jour\_baseline\_locale()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a39847414eccc8aead53eb6184f207fa6} 
+ None capteur\+SGP30.\+Capteur\+SGP30.\+\_\+\+\_\+mettre\+\_\+a\+\_\+jour\+\_\+baseline\+\_\+locale (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Met à jour les valeurs baseline locales depuis le capteur.
+
+@details
+La méthode protège la boucle d'étalonnage contre une exception de lecture
+baseline. En cas d'échec, les valeurs locales sont remises à None.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00334}{334}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00334\ \ \ \ \ \textcolor{keyword}{def\ }\_\_mettre\_a\_jour\_baseline\_locale(self)\ -\/>\ None: }
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00336\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Met\ à\ jour\ les\ valeurs\ baseline\ locales\ depuis\ le\ capteur. }}
+\DoxyCodeLine{00337\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00338\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details }}
+\DoxyCodeLine{00339\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ La\ méthode\ protège\ la\ boucle\ d'étalonnage\ contre\ une\ exception\ de\ lecture }}
+\DoxyCodeLine{00340\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ baseline.\ En\ cas\ d'échec,\ les\ valeurs\ locales\ sont\ remises\ à\ None. }}
+\DoxyCodeLine{00341\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00342\  }
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_eco2\ =\ self.capteur.baseline\_eCO2 }
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_tvoc\ =\ self.capteur.baseline\_TVOC }
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception: }
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_eco2\ =\ \textcolor{keywordtype}{None} }
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_tvoc\ =\ \textcolor{keywordtype}{None} }
+\DoxyCodeLine{00349\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a0cb506d4cddb753a4e6792905763c1cd}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!charger\_baseline@{charger\_baseline}}
+\index{charger\_baseline@{charger\_baseline}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{charger\_baseline()}{charger\_baseline()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a0cb506d4cddb753a4e6792905763c1cd} 
+ bool capteur\+SGP30.\+Capteur\+SGP30.\+charger\+\_\+baseline (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Charge et applique la baseline SGP30 depuis le fichier JSON.
+
+@details
+Si le fichier n'existe pas, un fichier vide est créé. Si les deux valeurs
+baseline sont présentes, elles sont mémorisées localement puis appliquées au
+capteur lorsque la bibliothèque expose set_iaq_baseline().
+
+@return True si la baseline est complète et appliquée ou mémorisée, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00128}{128}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keyword}{def\ }charger\_baseline(self)\ -\/>\ bool: }
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00130\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Charge\ et\ applique\ la\ baseline\ SGP30\ depuis\ le\ fichier\ JSON. }}
+\DoxyCodeLine{00131\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00132\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details }}
+\DoxyCodeLine{00133\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Si\ le\ fichier\ n'existe\ pas,\ un\ fichier\ vide\ est\ créé.\ Si\ les\ deux\ valeurs }}
+\DoxyCodeLine{00134\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ baseline\ sont\ présentes,\ elles\ sont\ mémorisées\ localement\ puis\ appliquées\ au }}
+\DoxyCodeLine{00135\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ capteur\ lorsque\ la\ bibliothèque\ expose\ set\_iaq\_baseline(). }}
+\DoxyCodeLine{00136\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00137\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ True\ si\ la\ baseline\ est\ complète\ et\ appliquée\ ou\ mémorisée,\ False\ sinon. }}
+\DoxyCodeLine{00138\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00139\  }
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.actif: }
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00142\  }
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.fichier\_baseline.exists(): }
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_creer\_fichier\_baseline() }
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00146\  }
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(self.fichier\_baseline,\ \textcolor{stringliteral}{"{}r"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier: }
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ donnees\ =\ json.load(fichier) }
+\DoxyCodeLine{00150\  }
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_eco2\ =\ donnees.get(\textcolor{stringliteral}{"{}baselineEco2"{}}) }
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_tvoc\ =\ donnees.get(\textcolor{stringliteral}{"{}baselineTvoc"{}}) }
+\DoxyCodeLine{00153\  }
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.baseline\_eco2\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ self.baseline\_tvoc\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00156\  }
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ hasattr(self.capteur,\ \textcolor{stringliteral}{"{}set\_iaq\_baseline"{}}): }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.capteur.set\_iaq\_baseline(self.baseline\_eco2,\ self.baseline\_tvoc) }
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[SGP30]\ Baseline\ appliquée\ au\ capteur"{}}) }
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}: }
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[SGP30]\ Baseline\ chargée\ mais\ non\ appliquée\ :\ méthode\ absente"{}}) }
+\DoxyCodeLine{00162\  }
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00164\  }
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}Erreur\ chargement\ baseline\ SGP30\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00168\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a6ab1ae3aa2aae4f095c815729d359bea}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!estActif@{estActif}}
+\index{estActif@{estActif}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{estActif()}{estActif()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a6ab1ae3aa2aae4f095c815729d359bea} 
+ bool capteur\+SGP30.\+Capteur\+SGP30.\+est\+Actif (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Indique si le capteur est disponible.
+
+@return True si le capteur est actif, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00119}{119}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keyword}{def\ }estActif(self)\ -\/>\ bool: }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00121\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Indique\ si\ le\ capteur\ est\ disponible. }}
+\DoxyCodeLine{00122\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00123\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ True\ si\ le\ capteur\ est\ actif,\ False\ sinon. }}
+\DoxyCodeLine{00124\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00125\  }
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.actif }
+\DoxyCodeLine{00127\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a9b18f84e810640c18bf238a8e62573e0}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!etalonner@{etalonner}}
+\index{etalonner@{etalonner}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{etalonner()}{etalonner()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a9b18f84e810640c18bf238a8e62573e0} 
+ bool capteur\+SGP30.\+Capteur\+SGP30.\+etalonner (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{float }]{duree\+\_\+heures}{ = {\ttfamily 12}, }\item[{int }]{intervalle\+\_\+lecture}{ = {\ttfamily 1}, }\item[{int }]{intervalle\+\_\+sauvegarde}{ = {\ttfamily 30}, }\item[{}]{callback\+\_\+progression}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lance une phase longue d'étalonnage du capteur SGP30.
+
+@details
+La méthode lit régulièrement le capteur, met à jour les baselines
+disponibles, appelle le callback de progression si fourni et sauvegarde
+la baseline à intervalle régulier.
+
+@param duree_heures Durée de l'étalonnage en heures.
+@param intervalle_lecture Intervalle entre deux mesures en secondes.
+@param intervalle_sauvegarde Intervalle entre deux sauvegardes de baseline en secondes.
+@param callback_progression Fonction appelée avec progression, temps restant, mesures et baselines.
+@return True si l'étalonnage est terminé avec sauvegarde finale, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00225}{225}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00231\ \ \ \ \ )\ -\/>\ bool: }
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00233\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Lance\ une\ phase\ longue\ d'étalonnage\ du\ capteur\ SGP30. }}
+\DoxyCodeLine{00234\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00235\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details }}
+\DoxyCodeLine{00236\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ La\ méthode\ lit\ régulièrement\ le\ capteur,\ met\ à\ jour\ les\ baselines }}
+\DoxyCodeLine{00237\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ disponibles,\ appelle\ le\ callback\ de\ progression\ si\ fourni\ et\ sauvegarde }}
+\DoxyCodeLine{00238\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ la\ baseline\ à\ intervalle\ régulier. }}
+\DoxyCodeLine{00239\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00240\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ duree\_heures\ Durée\ de\ l'étalonnage\ en\ heures. }}
+\DoxyCodeLine{00241\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ intervalle\_lecture\ Intervalle\ entre\ deux\ mesures\ en\ secondes. }}
+\DoxyCodeLine{00242\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ intervalle\_sauvegarde\ Intervalle\ entre\ deux\ sauvegardes\ de\ baseline\ en\ secondes. }}
+\DoxyCodeLine{00243\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ callback\_progression\ Fonction\ appelée\ avec\ progression,\ temps\ restant,\ mesures\ et\ baselines. }}
+\DoxyCodeLine{00244\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ True\ si\ l'étalonnage\ est\ terminé\ avec\ sauvegarde\ finale,\ False\ sinon. }}
+\DoxyCodeLine{00245\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00246\  }
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.actif: }
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Erreur\ :\ capteur\ SGP30\ non\ actif."{}}) }
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00250\  }
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ duree\_totale\ =\ int(duree\_heures\ *\ 3600) }
+\DoxyCodeLine{00252\  }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ duree\_totale\ <=\ 0: }
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Erreur\ :\ durée\ d'étalonnage\ invalide."{}}) }
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00256\  }
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ debut\ =\ time.time() }
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ derniere\_sauvegarde\ =\ 0 }
+\DoxyCodeLine{00259\  }
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}ÉTALONNAGE\ LONG\ DU\ CAPTEUR\ SGP30"{}}) }
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}Début\ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \{horodatage\_utc\_mariadb()\}"{}}) }
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}Durée\ prévue\ \ \ \ \ \ \ :\ \{duree\_heures\}\ heure(s)"{}}) }
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}Lecture\ toutes\ les\ :\ \{intervalle\_lecture\}\ seconde(s)"{}}) }
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}Sauvegarde\ toutes\ \ :\ \{intervalle\_sauvegarde\}\ seconde(s)"{}}) }
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}Fichier\ baseline\ \ \ :\ \{self.fichier\_baseline\}"{}}) }
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Arrêt\ manuel\ \ \ \ \ \ \ :\ CTRL+C"{}}) }
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00270\  }
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ time.time()\ -\/\ debut\ <\ duree\_totale: }
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ maintenant\ =\ time.time() }
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ horodatage\ =\ horodatage\_utc\_mariadb() }
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temps\_ecoule\ =\ int(maintenant\ -\/\ debut) }
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temps\_restant\ =\ max(0,\ duree\_totale\ -\/\ temps\_ecoule) }
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ progression\ =\ min(99,\ max(0,\ int((temps\_ecoule\ /\ duree\_totale)\ *\ 100))) }
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ heures\ =\ temps\_ecoule\ //\ 3600 }
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ minutes\ =\ (temps\_ecoule\ \%\ 3600)\ //\ 60 }
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ secondes\ =\ temps\_ecoule\ \%\ 60 }
+\DoxyCodeLine{00281\  }
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lecture\_ok\ =\ self.lire\_mesure() }
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_mettre\_a\_jour\_baseline\_locale() }
+\DoxyCodeLine{00284\  }
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ callback\_progression\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ callback\_progression( }
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ progression, }
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temps\_restant, }
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.eco2, }
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.tvoc, }
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_eco2, }
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_tvoc }
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00294\  }
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print( }
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}[\{horodatage\}]\ T+\{heures:02d\}:\{minutes:02d\}:\{secondes:02d\}\ |\ "{}} }
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}progression=\{progression\}\%\ |\ reste=\{temps\_restant\}s\ |\ lecture=\{lecture\_ok\}\ |\ "{}} }
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}CO2=\{self.eco2\}\ ppm\ |\ TVOC=\{self.tvoc\}\ ppb\ |\ "{}} }
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}baseline\_eCO2=\{self.baseline\_eco2\}\ |\ baseline\_TVOC=\{self.baseline\_tvoc\}"{}}, }
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ flush=\textcolor{keyword}{True} }
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00302\  }
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ time.time()\ -\/\ derniere\_sauvegarde\ >=\ intervalle\_sauvegarde: }
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ derniere\_sauvegarde\ =\ time.time() }
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ message\ =\ \textcolor{stringliteral}{"{}Baseline\ sauvegardée."{}}\ \textcolor{keywordflow}{if}\ self.sauvegarder\_baseline()\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{"{}Baseline\ non\ sauvegardée."{}} }
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[\{horodatage\_utc\_mariadb()\}]\ \{message\}"{}},\ flush=\textcolor{keyword}{True}) }
+\DoxyCodeLine{00307\  }
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(intervalle\_lecture) }
+\DoxyCodeLine{00309\  }
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ KeyboardInterrupt: }
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ print() }
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[\{horodatage\_utc\_mariadb()\}]\ Arrêt\ manuel\ demandé."{}}) }
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Étalonnage\ interrompu\ avant\ la\ fin."{}}) }
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00315\  }
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Sauvegarde\ finale\ de\ la\ baseline"{}}) }
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00319\  }
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ sauvegarde\_finale\ =\ self.sauvegarder\_baseline() }
+\DoxyCodeLine{00321\  }
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ sauvegarde\_finale\ \textcolor{keywordflow}{and}\ callback\_progression\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ callback\_progression(100,\ 0,\ self.eco2,\ self.tvoc,\ self.baseline\_eco2,\ self.baseline\_tvoc) }
+\DoxyCodeLine{00324\  }
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ sauvegarde\_finale: }
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[\{horodatage\_utc\_mariadb()\}]\ Baseline\ finale\ sauvegardée."{}}) }
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Étalonnage\ terminé\ avec\ succès."{}}) }
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00329\  }
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[\{horodatage\_utc\_mariadb()\}]\ Échec\ sauvegarde\ baseline\ finale."{}}) }
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Étalonnage\ terminé\ avec\ erreur."{}}) }
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00333\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a8b058647a45448841d88789c91a13af0}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!getBaselineEco2@{getBaselineEco2}}
+\index{getBaselineEco2@{getBaselineEco2}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{getBaselineEco2()}{getBaselineEco2()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a8b058647a45448841d88789c91a13af0} 
+capteur\+SGP30.\+Capteur\+SGP30.\+get\+Baseline\+Eco2 (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne la baseline eCO2 actuellement connue.
+
+@return Valeur baseline eCO2, ou None.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00207}{207}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00207\ \ \ \ \ \textcolor{keyword}{def\ }getBaselineEco2(self): }
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00209\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Retourne\ la\ baseline\ eCO2\ actuellement\ connue. }}
+\DoxyCodeLine{00210\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00211\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Valeur\ baseline\ eCO2,\ ou\ None. }}
+\DoxyCodeLine{00212\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00213\  }
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.baseline\_eco2 }
+\DoxyCodeLine{00215\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_adccfac918d95b72dc3e14a1942e0dde4}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!getBaselineTvoc@{getBaselineTvoc}}
+\index{getBaselineTvoc@{getBaselineTvoc}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{getBaselineTvoc()}{getBaselineTvoc()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_adccfac918d95b72dc3e14a1942e0dde4} 
+capteur\+SGP30.\+Capteur\+SGP30.\+get\+Baseline\+Tvoc (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne la baseline TVOC actuellement connue.
+
+@return Valeur baseline TVOC, ou None.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00216}{216}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keyword}{def\ }getBaselineTvoc(self): }
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00218\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Retourne\ la\ baseline\ TVOC\ actuellement\ connue. }}
+\DoxyCodeLine{00219\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00220\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Valeur\ baseline\ TVOC,\ ou\ None. }}
+\DoxyCodeLine{00221\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00222\  }
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.baseline\_tvoc }
+\DoxyCodeLine{00224\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_ae9de7aa66c179ba71a55eff90cede906}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!getCO2@{getCO2}}
+\index{getCO2@{getCO2}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{getCO2()}{getCO2()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_ae9de7aa66c179ba71a55eff90cede906} 
+ int capteur\+SGP30.\+Capteur\+SGP30.\+get\+CO2 (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne la dernière valeur eCO2 mesurée.
+
+@return Valeur eCO2 en ppm.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00101}{101}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keyword}{def\ }getCO2(self)\ -\/>\ int: }
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00103\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Retourne\ la\ dernière\ valeur\ eCO2\ mesurée. }}
+\DoxyCodeLine{00104\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00105\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Valeur\ eCO2\ en\ ppm. }}
+\DoxyCodeLine{00106\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00107\  }
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.eco2 }
+\DoxyCodeLine{00109\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_aa21aec2c4ad87e25fadaf47ec03049ac}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!getTVOC@{getTVOC}}
+\index{getTVOC@{getTVOC}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{getTVOC()}{getTVOC()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_aa21aec2c4ad87e25fadaf47ec03049ac} 
+ int capteur\+SGP30.\+Capteur\+SGP30.\+get\+TVOC (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne la dernière valeur TVOC mesurée.
+
+@return Valeur TVOC en ppb.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00110}{110}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keyword}{def\ }getTVOC(self)\ -\/>\ int: }
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00112\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Retourne\ la\ dernière\ valeur\ TVOC\ mesurée. }}
+\DoxyCodeLine{00113\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00114\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Valeur\ TVOC\ en\ ppb. }}
+\DoxyCodeLine{00115\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00116\  }
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.tvoc }
+\DoxyCodeLine{00118\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_adfb6aa96d37489219e11b6f45b62fbef}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!initialiser@{initialiser}}
+\index{initialiser@{initialiser}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{initialiser()}{initialiser()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_adfb6aa96d37489219e11b6f45b62fbef} 
+ bool capteur\+SGP30.\+Capteur\+SGP30.\+initialiser (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialise le capteur SGP30 sur le bus I2C.
+
+@details
+Si l'initialisation réussit, la baseline locale est chargée. En cas
+d'échec, le capteur est marqué inactif.
+
+@return True si le capteur est initialisé, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00053}{53}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{def\ }initialiser(self)\ -\/>\ bool: }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00055\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Initialise\ le\ capteur\ SGP30\ sur\ le\ bus\ I2C. }}
+\DoxyCodeLine{00056\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00057\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details }}
+\DoxyCodeLine{00058\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Si\ l'initialisation\ réussit,\ la\ baseline\ locale\ est\ chargée.\ En\ cas }}
+\DoxyCodeLine{00059\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ d'échec,\ le\ capteur\ est\ marqué\ inactif. }}
+\DoxyCodeLine{00060\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00061\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ True\ si\ le\ capteur\ est\ initialisé,\ False\ sinon. }}
+\DoxyCodeLine{00062\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00063\  }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ i2c\ =\ busio.I2C(board.SCL,\ board.SDA) }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ self.capteur\ =\ adafruit\_sgp30.Adafruit\_SGP30(i2c) }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ self.actif\ =\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ self.charger\_baseline() }
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00070\  }
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}Erreur\ initialisation\ capteur\ SGP30\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ self.capteur\ =\ \textcolor{keywordtype}{None} }
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ self.actif\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00076\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_ab380b5f79ec2ad9e461a62c001f2dfd9}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!lire\_mesure@{lire\_mesure}}
+\index{lire\_mesure@{lire\_mesure}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{lire\_mesure()}{lire\_mesure()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_ab380b5f79ec2ad9e461a62c001f2dfd9} 
+ bool capteur\+SGP30.\+Capteur\+SGP30.\+lire\+\_\+mesure (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lit les valeurs eCO2 et TVOC du capteur.
+
+@details
+Les valeurs lues sont conservées dans les attributs eco2 et tvoc. En cas
+d'erreur de lecture, le capteur est marqué inactif.
+
+@return True si la lecture est réussie, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00077}{77}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{def\ }lire\_mesure(self)\ -\/>\ bool: }
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00079\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Lit\ les\ valeurs\ eCO2\ et\ TVOC\ du\ capteur. }}
+\DoxyCodeLine{00080\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00081\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details }}
+\DoxyCodeLine{00082\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Les\ valeurs\ lues\ sont\ conservées\ dans\ les\ attributs\ eco2\ et\ tvoc.\ En\ cas }}
+\DoxyCodeLine{00083\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ d'erreur\ de\ lecture,\ le\ capteur\ est\ marqué\ inactif. }}
+\DoxyCodeLine{00084\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00085\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ True\ si\ la\ lecture\ est\ réussie,\ False\ sinon. }}
+\DoxyCodeLine{00086\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00087\  }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.actif: }
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00090\  }
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ self.eco2\ =\ self.capteur.eCO2 }
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ self.tvoc\ =\ self.capteur.TVOC }
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00095\  }
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}Erreur\ lecture\ capteur\ SGP30\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ self.actif\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00100\  }
+
+\end{DoxyCode}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a664c94eda49e8a1fa7b0ba5f8d44a686}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!sauvegarder\_baseline@{sauvegarder\_baseline}}
+\index{sauvegarder\_baseline@{sauvegarder\_baseline}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{sauvegarder\_baseline()}{sauvegarder\_baseline()}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a664c94eda49e8a1fa7b0ba5f8d44a686} 
+ bool capteur\+SGP30.\+Capteur\+SGP30.\+sauvegarder\+\_\+baseline (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Sauvegarde la baseline actuelle du capteur dans le fichier JSON.
+
+@details
+Les valeurs baseline_eCO2 et baseline_TVOC sont lues depuis la
+bibliothèque SGP30 puis enregistrées avec une date de sauvegarde.
+
+@return True si la sauvegarde est réussie, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00169}{169}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keyword}{def\ }sauvegarder\_baseline(self)\ -\/>\ bool: }
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00171\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Sauvegarde\ la\ baseline\ actuelle\ du\ capteur\ dans\ le\ fichier\ JSON. }}
+\DoxyCodeLine{00172\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00173\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details }}
+\DoxyCodeLine{00174\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Les\ valeurs\ baseline\_eCO2\ et\ baseline\_TVOC\ sont\ lues\ depuis\ la }}
+\DoxyCodeLine{00175\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ bibliothèque\ SGP30\ puis\ enregistrées\ avec\ une\ date\ de\ sauvegarde. }}
+\DoxyCodeLine{00176\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00177\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ True\ si\ la\ sauvegarde\ est\ réussie,\ False\ sinon. }}
+\DoxyCodeLine{00178\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00179\  }
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.actif: }
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00182\  }
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_eco2\ =\ self.capteur.baseline\_eCO2 }
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ self.baseline\_tvoc\ =\ self.capteur.baseline\_TVOC }
+\DoxyCodeLine{00186\  }
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.baseline\_eco2\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ self.baseline\_tvoc\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00189\  }
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ donnees\ =\ \{ }
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}baselineEco2"{}}:\ self.baseline\_eco2, }
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}baselineTvoc"{}}:\ self.baseline\_tvoc, }
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}dateSauvegarde"{}}:\ horodatage\_utc\_iso() }
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00195\  }
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ self.fichier\_baseline.parent.mkdir(parents=\textcolor{keyword}{True},\ exist\_ok=\textcolor{keyword}{True}) }
+\DoxyCodeLine{00197\  }
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(self.fichier\_baseline,\ \textcolor{stringliteral}{"{}w"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier: }
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ json.dump(donnees,\ fichier,\ indent=4,\ ensure\_ascii=\textcolor{keyword}{False}) }
+\DoxyCodeLine{00200\  }
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00202\  }
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}Erreur\ sauvegarde\ baseline\ SGP30\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00206\  }
+
+\end{DoxyCode}
+
+
+\label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_doc-variable-members}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_doc-variable-members}
+\doxysubsection{Documentation des données membres}
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_abc1394a77f6258338cb95e531d58b498}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!actif@{actif}}
+\index{actif@{actif}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{actif}{actif}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_abc1394a77f6258338cb95e531d58b498} 
+bool capteur\+SGP30.\+Capteur\+SGP30.\+actif = False}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00046}{46}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a29cd315051147dfc905cfd1076f2c444}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!baseline\_eco2@{baseline\_eco2}}
+\index{baseline\_eco2@{baseline\_eco2}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{baseline\_eco2}{baseline\_eco2}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a29cd315051147dfc905cfd1076f2c444} 
+capteur\+SGP30.\+Capteur\+SGP30.\+baseline\+\_\+eco2 = None}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00047}{47}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a0c4aa5c96825f64c0d4db37bd2336320}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!baseline\_tvoc@{baseline\_tvoc}}
+\index{baseline\_tvoc@{baseline\_tvoc}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{baseline\_tvoc}{baseline\_tvoc}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a0c4aa5c96825f64c0d4db37bd2336320} 
+capteur\+SGP30.\+Capteur\+SGP30.\+baseline\+\_\+tvoc = None}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00048}{48}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_aa956990c4c97bf4e6ccd4a40230e85d3}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!capteur@{capteur}}
+\index{capteur@{capteur}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{capteur}{capteur}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_aa956990c4c97bf4e6ccd4a40230e85d3} 
+capteur\+SGP30.\+Capteur\+SGP30.\+capteur = None}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00043}{43}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_ab8b59978e6f3ad4d69793b2f2d2aa1ff}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!eco2@{eco2}}
+\index{eco2@{eco2}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{eco2}{eco2}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_ab8b59978e6f3ad4d69793b2f2d2aa1ff} 
+capteur\+SGP30.\+Capteur\+SGP30.\+eco2 = 0}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00044}{44}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a1c6cb7c8e3cdf1af1bca348c5c1891ce}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!fichier\_baseline@{fichier\_baseline}}
+\index{fichier\_baseline@{fichier\_baseline}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{fichier\_baseline}{fichier\_baseline}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a1c6cb7c8e3cdf1af1bca348c5c1891ce} 
+capteur\+SGP30.\+Capteur\+SGP30.\+fichier\+\_\+baseline = FICHIER\+\_\+\+BASELINE}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00049}{49}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+\Hypertarget{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a091d2d325ea596c4adb5e08e951855b2}\index{capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}!tvoc@{tvoc}}
+\index{tvoc@{tvoc}!capteurSGP30.CapteurSGP30@{capteurSGP30.CapteurSGP30}}
+\doxysubsubsection{\texorpdfstring{tvoc}{tvoc}}
+{\footnotesize\ttfamily \label{classcapteur_s_g_p30_1_1_capteur_s_g_p30_a091d2d325ea596c4adb5e08e951855b2} 
+capteur\+SGP30.\+Capteur\+SGP30.\+tvoc = 0}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{capteur_s_g_p30_8py_source_l00045}{45}} du fichier \doxymbox{\hyperlink{capteur_s_g_p30_8py_source}{capteur\+SGP30.\+py}}.
+
+
+
+La documentation de cette classe a été générée à partir du fichier suivant :\+\begin{DoxyCompactItemize}
+\item 
+Code/\+qai/\+scripts/\+modules/\+\doxymbox{\hyperlink{capteur_s_g_p30_8py}{capteur\+SGP30.\+py}}\end{DoxyCompactItemize}

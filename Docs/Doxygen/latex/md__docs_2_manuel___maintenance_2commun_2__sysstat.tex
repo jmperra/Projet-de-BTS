@@ -1,0 +1,490 @@
+\chapter{Fiche sysstat }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat}{}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat}\index{Fiche sysstat@{Fiche sysstat}}
+\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md756}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md756}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md757}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md757}
+{\ttfamily sysstat} est une suite d\textquotesingle{}outils permettant de surveiller et d\textquotesingle{}analyser les performances d\textquotesingle{}un système Linux. Elle collecte des statistiques sur l\textquotesingle{}utilisation du processeur, de la mémoire, des disques, du réseau et des processus.
+
+Les données sont enregistrées périodiquement et peuvent être consultées en temps réel ou analysées a posteriori.
+
+Principaux outils inclus :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Outil  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+{\ttfamily sar}  &Consultation des statistiques système  \\
+{\ttfamily iostat}  &Surveillance des entrées/\+sorties disque  \\
+{\ttfamily mpstat}  &Statistiques des processeurs  \\
+{\ttfamily pidstat}  &Statistiques des processus  \\
+{\ttfamily sadf}  &Export des données collectées  \\
+{\ttfamily sadc}  &Collecte des données  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md759}{}\doxysection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md759}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md760}{}\doxysubsection{\texorpdfstring{Mise à jour du système}{Mise à jour du système}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md760}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md761}{}\doxysubsection{\texorpdfstring{Installation de sysstat}{Installation de sysstat}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md761}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ sysstat}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md762}{}\doxysubsection{\texorpdfstring{Vérification de l\textquotesingle{}installation}{Vérification de l\textquotesingle{}installation}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md762}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ -\/V}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysstat\ version\ 12.6.1}
+\DoxyCodeLine{(C)\ Sebastien\ Godard}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md764}{}\doxysection{\texorpdfstring{Activation de la collecte}{Activation de la collecte}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md764}
+Vérifier l\textquotesingle{}état du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ sysstat}
+
+\end{DoxyCode}
+
+
+Activer le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ enable\ -\/-\/now\ sysstat}
+
+\end{DoxyCode}
+
+
+Vérifier qu\textquotesingle{}il est actif :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/active\ sysstat}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{active}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md766}{}\doxysection{\texorpdfstring{Consultation des statistiques}{Consultation des statistiques}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md766}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md767}{}\doxysubsection{\texorpdfstring{Charge CPU en temps réel}{Charge CPU en temps réel}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md767}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ 1\ 10}
+
+\end{DoxyCode}
+
+
+Affiche les statistiques CPU toutes les secondes pendant 10 secondes.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md769}{}\doxysubsection{\texorpdfstring{Utilisation mémoire}{Utilisation mémoire}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md769}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ -\/r}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md771}{}\doxysubsection{\texorpdfstring{Activité des disques}{Activité des disques}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md771}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ -\/d}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md773}{}\doxysubsection{\texorpdfstring{Activité réseau}{Activité réseau}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md773}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ -\/n\ DEV}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md775}{}\doxysubsection{\texorpdfstring{Charge système}{Charge système}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md775}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ -\/q}
+
+\end{DoxyCode}
+
+
+Affiche :\+
+
+
+\begin{DoxyItemize}
+\item Load Average.
+\item Nombre de processus.
+\item Files d\textquotesingle{}attente CPU.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md777}{}\doxysection{\texorpdfstring{Utilisation de iostat}{Utilisation de iostat}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md777}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md778}{}\doxysubsection{\texorpdfstring{Statistiques CPU et disque}{Statistiques CPU et disque}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md778}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{iostat}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md780}{}\doxysubsection{\texorpdfstring{Actualisation toutes les 2 secondes}{Actualisation toutes les 2 secondes}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md780}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{iostat\ 2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md782}{}\doxysubsection{\texorpdfstring{Affichage détaillé}{Affichage détaillé}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md782}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{iostat\ -\/x}
+
+\end{DoxyCode}
+
+
+Informations supplémentaires :\+
+
+
+\begin{DoxyItemize}
+\item Temps d\textquotesingle{}attente.
+\item Débit disque.
+\item Saturation des périphériques.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md784}{}\doxysection{\texorpdfstring{Utilisation de mpstat}{Utilisation de mpstat}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md784}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md785}{}\doxysubsection{\texorpdfstring{Statistiques globales CPU}{Statistiques globales CPU}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md785}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mpstat}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md787}{}\doxysubsection{\texorpdfstring{Statistiques par cœur}{Statistiques par cœur}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md787}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mpstat\ -\/P\ ALL}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md789}{}\doxysubsection{\texorpdfstring{Actualisation toutes les secondes}{Actualisation toutes les secondes}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md789}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mpstat\ 1}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md791}{}\doxysection{\texorpdfstring{Utilisation de pidstat}{Utilisation de pidstat}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md791}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md792}{}\doxysubsection{\texorpdfstring{Surveillance des processus}{Surveillance des processus}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md792}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pidstat}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md794}{}\doxysubsection{\texorpdfstring{Utilisation CPU par processus}{Utilisation CPU par processus}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md794}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pidstat\ -\/u}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md796}{}\doxysubsection{\texorpdfstring{Utilisation mémoire}{Utilisation mémoire}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md796}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pidstat\ -\/r}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md798}{}\doxysubsection{\texorpdfstring{Entrées/\+sorties disque}{Entrées/\+sorties disque}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md798}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pidstat\ -\/d}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md800}{}\doxysection{\texorpdfstring{Consultation des données historiques}{Consultation des données historiques}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md800}
+Les données sont stockées dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/log/sysstat/}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/log/sysstat/sa01}
+\DoxyCodeLine{/var/log/sysstat/sa02}
+\DoxyCodeLine{/var/log/sysstat/sa03}
+
+\end{DoxyCode}
+
+
+Chaque fichier correspond à une journée.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md802}{}\doxysubsection{\texorpdfstring{Afficher les statistiques d\textquotesingle{}hier}{Afficher les statistiques d\textquotesingle{}hier}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md802}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ -\/f\ /var/log/sysstat/sa\$(date\ -\/d\ yesterday\ +\%d)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md804}{}\doxysubsection{\texorpdfstring{Afficher les statistiques d\textquotesingle{}un jour précis}{Afficher les statistiques d\textquotesingle{}un jour précis}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md804}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ -\/f\ /var/log/sysstat/sa15}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md806}{}\doxysection{\texorpdfstring{Export des données}{Export des données}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md806}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md807}{}\doxysubsection{\texorpdfstring{Format CSV}{Format CSV}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md807}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sadf\ -\/d\ /var/log/sysstat/sa15\ -\/-\/\ -\/A}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md809}{}\doxysubsection{\texorpdfstring{Format JSON}{Format JSON}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md809}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sadf\ -\/j\ /var/log/sysstat/sa15\ -\/-\/\ -\/A}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md811}{}\doxysubsection{\texorpdfstring{Format XML}{Format XML}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md811}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sadf\ -\/x\ /var/log/sysstat/sa15\ -\/-\/\ -\/A}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md813}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md813}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md814}{}\doxysubsection{\texorpdfstring{Configuration principale}{Configuration principale}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md814}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/default/sysstat}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md816}{}\doxysubsection{\texorpdfstring{Service systemd}{Service systemd}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md816}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/lib/systemd/system/sysstat.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md818}{}\doxysubsection{\texorpdfstring{Données collectées}{Données collectées}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md818}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/log/sysstat/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md820}{}\doxysubsection{\texorpdfstring{Documentation}{Documentation}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md820}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/share/doc/sysstat/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md822}{}\doxysection{\texorpdfstring{Analyse des performances}{Analyse des performances}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md822}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md823}{}\doxysubsection{\texorpdfstring{Utilisation CPU élevée}{Utilisation CPU élevée}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md823}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ -\/u}
+
+\end{DoxyCode}
+
+
+Surveiller :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\%user}
+\DoxyCodeLine{\%system}
+\DoxyCodeLine{\%iowait}
+
+\end{DoxyCode}
+
+
+Un taux élevé de {\ttfamily iowait} peut indiquer un problème disque.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md825}{}\doxysubsection{\texorpdfstring{Saturation mémoire}{Saturation mémoire}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md825}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sar\ -\/r}
+
+\end{DoxyCode}
+
+
+Surveiller :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kbmemfree}
+\DoxyCodeLine{kbmemused}
+\DoxyCodeLine{\%memused}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md827}{}\doxysubsection{\texorpdfstring{Saturation disque}{Saturation disque}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md827}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{iostat\ -\/x}
+
+\end{DoxyCode}
+
+
+Surveiller :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\%util}
+\DoxyCodeLine{await}
+\DoxyCodeLine{svctm}
+
+\end{DoxyCode}
+
+
+Un {\ttfamily util} proche de 100 \% indique un disque fortement sollicité.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md829}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md829}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md830}{}\doxysubsection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md830}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+\DoxyCodeLine{sudo\ apt\ install\ sysstat}
+\DoxyCodeLine{sudo\ systemctl\ enable\ -\/-\/now\ sysstat}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md831}{}\doxysubsection{\texorpdfstring{Commandes essentielles}{Commandes essentielles}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md831}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ CPU}
+\DoxyCodeLine{sar\ -\/u}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Mémoire}
+\DoxyCodeLine{sar\ -\/r}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Disques}
+\DoxyCodeLine{sar\ -\/d}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Réseau}
+\DoxyCodeLine{sar\ -\/n\ DEV}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Charge\ système}
+\DoxyCodeLine{sar\ -\/q}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Disques\ détaillés}
+\DoxyCodeLine{iostat\ -\/x}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ CPU\ par\ cœur}
+\DoxyCodeLine{mpstat\ -\/P\ ALL}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Processus}
+\DoxyCodeLine{pidstat}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Données\ historiques}
+\DoxyCodeLine{sar\ -\/f\ /var/log/sysstat/sa15}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md832}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md832}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/default/sysstat}
+\DoxyCodeLine{/var/log/sysstat/}
+\DoxyCodeLine{/usr/share/doc/sysstat/}
+\DoxyCodeLine{/lib/systemd/system/sysstat.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md834}{}\doxysection{\texorpdfstring{Utilisation en cybersécurité}{Utilisation en cybersécurité}}\label{md__docs_2_manuel___maintenance_2commun_2__sysstat_autotoc_md834}
+{\ttfamily sysstat} est particulièrement utile pour :\+
+
+
+\begin{DoxyItemize}
+\item Détecter des activités anormales.
+\item Identifier des pics de charge suspects.
+\item Surveiller les ressources lors d\textquotesingle{}une attaque.
+\item Analyser un incident de sécurité.
+\item Réaliser des audits de performance et de disponibilité.
+\end{DoxyItemize}
+
+C\textquotesingle{}est un outil indispensable pour la supervision, le diagnostic et l\textquotesingle{}analyse forensique des systèmes Linux. 

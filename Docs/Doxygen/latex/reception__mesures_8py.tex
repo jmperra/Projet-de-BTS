@@ -1,0 +1,49 @@
+\doxysection{Référence du fichier Code/\+qaimonitor/\+scripts/\+reception\+\_\+mesures.py}
+\hypertarget{reception__mesures_8py}{}\label{reception__mesures_8py}\index{Code/qaimonitor/scripts/reception\_mesures.py@{Code/qaimonitor/scripts/reception\_mesures.py}}
+\doxysubsubsection*{Espaces de nommage}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacereception__mesures}{reception\+\_\+mesures}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__mesures_ac6a1ba632641632d1e01f11985f89df8}{reception\+\_\+mesures.\+extraire\+\_\+mac\+\_\+topic\+\_\+mesure}} (str topic)
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__mesures_ae676a540cba31dfafa2d787c0c2eff1c}{reception\+\_\+mesures.\+verifier\+\_\+coherence\+\_\+topic\+\_\+payload}} (str topic, dict donnees)
+\item 
+dict\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__mesures_a47a93dc84cc1400348e973212791892d}{reception\+\_\+mesures.\+recuperer\+\_\+piece\+\_\+et\+\_\+seuils}} (str mac\+\_\+wifi, int campagne\+\_\+id)
+\item 
+str \doxymbox{\hyperlink{namespacereception__mesures_a544661319453d14c25dc7882dc8e3182}{reception\+\_\+mesures.\+calculer\+\_\+qualite\+\_\+air}} (int co2, int seuil\+\_\+bas, int seuil\+\_\+haut)
+\item 
+int\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__mesures_a52b52e1d34a626a751773fbcea99bd87}{reception\+\_\+mesures.\+convertir\+\_\+entier\+\_\+mesure}} (valeur, str nom\+\_\+champ)
+\item 
+bool \doxymbox{\hyperlink{namespacereception__mesures_af990221a45e7cfcaa9a32e753858e598}{reception\+\_\+mesures.\+valeur\+\_\+dans\+\_\+plage}} (int valeur, int minimum, int maximum, str nom\+\_\+champ)
+\item 
+None \doxymbox{\hyperlink{namespacereception__mesures_a8dc46eed2271f40cdfb45f84e56cce76}{reception\+\_\+mesures.\+mettre\+\_\+a\+\_\+jour\+\_\+date\+\_\+derniere\+\_\+mesure}} (curseur, str mac\+\_\+wifi, str timestamp\+\_\+mesure)
+\item 
+None \doxymbox{\hyperlink{namespacereception__mesures_a810404e1ba728c1b4498afd0836d5361}{reception\+\_\+mesures.\+inserer\+\_\+mesure}} (dict donnees, str topic)
+\item 
+None \doxymbox{\hyperlink{namespacereception__mesures_ac147cd9d49f19989e4bb3af8974c2493}{reception\+\_\+mesures.\+on\+\_\+connect}} (client, userdata, flags, reason\+\_\+code, properties=None)
+\item 
+None \doxymbox{\hyperlink{namespacereception__mesures_ab264f37ccb291efb9c7d60f24d7e1892}{reception\+\_\+mesures.\+on\+\_\+message}} (client, userdata, msg)
+\item 
+None \doxymbox{\hyperlink{namespacereception__mesures_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{reception\+\_\+mesures.\+main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacereception__mesures_a899f667a2e477d923e1439c6b73c685f}{reception\+\_\+mesures.\+MQTT\+\_\+\+TOPIC\+\_\+\+MESURES}} = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+MESURES"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__mesures_ab3ccd09b1e0def460e97024ec3a42f1b}{reception\+\_\+mesures.\+MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+MESURES}} = lire\+\_\+env("{}MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+MESURES"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__mesures_ab9b157ab89306f27fba25125624e6773}{reception\+\_\+mesures.\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+MESURE"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespacereception__mesures_a65664b769c5329e293a22f0371a4a210}{reception\+\_\+mesures.\+CO2\+\_\+\+MIN}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+CO2\+\_\+\+MIN"{}, 0)
+\item 
+\doxymbox{\hyperlink{namespacereception__mesures_a094655d132a29b4db2765bf4c9ee968b}{reception\+\_\+mesures.\+CO2\+\_\+\+MAX}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+CO2\+\_\+\+MAX"{}, \doxymbox{\hyperlink{namespacereception__mesures_a65664b769c5329e293a22f0371a4a210}{CO2\+\_\+\+MIN}})
+\item 
+\doxymbox{\hyperlink{namespacereception__mesures_aa2afbb642c73bf374d326dbe2b8e3e80}{reception\+\_\+mesures.\+TVOC\+\_\+\+MIN}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TVOC\+\_\+\+MIN"{}, 0)
+\item 
+\doxymbox{\hyperlink{namespacereception__mesures_a2cf3ffe7b7ed4198b0bcaf98c3af2d06}{reception\+\_\+mesures.\+TVOC\+\_\+\+MAX}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TVOC\+\_\+\+MAX"{}, \doxymbox{\hyperlink{namespacereception__mesures_aa2afbb642c73bf374d326dbe2b8e3e80}{TVOC\+\_\+\+MIN}})
+\end{DoxyCompactItemize}

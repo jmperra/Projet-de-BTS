@@ -1,0 +1,274 @@
+\doxysection{Répertoire de référence de SQL}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5}{}\label{dir_5acd0999974efcf9285444e791ce31d5}\index{Répertoire de référence de SQL@{Répertoire de référence de SQL}}
+
+
+\doxysubsection{Description détaillée}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md111}{}\doxysubsection{\texorpdfstring{Structure de la base de données QAI}{Structure de la base de données QAI}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md111}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md112}{}\doxysubsection{\texorpdfstring{Présentation}{Présentation}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md112}
+Ce répertoire contient le script SQL permettant de reconstruire la structure complète de la base de données du projet {\bfseries{QAI (Qualité de l\textquotesingle{}Air Intérieur)}}.
+
+La base de données est utilisée par :\+
+
+
+\begin{DoxyItemize}
+\item les services Python de supervision ;
+\item les flux Node-\/\+RED ;
+\item les interfaces technicien ;
+\item les tableaux de bord publics ;
+\item les procédures de suivi des campagnes de mesure.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md114}{}\doxysubsection{\texorpdfstring{Contenu du répertoire}{Contenu du répertoire}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md114}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SQL}
+\DoxyCodeLine{│}
+\DoxyCodeLine{└──\ structure\_complete\_qai\_db.sql}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md116}{}\doxysubsection{\texorpdfstring{Description du fichier}{Description du fichier}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md116}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md117}{}\doxysubsubsection{\texorpdfstring{structure\+\_\+complete\+\_\+qai\+\_\+db.\+sql}{structure\+\_\+complete\+\_\+qai\+\_\+db.\+sql}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md117}
+Ce script contient :\+
+
+
+\begin{DoxyItemize}
+\item la création de la base de données ;
+\item la création des tables ;
+\item les clés primaires ;
+\item les clés étrangères ;
+\item les index ;
+\item les contraintes d\textquotesingle{}intégrité.
+\end{DoxyItemize}
+
+Il permet de reconstruire une base vierge compatible avec l\textquotesingle{}ensemble du système QAI.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md119}{}\doxysubsection{\texorpdfstring{Base de données utilisée}{Base de données utilisée}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md119}
+Nom de la base :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai\_db}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md121}{}\doxysubsection{\texorpdfstring{Tables principales}{Tables principales}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md121}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md122}{}\doxysubsubsection{\texorpdfstring{technicien}{technicien}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md122}
+Gestion des utilisateurs techniciens.
+
+Contient notamment :\+
+
+
+\begin{DoxyItemize}
+\item identité ;
+\item authentification ;
+\item habilitations.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md124}{}\doxysubsubsection{\texorpdfstring{campagne\+\_\+mesure}{campagne\+\_\+mesure}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md124}
+Gestion des campagnes de mesure.
+
+Contient notamment :\+
+
+
+\begin{DoxyItemize}
+\item dates de début et de fin ;
+\item seuils CO₂ ;
+\item paramètres de campagne.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md126}{}\doxysubsubsection{\texorpdfstring{boitier\+\_\+qai}{boitier\+\_\+qai}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md126}
+Inventaire des boîtiers déployés.
+
+Contient notamment :\+
+
+
+\begin{DoxyItemize}
+\item adresse MAC ;
+\item nom ;
+\item version ;
+\item état d\textquotesingle{}appairage.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md128}{}\doxysubsubsection{\texorpdfstring{piece}{piece}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md128}
+Référentiel des pièces surveillées.
+
+Contient notamment :\+
+
+
+\begin{DoxyItemize}
+\item nom de la pièce ;
+\item localisation ;
+\item rattachement à une campagne.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md130}{}\doxysubsubsection{\texorpdfstring{mesure}{mesure}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md130}
+Historique des mesures réalisées.
+
+Contient notamment :\+
+
+
+\begin{DoxyItemize}
+\item date et heure ;
+\item CO₂ ;
+\item TVOC ;
+\item qualité de l\textquotesingle{}air calculée.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md132}{}\doxysubsubsection{\texorpdfstring{journal\+\_\+technicien}{journal\+\_\+technicien}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md132}
+Journalisation des actions réalisées par les techniciens.
+
+Permet :\+
+
+
+\begin{DoxyItemize}
+\item la traçabilité ;
+\item l\textquotesingle{}audit ;
+\item le suivi des opérations.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md134}{}\doxysubsection{\texorpdfstring{Création de la base}{Création de la base}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md134}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md135}{}\doxysubsubsection{\texorpdfstring{Maria\+DB /\+ My\+SQL}{Maria\+DB /\+ My\+SQL}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md135}
+Création à partir du script :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mysql\ -\/u\ root\ -\/p\ <\ structure\_complete\_qai\_db.sql}
+
+\end{DoxyCode}
+
+
+Ou :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mysql\ -\/u\ root\ -\/p}
+
+\end{DoxyCode}
+
+
+Puis :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ structure\_complete\_qai\_db.\textcolor{keyword}{sql};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md137}{}\doxysubsection{\texorpdfstring{Vérification}{Vérification}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md137}
+Liste des tables :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{USE\ qai\_db;}
+\DoxyCodeLine{SHOW\ TABLES;}
+
+\end{DoxyCode}
+
+
+Structure d\textquotesingle{}une table :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{DESCRIBE}\ mesure;}
+
+\end{DoxyCode}
+
+
+Relations :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ \textcolor{keyword}{CREATE}\ \textcolor{keyword}{TABLE}\ mesure;}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md139}{}\doxysubsection{\texorpdfstring{Sauvegarde}{Sauvegarde}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md139}
+Export de la structure uniquement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mysqldump\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/no-\/data\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ root\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ \(\backslash\)}
+\DoxyCodeLine{qai\_db\ \(\backslash\)}
+\DoxyCodeLine{>\ structure\_complete\_qai\_db.sql}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md141}{}\doxysubsection{\texorpdfstring{Utilisation dans le projet}{Utilisation dans le projet}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md141}
+La base de données est utilisée par :\+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md142}{}\doxysubsubsection{\texorpdfstring{Services Python}{Services Python}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md142}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Code/qaimonitor/scripts/}
+\DoxyCodeLine{Code/qai\_common/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md144}{}\doxysubsubsection{\texorpdfstring{Interfaces Node-\/\+RED}{Interfaces Node-\/\+RED}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md144}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{NodeRed/flows\_metier.json}
+\DoxyCodeLine{NodeRed/flows\_public.json}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md146}{}\doxysubsubsection{\texorpdfstring{Documentation technique}{Documentation technique}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md146}
+Documentation Doxygen :\+
+
+\href{https://e6mqa-e0e3d3.gitlab.io/}{\texttt{https:\+/\+/\+e6mqa-\/e0e3d3.\+gitlab.\+io/\+}}
+
+Documentation de maintenance :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Docs/Manuel\_Maintenance/vmmonitoring/}
+
+\end{DoxyCode}
+
+
+Documentation Node-\/\+RED :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{NodeRed/README.md}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md148}{}\doxysubsection{\texorpdfstring{Précautions}{Précautions}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md148}
+Le fichier présent dans ce répertoire contient uniquement la structure de la base.
+
+Aucune donnée métier, mesure, campagne ou information utilisateur ne doit être versionnée dans le dépôt Git.
+
+Les sauvegardes contenant des données réelles doivent être stockées séparément et protégées conformément aux règles de sécurité du projet.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md150}{}\doxysubsection{\texorpdfstring{Auteur}{Auteur}}\label{dir_5acd0999974efcf9285444e791ce31d5_autotoc_md150}
+Jean-\/\+Michel Perra
+
+BTS CIEL option IR — Session 2026 

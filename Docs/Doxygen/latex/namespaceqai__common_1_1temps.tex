@@ -1,0 +1,257 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage qai\+\_\+common.\+temps}
+\hypertarget{namespaceqai__common_1_1temps}{}\label{namespaceqai__common_1_1temps}\index{qai\_common.temps@{qai\_common.temps}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+datetime \doxymbox{\hyperlink{namespaceqai__common_1_1temps_a687c5422511d9f5396809658102a2e6c}{maintenant\+\_\+utc}} ()
+\item 
+datetime \doxymbox{\hyperlink{namespaceqai__common_1_1temps_aac725a64c681cc0b713666e5406d95c1}{maintenant\+\_\+utc\+\_\+naif}} ()
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1temps_ab3a95761038a3238425dcd4952e284fa}{horodatage\+\_\+utc\+\_\+iso}} ()
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1temps_a7835cd32c77f82b3082c4322145ec1ec}{horodatage\+\_\+utc\+\_\+mariadb}} ()
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1temps_a78c86676e1d897141009165ea94bd06d}{convertir\+\_\+timestamp\+\_\+mqtt\+\_\+mariadb}} (valeur)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1temps_a838535fe5dff4075a21ca0481126c1b2}{FORMAT\+\_\+\+MARIADB}} = "{}\%Y-\/\%m-\/\%d \%H:\+\%M:\+\%S"{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file temps.py
+@brief Fonctions communes de gestion du temps pour le projet QAI.
+
+@details
+Ce module centralise la règle d'horodatage du projet : les dates manipulées par
+les scripts sont produites en UTC. Les valeurs destinées aux colonnes MariaDB de
+type DATETIME sont volontairement naïves, car MariaDB DATETIME ne conserve pas
+l'information de fuseau horaire.
+
+Les conversions vers l'heure locale doivent être faites uniquement au niveau de
+l'affichage, par exemple dans Node-RED ou dans le navigateur du technicien.
+\end{DoxyVerb}
+ 
+
+\label{namespaceqai__common_1_1temps_doc-func-members}
+\Hypertarget{namespaceqai__common_1_1temps_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespaceqai__common_1_1temps_a78c86676e1d897141009165ea94bd06d}\index{qai\_common.temps@{qai\_common.temps}!convertir\_timestamp\_mqtt\_mariadb@{convertir\_timestamp\_mqtt\_mariadb}}
+\index{convertir\_timestamp\_mqtt\_mariadb@{convertir\_timestamp\_mqtt\_mariadb}!qai\_common.temps@{qai\_common.temps}}
+\doxysubsubsection{\texorpdfstring{convertir\_timestamp\_mqtt\_mariadb()}{convertir\_timestamp\_mqtt\_mariadb()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1temps_a78c86676e1d897141009165ea94bd06d} 
+ str convertir\+\_\+timestamp\+\_\+mqtt\+\_\+mariadb (\begin{DoxyParamCaption}\item[{}]{valeur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Convertit un timestamp MQTT en date UTC compatible MariaDB.
+
+@details
+Les boîtiers publient normalement un timestamp ISO 8601 UTC. La fonction
+accepte aussi les valeurs terminées par Z. Si le timestamp est absent,
+naïf ou invalide, la fonction applique les règles suivantes :
+- une date naïve reçue est considérée comme déjà exprimée en UTC ;
+- une date avec fuseau est convertie en UTC ;
+- une valeur absente ou invalide est remplacée par l'heure UTC de réception.
+
+@param valeur Timestamp reçu dans un payload MQTT.
+@return Date UTC au format YYYY-MM-DD HH:MM:SS pour MariaDB DATETIME.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{temps_8py_source_l00082}{82}} du fichier \doxymbox{\hyperlink{temps_8py_source}{temps.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00082\ \textcolor{keyword}{def\ }convertir\_timestamp\_mqtt\_mariadb(valeur)\ -\/>\ str:}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00084\ \textcolor{stringliteral}{\ \ \ \ @brief\ Convertit\ un\ timestamp\ MQTT\ en\ date\ UTC\ compatible\ MariaDB.}}
+\DoxyCodeLine{00085\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00086\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00087\ \textcolor{stringliteral}{\ \ \ \ Les\ boîtiers\ publient\ normalement\ un\ timestamp\ ISO\ 8601\ UTC.\ La\ fonction}}
+\DoxyCodeLine{00088\ \textcolor{stringliteral}{\ \ \ \ accepte\ aussi\ les\ valeurs\ terminées\ par\ Z.\ Si\ le\ timestamp\ est\ absent,}}
+\DoxyCodeLine{00089\ \textcolor{stringliteral}{\ \ \ \ naïf\ ou\ invalide,\ la\ fonction\ applique\ les\ règles\ suivantes\ :}}
+\DoxyCodeLine{00090\ \textcolor{stringliteral}{\ \ \ \ -\/\ une\ date\ naïve\ reçue\ est\ considérée\ comme\ déjà\ exprimée\ en\ UTC\ ;}}
+\DoxyCodeLine{00091\ \textcolor{stringliteral}{\ \ \ \ -\/\ une\ date\ avec\ fuseau\ est\ convertie\ en\ UTC\ ;}}
+\DoxyCodeLine{00092\ \textcolor{stringliteral}{\ \ \ \ -\/\ une\ valeur\ absente\ ou\ invalide\ est\ remplacée\ par\ l'heure\ UTC\ de\ réception.}}
+\DoxyCodeLine{00093\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00094\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Timestamp\ reçu\ dans\ un\ payload\ MQTT.}}
+\DoxyCodeLine{00095\ \textcolor{stringliteral}{\ \ \ \ @return\ Date\ UTC\ au\ format\ YYYY-\/MM-\/DD\ HH:MM:SS\ pour\ MariaDB\ DATETIME.}}
+\DoxyCodeLine{00096\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur:}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ texte\ =\ str(valeur).strip().replace(\textcolor{stringliteral}{"{}Z"{}},\ \textcolor{stringliteral}{"{}+00:00"{}})}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ date\ =\ datetime.fromisoformat(texte)}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ date.tzinfo\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ date\ =\ date.replace(tzinfo=timezone.utc)}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ date.astimezone(timezone.utc).strftime(FORMAT\_MARIADB)}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ ValueError:}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[AVERTISSEMENT]\ Timestamp\ MQTT\ invalide\ ignoré\ :\ \{valeur\}"{}})}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordflow}{return}\ horodatage\_utc\_mariadb()}
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1temps_ab3a95761038a3238425dcd4952e284fa}\index{qai\_common.temps@{qai\_common.temps}!horodatage\_utc\_iso@{horodatage\_utc\_iso}}
+\index{horodatage\_utc\_iso@{horodatage\_utc\_iso}!qai\_common.temps@{qai\_common.temps}}
+\doxysubsubsection{\texorpdfstring{horodatage\_utc\_iso()}{horodatage\_utc\_iso()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1temps_ab3a95761038a3238425dcd4952e284fa} 
+ str horodatage\+\_\+utc\+\_\+iso (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Génère un horodatage UTC ISO 8601.
+
+@details
+Le format ISO 8601 est utilisé pour les messages MQTT afin d'indiquer
+clairement que l'horodatage transporté est en UTC.
+
+@return Horodatage UTC ISO 8601 avec suffixe +00:00.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{temps_8py_source_l00054}{54}} du fichier \doxymbox{\hyperlink{temps_8py_source}{temps.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00054\ \textcolor{keyword}{def\ }horodatage\_utc\_iso()\ -\/>\ str:}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00056\ \textcolor{stringliteral}{\ \ \ \ @brief\ Génère\ un\ horodatage\ UTC\ ISO\ 8601.}}
+\DoxyCodeLine{00057\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00058\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00059\ \textcolor{stringliteral}{\ \ \ \ Le\ format\ ISO\ 8601\ est\ utilisé\ pour\ les\ messages\ MQTT\ afin\ d'indiquer}}
+\DoxyCodeLine{00060\ \textcolor{stringliteral}{\ \ \ \ clairement\ que\ l'horodatage\ transporté\ est\ en\ UTC.}}
+\DoxyCodeLine{00061\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00062\ \textcolor{stringliteral}{\ \ \ \ @return\ Horodatage\ UTC\ ISO\ 8601\ avec\ suffixe\ +00:00.}}
+\DoxyCodeLine{00063\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordflow}{return}\ maintenant\_utc().isoformat()}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1temps_a7835cd32c77f82b3082c4322145ec1ec}\index{qai\_common.temps@{qai\_common.temps}!horodatage\_utc\_mariadb@{horodatage\_utc\_mariadb}}
+\index{horodatage\_utc\_mariadb@{horodatage\_utc\_mariadb}!qai\_common.temps@{qai\_common.temps}}
+\doxysubsubsection{\texorpdfstring{horodatage\_utc\_mariadb()}{horodatage\_utc\_mariadb()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1temps_a7835cd32c77f82b3082c4322145ec1ec} 
+ str horodatage\+\_\+utc\+\_\+mariadb (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Génère un horodatage UTC compatible MariaDB DATETIME.
+
+@details
+La valeur retournée ne contient pas de fuseau horaire, mais elle représente
+bien une date UTC selon la convention du projet.
+
+@return Horodatage au format YYYY-MM-DD HH:MM:SS.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{temps_8py_source_l00068}{68}} du fichier \doxymbox{\hyperlink{temps_8py_source}{temps.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00068\ \textcolor{keyword}{def\ }horodatage\_utc\_mariadb()\ -\/>\ str:}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00070\ \textcolor{stringliteral}{\ \ \ \ @brief\ Génère\ un\ horodatage\ UTC\ compatible\ MariaDB\ DATETIME.}}
+\DoxyCodeLine{00071\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00072\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00073\ \textcolor{stringliteral}{\ \ \ \ La\ valeur\ retournée\ ne\ contient\ pas\ de\ fuseau\ horaire,\ mais\ elle\ représente}}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{\ \ \ \ bien\ une\ date\ UTC\ selon\ la\ convention\ du\ projet.}}
+\DoxyCodeLine{00075\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00076\ \textcolor{stringliteral}{\ \ \ \ @return\ Horodatage\ au\ format\ YYYY-\/MM-\/DD\ HH:MM:SS.}}
+\DoxyCodeLine{00077\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordflow}{return}\ maintenant\_utc().strftime(FORMAT\_MARIADB)}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1temps_a687c5422511d9f5396809658102a2e6c}\index{qai\_common.temps@{qai\_common.temps}!maintenant\_utc@{maintenant\_utc}}
+\index{maintenant\_utc@{maintenant\_utc}!qai\_common.temps@{qai\_common.temps}}
+\doxysubsubsection{\texorpdfstring{maintenant\_utc()}{maintenant\_utc()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1temps_a687c5422511d9f5396809658102a2e6c} 
+ datetime maintenant\+\_\+utc (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne la date et l'heure courantes en UTC avec fuseau.
+
+@details
+Cette fonction sert de point d'entrée unique pour obtenir l'heure courante
+du projet. Elle retourne un objet timezone-aware afin de conserver
+explicitement l'information UTC tant que la date reste manipulée en Python.
+
+@return Date et heure courantes en UTC avec tzinfo UTC.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{temps_8py_source_l00024}{24}} du fichier \doxymbox{\hyperlink{temps_8py_source}{temps.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00024\ \textcolor{keyword}{def\ }maintenant\_utc()\ -\/>\ datetime:}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00026\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ la\ date\ et\ l'heure\ courantes\ en\ UTC\ avec\ fuseau.}}
+\DoxyCodeLine{00027\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00028\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00029\ \textcolor{stringliteral}{\ \ \ \ Cette\ fonction\ sert\ de\ point\ d'entrée\ unique\ pour\ obtenir\ l'heure\ courante}}
+\DoxyCodeLine{00030\ \textcolor{stringliteral}{\ \ \ \ du\ projet.\ Elle\ retourne\ un\ objet\ timezone-\/aware\ afin\ de\ conserver}}
+\DoxyCodeLine{00031\ \textcolor{stringliteral}{\ \ \ \ explicitement\ l'information\ UTC\ tant\ que\ la\ date\ reste\ manipulée\ en\ Python.}}
+\DoxyCodeLine{00032\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00033\ \textcolor{stringliteral}{\ \ \ \ @return\ Date\ et\ heure\ courantes\ en\ UTC\ avec\ tzinfo\ UTC.}}
+\DoxyCodeLine{00034\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordflow}{return}\ datetime.now(timezone.utc)}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1temps_aac725a64c681cc0b713666e5406d95c1}\index{qai\_common.temps@{qai\_common.temps}!maintenant\_utc\_naif@{maintenant\_utc\_naif}}
+\index{maintenant\_utc\_naif@{maintenant\_utc\_naif}!qai\_common.temps@{qai\_common.temps}}
+\doxysubsubsection{\texorpdfstring{maintenant\_utc\_naif()}{maintenant\_utc\_naif()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1temps_aac725a64c681cc0b713666e5406d95c1} 
+ datetime maintenant\+\_\+utc\+\_\+naif (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retourne la date et l'heure courantes en UTC sans fuseau.
+
+@details
+Les champs MariaDB DATETIME ne stockent pas le fuseau horaire. Cette fonction
+fournit donc une date UTC naïve, cohérente avec les valeurs relues depuis la
+base et utilisable pour les comparaisons avec les dates issues de MariaDB.
+
+@return Date et heure courantes en UTC sans tzinfo.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{temps_8py_source_l00039}{39}} du fichier \doxymbox{\hyperlink{temps_8py_source}{temps.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00039\ \textcolor{keyword}{def\ }maintenant\_utc\_naif()\ -\/>\ datetime:}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00041\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ la\ date\ et\ l'heure\ courantes\ en\ UTC\ sans\ fuseau.}}
+\DoxyCodeLine{00042\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00043\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00044\ \textcolor{stringliteral}{\ \ \ \ Les\ champs\ MariaDB\ DATETIME\ ne\ stockent\ pas\ le\ fuseau\ horaire.\ Cette\ fonction}}
+\DoxyCodeLine{00045\ \textcolor{stringliteral}{\ \ \ \ fournit\ donc\ une\ date\ UTC\ naïve,\ cohérente\ avec\ les\ valeurs\ relues\ depuis\ la}}
+\DoxyCodeLine{00046\ \textcolor{stringliteral}{\ \ \ \ base\ et\ utilisable\ pour\ les\ comparaisons\ avec\ les\ dates\ issues\ de\ MariaDB.}}
+\DoxyCodeLine{00047\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00048\ \textcolor{stringliteral}{\ \ \ \ @return\ Date\ et\ heure\ courantes\ en\ UTC\ sans\ tzinfo.}}
+\DoxyCodeLine{00049\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordflow}{return}\ maintenant\_utc().replace(tzinfo=\textcolor{keywordtype}{None})}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ }
+
+\end{DoxyCode}
+
+
+\label{namespaceqai__common_1_1temps_doc-var-members}
+\Hypertarget{namespaceqai__common_1_1temps_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespaceqai__common_1_1temps_a838535fe5dff4075a21ca0481126c1b2}\index{qai\_common.temps@{qai\_common.temps}!FORMAT\_MARIADB@{FORMAT\_MARIADB}}
+\index{FORMAT\_MARIADB@{FORMAT\_MARIADB}!qai\_common.temps@{qai\_common.temps}}
+\doxysubsubsection{\texorpdfstring{FORMAT\_MARIADB}{FORMAT\_MARIADB}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1temps_a838535fe5dff4075a21ca0481126c1b2} 
+str qai\+\_\+common.\+temps.\+FORMAT\+\_\+\+MARIADB = "{}\%Y-\/\%m-\/\%d \%H:\+\%M:\+\%S"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{temps_8py_source_l00021}{21}} du fichier \doxymbox{\hyperlink{temps_8py_source}{temps.\+py}}.
+

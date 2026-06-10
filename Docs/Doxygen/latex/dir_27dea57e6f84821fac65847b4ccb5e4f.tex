@@ -1,0 +1,182 @@
+\doxysection{Répertoire de référence de Docs/\+\+Manuel\+\_\+\+Maintenance/\+qai}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f}{}\label{dir_27dea57e6f84821fac65847b4ccb5e4f}\index{Répertoire de référence de Docs/Manuel\_Maintenance/qai@{Répertoire de référence de Docs/Manuel\_Maintenance/qai}}
+Graphe des dépendances de répertoires pour qai:\+
+% FIG 0
+
+
+\doxysubsection{Description détaillée}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1513}{}\doxysubsection{\texorpdfstring{Boîtier QAI -\/ Documentation de configuration}{Boîtier QAI -\/ Documentation de configuration}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1513}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1514}{}\doxysubsection{\texorpdfstring{Présentation}{Présentation}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1514}
+Ce dossier regroupe l\textquotesingle{}ensemble des procédures d\textquotesingle{}installation, de configuration, de sécurisation et de maintenance appliquées aux boîtiers {\bfseries{QAI (Qualité de l\textquotesingle{}Air Intérieur)}} basés sur Raspberry Pi.
+
+Les boîtiers QAI assurent la mesure de la qualité de l\textquotesingle{}air intérieur et transmettent les données vers l\textquotesingle{}infrastructure de supervision du projet à l\textquotesingle{}aide du protocole MQTT sécurisé.
+
+Cette documentation constitue la référence technique utilisée pour le déploiement, la reconstruction et la maintenance des boîtiers.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1516}{}\doxysubsection{\texorpdfstring{Architecture fonctionnelle}{Architecture fonctionnelle}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1516}
+Chaque boîtier QAI assure les fonctions suivantes :\+
+
+
+\begin{DoxyItemize}
+\item acquisition des mesures de qualité de l\textquotesingle{}air ;
+\item connexion au réseau Wi-\/\+Fi de l\textquotesingle{}infrastructure ;
+\item synchronisation de l\textquotesingle{}heure système ;
+\item communication MQTT sécurisée ;
+\item supervision distante ;
+\item journalisation des événements ;
+\item protection contre les attaques courantes ;
+\item démarrage automatique des services métier.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+ \hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1518}{}\doxysubsubsection{\texorpdfstring{Déploiement d\textquotesingle{}un nouveau boîtier}{Déploiement d\textquotesingle{}un nouveau boîtier}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1518}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1519}{}\doxysubsubsubsection{\texorpdfstring{Méthode recommandée}{Méthode recommandée}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1519}
+Pour déployer un nouveau boîtier QAI, il est recommandé de cloner une carte SD de référence déjà validée.
+
+Le clonage permet de conserver :\+
+
+
+\begin{DoxyItemize}
+\item le système d\textquotesingle{}exploitation ;
+\item les services QAI ;
+\item les dépendances Python ;
+\item les certificats TLS ;
+\item les paramètres MQTT ;
+\item les outils de supervision ;
+\item les paramètres de sécurité.
+\end{DoxyItemize}
+
+Après clonage, seules les opérations suivantes sont nécessaires :\+
+
+
+\begin{DoxyEnumerate}
+\item Vérifier la configuration réseau.
+\item Vérifier la configuration MQTT.
+\item Vérifier la remontée des mesures.
+\item Vérifier l\textquotesingle{}enregistrement dans les outils de supervision.
+\end{DoxyEnumerate}
+
+Une réinstallation complète n\textquotesingle{}est généralement utilisée que pour la création de l\textquotesingle{}image maître ou lors d\textquotesingle{}une reconstruction complète du système.\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1520}{}\doxysubsection{\texorpdfstring{Documentation disponible}{Documentation disponible}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1520}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1521}{}\doxysubsubsection{\texorpdfstring{Installation du système}{Installation du système}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1521}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1522}{}\doxysubsubsubsection{\texorpdfstring{Installation de Raspberry Pi OS}{Installation de Raspberry Pi OS}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1522}
+Documentation décrivant l\textquotesingle{}installation du système d\textquotesingle{}exploitation utilisé sur les boîtiers QAI.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os}{\+\_\+qai\+\_\+installation\+\_\+raspberry\+\_\+pi\+\_\+os.md}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1524}{}\doxysubsubsection{\texorpdfstring{Configuration réseau}{Configuration réseau}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1524}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1525}{}\doxysubsubsubsection{\texorpdfstring{Configuration réseau}{Configuration réseau}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1525}
+Paramétrage des interfaces réseau, du Wi-\/\+Fi et de la connectivité vers l\textquotesingle{}infrastructure.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__reseau}{\+\_\+qai\+\_\+reseau.md}{0}\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1526}{}\doxysubsubsubsection{\texorpdfstring{Synchronisation horaire}{Synchronisation horaire}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1526}
+Configuration du service NTP utilisé pour maintenir une heure système fiable.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__ntp}{\+\_\+qai\+\_\+ntp.md}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1528}{}\doxysubsubsection{\texorpdfstring{Sécurisation du système}{Sécurisation du système}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1528}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1529}{}\doxysubsubsubsection{\texorpdfstring{Serveur SSH}{Serveur SSH}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1529}
+Installation, configuration et durcissement du serveur SSH.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__sshd}{\+\_\+qai\+\_\+sshd.md}{0}\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1530}{}\doxysubsubsubsection{\texorpdfstring{Protection Fail2\+Ban}{Protection Fail2\+Ban}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1530}
+Mise en place de la détection et du blocage des tentatives d\textquotesingle{}intrusion.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban}{\+\_\+qai\+\_\+fail2ban.md}{0}\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1531}{}\doxysubsubsubsection{\texorpdfstring{Pare-\/feu UFW}{Pare-\/feu UFW}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1531}
+Configuration du filtrage réseau local.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__ufw}{\+\_\+qai\+\_\+ufw.md}{0}\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1532}{}\doxysubsubsubsection{\texorpdfstring{Durcissement du noyau Linux}{Durcissement du noyau Linux}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1532}
+Configuration des paramètres de sécurité du noyau via sysctl.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl}{\+\_\+qai\+\_\+sysctl.md}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1534}{}\doxysubsubsection{\texorpdfstring{Services applicatifs}{Services applicatifs}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1534}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1535}{}\doxysubsubsubsection{\texorpdfstring{Configuration MQTT}{Configuration MQTT}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1535}
+Installation et paramétrage du client MQTT utilisé par le boîtier.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito}{\+\_\+qai\+\_\+mosquito.md}{0}\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1536}{}\doxysubsubsubsection{\texorpdfstring{Environnement Python}{Environnement Python}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1536}
+Installation des dépendances Python nécessaires au fonctionnement du logiciel QAI.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__python}{\+\_\+qai\+\_\+python.md}{0}\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1537}{}\doxysubsubsubsection{\texorpdfstring{Service de gestion du nom d\textquotesingle{}hôte}{Service de gestion du nom d\textquotesingle{}hôte}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1537}
+Configuration du service systemd permettant la gestion automatique du hostname.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service}{\+\_\+qai\+\_\+qai-\/hostname.service.md}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1539}{}\doxysubsection{\texorpdfstring{Ordre recommandé de déploiement}{Ordre recommandé de déploiement}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1539}
+Pour reconstruire complètement un boîtier QAI, les fiches doivent être appliquées dans l\textquotesingle{}ordre suivant :\+
+
+
+\begin{DoxyEnumerate}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os}{\+\_\+qai\+\_\+installation\+\_\+raspberry\+\_\+pi\+\_\+os.md}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__reseau}{\+\_\+qai\+\_\+reseau.md}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__ntp}{\+\_\+qai\+\_\+ntp.md}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__python}{\+\_\+qai\+\_\+python.md}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito}{\+\_\+qai\+\_\+mosquito.md}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service}{\+\_\+qai\+\_\+qai-\/hostname.service.md}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__sshd}{\+\_\+qai\+\_\+sshd.md}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__ufw}{\+\_\+qai\+\_\+ufw.md}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban}{\+\_\+qai\+\_\+fail2ban.md}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl}{\+\_\+qai\+\_\+sysctl.md}{0}
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1541}{}\doxysubsection{\texorpdfstring{Objectifs de sécurité}{Objectifs de sécurité}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1541}
+Les configurations décrites dans ce dossier permettent :\+
+
+
+\begin{DoxyItemize}
+\item le durcissement du système Linux ;
+\item la sécurisation des accès distants ;
+\item le filtrage des communications réseau ;
+\item la limitation des attaques par force brute ;
+\item la protection des services applicatifs ;
+\item la supervision continue du boîtier ;
+\item la fiabilité des communications MQTT ;
+\item le maintien d\textquotesingle{}une heure système cohérente.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1543}{}\doxysubsection{\texorpdfstring{Organisation du dossier}{Organisation du dossier}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1543}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai/}
+\DoxyCodeLine{├──\ README.md}
+\DoxyCodeLine{├──\ \_qai\_installation\_raspberry\_pi\_os.md}
+\DoxyCodeLine{├──\ \_qai\_reseau.md}
+\DoxyCodeLine{├──\ \_qai\_ntp.md}
+\DoxyCodeLine{├──\ \_qai\_python.md}
+\DoxyCodeLine{├──\ \_qai\_mosquito.md}
+\DoxyCodeLine{├──\ \_qai\_qai-\/hostname.service.md}
+\DoxyCodeLine{├──\ \_qai\_sshd.md}
+\DoxyCodeLine{├──\ \_qai\_ufw.md}
+\DoxyCodeLine{├──\ \_qai\_fail2ban.md}
+\DoxyCodeLine{└──\ \_qai\_sysctl.md}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1545}{}\doxysubsection{\texorpdfstring{Fiches de référence rapide}{Fiches de référence rapide}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1545}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Domaine  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  \\
+Installation  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__installation__raspberry__pi__os}{\+\_\+qai\+\_\+installation\+\_\+raspberry\+\_\+pi\+\_\+os.md}{0}  \\
+Réseau  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__reseau}{\+\_\+qai\+\_\+reseau.md}{0}  \\
+NTP  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__ntp}{\+\_\+qai\+\_\+ntp.md}{0}  \\
+Python  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__python}{\+\_\+qai\+\_\+python.md}{0}  \\
+MQTT  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__mosquito}{\+\_\+qai\+\_\+mosquito.md}{0}  \\
+Hostname  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service}{\+\_\+qai\+\_\+qai-\/hostname.service.md}{0}  \\
+SSH  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__sshd}{\+\_\+qai\+\_\+sshd.md}{0}  \\
+UFW  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__ufw}{\+\_\+qai\+\_\+ufw.md}{0}  \\
+Fail2\+Ban  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban}{\+\_\+qai\+\_\+fail2ban.md}{0}  \\
+Sysctl  &\doxysectlink{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl}{\+\_\+qai\+\_\+sysctl.md}{0}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1547}{}\doxysubsection{\texorpdfstring{Remarque}{Remarque}}\label{dir_27dea57e6f84821fac65847b4ccb5e4f_autotoc_md1547}
+Les mots de passe, certificats, clés privées, identifiants MQTT et autres informations sensibles ne doivent jamais être intégrés dans la documentation générée par Doxygen.
+
+Les exemples de configuration présents dans les fiches doivent être anonymisés avant diffusion afin de préserver la sécurité de l\textquotesingle{}infrastructure du projet QAI. 

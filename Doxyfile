@@ -1,11 +1,3 @@
-
-Supprime ces deux lignes finales.
-
-2. Ton `Doxyfile` est trop minimal : il manque `PROJECT_NAME`, `PROJECT_BRIEF`, `DOXYFILE_ENCODING`, etc. C’est pour ça que tu vois encore **My Project**.
-
-Remplace ton `Doxyfile` par ce bloc complet :
-
-```ini
 DOXYFILE_ENCODING      = UTF-8
 PROJECT_NAME           = "e6mqa"
 PROJECT_BRIEF          = "Documentation technique du projet E6 MQA"
@@ -94,11 +86,11 @@ HTML_FILE_EXTENSION    = .html
 
 GENERATE_LATEX         = YES
 LATEX_OUTPUT           = latex
-LATEX_CMD_NAME         = latex
+LATEX_CMD_NAME         = xelatex
 MAKEINDEX_CMD_NAME     = makeindex
 COMPACT_LATEX          = NO
 PDF_HYPERLINKS         = YES
-USE_PDFLATEX           = YES
+USE_PDFLATEX           = NO
 LATEX_BATCHMODE        = NO
 LATEX_HIDE_INDICES     = NO
 

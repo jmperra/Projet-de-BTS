@@ -1,0 +1,119 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage qai\+\_\+common.\+bdd}
+\hypertarget{namespaceqai__common_1_1bdd}{}\label{namespaceqai__common_1_1bdd}\index{qai\_common.bdd@{qai\_common.bdd}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1bdd_a6beb8630a3e2d9a9bf2b3802431c639a}{connecter\+\_\+bdd}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1bdd_af74acca71437a5b5cdb365219b01d3c8}{MYSQL\+\_\+\+HOST}} = lire\+\_\+env("{}MYSQL\+\_\+\+HOST"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1bdd_a66b01c93cd3540507d9526a03eb3a70a}{MYSQL\+\_\+\+PORT}} = lire\+\_\+env\+\_\+int("{}MYSQL\+\_\+\+PORT"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1bdd_a94e246e41dcc567006252c898d967c05}{MYSQL\+\_\+\+DATABASE}} = lire\+\_\+env("{}MYSQL\+\_\+\+DATABASE"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1bdd_afa6ea5914759f50100e4e21d2041ced9}{MYSQL\+\_\+\+USER}} = lire\+\_\+env("{}MYSQL\+\_\+\+USER"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1bdd_a40620a570049b973f76b102c3ca97e8c}{MYSQL\+\_\+\+PASSWORD}} = lire\+\_\+env("{}MYSQL\+\_\+\+PASSWORD"{})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file bdd.py
+@brief Connexion MariaDB commune aux services QAI Monitor.
+
+@details
+Ce module centralise la création de connexion MariaDB/MySQL à partir des
+variables du fichier .env. Les services gardent ainsi uniquement leur logique
+métier et ne répètent plus les paramètres host, port, database, user et password.
+\end{DoxyVerb}
+ 
+
+\label{namespaceqai__common_1_1bdd_doc-func-members}
+\Hypertarget{namespaceqai__common_1_1bdd_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespaceqai__common_1_1bdd_a6beb8630a3e2d9a9bf2b3802431c639a}\index{qai\_common.bdd@{qai\_common.bdd}!connecter\_bdd@{connecter\_bdd}}
+\index{connecter\_bdd@{connecter\_bdd}!qai\_common.bdd@{qai\_common.bdd}}
+\doxysubsubsection{\texorpdfstring{connecter\_bdd()}{connecter\_bdd()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1bdd_a6beb8630a3e2d9a9bf2b3802431c639a} 
+connecter\+\_\+bdd (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Ouvre une connexion à la base MariaDB QAI.
+
+@return Objet connexion MariaDB utilisable avec mysql.connector.
+@throws mysql.connector.Error Si la connexion échoue.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{bdd_8py_source_l00026}{26}} du fichier \doxymbox{\hyperlink{bdd_8py_source}{bdd.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00026\ \textcolor{keyword}{def\ }connecter\_bdd():}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00028\ \textcolor{stringliteral}{\ \ \ \ @brief\ Ouvre\ une\ connexion\ à\ la\ base\ MariaDB\ QAI.}}
+\DoxyCodeLine{00029\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00030\ \textcolor{stringliteral}{\ \ \ \ @return\ Objet\ connexion\ MariaDB\ utilisable\ avec\ mysql.connector.}}
+\DoxyCodeLine{00031\ \textcolor{stringliteral}{\ \ \ \ @throws\ mysql.connector.Error\ Si\ la\ connexion\ échoue.}}
+\DoxyCodeLine{00032\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{return}\ mysql.connector.connect(host=MYSQL\_HOST,\ port=MYSQL\_PORT,\ database=MYSQL\_DATABASE,\ user=MYSQL\_USER,\ password=MYSQL\_PASSWORD)}
+
+\end{DoxyCode}
+
+
+\label{namespaceqai__common_1_1bdd_doc-var-members}
+\Hypertarget{namespaceqai__common_1_1bdd_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespaceqai__common_1_1bdd_a94e246e41dcc567006252c898d967c05}\index{qai\_common.bdd@{qai\_common.bdd}!MYSQL\_DATABASE@{MYSQL\_DATABASE}}
+\index{MYSQL\_DATABASE@{MYSQL\_DATABASE}!qai\_common.bdd@{qai\_common.bdd}}
+\doxysubsubsection{\texorpdfstring{MYSQL\_DATABASE}{MYSQL\_DATABASE}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1bdd_a94e246e41dcc567006252c898d967c05} 
+qai\+\_\+common.\+bdd.\+MYSQL\+\_\+\+DATABASE = lire\+\_\+env("{}MYSQL\+\_\+\+DATABASE"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{bdd_8py_source_l00021}{21}} du fichier \doxymbox{\hyperlink{bdd_8py_source}{bdd.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1bdd_af74acca71437a5b5cdb365219b01d3c8}\index{qai\_common.bdd@{qai\_common.bdd}!MYSQL\_HOST@{MYSQL\_HOST}}
+\index{MYSQL\_HOST@{MYSQL\_HOST}!qai\_common.bdd@{qai\_common.bdd}}
+\doxysubsubsection{\texorpdfstring{MYSQL\_HOST}{MYSQL\_HOST}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1bdd_af74acca71437a5b5cdb365219b01d3c8} 
+qai\+\_\+common.\+bdd.\+MYSQL\+\_\+\+HOST = lire\+\_\+env("{}MYSQL\+\_\+\+HOST"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{bdd_8py_source_l00019}{19}} du fichier \doxymbox{\hyperlink{bdd_8py_source}{bdd.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1bdd_a40620a570049b973f76b102c3ca97e8c}\index{qai\_common.bdd@{qai\_common.bdd}!MYSQL\_PASSWORD@{MYSQL\_PASSWORD}}
+\index{MYSQL\_PASSWORD@{MYSQL\_PASSWORD}!qai\_common.bdd@{qai\_common.bdd}}
+\doxysubsubsection{\texorpdfstring{MYSQL\_PASSWORD}{MYSQL\_PASSWORD}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1bdd_a40620a570049b973f76b102c3ca97e8c} 
+qai\+\_\+common.\+bdd.\+MYSQL\+\_\+\+PASSWORD = lire\+\_\+env("{}MYSQL\+\_\+\+PASSWORD"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{bdd_8py_source_l00023}{23}} du fichier \doxymbox{\hyperlink{bdd_8py_source}{bdd.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1bdd_a66b01c93cd3540507d9526a03eb3a70a}\index{qai\_common.bdd@{qai\_common.bdd}!MYSQL\_PORT@{MYSQL\_PORT}}
+\index{MYSQL\_PORT@{MYSQL\_PORT}!qai\_common.bdd@{qai\_common.bdd}}
+\doxysubsubsection{\texorpdfstring{MYSQL\_PORT}{MYSQL\_PORT}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1bdd_a66b01c93cd3540507d9526a03eb3a70a} 
+qai\+\_\+common.\+bdd.\+MYSQL\+\_\+\+PORT = lire\+\_\+env\+\_\+int("{}MYSQL\+\_\+\+PORT"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{bdd_8py_source_l00020}{20}} du fichier \doxymbox{\hyperlink{bdd_8py_source}{bdd.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1bdd_afa6ea5914759f50100e4e21d2041ced9}\index{qai\_common.bdd@{qai\_common.bdd}!MYSQL\_USER@{MYSQL\_USER}}
+\index{MYSQL\_USER@{MYSQL\_USER}!qai\_common.bdd@{qai\_common.bdd}}
+\doxysubsubsection{\texorpdfstring{MYSQL\_USER}{MYSQL\_USER}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1bdd_afa6ea5914759f50100e4e21d2041ced9} 
+qai\+\_\+common.\+bdd.\+MYSQL\+\_\+\+USER = lire\+\_\+env("{}MYSQL\+\_\+\+USER"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{bdd_8py_source_l00022}{22}} du fichier \doxymbox{\hyperlink{bdd_8py_source}{bdd.\+py}}.
+

@@ -1,0 +1,515 @@
+\chapter{Fiche – Configuration réseau et pare-\/feu UFW du serveur vmmonitoring }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw}\index{Fiche – Configuration réseau et pare-\/feu UFW du serveur vmmonitoring@{Fiche – Configuration réseau et pare-\/feu UFW du serveur vmmonitoring}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2479}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2479}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2480}{}\doxysection{\texorpdfstring{1. Objectif}{1. Objectif}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2480}
+Le serveur {\bfseries{vmmonitoring}} constitue le serveur central du projet QAI.
+
+Il héberge plusieurs services critiques :\+
+
+
+\begin{DoxyItemize}
+\item Broker MQTT sécurisé ;
+\item Base de données Maria\+DB ;
+\item Services DNS ;
+\item Services Web ;
+\item Agent Zabbix ;
+\item Scripts de supervision QAI.
+\end{DoxyItemize}
+
+Afin de limiter la surface d\textquotesingle{}attaque et de contrôler précisément les communications réseau, le serveur utilise le pare-\/feu {\bfseries{UFW (Uncomplicated Firewall)}}.
+
+Cette configuration permet :\+
+
+
+\begin{DoxyItemize}
+\item de bloquer les connexions non autorisées ;
+\item de limiter les accès aux seuls réseaux légitimes ;
+\item de protéger les services d\textquotesingle{}administration ;
+\item de sécuriser les flux de supervision ;
+\item de renforcer le durcissement du serveur.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2482}{}\doxysection{\texorpdfstring{2. Informations réseau}{2. Informations réseau}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2482}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2483}{}\doxysubsection{\texorpdfstring{Configuration IP}{Configuration IP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2483}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ route}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{default\ via\ 192.168.71.1\ dev\ ens18\ onlink}
+\DoxyCodeLine{192.168.71.0/24\ dev\ ens18\ proto\ kernel\ scope\ link\ src\ 192.168.71.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2484}{}\doxysubsection{\texorpdfstring{Paramètres réseau}{Paramètres réseau}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2484}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Nom du serveur  &vmmonitoring  \\
+Adresse IP  &192.\+168.\+71.\+10  \\
+Interface réseau  &ens18  \\
+Passerelle par défaut  &192.\+168.\+71.\+1  \\
+Réseau local  &192.\+168.\+71.\+0/\+24  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2486}{}\doxysection{\texorpdfstring{3. Service utilisé}{3. Service utilisé}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2486}
+Le pare-\/feu est géré par :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw.service}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ufw}
+
+\end{DoxyCode}
+
+
+Activation au démarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ ufw}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2488}{}\doxysection{\texorpdfstring{4. Politique de sécurité}{4. Politique de sécurité}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2488}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status:\ active}
+\DoxyCodeLine{Logging:\ on\ (low)}
+\DoxyCodeLine{Default:\ deny\ (incoming),\ allow\ (outgoing),\ deny\ (routed)}
+\DoxyCodeLine{New\ profiles:\ skip}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2489}{}\doxysubsection{\texorpdfstring{Interprétation}{Interprétation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2489}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2490}{}\doxysubsubsection{\texorpdfstring{Flux entrants}{Flux entrants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2490}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deny\ (incoming)}
+
+\end{DoxyCode}
+
+
+Toutes les connexions entrantes sont bloquées par défaut.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2491}{}\doxysubsubsection{\texorpdfstring{Flux sortants}{Flux sortants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2491}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{allow\ (outgoing)}
+
+\end{DoxyCode}
+
+
+Le serveur peut initier librement des connexions vers l\textquotesingle{}extérieur.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2492}{}\doxysubsubsection{\texorpdfstring{Flux routés}{Flux routés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2492}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deny\ (routed)}
+
+\end{DoxyCode}
+
+
+Les flux routés sont interdits sauf lorsqu\textquotesingle{}une règle explicite les autorise.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2494}{}\doxysection{\texorpdfstring{5. Réseaux autorisés}{5. Réseaux autorisés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2494}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+192.\+168.\+70.\+0/\+24  &Réseau QAI  \\
+192.\+168.\+71.\+0/\+24  &Réseau serveurs  \\
+192.\+168.\+72.\+0/\+30  &Réseau administration  \\
+192.\+168.\+73.\+0/\+24  &Réseau utilisateurs  \\
+192.\+168.\+20.\+22  &Serveur de supervision  \\
+192.\+168.\+40.\+179  &Serveur de réplication  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2496}{}\doxysection{\texorpdfstring{6. Services autorisés}{6. Services autorisés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2496}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2497}{}\doxysubsection{\texorpdfstring{DNS}{DNS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2497}
+Ports :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{53/tcp}
+\DoxyCodeLine{53/udp}
+
+\end{DoxyCode}
+
+
+Réseaux autorisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24}
+\DoxyCodeLine{192.168.71.0/24}
+\DoxyCodeLine{192.168.72.0/30}
+\DoxyCodeLine{192.168.73.0/24}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2499}{}\doxysubsection{\texorpdfstring{HTTP}{HTTP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2499}
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{80/tcp}
+
+\end{DoxyCode}
+
+
+Réseaux autorisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24}
+\DoxyCodeLine{192.168.72.0/30}
+\DoxyCodeLine{192.168.73.0/24}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2501}{}\doxysubsection{\texorpdfstring{HTTPS}{HTTPS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2501}
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{443/tcp}
+
+\end{DoxyCode}
+
+
+Réseaux autorisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24}
+\DoxyCodeLine{192.168.72.0/30}
+\DoxyCodeLine{192.168.73.0/24}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2503}{}\doxysubsection{\texorpdfstring{MQTT TLS}{MQTT TLS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2503}
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{8883/tcp}
+
+\end{DoxyCode}
+
+
+Réseau autorisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2505}{}\doxysubsection{\texorpdfstring{SSH}{SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2505}
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/tcp}
+
+\end{DoxyCode}
+
+
+Réseau autorisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.72.0/30}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}administration est limitée au réseau dédié.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2507}{}\doxysubsection{\texorpdfstring{NTP}{NTP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2507}
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{123/udp}
+
+\end{DoxyCode}
+
+
+Réseaux autorisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24}
+\DoxyCodeLine{192.168.72.0/30}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2509}{}\doxysubsection{\texorpdfstring{Maria\+DB}{Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2509}
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{3306/tcp}
+
+\end{DoxyCode}
+
+
+Adresse autorisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}accès à la base de données est limité au serveur de supervision.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2511}{}\doxysubsection{\texorpdfstring{Agent Zabbix}{Agent Zabbix}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2511}
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{10050/tcp}
+
+\end{DoxyCode}
+
+
+Adresses autorisées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22}
+\DoxyCodeLine{192.168.70.0/24}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2513}{}\doxysection{\texorpdfstring{7. Résultat observé}{7. Résultat observé}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2513}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status:\ active}
+\DoxyCodeLine{Logging:\ on\ (low)}
+\DoxyCodeLine{Default:\ deny\ (incoming),\ allow\ (outgoing),\ deny\ (routed)}
+\DoxyCodeLine{New\ profiles:\ skip}
+\DoxyCodeLine{}
+\DoxyCodeLine{To\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Action\ \ \ \ \ \ From}
+\DoxyCodeLine{-\/-\/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/\ \ \ \ \ \ -\/-\/-\/-\/}
+\DoxyCodeLine{443/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.70.0/24}
+\DoxyCodeLine{53/udp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.70.0/24}
+\DoxyCodeLine{53/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.70.0/24}
+\DoxyCodeLine{80/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.70.0/24}
+\DoxyCodeLine{80/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.72.0/30}
+\DoxyCodeLine{443/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.72.0/30}
+\DoxyCodeLine{53/udp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.72.0/30}
+\DoxyCodeLine{53/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.72.0/30}
+\DoxyCodeLine{80/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.73.0/24}
+\DoxyCodeLine{443/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.73.0/24}
+\DoxyCodeLine{53/udp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.73.0/24}
+\DoxyCodeLine{53/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.73.0/24}
+\DoxyCodeLine{8883/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.70.0/24}
+\DoxyCodeLine{22/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.72.0/30}
+\DoxyCodeLine{123/udp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.70.0/24}
+\DoxyCodeLine{123/udp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.72.0/30}
+\DoxyCodeLine{53/udp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.71.0/24}
+\DoxyCodeLine{53/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.71.0/24}
+\DoxyCodeLine{3306/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.20.22}
+\DoxyCodeLine{10050/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.20.22}
+\DoxyCodeLine{10050/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.70.0/24}
+\DoxyCodeLine{}
+\DoxyCodeLine{192.168.20.22\ 6514/tcp\ \ \ \ \ ALLOW\ FWD\ \ \ 192.168.70.0/24}
+\DoxyCodeLine{192.168.20.22\ 443/tcp\ \ \ \ \ \ ALLOW\ FWD\ \ \ 192.168.70.0/24}
+\DoxyCodeLine{192.168.20.22\ 6514/tcp\ \ \ \ \ ALLOW\ FWD\ \ \ 192.168.71.1}
+\DoxyCodeLine{192.168.20.22\ 443/tcp\ \ \ \ \ \ ALLOW\ FWD\ \ \ 192.168.71.1}
+\DoxyCodeLine{192.168.20.22\ 22/tcp\ \ \ \ \ \ \ ALLOW\ FWD\ \ \ 192.168.72.0/30}
+\DoxyCodeLine{192.168.20.22\ 443/tcp\ \ \ \ \ \ ALLOW\ FWD\ \ \ 192.168.72.0/30}
+\DoxyCodeLine{192.168.20.22\ 6514/tcp\ \ \ \ \ ALLOW\ FWD\ \ \ 192.168.40.179}
+\DoxyCodeLine{192.168.70.0/24\ 10050/tcp\ \ ALLOW\ FWD\ \ \ 192.168.20.22}
+\DoxyCodeLine{192.168.20.22\ 10051/tcp\ \ \ \ ALLOW\ FWD\ \ \ 192.168.70.0/24}
+\DoxyCodeLine{192.168.20.22\ 10051/tcp\ \ \ \ ALLOW\ FWD\ \ \ 192.168.40.179}
+\DoxyCodeLine{192.168.40.179\ 10050/tcp\ \ \ ALLOW\ FWD\ \ \ 192.168.20.22}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2515}{}\doxysection{\texorpdfstring{8. Règles de routage}{8. Règles de routage}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2515}
+Les règles ALLOW FWD permettent :\+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2516}{}\doxysubsection{\texorpdfstring{Supervision}{Supervision}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2516}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22:10051}
+\DoxyCodeLine{192.168.20.22:10050}
+
+\end{DoxyCode}
+
+
+Services Zabbix.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2517}{}\doxysubsection{\texorpdfstring{Collecte des journaux}{Collecte des journaux}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2517}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22:6514}
+
+\end{DoxyCode}
+
+
+Syslog TLS.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2518}{}\doxysubsection{\texorpdfstring{Services Web}{Services Web}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2518}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22:443}
+
+\end{DoxyCode}
+
+
+Accès sécurisé aux interfaces de supervision.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2519}{}\doxysubsection{\texorpdfstring{Réplication}{Réplication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2519}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.40.179}
+
+\end{DoxyCode}
+
+
+Communication avec le serveur de réplication.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2521}{}\doxysection{\texorpdfstring{9. Intégration avec la sécurité du projet}{9. Intégration avec la sécurité du projet}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2521}
+Le pare-\/feu fonctionne conjointement avec :\+
+
+
+\begin{DoxyItemize}
+\item SSH ;
+\item TLS ;
+\item Tunnel SSH inverse de réplication Maria\+DB ;
+\item Zabbix ;
+\item Journalisation centralisée.
+\end{DoxyItemize}
+
+Architecture :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Filtrage\ réseau\ \ \ \ \ \ →\ UFW}
+\DoxyCodeLine{Administration\ \ \ \ \ \ \ →\ SSH}
+\DoxyCodeLine{Chiffrement\ \ \ \ \ \ \ \ \ \ →\ TLS}
+\DoxyCodeLine{Réplication\ \ \ \ \ \ \ \ \ \ →\ Tunnel\ SSH\ inverse}
+\DoxyCodeLine{Supervision\ \ \ \ \ \ \ \ \ \ →\ Zabbix}
+\DoxyCodeLine{Journalisation\ \ \ \ \ \ \ →\ Syslog\ TLS}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2523}{}\doxysection{\texorpdfstring{10. Procédure de contrôle}{10. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2523}
+Vérifier le pare-\/feu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+
+
+Vérifier le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ufw}
+
+\end{DoxyCode}
+
+
+Vérifier les ports :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tuln}
+
+\end{DoxyCode}
+
+
+Vérifier les règles nftables :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ ruleset}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2525}{}\doxysection{\texorpdfstring{11. Validation}{11. Validation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw_autotoc_md2525}
+Les contrôles réalisés montrent :\+
+
+
+\begin{DoxyItemize}
+\item UFW actif ;
+\item journalisation active ;
+\item politique restrictive ;
+\item SSH limité au réseau d\textquotesingle{}administration ;
+\item MQTT limité au réseau QAI ;
+\item Maria\+DB protégée ;
+\item supervision Zabbix fonctionnelle ;
+\item routage explicitement contrôlé. 
+\end{DoxyItemize}

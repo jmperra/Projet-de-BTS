@@ -1,0 +1,277 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage main}
+\hypertarget{namespacemain}{}\label{namespacemain}\index{main@{main}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+tuple \doxymbox{\hyperlink{namespacemain_a8efa7e756b718cc37d57b960117f51fd}{initialiser\+\_\+application}} ()
+\item 
+None \doxymbox{\hyperlink{namespacemain_a9ce9a42dcfa3935ac039855d5b2251a7}{afficher\+\_\+erreurs\+\_\+actives}} (dict contexte)
+\item 
+None \doxymbox{\hyperlink{namespacemain_a6089b6ab9f9fc80973890fa6a93915a9}{boucle\+\_\+principale}} (client\+\_\+mqtt, dict contexte, dict config)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacemain_a197471687a66687d6754fbd959a7bb02}{client\+\_\+mqtt}}
+\item 
+\doxymbox{\hyperlink{namespacemain_a1371e96ebb1a6da9322c5c10372e2f55}{contexte}}
+\item 
+\doxymbox{\hyperlink{namespacemain_a52f3deb84051e656bddc1b28f12ccfa5}{config}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file main.py
+@brief Point d'entrée principal du boîtier QAI.
+
+@details
+Ce fichier orchestre le fonctionnement global du boîtier QAI :
+- vérification et chargement des fichiers de configuration ;
+- initialisation du matériel local ;
+- initialisation de l'étalonnage ;
+- initialisation de la communication MQTT ;
+- exécution continue de la boucle de mesure.
+
+La configuration est passée sous forme de dictionnaire partagé afin que les
+mises à jour reçues par MQTT restent visibles dans la boucle principale.
+\end{DoxyVerb}
+ 
+
+\label{namespacemain_doc-func-members}
+\Hypertarget{namespacemain_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacemain_a9ce9a42dcfa3935ac039855d5b2251a7}\index{main@{main}!afficher\_erreurs\_actives@{afficher\_erreurs\_actives}}
+\index{afficher\_erreurs\_actives@{afficher\_erreurs\_actives}!main@{main}}
+\doxysubsubsection{\texorpdfstring{afficher\_erreurs\_actives()}{afficher\_erreurs\_actives()}}
+{\footnotesize\ttfamily \label{namespacemain_a9ce9a42dcfa3935ac039855d5b2251a7} 
+ None afficher\+\_\+erreurs\+\_\+actives (\begin{DoxyParamCaption}\item[{dict}]{contexte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Met à jour l'affichage LED à partir des erreurs actives.
+
+@details
+L'état global du boîtier contient la liste des codes LED actifs. Cette
+fonction transmet cette liste à l'afficheur, qui applique ensuite ses règles
+internes de priorité.
+
+@param contexte Contexte matériel contenant l'objet afficheur.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{main_8py_source_l00074}{74}} du fichier \doxymbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00074\ \textcolor{keyword}{def\ }afficher\_erreurs\_actives(contexte:\ dict)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00076\ \textcolor{stringliteral}{\ \ \ \ @brief\ Met\ à\ jour\ l'affichage\ LED\ à\ partir\ des\ erreurs\ actives. }}
+\DoxyCodeLine{00077\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00078\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00079\ \textcolor{stringliteral}{\ \ \ \ L'état\ global\ du\ boîtier\ contient\ la\ liste\ des\ codes\ LED\ actifs.\ Cette }}
+\DoxyCodeLine{00080\ \textcolor{stringliteral}{\ \ \ \ fonction\ transmet\ cette\ liste\ à\ l'afficheur,\ qui\ applique\ ensuite\ ses\ règles }}
+\DoxyCodeLine{00081\ \textcolor{stringliteral}{\ \ \ \ internes\ de\ priorité. }}
+\DoxyCodeLine{00082\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00083\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel\ contenant\ l'objet\ afficheur. }}
+\DoxyCodeLine{00084\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00085\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00086\  }
+\DoxyCodeLine{00087\ \ \ \ \ afficheur\ =\ contexte.get(\textcolor{stringliteral}{"{}afficheur"{}}) }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{if}\ afficheur: }
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ afficheur.afficherCodePrioritaire(snapshot\_etat()[\textcolor{stringliteral}{"{}codes\_led\_actifs"{}}]) }
+\DoxyCodeLine{00090\  }
+\DoxyCodeLine{00091\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacemain_a6089b6ab9f9fc80973890fa6a93915a9}\index{main@{main}!boucle\_principale@{boucle\_principale}}
+\index{boucle\_principale@{boucle\_principale}!main@{main}}
+\doxysubsubsection{\texorpdfstring{boucle\_principale()}{boucle\_principale()}}
+{\footnotesize\ttfamily \label{namespacemain_a6089b6ab9f9fc80973890fa6a93915a9} 
+ None boucle\+\_\+principale (\begin{DoxyParamCaption}\item[{}]{client\+\_\+mqtt}{, }\item[{dict}]{contexte}{, }\item[{dict}]{config}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Exécute la boucle principale du boîtier QAI.
+
+@details
+La boucle principale réalise les traitements périodiques :
+- maintien du client MQTT actif ;
+- sauvegarde régulière de la baseline du capteur ;
+- exécution d'un cycle de mesure ;
+- publication des mesures et statuts par les services spécialisés ;
+- gestion des erreurs non bloquantes.
+
+Le dictionnaire config est conservé comme objet partagé. Si mqtt_service le
+modifie avec clear() puis update(), les nouvelles valeurs sont directement
+utilisées ici sans recharger le fichier de configuration.
+
+@param client_mqtt Client MQTT initialisé.
+@param contexte Contexte matériel du boîtier.
+@param config Configuration courante du boîtier.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{main_8py_source_l00092}{92}} du fichier \doxymbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00092\ \textcolor{keyword}{def\ }boucle\_principale(client\_mqtt,\ contexte:\ dict,\ config:\ dict)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00094\ \textcolor{stringliteral}{\ \ \ \ @brief\ Exécute\ la\ boucle\ principale\ du\ boîtier\ QAI. }}
+\DoxyCodeLine{00095\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00096\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00097\ \textcolor{stringliteral}{\ \ \ \ La\ boucle\ principale\ réalise\ les\ traitements\ périodiques\ : }}
+\DoxyCodeLine{00098\ \textcolor{stringliteral}{\ \ \ \ -\/\ maintien\ du\ client\ MQTT\ actif\ ; }}
+\DoxyCodeLine{00099\ \textcolor{stringliteral}{\ \ \ \ -\/\ sauvegarde\ régulière\ de\ la\ baseline\ du\ capteur\ ; }}
+\DoxyCodeLine{00100\ \textcolor{stringliteral}{\ \ \ \ -\/\ exécution\ d'un\ cycle\ de\ mesure\ ; }}
+\DoxyCodeLine{00101\ \textcolor{stringliteral}{\ \ \ \ -\/\ publication\ des\ mesures\ et\ statuts\ par\ les\ services\ spécialisés\ ; }}
+\DoxyCodeLine{00102\ \textcolor{stringliteral}{\ \ \ \ -\/\ gestion\ des\ erreurs\ non\ bloquantes. }}
+\DoxyCodeLine{00103\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00104\ \textcolor{stringliteral}{\ \ \ \ Le\ dictionnaire\ config\ est\ conservé\ comme\ objet\ partagé.\ Si\ mqtt\_service\ le }}
+\DoxyCodeLine{00105\ \textcolor{stringliteral}{\ \ \ \ modifie\ avec\ clear()\ puis\ update(),\ les\ nouvelles\ valeurs\ sont\ directement }}
+\DoxyCodeLine{00106\ \textcolor{stringliteral}{\ \ \ \ utilisées\ ici\ sans\ recharger\ le\ fichier\ de\ configuration. }}
+\DoxyCodeLine{00107\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00108\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_mqtt\ Client\ MQTT\ initialisé. }}
+\DoxyCodeLine{00109\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel\ du\ boîtier. }}
+\DoxyCodeLine{00110\ \textcolor{stringliteral}{\ \ \ \ @param\ config\ Configuration\ courante\ du\ boîtier. }}
+\DoxyCodeLine{00111\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00112\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00113\  }
+\DoxyCodeLine{00114\ \ \ \ \ dernier\_status\ =\ 0 }
+\DoxyCodeLine{00115\ \ \ \ \ derniere\_sauvegarde\_baseline\ =\ time.time() }
+\DoxyCodeLine{00116\  }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordflow}{while}\ \textcolor{keyword}{True}: }
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ maintenant\ =\ time.time() }
+\DoxyCodeLine{00120\  }
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ client\_mqtt: }
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ client\_mqtt.loop(timeout=0.1) }
+\DoxyCodeLine{00123\  }
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ maintenant\ -\/\ derniere\_sauvegarde\_baseline\ >=\ parametres.QAI\_INTERVALLE\_SAUVEGARDE\_BASELINE: }
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sauvegarder\_baseline\_periodique() }
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ derniere\_sauvegarde\_baseline\ =\ maintenant }
+\DoxyCodeLine{00127\  }
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ dernier\_status\ =\ executer\_cycle\_mesure(contexte,\ config,\ dernier\_status) }
+\DoxyCodeLine{00129\  }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}}) }
+\DoxyCodeLine{00131\  }
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ non\ bloquante\ boucle\ principale\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00134\  }
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_erreurs\_actives(contexte) }
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception: }
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{pass} }
+\DoxyCodeLine{00139\  }
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(parametres.QAI\_INTERVALLE\_ATTENTE) }
+\DoxyCodeLine{00141\  }
+\DoxyCodeLine{00142\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacemain_a8efa7e756b718cc37d57b960117f51fd}\index{main@{main}!initialiser\_application@{initialiser\_application}}
+\index{initialiser\_application@{initialiser\_application}!main@{main}}
+\doxysubsubsection{\texorpdfstring{initialiser\_application()}{initialiser\_application()}}
+{\footnotesize\ttfamily \label{namespacemain_a8efa7e756b718cc37d57b960117f51fd} 
+ tuple initialiser\+\_\+application (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialise l'application QAI.
+
+@details
+La fonction prépare le boîtier avant l'entrée dans la boucle principale.
+Elle vérifie les fichiers indispensables, charge les configurations,
+initialise le matériel, l'étalonnage et le service MQTT.
+
+Une vérification est réalisée sur l'adresse MAC Wi-Fi. Cette adresse sert
+d'identifiant au boîtier dans les échanges MQTT et dans la base serveur. Le
+programme s'arrête si elle est absente afin d'éviter des topics invalides.
+
+@return Tuple contenant le client MQTT, le contexte matériel et la
+configuration partagée du boîtier.
+@raise RuntimeError Si l'adresse MAC Wi-Fi du boîtier est absente.
+@raise Exception Propage toute erreur critique empêchant le démarrage.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{main_8py_source_l00030}{30}} du fichier \doxymbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00030\ \textcolor{keyword}{def\ }initialiser\_application()\ -\/>\ tuple: }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00032\ \textcolor{stringliteral}{\ \ \ \ @brief\ Initialise\ l'application\ QAI. }}
+\DoxyCodeLine{00033\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00034\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00035\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ prépare\ le\ boîtier\ avant\ l'entrée\ dans\ la\ boucle\ principale. }}
+\DoxyCodeLine{00036\ \textcolor{stringliteral}{\ \ \ \ Elle\ vérifie\ les\ fichiers\ indispensables,\ charge\ les\ configurations, }}
+\DoxyCodeLine{00037\ \textcolor{stringliteral}{\ \ \ \ initialise\ le\ matériel,\ l'étalonnage\ et\ le\ service\ MQTT. }}
+\DoxyCodeLine{00038\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00039\ \textcolor{stringliteral}{\ \ \ \ Une\ vérification\ est\ réalisée\ sur\ l'adresse\ MAC\ Wi-\/Fi.\ Cette\ adresse\ sert }}
+\DoxyCodeLine{00040\ \textcolor{stringliteral}{\ \ \ \ d'identifiant\ au\ boîtier\ dans\ les\ échanges\ MQTT\ et\ dans\ la\ base\ serveur.\ Le }}
+\DoxyCodeLine{00041\ \textcolor{stringliteral}{\ \ \ \ programme\ s'arrête\ si\ elle\ est\ absente\ afin\ d'éviter\ des\ topics\ invalides. }}
+\DoxyCodeLine{00042\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00043\ \textcolor{stringliteral}{\ \ \ \ @return\ Tuple\ contenant\ le\ client\ MQTT,\ le\ contexte\ matériel\ et\ la }}
+\DoxyCodeLine{00044\ \textcolor{stringliteral}{\ \ \ \ configuration\ partagée\ du\ boîtier. }}
+\DoxyCodeLine{00045\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ l'adresse\ MAC\ Wi-\/Fi\ du\ boîtier\ est\ absente. }}
+\DoxyCodeLine{00046\ \textcolor{stringliteral}{\ \ \ \ @raise\ Exception\ Propage\ toute\ erreur\ critique\ empêchant\ le\ démarrage. }}
+\DoxyCodeLine{00047\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00048\  }
+\DoxyCodeLine{00049\ \ \ \ \ verifier\_fichiers\_obligatoires() }
+\DoxyCodeLine{00050\  }
+\DoxyCodeLine{00051\ \ \ \ \ config\ =\ charger\_config\_boitier() }
+\DoxyCodeLine{00052\ \ \ \ \ config\_leds\ =\ charger\_config\_leds() }
+\DoxyCodeLine{00053\  }
+\DoxyCodeLine{00054\ \ \ \ \ contexte\ =\ initialiser\_materiel(config\_leds) }
+\DoxyCodeLine{00055\  }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ contexte.get(\textcolor{stringliteral}{"{}mac"{}}): }
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(\textcolor{stringliteral}{"{}Adresse\ MAC\ Wi-\/Fi\ introuvable\ :\ démarrage\ MQTT\ impossible."{}}) }
+\DoxyCodeLine{00058\  }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ contexte.get(\textcolor{stringliteral}{"{}mac\_topic"{}}): }
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ contexte[\textcolor{stringliteral}{"{}mac\_topic"{}}]\ =\ contexte[\textcolor{stringliteral}{"{}mac"{}}].replace(\textcolor{stringliteral}{"{}:"{}},\ \textcolor{stringliteral}{"{}-\/"{}}).lower() }
+\DoxyCodeLine{00061\  }
+\DoxyCodeLine{00062\ \ \ \ \ initialiser\_etalonnage(contexte) }
+\DoxyCodeLine{00063\  }
+\DoxyCodeLine{00064\ \ \ \ \ client\_mqtt\ =\ initialiser\_mqtt(contexte=contexte,\ config=config) }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordflow}{if}\ config.get(\textcolor{stringliteral}{"{}active"{}})\ \textcolor{keywordflow}{is}\ \textcolor{keyword}{True}\ \textcolor{keywordflow}{and}\ config.get(\textcolor{stringliteral}{"{}campagne\_id"{}})\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ activer\_mesure() }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[REPRISE]\ Campagne\ active\ détectée\ :\ reprise\ automatique\ des\ mesures\ après\ démarrage"{}}) }
+\DoxyCodeLine{00068\  }
+\DoxyCodeLine{00069\ \ \ \ \ detecter\_etalonnage\_interrompu() }
+\DoxyCodeLine{00070\  }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordflow}{return}\ client\_mqtt,\ contexte,\ config }
+\DoxyCodeLine{00072\  }
+\DoxyCodeLine{00073\  }
+
+\end{DoxyCode}
+
+
+\label{namespacemain_doc-var-members}
+\Hypertarget{namespacemain_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacemain_a197471687a66687d6754fbd959a7bb02}\index{main@{main}!client\_mqtt@{client\_mqtt}}
+\index{client\_mqtt@{client\_mqtt}!main@{main}}
+\doxysubsubsection{\texorpdfstring{client\_mqtt}{client\_mqtt}}
+{\footnotesize\ttfamily \label{namespacemain_a197471687a66687d6754fbd959a7bb02} 
+main.\+client\+\_\+mqtt}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{main_8py_source_l00145}{145}} du fichier \doxymbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_a52f3deb84051e656bddc1b28f12ccfa5}\index{main@{main}!config@{config}}
+\index{config@{config}!main@{main}}
+\doxysubsubsection{\texorpdfstring{config}{config}}
+{\footnotesize\ttfamily \label{namespacemain_a52f3deb84051e656bddc1b28f12ccfa5} 
+main.\+config}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{main_8py_source_l00145}{145}} du fichier \doxymbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_a1371e96ebb1a6da9322c5c10372e2f55}\index{main@{main}!contexte@{contexte}}
+\index{contexte@{contexte}!main@{main}}
+\doxysubsubsection{\texorpdfstring{contexte}{contexte}}
+{\footnotesize\ttfamily \label{namespacemain_a1371e96ebb1a6da9322c5c10372e2f55} 
+main.\+contexte}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{main_8py_source_l00145}{145}} du fichier \doxymbox{\hyperlink{main_8py_source}{main.\+py}}.
+

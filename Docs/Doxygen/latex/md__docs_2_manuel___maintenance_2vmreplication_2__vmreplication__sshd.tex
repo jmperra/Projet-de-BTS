@@ -1,0 +1,681 @@
+\chapter{Fiche configuration et durcissement du service SSH -\/ vmreplication }
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd}{}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd}\index{Fiche configuration et durcissement du service SSH -\/ vmreplication@{Fiche configuration et durcissement du service SSH -\/ vmreplication}}
+\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2851}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2851}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2852}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2852}
+Le protocole {\bfseries{SSH}} ({\itshape Secure Shell}) permet l\textquotesingle{}administration distante sécurisée d\textquotesingle{}un système Linux. Sur le projet QAI, il est utilisé sur la machine {\bfseries{vmreplication}} pour l\textquotesingle{}administration, la maintenance et la réception du tunnel SSH inverse utilisé par la réplication Maria\+DB.
+
+Cette fiche présente la configuration SSH réellement mise en place sur {\bfseries{vmreplication}}. La machine possède un rôle particulier :\+ elle doit accepter les connexions de l\textquotesingle{}utilisateur technique {\ttfamily replicationtunnel}, utilisé pour établir le tunnel SSH inverse depuis {\bfseries{vmmonitoring}}.
+
+L\textquotesingle{}objectif est donc de renforcer l\textquotesingle{}accès SSH sans bloquer le fonctionnement du tunnel de réplication.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2854}{}\doxysection{\texorpdfstring{1. Contexte de la machine}{1. Contexte de la machine}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2854}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Serveur  &vmreplication  \\
+FQDN  &vmreplication.\+eryann.\+lan  \\
+Rôle  &Serveur de réplication Maria\+DB  \\
+Service SSH  &Open\+SSH server  \\
+Port SSH  &TCP 22  \\
+\end{DoxyTable}
+
+
+La machine {\bfseries{vmreplication}} reçoit le tunnel SSH inverse permettant à Maria\+DB de réplication d\textquotesingle{}accéder au serveur maître sans exposer directement Maria\+DB sur le réseau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2856}{}\doxysection{\texorpdfstring{2. État du service SSH}{2. État du service SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2856}
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ssh}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{●\ ssh.service\ -\/\ OpenBSD\ Secure\ Shell\ server}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded\ (/usr/lib/systemd/system/ssh.service;\ enabled;\ preset:\ enabled)}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)\ since\ Wed\ 2026-\/06-\/10\ 08:55:02\ CEST}
+
+\end{DoxyCode}
+
+
+Le service SSH est actif et lancé automatiquement au démarrage.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2858}{}\doxysection{\texorpdfstring{3. Organisation de la configuration SSH}{3. Organisation de la configuration SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2858}
+Fichier principal :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config}
+
+\end{DoxyCode}
+
+
+Fichier de durcissement utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+Présence vérifiée avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ /etc/ssh/sshd\_config.d/}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2860}{}\doxysection{\texorpdfstring{4. Configuration appliquée sur vmreplication}{4. Configuration appliquée sur vmreplication}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2860}
+Contenu du fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ ============================================================================}
+\DoxyCodeLine{\#\ SSH\ HARDENING\ E6}
+\DoxyCodeLine{\#\ ============================================================================}
+\DoxyCodeLine{}
+\DoxyCodeLine{PermitRootLogin\ no}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Authentification}
+\DoxyCodeLine{PubkeyAuthentication\ yes}
+\DoxyCodeLine{PasswordAuthentication\ no}
+\DoxyCodeLine{PermitEmptyPasswords\ no}
+\DoxyCodeLine{KbdInteractiveAuthentication\ no}
+\DoxyCodeLine{ChallengeResponseAuthentication\ no}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Sessions}
+\DoxyCodeLine{MaxAuthTries\ 3}
+\DoxyCodeLine{MaxSessions\ 2}
+\DoxyCodeLine{LoginGraceTime\ 30}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Timeouts}
+\DoxyCodeLine{ClientAliveInterval\ 300}
+\DoxyCodeLine{ClientAliveCountMax\ 2}
+\DoxyCodeLine{TCPKeepAlive\ no}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Restrictions}
+\DoxyCodeLine{X11Forwarding\ no}
+\DoxyCodeLine{AllowAgentForwarding\ no}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Conserve\ VSCode\ Remote\ /\ tunnels\ SSH}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Logs}
+\DoxyCodeLine{LogLevel\ VERBOSE}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Utilisateur\ autorisé}
+\DoxyCodeLine{AllowUsers\ adminmonitor\ replicationtunnel}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Bannière}
+\DoxyCodeLine{Banner\ /etc/issue.net}
+
+\end{DoxyCode}
+
+
+Cette configuration interdit les accès faibles tout en conservant le forwarding TCP nécessaire au tunnel SSH inverse.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2862}{}\doxysection{\texorpdfstring{5. Interdiction de la connexion directe de root}{5. Interdiction de la connexion directe de root}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2862}
+Directive appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PermitRootLogin\ no}
+
+\end{DoxyCode}
+
+
+Le compte {\ttfamily root} ne peut pas se connecter directement par SSH.
+
+L\textquotesingle{}administration doit passer par l\textquotesingle{}utilisateur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor}
+
+\end{DoxyCode}
+
+
+Cette mesure réduit les risques liés aux attaques ciblant directement le compte {\ttfamily root}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2864}{}\doxysection{\texorpdfstring{6. Authentification par clé SSH uniquement}{6. Authentification par clé SSH uniquement}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2864}
+Directives appliquées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PubkeyAuthentication\ yes}
+\DoxyCodeLine{PasswordAuthentication\ no}
+\DoxyCodeLine{PermitEmptyPasswords\ no}
+\DoxyCodeLine{KbdInteractiveAuthentication\ no}
+\DoxyCodeLine{ChallengeResponseAuthentication\ no}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}authentification par clé publique est activée et l\textquotesingle{}authentification par mot de passe est désactivée.
+
+Cela impose l\textquotesingle{}utilisation d\textquotesingle{}une clé SSH autorisée et réduit fortement les risques d\textquotesingle{}attaque par force brute.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2866}{}\doxysection{\texorpdfstring{7. Restriction des utilisateurs autorisés}{7. Restriction des utilisateurs autorisés}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2866}
+Directive appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowUsers\ adminmonitor\ replicationtunnel}
+
+\end{DoxyCode}
+
+
+Deux utilisateurs sont autorisés à se connecter en SSH :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Utilisateur  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily adminmonitor}  &Administration de la machine  \\
+{\ttfamily replicationtunnel}  &Compte technique utilisé pour le tunnel SSH inverse Maria\+DB  \\
+\end{DoxyTable}
+
+
+Cette configuration est différente de {\bfseries{vmmonitoring}}, car {\bfseries{vmreplication}} doit accepter la connexion du compte technique {\ttfamily replicationtunnel}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2868}{}\doxysection{\texorpdfstring{8. Limitation des tentatives et des sessions}{8. Limitation des tentatives et des sessions}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2868}
+Directives appliquées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MaxAuthTries\ 3}
+\DoxyCodeLine{MaxSessions\ 2}
+\DoxyCodeLine{LoginGraceTime\ 30}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Directive  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily Max\+Auth\+Tries 3}  &Limite à trois essais d\textquotesingle{}authentification  \\
+{\ttfamily Max\+Sessions 2}  &Limite le nombre de sessions simultanées  \\
+{\ttfamily Login\+Grace\+Time 30}  &Ferme la connexion si l\textquotesingle{}authentification dépasse 30 secondes  \\
+\end{DoxyTable}
+
+
+Ces paramètres limitent les abus et réduisent l\textquotesingle{}efficacité des connexions automatisées.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2870}{}\doxysection{\texorpdfstring{9. Gestion des sessions inactives}{9. Gestion des sessions inactives}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2870}
+Directives appliquées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ClientAliveInterval\ 300}
+\DoxyCodeLine{ClientAliveCountMax\ 2}
+\DoxyCodeLine{TCPKeepAlive\ no}
+
+\end{DoxyCode}
+
+
+Le serveur contrôle l\textquotesingle{}activité toutes les 300 secondes. Après deux absences de réponse, la session est fermée.
+
+La fermeture intervient donc après environ dix minutes sans réponse du client.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2872}{}\doxysection{\texorpdfstring{10. Restrictions des fonctionnalités SSH}{10. Restrictions des fonctionnalités SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2872}
+Directives appliquées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{X11Forwarding\ no}
+\DoxyCodeLine{AllowAgentForwarding\ no}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+
+\end{DoxyCode}
+
+
+Le transfert graphique X11 est désactivé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{X11Forwarding\ no}
+
+\end{DoxyCode}
+
+
+Le transfert d\textquotesingle{}agent SSH est désactivé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowAgentForwarding\ no}
+
+\end{DoxyCode}
+
+
+Le forwarding TCP reste autorisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+
+\end{DoxyCode}
+
+
+Ce choix est indispensable sur {\bfseries{vmreplication}}, car cette machine reçoit le tunnel SSH inverse de réplication Maria\+DB.
+
+Il ne faut donc pas ajouter :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DisableForwarding\ yes}
+
+\end{DoxyCode}
+
+
+car cette directive pourrait bloquer le tunnel SSH inverse.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2874}{}\doxysection{\texorpdfstring{11. Cas particulier du tunnel SSH inverse Maria\+DB}{11. Cas particulier du tunnel SSH inverse Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2874}
+Le tunnel SSH inverse est établi depuis {\bfseries{vmmonitoring}} vers {\bfseries{vmreplication}} avec l\textquotesingle{}utilisateur technique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{replicationtunnel}
+
+\end{DoxyCode}
+
+
+Les journaux SSH confirment une connexion par clé publique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Accepted\ publickey\ for\ replicationtunnel\ from\ 192.168.40.178}
+
+\end{DoxyCode}
+
+
+Le principe du tunnel est le suivant :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmreplication:127.0.0.1:13306}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{Tunnel\ SSH\ inverse}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{vmmonitoring:127.0.0.1:3306}
+
+\end{DoxyCode}
+
+
+Le port distant utilisé par le tunnel est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1:13306}
+
+\end{DoxyCode}
+
+
+Cette architecture permet à {\bfseries{vmreplication}} d\textquotesingle{}accéder au serveur Maria\+DB maître sans exposer directement le port Maria\+DB sur le réseau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2876}{}\doxysection{\texorpdfstring{12. Journalisation SSH}{12. Journalisation SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2876}
+Directive appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LogLevel\ VERBOSE}
+
+\end{DoxyCode}
+
+
+Ce niveau de journalisation permet d\textquotesingle{}obtenir davantage d\textquotesingle{}informations sur les connexions SSH, notamment les clés utilisées et les utilisateurs concernés.
+
+Consultation des journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ssh}
+
+\end{DoxyCode}
+
+
+Exemple observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Accepted\ publickey\ for\ adminmonitor\ from\ 192.168.40.178}
+\DoxyCodeLine{Accepted\ publickey\ for\ replicationtunnel\ from\ 192.168.40.178}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2878}{}\doxysection{\texorpdfstring{13. Bannière légale}{13. Bannière légale}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2878}
+Directive appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Banner\ /etc/issue.net}
+
+\end{DoxyCode}
+
+
+Fichier utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/issue.net}
+
+\end{DoxyCode}
+
+
+Contenu observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#}
+\DoxyCodeLine{Accès\ réservé\ aux\ utilisateurs\ autorisés.}
+\DoxyCodeLine{Toute\ activité\ peut\ être\ journalisée.}
+\DoxyCodeLine{\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#}
+
+\end{DoxyCode}
+
+
+Cette bannière rappelle que l\textquotesingle{}accès est réservé aux utilisateurs autorisés et que les activités peuvent être journalisées.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2880}{}\doxysection{\texorpdfstring{14. Vérification de la configuration}{14. Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2880}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2881}{}\doxysubsection{\texorpdfstring{Vérification de la syntaxe}{Vérification de la syntaxe}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2881}
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/t}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+ aucune erreur affichée.
+
+La configuration SSH est donc syntaxiquement valide.\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2882}{}\doxysubsection{\texorpdfstring{Vérification de la configuration effective}{Vérification de la configuration effective}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2882}
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/T}
+
+\end{DoxyCode}
+
+
+Extraits importants observés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{permitrootlogin\ no}
+\DoxyCodeLine{pubkeyauthentication\ yes}
+\DoxyCodeLine{passwordauthentication\ no}
+\DoxyCodeLine{kbdinteractiveauthentication\ no}
+\DoxyCodeLine{permitemptypasswords\ no}
+\DoxyCodeLine{x11forwarding\ no}
+\DoxyCodeLine{allowagentforwarding\ no}
+\DoxyCodeLine{allowtcpforwarding\ yes}
+\DoxyCodeLine{disableforwarding\ no}
+\DoxyCodeLine{loglevel\ VERBOSE}
+\DoxyCodeLine{banner\ /etc/issue.net}
+\DoxyCodeLine{allowusers\ adminmonitor}
+\DoxyCodeLine{allowusers\ replicationtunnel}
+
+\end{DoxyCode}
+
+
+Ces valeurs confirment que le durcissement SSH est appliqué et que le forwarding TCP reste disponible.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2884}{}\doxysection{\texorpdfstring{15. Filtrage réseau avec UFW}{15. Filtrage réseau avec UFW}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2884}
+Le pare-\/feu UFW est actif sur {\bfseries{vmreplication}}.
+
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+
+
+État observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status:\ active}
+\DoxyCodeLine{Logging:\ on\ (low)}
+\DoxyCodeLine{Default:\ deny\ (incoming),\ allow\ (outgoing),\ disabled\ (routed)}
+
+\end{DoxyCode}
+
+
+Règles observées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/tcp\ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ Anywhere\ \ \ \ \ \ \ \ \#\ SSH}
+\DoxyCodeLine{10050/tcp\ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.20.22}
+\DoxyCodeLine{22/tcp\ (v6)\ \ \ ALLOW\ IN\ \ \ \ Anywhere\ (v6)\ \ \ \#\ SSH}
+
+\end{DoxyCode}
+
+
+Une règle de forwarding est également présente :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22\ 10051/tcp\ ALLOW\ FWD\ 192.168.40.179}
+
+\end{DoxyCode}
+
+
+Le port SSH est donc actuellement autorisé depuis toutes les adresses IPv4 et IPv6. La sécurité de l\textquotesingle{}accès repose alors principalement sur le durcissement SSH, l\textquotesingle{}authentification par clé et la restriction des utilisateurs.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2886}{}\doxysection{\texorpdfstring{16. Synthèse de sécurité}{16. Synthèse de sécurité}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2886}
+La configuration actuelle de {\bfseries{vmreplication}} permet :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}interdire la connexion directe de {\ttfamily root} ;
+\item d\textquotesingle{}imposer l\textquotesingle{}authentification par clé SSH ;
+\item de désactiver l\textquotesingle{}authentification par mot de passe ;
+\item d\textquotesingle{}interdire les mots de passe vides ;
+\item de limiter les utilisateurs autorisés à {\ttfamily adminmonitor} et {\ttfamily replicationtunnel} ;
+\item de limiter les tentatives d\textquotesingle{}authentification ;
+\item de limiter les sessions simultanées ;
+\item de fermer les sessions inactives ;
+\item de désactiver le transfert X11 ;
+\item de désactiver le transfert d\textquotesingle{}agent SSH ;
+\item de conserver le forwarding TCP nécessaire au tunnel Maria\+DB ;
+\item de journaliser plus précisément les connexions ;
+\item d\textquotesingle{}afficher une bannière légale ;
+\item d\textquotesingle{}activer le filtrage réseau avec UFW.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2888}{}\doxysection{\texorpdfstring{17. Points à ne pas modifier sans test}{17. Points à ne pas modifier sans test}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2888}
+Les directives suivantes ne doivent pas être modifiées sans vérifier les impacts :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+
+\end{DoxyCode}
+
+
+et :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{disableforwarding\ no}
+
+\end{DoxyCode}
+
+
+Il ne faut pas ajouter :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DisableForwarding\ yes}
+
+\end{DoxyCode}
+
+
+sur {\bfseries{vmreplication}}, car cela pourrait empêcher le fonctionnement du tunnel SSH inverse Maria\+DB.
+
+Il ne faut pas non plus retirer l\textquotesingle{}utilisateur suivant sans test :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{replicationtunnel}
+
+\end{DoxyCode}
+
+
+car il est utilisé pour la connexion technique du tunnel de réplication.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2890}{}\doxysection{\texorpdfstring{18. Commandes de contrôle récapitulatives}{18. Commandes de contrôle récapitulatives}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2890}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2891}{}\doxysubsection{\texorpdfstring{Vérifier le service SSH}{Vérifier le service SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2891}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ssh}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2892}{}\doxysubsection{\texorpdfstring{Vérifier la syntaxe SSH}{Vérifier la syntaxe SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2892}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/t}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2893}{}\doxysubsection{\texorpdfstring{Afficher la configuration effective}{Afficher la configuration effective}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2893}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/T}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2894}{}\doxysubsection{\texorpdfstring{Afficher uniquement les paramètres de forwarding}{Afficher uniquement les paramètres de forwarding}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2894}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/T\ |\ grep\ forwarding}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2895}{}\doxysubsection{\texorpdfstring{Consulter la configuration de durcissement}{Consulter la configuration de durcissement}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2895}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/ssh/sshd\_config.d/99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2896}{}\doxysubsection{\texorpdfstring{Consulter la bannière SSH}{Consulter la bannière SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2896}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/issue.net}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2897}{}\doxysubsection{\texorpdfstring{Consulter les journaux SSH}{Consulter les journaux SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2897}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ssh}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2898}{}\doxysubsection{\texorpdfstring{Vérifier UFW}{Vérifier UFW}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2898}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2900}{}\doxysection{\texorpdfstring{19. Récapitulatif}{19. Récapitulatif}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2900}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2901}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2901}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+ssh/\+sshd\+\_\+config}  &Configuration principale du serveur SSH  \\
+{\ttfamily /\+etc/\+ssh/\+sshd\+\_\+config.d/\+99-\/e6-\/hardening.\+conf}  &Fichier de durcissement SSH E6  \\
+{\ttfamily /\+etc/\+issue.net}  &Bannière légale SSH  \\
+{\ttfamily /\+home/\+adminmonitor/\+.ssh/\+authorized\+\_\+keys}  &Clés publiques autorisées pour l\textquotesingle{}utilisateur adminmonitor  \\
+{\ttfamily /\+home/\+replicationtunnel/\+.ssh/\+authorized\+\_\+keys}  &Clé publique autorisée pour le compte technique du tunnel  \\
+{\ttfamily /\+var/\+log/\+auth.log}  &Journaux d\textquotesingle{}authentification, selon configuration système  \\
+{\ttfamily /\+var/\+log/\+syslog}  &Journaux système, selon configuration système  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2902}{}\doxysubsection{\texorpdfstring{Paramètres SSH importants}{Paramètres SSH importants}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2902}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Directive  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily Permit\+Root\+Login}  &{\ttfamily no}  &Interdit la connexion directe de root  \\
+{\ttfamily Pubkey\+Authentication}  &{\ttfamily yes}  &Autorise l\textquotesingle{}authentification par clé  \\
+{\ttfamily Password\+Authentication}  &{\ttfamily no}  &Désactive les mots de passe SSH  \\
+{\ttfamily Kbd\+Interactive\+Authentication}  &{\ttfamily no}  &Désactive l\textquotesingle{}authentification interactive  \\
+{\ttfamily Allow\+Users}  &{\ttfamily adminmonitor replicationtunnel}  &Limite les utilisateurs autorisés  \\
+{\ttfamily Max\+Auth\+Tries}  &{\ttfamily 3}  &Limite les essais d\textquotesingle{}authentification  \\
+{\ttfamily Max\+Sessions}  &{\ttfamily 2}  &Limite les sessions simultanées  \\
+{\ttfamily Client\+Alive\+Interval}  &{\ttfamily 300}  &Contrôle l\textquotesingle{}activité toutes les 5 minutes  \\
+{\ttfamily Client\+Alive\+Count\+Max}  &{\ttfamily 2}  &Ferme après deux absences de réponse  \\
+{\ttfamily X11\+Forwarding}  &{\ttfamily no}  &Désactive le transfert X11  \\
+{\ttfamily Allow\+Agent\+Forwarding}  &{\ttfamily no}  &Désactive le transfert d\textquotesingle{}agent SSH  \\
+{\ttfamily Allow\+Tcp\+Forwarding}  &{\ttfamily yes}  &Conserve les tunnels TCP nécessaires  \\
+{\ttfamily Log\+Level}  &{\ttfamily VERBOSE}  &Renforce la journalisation  \\
+{\ttfamily Banner}  &{\ttfamily /\+etc/\+issue.net}  &Affiche la bannière légale  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2904}{}\doxysection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd_autotoc_md2904}
+Le service SSH de {\bfseries{vmreplication}} est durci tout en restant compatible avec le fonctionnement de la réplication Maria\+DB.
+
+L\textquotesingle{}accès direct au compte {\ttfamily root} est interdit, l\textquotesingle{}authentification par mot de passe est désactivée, les connexions sont limitées aux utilisateurs {\ttfamily adminmonitor} et {\ttfamily replicationtunnel}, et la journalisation SSH est renforcée.
+
+La conservation du forwarding TCP avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+
+\end{DoxyCode}
+
+
+est volontaire et nécessaire, car {\bfseries{vmreplication}} reçoit le tunnel SSH inverse utilisé pour la réplication Maria\+DB.
+
+La configuration actuelle représente donc un compromis adapté entre sécurité, administration et continuité du service de réplication. 

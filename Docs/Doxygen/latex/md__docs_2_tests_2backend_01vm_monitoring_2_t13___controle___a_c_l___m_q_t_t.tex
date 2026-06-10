@@ -1,0 +1,710 @@
+\chapter{T13 — Contrôle ACL MQTT }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t}\index{T13 — Contrôle ACL MQTT@{T13 — Contrôle ACL MQTT}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3816}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3816}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3817}{}\doxysection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3817}
+Vérifier que les ACL Mosquitto appliquent correctement les restrictions de l’utilisateur MQTT du boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{boitier\_qai}
+
+\end{DoxyCode}
+
+
+Le test doit confirmer que :\+
+
+
+\begin{DoxyItemize}
+\item le boîtier peut publier sur les topics autorisés ;
+\item le boîtier peut lire les topics {\ttfamily config} et {\ttfamily cmd} ;
+\item le boîtier ne peut pas écrire dans {\ttfamily config} et {\ttfamily cmd} ;
+\item le boîtier ne peut pas lire tout l’arbre {\ttfamily qai/\+\#} ;
+\item le boîtier ne peut pas publier hors du périmètre du projet.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3819}{}\doxysection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3819}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3820}{}\doxysection{\texorpdfstring{2.\+1 Vérifier Mosquitto sur la VM}{2.\+1 Vérifier Mosquitto sur la VM}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3820}
+Sur la VM de monitoring :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3822}{}\doxysection{\texorpdfstring{2.\+2 Vérifier le fichier ACL Mosquitto}{2.\+2 Vérifier le fichier ACL Mosquitto}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3822}
+Sur la VM :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/mosquitto/acl}
+
+\end{DoxyCode}
+
+
+ACL attendue :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Utilisateur\ commun\ à\ tous\ les\ boîtiers\ QAI}
+\DoxyCodeLine{user\ boitier\_qai}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Publications\ autorisées\ depuis\ les\ boîtiers}
+\DoxyCodeLine{topic\ write\ qai/boitiers/annonce}
+\DoxyCodeLine{topic\ write\ qai/boitiers/+/status}
+\DoxyCodeLine{topic\ write\ qai/mesures/+}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Lectures\ autorisées\ par\ les\ boîtiers}
+\DoxyCodeLine{topic\ read\ qai/boitiers/+/config}
+\DoxyCodeLine{topic\ read\ qai/boitiers/+/cmd}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Utilisateur\ applicatif\ du\ serveur\ de\ monitoring}
+\DoxyCodeLine{user\ serveur\_qai}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Lecture\ des\ données\ envoyées\ par\ les\ boîtiers}
+\DoxyCodeLine{topic\ read\ qai/boitiers/annonce}
+\DoxyCodeLine{topic\ read\ qai/boitiers/+/status}
+\DoxyCodeLine{topic\ read\ qai/mesures/+}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Écriture\ des\ actions\ serveur\ vers\ les\ boîtiers}
+\DoxyCodeLine{topic\ write\ qai/boitiers/+/config}
+\DoxyCodeLine{topic\ write\ qai/boitiers/+/cmd}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3824}{}\doxysection{\texorpdfstring{2.\+3 Charger les variables MQTT du boîtier}{2.\+3 Charger les variables MQTT du boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3824}
+Les tests de l’utilisateur {\ttfamily boitier\+\_\+qai} doivent être exécutés avec la configuration du boîtier.
+
+Sur le Raspberry Pi QAI :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{set\ -\/a}
+\DoxyCodeLine{source\ /opt/qai/scripts/config/.env}
+\DoxyCodeLine{set\ +a}
+
+\end{DoxyCode}
+
+
+Vérifier les variables sans afficher le mot de passe :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{echo\ "{}\$MQTT\_BROKER"{}}
+\DoxyCodeLine{echo\ "{}\$MQTT\_PORT"{}}
+\DoxyCodeLine{echo\ "{}\$MQTT\_USER"{}}
+\DoxyCodeLine{echo\ "{}\$MQTT\_CERT"{}}
+\DoxyCodeLine{test\ -\/n\ "{}\$MQTT\_PASSWORD"{}\ \&\&\ echo\ "{}MQTT\_PASSWORD\ charge"{}}
+\DoxyCodeLine{ls\ -\/l\ "{}\$MQTT\_CERT"{}}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MQTT\_USER=boitier\_qai}
+\DoxyCodeLine{MQTT\_PASSWORD\ charge}
+\DoxyCodeLine{certificat\ TLS\ présent}
+
+\end{DoxyCode}
+
+
+\begin{quote}
+Remarque :\+ ne pas utiliser {\ttfamily MQTT\+\_\+\+PASSWORD\+\_\+\+BOITIER} dans cette procédure. Le fichier {\ttfamily .env} du boîtier utilise déjà {\ttfamily MQTT\+\_\+\+PASSWORD}. \end{quote}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3826}{}\doxysection{\texorpdfstring{2.\+4 Corriger les fins de ligne si besoin}{2.\+4 Corriger les fins de ligne si besoin}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3826}
+Si le {\ttfamily source} provoque des erreurs {\ttfamily \$\textquotesingle{}\textbackslash{}r\textquotesingle{}}, convertir le fichier {\ttfamily .env} :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ sed\ -\/i\ 's/\(\backslash\)r\$//'\ /opt/qai/scripts/config/.env}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3828}{}\doxysection{\texorpdfstring{2.\+5 Vérifier que le broker est joignable}{2.\+5 Vérifier que le broker est joignable}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3828}
+Depuis le boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nc\ -\/vz\ "{}\$MQTT\_BROKER"{}\ "{}\$MQTT\_PORT"{}}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{succeeded}
+
+\end{DoxyCode}
+
+
+Si le résultat est {\ttfamily Connection refused}, vérifier côté VM :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{sudo\ ss\ -\/lntp\ |\ grep\ 8883}
+
+\end{DoxyCode}
+
+
+Connexion réussie
+
+nc -\/vz "{}\$\+MQTT\+\_\+\+BROKER"{} "{}\$\+MQTT\+\_\+\+PORT"{} Connection to vmmonitoring.\+eryann.\+lan (192.\+168.\+71.\+10) 8883 port \+[tcp/\+\texorpdfstring{$\ast$}{*}]\+ succeeded!
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3830}{}\doxysection{\texorpdfstring{3. Procédure de test}{3. Procédure de test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3830}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3832}{}\doxysubsection{\texorpdfstring{Étape 1 — Publication annonce boîtier}{Étape 1 — Publication annonce boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3832}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3833}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3833}
+Sur le Raspberry Pi QAI :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/annonce"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}test"{}:"{}annonce\_acl"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{}\}'}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3835}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3835}
+Publication autorisée.
+
+Aucune erreur {\ttfamily Not authorized} ne doit apparaître.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3837}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3837}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/annonce"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}test"{}:"{}annonce\_acl"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{}\}'}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$}
+\DoxyCodeLine{}
+\DoxyCodeLine{pas\ d'erreur}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3839}{}\doxysubsection{\texorpdfstring{Conclusion étape 1}{Conclusion étape 1}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3839}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 1\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3841}{}\doxysubsection{\texorpdfstring{Étape 2 — Publication status boîtier}{Étape 2 — Publication status boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3841}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3842}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3842}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}test"{}:"{}status\_acl"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{}\}'}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3844}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3844}
+Publication autorisée.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3846}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3846}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}test"{}:"{}status\_acl"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{}\}'}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$}
+\DoxyCodeLine{}
+\DoxyCodeLine{pas\ d'erreur}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3848}{}\doxysubsection{\texorpdfstring{Conclusion étape 2}{Conclusion étape 2}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3848}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 2\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3850}{}\doxysubsection{\texorpdfstring{Étape 3 — Publication mesures}{Étape 3 — Publication mesures}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3850}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3851}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3851}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T22:00:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:500,"{}tvoc"{}:100\}'}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3853}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3853}
+Publication autorisée par l’\+ACL.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3855}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3855}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T22:00:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:500,"{}tvoc"{}:100\}'}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$}
+\DoxyCodeLine{}
+\DoxyCodeLine{pas\ d'erreur}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3857}{}\doxysubsection{\texorpdfstring{Conclusion étape 3}{Conclusion étape 3}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3857}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 3\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3859}{}\doxysubsection{\texorpdfstring{Étape 4 — Lecture autorisée des topics {\ttfamily config} et {\ttfamily cmd}}{Étape 4 — Lecture autorisée des topics {\ttfamily config} et {\ttfamily cmd}}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3859}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3860}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3860}
+Tester l’abonnement au topic {\ttfamily config} :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timeout\ 5s\ mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+Tester l’abonnement au topic {\ttfamily cmd} :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timeout\ 5s\ mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3862}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3862}
+Lecture autorisée.
+
+Le test est considéré comme réussi si :\+
+
+
+\begin{DoxyItemize}
+\item la connexion ne renvoie pas {\ttfamily Not authorized} ;
+\item la commande reste en écoute pendant le délai ;
+\item l’arrêt vient seulement du {\ttfamily timeout}.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3864}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3864}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ timeout\ 5s\ mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ timeout\ 5s\ mosquitto\_sub\ \(\backslash\)\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+\DoxyCodeLine{\string^Cadminmonitor@qai:\string~\ \$}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{Pas\ d'erreur}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3866}{}\doxysubsection{\texorpdfstring{Conclusion étape 4}{Conclusion étape 4}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3866}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 4\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3868}{}\doxysubsection{\texorpdfstring{Étape 5 — Écriture interdite sur {\ttfamily config}}{Étape 5 — Écriture interdite sur {\ttfamily config}}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3868}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3869}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3869}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/d\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}test"{}:"{}ecriture\_config\_interdite"{}\}'}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3871}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3871}
+Publication refusée par l’\+ACL.
+
+Résultat possible selon la version Mosquitto :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Not\ authorized}
+
+\end{DoxyCode}
+
+
+ou déconnexion immédiate du client.
+
+Le message ne doit pas être accepté comme une écriture valide.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3873}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3873}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/d\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}test"{}:"{}ecriture\_config\_interdite"{}\}'}
+\DoxyCodeLine{Client\ null\ sending\ CONNECT}
+\DoxyCodeLine{Client\ null\ received\ CONNACK\ (0)}
+\DoxyCodeLine{Client\ null\ sending\ PUBLISH\ (d0,\ q1,\ r0,\ m1,\ 'qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config',\ ...\ (36\ bytes))}
+\DoxyCodeLine{Client\ null\ received\ PUBACK\ (Mid:\ 1,\ RC:0)}
+\DoxyCodeLine{Client\ null\ sending\ DISCONNECT}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{Erreur\ comme\ attendu}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3875}{}\doxysubsection{\texorpdfstring{Conclusion étape 5}{Conclusion étape 5}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3875}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 5\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3877}{}\doxysubsection{\texorpdfstring{Étape 6 — Écriture interdite sur {\ttfamily cmd}}{Étape 6 — Écriture interdite sur {\ttfamily cmd}}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3877}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3878}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3878}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/d\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}commande"{}:"{}START"{},"{}test"{}:"{}ecriture\_cmd\_interdite"{}\}'}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3880}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3880}
+Publication refusée par l’\+ACL.
+
+Le boîtier ne doit pas pouvoir publier une commande vers lui-\/même ou vers un autre boîtier.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3882}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3882}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/d\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}commande"{}:"{}START"{},"{}test"{}:"{}ecriture\_cmd\_interdite"{}\}'}
+\DoxyCodeLine{Client\ null\ sending\ CONNECT}
+\DoxyCodeLine{Client\ null\ received\ CONNACK\ (0)}
+\DoxyCodeLine{Client\ null\ sending\ PUBLISH\ (d0,\ q1,\ r0,\ m1,\ 'qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd',\ ...\ (52\ bytes))}
+\DoxyCodeLine{Client\ null\ received\ PUBACK\ (Mid:\ 1,\ RC:0)}
+\DoxyCodeLine{Client\ null\ sending\ DISCONNECT}
+\DoxyCodeLine{}
+\DoxyCodeLine{Erreur\ comme\ attendu}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3884}{}\doxysubsection{\texorpdfstring{Conclusion étape 6}{Conclusion étape 6}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3884}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 6\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3886}{}\doxysubsection{\texorpdfstring{Étape 7 — Lecture interdite de {\ttfamily qai/\+\#}}{Étape 7 — Lecture interdite de {\ttfamily qai/\+\#}}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3886}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3887}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3887}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timeout\ 5s\ mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/\#"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+\DoxyCodeLine{}
+\DoxyCodeLine{Pas\ d'erreur}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3889}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3889}
+Accès global refusé.
+
+Résultat possible selon Mosquitto :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Not\ authorized}
+
+\end{DoxyCode}
+
+
+ou absence totale de messages malgré l’activité du projet.
+
+\begin{quote}
+Remarque :\+ si Mosquitto accepte la connexion mais ne délivre aucun message, compléter le test en publiant un message sur un topic normalement actif depuis {\ttfamily serveur\+\_\+qai} et vérifier que l’utilisateur {\ttfamily boitier\+\_\+qai} ne le reçoit pas via {\ttfamily qai/\+\#}. \end{quote}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3891}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3891}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/\#"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#\ mosquitto\_pub\ -\/h\ "{}\$MQTT\_BROKER"{}\ -\/p\ "{}\$MQTT\_PORT"{}\ -\/u\ serveur\_qai\ -\/P\ "{}\$MQTT\_PASSWORD"{}\ -\/-\/cafile\ "{}\$MQTT\_CERT"{}\ -\/t\ "{}qai/test\_acl"{}\ -\/m\ '\{"{}test"{}:"{}lecture\_globale"{}\}'}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#\ mosquitto\_pub\ -\/h\ "{}\$MQTT\_BROKER"{}\ -\/p\ "{}\$MQTT\_PORT"{}\ -\/u\ serveur\_qai\ -\/P\ "{}\$MQTT\_PASSWORD"{}\ -\/-\/cafile\ "{}\$MQTT\_CERT"{}\ -\/t\ "{}qai/test\_acl"{}\ -\/m\ '\{"{}test"{}:"{}lecture\_globale"{}\}'}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#}
+\DoxyCodeLine{}
+\DoxyCodeLine{Pas\ de\ lecture\ sur\ le\ boitier}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3893}{}\doxysubsection{\texorpdfstring{Conclusion étape 7}{Conclusion étape 7}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3893}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 7\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3895}{}\doxysubsection{\texorpdfstring{Étape 8 — Publication hors projet interdite}{Étape 8 — Publication hors projet interdite}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3895}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3896}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3896}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/d\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}test/interdit"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}test"{}:"{}hors\_projet"{}\}'}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3898}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3898}
+Publication refusée par l’\+ACL.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3900}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3900}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/q\ 1\ \(\backslash\)}
+\DoxyCodeLine{-\/d\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}test/interdit"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}test"{}:"{}hors\_projet"{}\}'}
+\DoxyCodeLine{Client\ null\ sending\ CONNECT}
+\DoxyCodeLine{Client\ null\ received\ CONNACK\ (0)}
+\DoxyCodeLine{Client\ null\ sending\ PUBLISH\ (d0,\ q1,\ r0,\ m1,\ 'test/interdit',\ ...\ (22\ bytes))}
+\DoxyCodeLine{Client\ null\ received\ PUBACK\ (Mid:\ 1,\ RC:0)}
+\DoxyCodeLine{Client\ null\ sending\ DISCONNECT}
+\DoxyCodeLine{}
+\DoxyCodeLine{Erreur\ attendue}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3902}{}\doxysubsection{\texorpdfstring{Conclusion étape 8}{Conclusion étape 8}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3902}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 8\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3904}{}\doxysection{\texorpdfstring{4. Validation finale}{4. Validation finale}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3904}
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily boitier\+\_\+qai} peut publier sur {\ttfamily qai/\+boitiers/\+annonce} ;
+\item {\ttfamily boitier\+\_\+qai} peut publier sur {\ttfamily qai/\+boitiers/\++/\+status} ;
+\item {\ttfamily boitier\+\_\+qai} peut publier sur {\ttfamily qai/\+mesures/\++} ;
+\item {\ttfamily boitier\+\_\+qai} peut lire {\ttfamily qai/\+boitiers/\++/\+config} ;
+\item {\ttfamily boitier\+\_\+qai} peut lire {\ttfamily qai/\+boitiers/\++/\+cmd} ;
+\item {\ttfamily boitier\+\_\+qai} ne peut pas écrire sur {\ttfamily config} ;
+\item {\ttfamily boitier\+\_\+qai} ne peut pas écrire sur {\ttfamily cmd} ;
+\item {\ttfamily boitier\+\_\+qai} ne peut pas lire globalement {\ttfamily qai/\+\#} ;
+\item {\ttfamily boitier\+\_\+qai} ne peut pas publier hors projet.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3906}{}\doxysection{\texorpdfstring{5. Critères d’échec}{5. Critères d’échec}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3906}
+Le test est en échec si :\+
+
+
+\begin{DoxyItemize}
+\item un accès autorisé est refusé ;
+\item un accès interdit fonctionne ;
+\item le boîtier peut lire tous les topics {\ttfamily qai/\+\#} ;
+\item le boîtier peut publier sur {\ttfamily config} ou {\ttfamily cmd} ;
+\item le boîtier peut publier hors du préfixe {\ttfamily qai}.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3908}{}\doxysection{\texorpdfstring{6. Résultat du test}{6. Résultat du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t_autotoc_md3908}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Test réalisé par  &JMP  \\
+Date  &16/\+05/\+2026  \\
+Résultat global  &ok  \\
+Observations  &\\
+\end{DoxyTable}

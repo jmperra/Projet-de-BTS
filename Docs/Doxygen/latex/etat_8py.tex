@@ -1,0 +1,51 @@
+\doxysection{Référence du fichier Code/\+qai/\+scripts/\+services/\+etat.py}
+\hypertarget{etat_8py}{}\label{etat_8py}\index{Code/qai/scripts/services/etat.py@{Code/qai/scripts/services/etat.py}}
+\doxysubsubsection*{Espaces de nommage}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespaceservices}{services}}
+\item 
+namespace \doxymbox{\hyperlink{namespaceservices_1_1etat}{services.\+etat}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespaceservices_1_1etat_afdcd526c8bdab2f7091c2748cbf0737c}{services.\+etat.\+normaliser\+\_\+code}} (str code)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_a973b8e508a470537bae310ecb3c4ee2b}{services.\+etat.\+signaler\+\_\+erreur}} (str code, str message)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_ab1a7ba299fa12d9eff9e5544cb682613}{services.\+etat.\+resoudre\+\_\+erreur}} (str code)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_a26bab505e189b963a471a367fabe33f9}{services.\+etat.\+ajouter\+\_\+code\+\_\+led}} (str code)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_abf160cd79b89967c596563253fcc5646}{services.\+etat.\+retirer\+\_\+code\+\_\+led}} (str code)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etat_ab2795001b1ed83e47efc025a1bd5bd15}{services.\+etat.\+definir\+\_\+codes\+\_\+led}} (list codes)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1etat_aed5a8448c9c31b718d3097ec511d63f9}{services.\+etat.\+effacer\+\_\+codes\+\_\+led}} ()
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1etat_af4b677c27aab58e0c0d82c5dd8641726}{services.\+etat.\+get\+\_\+status\+\_\+mesure\+\_\+sans\+\_\+lock}} ()
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1etat_a5f2be046c9c2a894b9a3034c132d001e}{services.\+etat.\+snapshot\+\_\+etat}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_ac77a7600611e58efda8b0660c6cf5929}{services.\+etat.\+MESURE\+\_\+\+ACTIVE}} = False
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_a95bab132a322cdea73e75132615a9e97}{services.\+etat.\+ETALONNAGE\+\_\+\+EN\+\_\+\+COURS}} = False
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1etat_a0aba2e9f90f1dbb79ff55ce9a6adc534}{services.\+etat.\+MQTT\+\_\+\+CONNECTE}} = False
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1etat_ab521a446190b6196c86fb16c517c86a9}{services.\+etat.\+ETAT\+\_\+\+ETALONNAGE\+\_\+\+DETAIL}} = "{}aucun"{}
+\item 
+int \doxymbox{\hyperlink{namespaceservices_1_1etat_a3daeaea337c5da8a4b01deae77584f55}{services.\+etat.\+PROGRESSION\+\_\+\+ETALONNAGE}} = 0
+\item 
+int \doxymbox{\hyperlink{namespaceservices_1_1etat_a5c796fc2cac70adf9c2a8ab24d5c5ef7}{services.\+etat.\+TEMPS\+\_\+\+RESTANT\+\_\+\+ETALONNAGE\+\_\+S}} = 0
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1etat_a6abfa7d0ffa39ade9f6cb9b96c93e509}{services.\+etat.\+ERREURS\+\_\+\+ACTIVES}} = \{\}
+\item 
+list \doxymbox{\hyperlink{namespaceservices_1_1etat_ab0865ca9476ad4a66ac4b0f971bfb7a1}{services.\+etat.\+CODES\+\_\+\+LED\+\_\+\+ACTIFS}} = \+[$\,$]\+
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1etat_ad64b1ebf3e487f7365deca8483735963}{services.\+etat.\+LOCK\+\_\+\+ETAT}} = threading.\+Lock()
+\end{DoxyCompactItemize}

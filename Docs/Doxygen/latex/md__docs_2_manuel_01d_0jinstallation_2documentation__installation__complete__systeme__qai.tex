@@ -1,0 +1,934 @@
+\chapter{Guide d’installation du système de mesure de la qualité de l’air intérieur }
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai}{}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai}\index{Guide d’installation du système de mesure de la qualité de l’air intérieur@{Guide d’installation du système de mesure de la qualité de l’air intérieur}}
+\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md151}%
+\Hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md151}%
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md152}{}\doxysection{\texorpdfstring{Projet BTS CIEL – Option IR}{Projet BTS CIEL – Option IR}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md152}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md153}{}\doxysubsection{\texorpdfstring{Jean‑\+Michel Perra – Session 2026}{Jean‑\+Michel Perra – Session 2026}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md153}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md155}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md155}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md156}{}\doxysubsection{\texorpdfstring{1.\+1 Objectif du document}{1.\+1 Objectif du document}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md156}
+Ce document décrit l’installation complète de l’infrastructure du projet E6 « Système de mesure de la qualité de l’air intérieur ».
+
+Il détaille :\+
+
+
+\begin{DoxyItemize}
+\item l’installation de l’hyperviseur Proxmox ;
+\item la configuration réseau ;
+\item l’installation des machines virtuelles ;
+\item l’installation du serveur de monitoring ;
+\item l’installation du serveur de réplication ;
+\item l’installation du boîtier Raspberry Pi QAI ;
+\item l’installation des services MQTT, Maria\+DB et Node‑\+RED ;
+\item la configuration des services systemd ;
+\item les règles de sécurité et de filtrage réseau.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md158}{}\doxysection{\texorpdfstring{2. Architecture générale}{2. Architecture générale}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md158}
+Le projet repose sur quatre systèmes principaux :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Système  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+Proxmox VE  &Hyperviseur et routage réseau  \\
+vm\+Monitoring  &Supervision, MQTT, Node‑\+RED, Maria\+DB  \\
+vm\+Replication  &Réplication Maria\+DB  \\
+Raspberry Pi QAI  &Mesure CO₂ /\+ TVOC  \\
+\end{DoxyTable}
+
+
+L’architecture repose sur plusieurs réseaux segmentés :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Usage  \\
+192.\+168.\+40.\+0/\+24  &Réseau infrastructure  \\
+192.\+168.\+70.\+0/\+24  &Réseau IoT principal  \\
+192.\+168.\+71.\+0/\+24  &Réseau interne monitoring  \\
+192.\+168.\+72.\+0/\+30  &Réseau administration  \\
+192.\+168.\+73.\+0/\+24  &Réseau public isolé  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md160}{}\doxysection{\texorpdfstring{3. Installation de Proxmox VE}{3. Installation de Proxmox VE}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md160}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md161}{}\doxysubsection{\texorpdfstring{3.\+1 Préparation du serveur}{3.\+1 Préparation du serveur}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md161}
+Configuration matérielle utilisée :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Hyperviseur  &Proxmox VE 9  \\
+Nom  &opti2.\+eryann.\+lan  \\
+OS  &Debian 13 /\+ Proxmox  \\
+Adresse IP  &192.\+168.\+40.\+178  \\
+\end{DoxyTable}
+
+
+Services principaux détectés :\+
+
+
+\begin{DoxyItemize}
+\item pveproxy ;
+\item pvedaemon ;
+\item pve-\/firewall ;
+\item dnsmasq ;
+\item hostapd ;
+\item chrony ;
+\item nftables.
+\end{DoxyItemize}
+
+fileciteturn0file2
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md163}{}\doxysubsection{\texorpdfstring{3.\+2 Installation de Proxmox}{3.\+2 Installation de Proxmox}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md163}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md164}{}\doxysubsubsection{\texorpdfstring{Téléchargement de l’\+ISO}{Téléchargement de l’\+ISO}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md164}
+Télécharger l’image ISO depuis :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{https://www.proxmox.com}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md165}{}\doxysubsubsection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md165}
+
+\begin{DoxyEnumerate}
+\item Démarrer sur l’\+ISO ;
+\item Choisir « Install Proxmox VE » ;
+\item Configurer le disque ;
+\item Définir le mot de passe root ;
+\item Configurer le réseau principal.
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md167}{}\doxysubsection{\texorpdfstring{3.\+3 Configuration réseau Proxmox}{3.\+3 Configuration réseau Proxmox}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md167}
+Interfaces utilisées :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Interface  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+vmbr0  &Réseau infrastructure  \\
+vmbr1  &Réseau monitoring  \\
+wlp2s0  &Point d’accès IoT  \\
+wlp2s0\+\_\+admin  &Réseau administration  \\
+wlx40ed00ef7c57  &Réseau public  \\
+\end{DoxyTable}
+
+
+fileciteturn0file2
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md169}{}\doxysubsection{\texorpdfstring{3.\+4 Installation des points d’accès Wi‑\+Fi}{3.\+4 Installation des points d’accès Wi‑\+Fi}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md169}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md170}{}\doxysubsubsection{\texorpdfstring{Installation des paquets}{Installation des paquets}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md170}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ hostapd\ dnsmasq}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md172}{}\doxysubsubsection{\texorpdfstring{Activation des services}{Activation des services}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md172}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ enable\ hostapd-\/iot.service}
+\DoxyCodeLine{systemctl\ enable\ hostapd-\/clients.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md174}{}\doxysubsection{\texorpdfstring{3.\+5 Configuration NAT et routage}{3.\+5 Configuration NAT et routage}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md174}
+Le routage est réalisé via nftables.
+
+Exemple de règle NAT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ saddr\ 192.168.70.0/24\ oifname\ "{}vmbr0"{}\ masquerade}
+
+\end{DoxyCode}
+
+
+Réseaux autorisés :\+
+
+
+\begin{DoxyItemize}
+\item accès MQTT vers vm\+Monitoring ;
+\item accès HTTPS vers le dashboard ;
+\item accès SSH depuis le réseau administration.
+\end{DoxyItemize}
+
+fileciteturn0file2
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md176}{}\doxysection{\texorpdfstring{4. Installation de la machine virtuelle vm\+Monitoring}{4. Installation de la machine virtuelle vm\+Monitoring}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md176}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md177}{}\doxysubsection{\texorpdfstring{4.\+1 Présentation}{4.\+1 Présentation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md177}
+Caractéristiques de la VM :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Nom  &vmmonitoring.\+eryann.\+lan  \\
+Adresse IP  &192.\+168.\+71.\+10  \\
+OS  &Debian 13  \\
+\end{DoxyTable}
+
+
+Services principaux :\+
+
+
+\begin{DoxyItemize}
+\item Mosquitto ;
+\item Maria\+DB ;
+\item Node‑\+RED ;
+\item Apache2 ;
+\item Fail2\+Ban ;
+\item UFW ;
+\item Services Python QAI.
+\end{DoxyItemize}
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md179}{}\doxysection{\texorpdfstring{5. Installation Debian vm\+Monitoring}{5. Installation Debian vm\+Monitoring}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md179}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md180}{}\doxysubsection{\texorpdfstring{5.\+1 Installation système}{5.\+1 Installation système}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md180}
+Installation minimale Debian 13.
+
+Paquets de base :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ sudo\ vim\ git\ curl\ wget\ htop}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md182}{}\doxysubsection{\texorpdfstring{5.\+2 Installation Python}{5.\+2 Installation Python}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md182}
+Version utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Python\ 3.15}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md184}{}\doxysubsubsection{\texorpdfstring{Installation des dépendances}{Installation des dépendances}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md184}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ python3\ python3-\/venv\ python3-\/pip}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md186}{}\doxysubsection{\texorpdfstring{5.\+3 Création de l’environnement virtuel}{5.\+3 Création de l’environnement virtuel}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md186}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python3\ -\/m\ venv\ /opt/qaimonitor/venv}
+
+\end{DoxyCode}
+
+
+Activation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qaimonitor/venv/bin/activate}
+
+\end{DoxyCode}
+
+
+Installation des bibliothèques :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ paho-\/mqtt}
+\DoxyCodeLine{pip\ install\ mysql-\/connector-\/python}
+\DoxyCodeLine{pip\ install\ python-\/dotenv}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md188}{}\doxysection{\texorpdfstring{6. Installation Mosquitto MQTT}{6. Installation Mosquitto MQTT}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md188}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md189}{}\doxysubsection{\texorpdfstring{6.\+1 Installation}{6.\+1 Installation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md189}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ mosquitto\ mosquitto-\/clients}
+
+\end{DoxyCode}
+
+
+Version utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Mosquitto\ 2.0.21}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md191}{}\doxysubsection{\texorpdfstring{6.\+2 Configuration TLS}{6.\+2 Configuration TLS}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md191}
+Configuration placée dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/mosquitto/conf.d/}
+
+\end{DoxyCode}
+
+
+Configuration principale :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/mosquitto/mosquitto.conf}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md193}{}\doxysubsection{\texorpdfstring{6.\+3 Configuration ACL}{6.\+3 Configuration ACL}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md193}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/mosquitto/acl}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{user\ boitier\_qai}
+\DoxyCodeLine{}
+\DoxyCodeLine{topic\ write\ qai/boitiers/annonce}
+\DoxyCodeLine{topic\ write\ qai/boitiers/+/status}
+\DoxyCodeLine{topic\ write\ qai/mesures/+}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md195}{}\doxysubsection{\texorpdfstring{6.\+4 Activation du service}{6.\+4 Activation du service}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md195}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ enable\ mosquitto}
+\DoxyCodeLine{systemctl\ start\ mosquitto}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md197}{}\doxysubsection{\texorpdfstring{6.\+5 Vérification MQTT}{6.\+5 Vérification MQTT}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md197}
+Écoute des mesures :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/\#"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md199}{}\doxysection{\texorpdfstring{7. Installation Maria\+DB}{7. Installation Maria\+DB}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md199}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md200}{}\doxysubsection{\texorpdfstring{7.\+1 Installation}{7.\+1 Installation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md200}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ mariadb-\/server\ mariadb-\/client}
+
+\end{DoxyCode}
+
+
+Version utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB\ 11.8.6}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md202}{}\doxysubsection{\texorpdfstring{7.\+2 Sécurisation}{7.\+2 Sécurisation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md202}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mysql\_secure\_installation}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md204}{}\doxysubsection{\texorpdfstring{7.\+3 Création de la base}{7.\+3 Création de la base}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md204}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{CREATE}\ DATABASE\ qai\_db;}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md206}{}\doxysubsection{\texorpdfstring{7.\+4 Import de la structure}{7.\+4 Import de la structure}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md206}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb\ -\/u\ root\ -\/p\ qai\_db\ <\ structure\_complete\_qai\_db.sql}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md208}{}\doxysection{\texorpdfstring{8. Installation Node‑\+RED}{8. Installation Node‑\+RED}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md208}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md209}{}\doxysubsection{\texorpdfstring{8.\+1 Installation Node.\+js}{8.\+1 Installation Node.\+js}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md209}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ nodejs\ npm}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md211}{}\doxysubsection{\texorpdfstring{8.\+2 Installation Node‑\+RED}{8.\+2 Installation Node‑\+RED}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md211}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{npm\ install\ -\/g\ -\/-\/unsafe-\/perm\ node-\/red}
+
+\end{DoxyCode}
+
+
+Version utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Node‑RED\ v4.1.10}
+\DoxyCodeLine{Node.js\ v20.20.2}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md213}{}\doxysubsection{\texorpdfstring{8.\+3 Instances Node‑\+RED}{8.\+3 Instances Node‑\+RED}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md213}
+Deux instances sont utilisées :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Instance  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port  \\
+Node‑\+RED privé  &1880  \\
+Node‑\+RED public  &1881  \\
+\end{DoxyTable}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md215}{}\doxysubsection{\texorpdfstring{8.\+4 Services systemd}{8.\+4 Services systemd}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md215}
+Services utilisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nodered.service}
+\DoxyCodeLine{nodered-\/public.service}
+
+\end{DoxyCode}
+
+
+Activation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ enable\ nodered}
+\DoxyCodeLine{systemctl\ enable\ nodered-\/public}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md217}{}\doxysection{\texorpdfstring{9. Installation Apache2}{9. Installation Apache2}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md217}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md218}{}\doxysubsection{\texorpdfstring{9.\+1 Installation}{9.\+1 Installation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md218}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ apache2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md220}{}\doxysubsection{\texorpdfstring{9.\+2 Activation HTTPS}{9.\+2 Activation HTTPS}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md220}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{a2enmod\ ssl}
+\DoxyCodeLine{systemctl\ restart\ apache2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md222}{}\doxysubsection{\texorpdfstring{9.\+3 Ports utilisés}{9.\+3 Ports utilisés}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md222}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Usage  \\
+80  &HTTP  \\
+443  &HTTPS  \\
+\end{DoxyTable}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md224}{}\doxysection{\texorpdfstring{10. Installation des services Python QAI}{10. Installation des services Python QAI}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md224}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md225}{}\doxysubsection{\texorpdfstring{10.\+1 Services utilisés}{10.\+1 Services utilisés}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md225}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+qaimonitor-\/annonces.\+service  &Réception des annonces  \\
+qaimonitor-\/mesures.\+service  &Réception des mesures  \\
+qaimonitor-\/status.\+service  &Réception des statuts  \\
+qaimonitor-\/surveillance-\/mesures.\+service  &Surveillance automatique  \\
+\end{DoxyTable}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md227}{}\doxysubsection{\texorpdfstring{10.\+2 Exemple de service systemd}{10.\+2 Exemple de service systemd}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md227}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Unit]}
+\DoxyCodeLine{Description=Service\ reception\ mesures\ QAI}
+\DoxyCodeLine{After=network-\/online.target\ mariadb.service\ mosquitto.service}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Service]}
+\DoxyCodeLine{Type=simple}
+\DoxyCodeLine{User=adminmonitor}
+\DoxyCodeLine{WorkingDirectory=/opt/qaimonitor/scripts}
+\DoxyCodeLine{ExecStart=/opt/qaimonitor/venv/bin/python\ -\/u\ /opt/qaimonitor/scripts/reception\_mesures.py}
+\DoxyCodeLine{Restart=always}
+\DoxyCodeLine{RestartSec=10}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Install]}
+\DoxyCodeLine{WantedBy=multi-\/user.target}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md229}{}\doxysubsection{\texorpdfstring{10.\+3 Activation}{10.\+3 Activation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md229}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ daemon-\/reload}
+\DoxyCodeLine{systemctl\ enable\ qaimonitor-\/mesures.service}
+\DoxyCodeLine{systemctl\ start\ qaimonitor-\/mesures.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md231}{}\doxysection{\texorpdfstring{11. Installation du serveur de réplication}{11. Installation du serveur de réplication}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md231}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md232}{}\doxysubsection{\texorpdfstring{11.\+1 Présentation}{11.\+1 Présentation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md232}
+Caractéristiques :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Nom  &vmreplication.\+eryann.\+lan  \\
+Adresse IP  &192.\+168.\+40.\+179  \\
+OS  &Debian 13  \\
+\end{DoxyTable}
+
+
+fileciteturn0file1
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md234}{}\doxysubsection{\texorpdfstring{11.\+2 Installation Maria\+DB}{11.\+2 Installation Maria\+DB}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md234}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ mariadb-\/server}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md236}{}\doxysubsection{\texorpdfstring{11.\+3 Configuration réplication}{11.\+3 Configuration réplication}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md236}
+Le serveur est utilisé pour :\+
+
+
+\begin{DoxyItemize}
+\item la réplication de sécurité ;
+\item les sauvegardes ;
+\item la continuité de service.
+\end{DoxyItemize}
+
+Le tunnel SSH inverse est utilisé depuis vm\+Monitoring.
+
+Service détecté :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb-\/replication-\/tunnel.service}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md238}{}\doxysection{\texorpdfstring{12. Installation du Raspberry Pi QAI}{12. Installation du Raspberry Pi QAI}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md238}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md239}{}\doxysubsection{\texorpdfstring{12.\+1 Présentation}{12.\+1 Présentation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md239}
+Caractéristiques :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Nom  &qai.\+eryann.\+lan  \\
+OS  &Debian 13 Raspberry Pi  \\
+Adresse IP  &192.\+168.\+70.\+13  \\
+\end{DoxyTable}
+
+
+fileciteturn0file3
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md241}{}\doxysubsection{\texorpdfstring{12.\+2 Installation système}{12.\+2 Installation système}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md241}
+Écriture de l’image Debian sur carte micro\+SD.
+
+Activation SSH avant premier démarrage.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md243}{}\doxysubsection{\texorpdfstring{12.\+3 Installation des paquets}{12.\+3 Installation des paquets}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md243}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ git\ python3\ python3-\/venv\ python3-\/pip}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md245}{}\doxysubsection{\texorpdfstring{12.\+4 Installation des dépendances Python}{12.\+4 Installation des dépendances Python}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md245}
+Création de l’environnement virtuel :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python3\ -\/m\ venv\ /opt/qai/venv315}
+
+\end{DoxyCode}
+
+
+Activation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/qai/venv315/bin/activate}
+
+\end{DoxyCode}
+
+
+Installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ adafruit-\/circuitpython-\/sgp30}
+\DoxyCodeLine{pip\ install\ paho-\/mqtt}
+\DoxyCodeLine{pip\ install\ gpiozero}
+\DoxyCodeLine{pip\ install\ RPi.GPIO}
+\DoxyCodeLine{pip\ install\ python-\/dotenv}
+
+\end{DoxyCode}
+
+
+Bibliothèques détectées :\+
+
+
+\begin{DoxyItemize}
+\item Adafruit-\/\+Blinka ;
+\item adafruit-\/circuitpython-\/sgp30 ;
+\item paho-\/mqtt ;
+\item gpiozero ;
+\item RPi.\+GPIO.
+\end{DoxyItemize}
+
+fileciteturn0file3
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md247}{}\doxysection{\texorpdfstring{13. Installation matérielle Raspberry Pi}{13. Installation matérielle Raspberry Pi}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md247}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md248}{}\doxysubsection{\texorpdfstring{13.\+1 Raccordement du capteur SGP30}{13.\+1 Raccordement du capteur SGP30}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md248}
+Bus utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{I2C}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md250}{}\doxysubsection{\texorpdfstring{13.\+2 Activation I2C}{13.\+2 Activation I2C}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md250}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{raspi-\/config}
+
+\end{DoxyCode}
+
+
+Activer :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Interface\ Options\ →\ I2C}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md252}{}\doxysubsection{\texorpdfstring{13.\+3 Vérification du capteur}{13.\+3 Vérification du capteur}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md252}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{i2cdetect\ -\/y\ 1}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md254}{}\doxysection{\texorpdfstring{14. Installation du service QAI}{14. Installation du service QAI}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md254}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md255}{}\doxysubsection{\texorpdfstring{14.\+1 Service systemd}{14.\+1 Service systemd}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md255}
+Service détecté :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai.service}
+
+\end{DoxyCode}
+
+
+Description :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT}
+
+\end{DoxyCode}
+
+
+fileciteturn0file3
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md257}{}\doxysubsection{\texorpdfstring{14.\+2 Exemple de configuration}{14.\+2 Exemple de configuration}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md257}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Unit]}
+\DoxyCodeLine{Description=Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT}
+\DoxyCodeLine{After=network-\/online.target}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Service]}
+\DoxyCodeLine{Type=simple}
+\DoxyCodeLine{User=pi}
+\DoxyCodeLine{WorkingDirectory=/opt/qai/scripts}
+\DoxyCodeLine{ExecStart=/opt/qai/venv315/bin/python\ /opt/qai/scripts/main.py}
+\DoxyCodeLine{Restart=always}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Install]}
+\DoxyCodeLine{WantedBy=multi-\/user.target}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md259}{}\doxysubsection{\texorpdfstring{14.\+3 Activation}{14.\+3 Activation}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md259}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ daemon-\/reload}
+\DoxyCodeLine{systemctl\ enable\ qai.service}
+\DoxyCodeLine{systemctl\ start\ qai.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md261}{}\doxysection{\texorpdfstring{15. Configuration réseau Raspberry Pi}{15. Configuration réseau Raspberry Pi}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md261}
+Connexion Wi‑\+Fi utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24}
+
+\end{DoxyCode}
+
+
+Passerelle :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.1}
+
+\end{DoxyCode}
+
+
+fileciteturn0file3
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md263}{}\doxysection{\texorpdfstring{16. Sécurisation des systèmes}{16. Sécurisation des systèmes}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md263}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md264}{}\doxysubsection{\texorpdfstring{16.\+1 Pare‑feu UFW}{16.\+1 Pare‑feu UFW}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md264}
+Politique utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Default:\ deny\ incoming}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0turn0file1turn0file3
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md266}{}\doxysubsection{\texorpdfstring{16.\+2 Fail2\+Ban}{16.\+2 Fail2\+Ban}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md266}
+Jails utilisées :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Jail  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+sshd  &Protection SSH  \\
+mosquitto  &Protection MQTT  \\
+mysqld-\/auth  &Protection Maria\+DB  \\
+nodered  &Protection Node‑\+RED  \\
+\end{DoxyTable}
+
+
+fileciteturn0file0turn0file1
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md268}{}\doxysubsection{\texorpdfstring{16.\+3 MQTT TLS}{16.\+3 MQTT TLS}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md268}
+Les communications MQTT utilisent TLS.
+
+Port utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{8883/tcp}
+
+\end{DoxyCode}
+
+
+fileciteturn0file0
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md270}{}\doxysubsection{\texorpdfstring{16.\+4 Séparation réseau}{16.\+4 Séparation réseau}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md270}
+Le projet applique une segmentation réseau :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Isolation  \\
+IoT  &Isolé du réseau public  \\
+Public  &Accès restreint  \\
+Administration  &Accès SSH et Proxmox  \\
+\end{DoxyTable}
+
+
+fileciteturn0file2
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md272}{}\doxysection{\texorpdfstring{17. Vérifications finales}{17. Vérifications finales}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md272}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md273}{}\doxysubsection{\texorpdfstring{17.\+1 Vérification des services}{17.\+1 Vérification des services}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md273}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ -\/-\/type=service\ -\/-\/state=running}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md275}{}\doxysubsection{\texorpdfstring{17.\+2 Vérification MQTT}{17.\+2 Vérification MQTT}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md275}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ -\/h\ vmmonitoring.eryann.lan\ -\/p\ 8883\ -\/t\ "{}qai/\#"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md277}{}\doxysubsection{\texorpdfstring{17.\+3 Vérification Node‑\+RED}{17.\+3 Vérification Node‑\+RED}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md277}
+Accès navigateur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{https://vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md279}{}\doxysubsection{\texorpdfstring{17.\+4 Vérification Maria\+DB}{17.\+4 Vérification Maria\+DB}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md279}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb\ -\/u\ root\ -\/p}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md281}{}\doxysection{\texorpdfstring{18. Sauvegarde et maintenance}{18. Sauvegarde et maintenance}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md281}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md282}{}\doxysubsection{\texorpdfstring{18.\+1 Sauvegardes Proxmox}{18.\+1 Sauvegardes Proxmox}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md282}
+Les sauvegardes automatiques sont réalisées via Proxmox VE.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md284}{}\doxysubsection{\texorpdfstring{18.\+2 Journaux systemd}{18.\+2 Journaux systemd}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md284}
+Consultation des logs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md286}{}\doxysubsection{\texorpdfstring{18.\+3 Mises à jour système}{18.\+3 Mises à jour système}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md286}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ upgrade}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md288}{}\doxysection{\texorpdfstring{19. Conclusion}{19. Conclusion}}\label{md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai_autotoc_md288}
+L’architecture mise en place permet :\+
+
+
+\begin{DoxyItemize}
+\item une supervision centralisée ;
+\item une séparation des réseaux ;
+\item une communication sécurisée MQTT ;
+\item une supervision temps réel ;
+\item la gestion multi‑boîtiers ;
+\item une maintenance simplifiée via systemd ;
+\item une sécurisation des échanges et des accès.
+\end{DoxyItemize}
+
+Le système est conçu pour être modulaire, extensible et maintenable dans le cadre du projet BTS CIEL. 

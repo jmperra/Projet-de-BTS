@@ -1,0 +1,662 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage services.\+configuration}
+\hypertarget{namespaceservices_1_1configuration}{}\label{namespaceservices_1_1configuration}\index{services.configuration@{services.configuration}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres}{Parametres}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{lire\+\_\+variable\+\_\+env}} (str nom)
+\item 
+int \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\+\_\+variable\+\_\+env\+\_\+int}} (str nom, int\texorpdfstring{$\vert$}{|}None minimum=None)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_ac064cc24f4ffaab0b3d1605fd7ba73a7}{verifier\+\_\+certificat\+\_\+tls}} ()
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae6373e66782f78833326ad239fd30edc}{verifier\+\_\+fichiers\+\_\+obligatoires}} ()
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1configuration_a9571d56eb0f3b6057dd3d238e985748b}{charger\+\_\+json}} (Path chemin\+\_\+fichier)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_a2033057f0565890f77e44d383638b521}{valider\+\_\+config\+\_\+boitier}} (dict config\+\_\+boitier)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_a5ffac00530d0c30bba37768243e9d302}{valider\+\_\+config\+\_\+leds}} (dict config\+\_\+leds)
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae6b855cddbaea23777318833a362d366}{charger\+\_\+config\+\_\+boitier}} ()
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_abfac7c3e7f915823f1bd0cab8d1a5fce}{sauvegarder\+\_\+config\+\_\+boitier}} (dict nouvelle\+\_\+config)
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1configuration_a015a0df0095f1dd7ee60892ad620f9f0}{charger\+\_\+config\+\_\+leds}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1configuration_a2755e2f838a2ffa160e8e3e37b199e98}{REPERTOIRE\+\_\+\+SCRIPT}} = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent.\+parent
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a2755e2f838a2ffa160e8e3e37b199e98}{REPERTOIRE\+\_\+\+SCRIPT}} /\+ "{}config"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a2b400223cf25c0f010850b2440a51848}{FICHIER\+\_\+\+ENV}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}.env"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a161c667afd0944d72e146e8b8d699674}{FICHIER\+\_\+\+CONFIG}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}config\+\_\+boitier.\+json"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae97dee2a65168b1c0cbf76be6a37df15}{FICHIER\+\_\+\+LEDS}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}leds\+\_\+config.\+json"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a8238b66ee23b6a2b88ae4ac2632a7c77}{FICHIER\+\_\+\+BASELINE}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}sgp30\+\_\+baseline.\+json"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_ad8aee8aedeab75a7eaf4a9ee1eca4007}{FICHIER\+\_\+\+ETAT\+\_\+\+ETALONNAGE}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}etat\+\_\+etalonnage.\+json"{}
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1configuration_a98918a0b2c612a8b10889a0a5bf81445}{parametres}} = \doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres}{Parametres}}()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file configuration.py
+@brief Gestion de la configuration du boîtier QAI.
+
+@details
+Ce module centralise les chemins du projet, le chargement du fichier .env, la
+lecture des variables d'environnement, le chargement des fichiers JSON et la
+validation des configurations locales.
+
+Les erreurs levées par ce module sont traitées par les services appelants :
+- CONFIG_ERR pour une configuration absente ou incohérente ;
+- TLS_ERR pour un certificat TLS absent ou invalide.
+\end{DoxyVerb}
+ 
+
+\label{namespaceservices_1_1configuration_doc-func-members}
+\Hypertarget{namespaceservices_1_1configuration_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespaceservices_1_1configuration_ae6b855cddbaea23777318833a362d366}\index{services.configuration@{services.configuration}!charger\_config\_boitier@{charger\_config\_boitier}}
+\index{charger\_config\_boitier@{charger\_config\_boitier}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{charger\_config\_boitier()}{charger\_config\_boitier()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_ae6b855cddbaea23777318833a362d366} 
+ dict charger\+\_\+config\+\_\+boitier (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Charge et valide la configuration locale du boîtier.
+
+@return Configuration locale validée.
+@raise RuntimeError Si le fichier JSON est absent ou invalide.
+@raise ValueError Si la configuration métier est incohérente.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00334}{334}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00334\ \textcolor{keyword}{def\ }charger\_config\_boitier()\ -\/>\ dict:}
+\DoxyCodeLine{00335\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00336\ \textcolor{stringliteral}{\ \ \ \ @brief\ Charge\ et\ valide\ la\ configuration\ locale\ du\ boîtier.}}
+\DoxyCodeLine{00337\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00338\ \textcolor{stringliteral}{\ \ \ \ @return\ Configuration\ locale\ validée.}}
+\DoxyCodeLine{00339\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ fichier\ JSON\ est\ absent\ ou\ invalide.}}
+\DoxyCodeLine{00340\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ la\ configuration\ métier\ est\ incohérente.}}
+\DoxyCodeLine{00341\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00342\ }
+\DoxyCodeLine{00343\ \ \ \ \ config\ =\ charger\_json(FICHIER\_CONFIG)}
+\DoxyCodeLine{00344\ \ \ \ \ valider\_config\_boitier(config)}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{keywordflow}{return}\ config}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00348\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1configuration_a015a0df0095f1dd7ee60892ad620f9f0}\index{services.configuration@{services.configuration}!charger\_config\_leds@{charger\_config\_leds}}
+\index{charger\_config\_leds@{charger\_config\_leds}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{charger\_config\_leds()}{charger\_config\_leds()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a015a0df0095f1dd7ee60892ad620f9f0} 
+ dict charger\+\_\+config\+\_\+leds (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Charge et valide la configuration des LEDs.
+
+@return Configuration LEDs validée.
+@raise RuntimeError Si le fichier JSON est absent ou invalide.
+@raise ValueError Si la configuration des LEDs est incohérente.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00372}{372}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00372\ \textcolor{keyword}{def\ }charger\_config\_leds()\ -\/>\ dict:}
+\DoxyCodeLine{00373\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00374\ \textcolor{stringliteral}{\ \ \ \ @brief\ Charge\ et\ valide\ la\ configuration\ des\ LEDs.}}
+\DoxyCodeLine{00375\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00376\ \textcolor{stringliteral}{\ \ \ \ @return\ Configuration\ LEDs\ validée.}}
+\DoxyCodeLine{00377\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ fichier\ JSON\ est\ absent\ ou\ invalide.}}
+\DoxyCodeLine{00378\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ la\ configuration\ des\ LEDs\ est\ incohérente.}}
+\DoxyCodeLine{00379\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00381\ \ \ \ \ config\_leds\ =\ charger\_json(FICHIER\_LEDS)}
+\DoxyCodeLine{00382\ \ \ \ \ valider\_config\_leds(config\_leds)}
+\DoxyCodeLine{00383\ }
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{keywordflow}{return}\ config\_leds}
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1configuration_a9571d56eb0f3b6057dd3d238e985748b}\index{services.configuration@{services.configuration}!charger\_json@{charger\_json}}
+\index{charger\_json@{charger\_json}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{charger\_json()}{charger\_json()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a9571d56eb0f3b6057dd3d238e985748b} 
+ dict charger\+\_\+json (\begin{DoxyParamCaption}\item[{Path}]{chemin\+\_\+fichier}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Charge un fichier JSON sous forme de dictionnaire.
+
+@details
+La fonction vérifie que le fichier existe, que son contenu est un JSON
+valide et que la racine du JSON est un objet.
+
+@param chemin_fichier Chemin du fichier JSON à charger.
+@return Dictionnaire issu du fichier JSON.
+@raise RuntimeError Si le fichier est absent, invalide ou mal structuré.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00197}{197}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00197\ \textcolor{keyword}{def\ }charger\_json(chemin\_fichier:\ Path)\ -\/>\ dict:}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00199\ \textcolor{stringliteral}{\ \ \ \ @brief\ Charge\ un\ fichier\ JSON\ sous\ forme\ de\ dictionnaire.}}
+\DoxyCodeLine{00200\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00201\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00202\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ vérifie\ que\ le\ fichier\ existe,\ que\ son\ contenu\ est\ un\ JSON}}
+\DoxyCodeLine{00203\ \textcolor{stringliteral}{\ \ \ \ valide\ et\ que\ la\ racine\ du\ JSON\ est\ un\ objet.}}
+\DoxyCodeLine{00204\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00205\ \textcolor{stringliteral}{\ \ \ \ @param\ chemin\_fichier\ Chemin\ du\ fichier\ JSON\ à\ charger.}}
+\DoxyCodeLine{00206\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ issu\ du\ fichier\ JSON.}}
+\DoxyCodeLine{00207\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ fichier\ est\ absent,\ invalide\ ou\ mal\ structuré.}}
+\DoxyCodeLine{00208\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ chemin\_fichier.exists():}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Fichier\ JSON\ introuvable\ :\ \{chemin\_fichier\}"{}})}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(chemin\_fichier,\ \textcolor{stringliteral}{"{}r"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier:}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ contenu\ =\ json.load(fichier)}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordflow}{except}\ json.JSONDecodeError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}JSON\ invalide\ dans\ \{chemin\_fichier\}\ :\ \{erreur\}"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(contenu,\ dict):}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Le\ fichier\ JSON\ doit\ contenir\ un\ objet\ :\ \{chemin\_fichier\}"{}})}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{keywordflow}{return}\ contenu}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{00226\ \textcolor{comment}{\#\ Validation\ configuration\ boîtier}}
+\DoxyCodeLine{00227\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{00228\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}\index{services.configuration@{services.configuration}!lire\_variable\_env@{lire\_variable\_env}}
+\index{lire\_variable\_env@{lire\_variable\_env}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{lire\_variable\_env()}{lire\_variable\_env()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1} 
+ str lire\+\_\+variable\+\_\+env (\begin{DoxyParamCaption}\item[{str}]{nom}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lit une variable obligatoire du fichier .env.
+
+@details
+La lecture réelle est déléguée à qai_common.config afin de partager la même
+logique de contrôle entre les scripts du boîtier et les scripts serveur.
+
+@param nom Nom de la variable d'environnement.
+@return Valeur de la variable sans espaces en début ou fin.
+@raise RuntimeError Si la variable est absente ou vide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00042}{42}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00042\ \textcolor{keyword}{def\ }lire\_variable\_env(nom:\ str)\ -\/>\ str:}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00044\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ obligatoire\ du\ fichier\ .env.}}
+\DoxyCodeLine{00045\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00046\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00047\ \textcolor{stringliteral}{\ \ \ \ La\ lecture\ réelle\ est\ déléguée\ à\ qai\_common.config\ afin\ de\ partager\ la\ même}}
+\DoxyCodeLine{00048\ \textcolor{stringliteral}{\ \ \ \ logique\ de\ contrôle\ entre\ les\ scripts\ du\ boîtier\ et\ les\ scripts\ serveur.}}
+\DoxyCodeLine{00049\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00050\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ d'environnement.}}
+\DoxyCodeLine{00051\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ de\ la\ variable\ sans\ espaces\ en\ début\ ou\ fin.}}
+\DoxyCodeLine{00052\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ la\ variable\ est\ absente\ ou\ vide.}}
+\DoxyCodeLine{00053\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordflow}{return}\ lire\_env(nom)}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}\index{services.configuration@{services.configuration}!lire\_variable\_env\_int@{lire\_variable\_env\_int}}
+\index{lire\_variable\_env\_int@{lire\_variable\_env\_int}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{lire\_variable\_env\_int()}{lire\_variable\_env\_int()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808} 
+ int lire\+\_\+variable\+\_\+env\+\_\+int (\begin{DoxyParamCaption}\item[{str}]{nom}{, }\item[{int \texorpdfstring{$\vert$}{|} None }]{minimum}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lit une variable entière obligatoire du fichier .env.
+
+@details
+La conversion et le contrôle de borne minimale sont délégués à
+qai_common.config afin d'éviter de dupliquer la logique de lecture des
+variables d'environnement.
+
+@param nom Nom de la variable d'environnement.
+@param minimum Valeur minimale autorisée, ou None si aucun minimum.
+@return Valeur entière de la variable.
+@raise RuntimeError Si la variable est absente, vide, non entière ou trop petite.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00058}{58}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00058\ \textcolor{keyword}{def\ }lire\_variable\_env\_int(nom:\ str,\ minimum:\ int\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ int:}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00060\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ entière\ obligatoire\ du\ fichier\ .env.}}
+\DoxyCodeLine{00061\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00062\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00063\ \textcolor{stringliteral}{\ \ \ \ La\ conversion\ et\ le\ contrôle\ de\ borne\ minimale\ sont\ délégués\ à}}
+\DoxyCodeLine{00064\ \textcolor{stringliteral}{\ \ \ \ qai\_common.config\ afin\ d'éviter\ de\ dupliquer\ la\ logique\ de\ lecture\ des}}
+\DoxyCodeLine{00065\ \textcolor{stringliteral}{\ \ \ \ variables\ d'environnement.}}
+\DoxyCodeLine{00066\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00067\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ d'environnement.}}
+\DoxyCodeLine{00068\ \textcolor{stringliteral}{\ \ \ \ @param\ minimum\ Valeur\ minimale\ autorisée,\ ou\ None\ si\ aucun\ minimum.}}
+\DoxyCodeLine{00069\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ entière\ de\ la\ variable.}}
+\DoxyCodeLine{00070\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ la\ variable\ est\ absente,\ vide,\ non\ entière\ ou\ trop\ petite.}}
+\DoxyCodeLine{00071\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordflow}{return}\ lire\_env\_int(nom,\ minimum)}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{00077\ \textcolor{comment}{\#\ Paramètres\ globaux}}
+\DoxyCodeLine{00078\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{00079\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1configuration_abfac7c3e7f915823f1bd0cab8d1a5fce}\index{services.configuration@{services.configuration}!sauvegarder\_config\_boitier@{sauvegarder\_config\_boitier}}
+\index{sauvegarder\_config\_boitier@{sauvegarder\_config\_boitier}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{sauvegarder\_config\_boitier()}{sauvegarder\_config\_boitier()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_abfac7c3e7f915823f1bd0cab8d1a5fce} 
+ None sauvegarder\+\_\+config\+\_\+boitier (\begin{DoxyParamCaption}\item[{dict}]{nouvelle\+\_\+config}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Valide puis sauvegarde la configuration locale du boîtier.
+
+@details
+La validation avant écriture évite d'enregistrer une configuration
+incohérente dans config_boitier.json.
+
+@param nouvelle_config Nouvelle configuration à enregistrer.
+@return Aucun retour.
+@raise ValueError Si la nouvelle configuration est invalide.
+@raise RuntimeError Si l'écriture du fichier échoue.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00349}{349}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00349\ \textcolor{keyword}{def\ }sauvegarder\_config\_boitier(nouvelle\_config:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00350\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00351\ \textcolor{stringliteral}{\ \ \ \ @brief\ Valide\ puis\ sauvegarde\ la\ configuration\ locale\ du\ boîtier.}}
+\DoxyCodeLine{00352\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00353\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00354\ \textcolor{stringliteral}{\ \ \ \ La\ validation\ avant\ écriture\ évite\ d'enregistrer\ une\ configuration}}
+\DoxyCodeLine{00355\ \textcolor{stringliteral}{\ \ \ \ incohérente\ dans\ config\_boitier.json.}}
+\DoxyCodeLine{00356\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00357\ \textcolor{stringliteral}{\ \ \ \ @param\ nouvelle\_config\ Nouvelle\ configuration\ à\ enregistrer.}}
+\DoxyCodeLine{00358\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00359\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ la\ nouvelle\ configuration\ est\ invalide.}}
+\DoxyCodeLine{00360\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ l'écriture\ du\ fichier\ échoue.}}
+\DoxyCodeLine{00361\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ \ \ \ \ valider\_config\_boitier(nouvelle\_config)}
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00365\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(FICHIER\_CONFIG,\ \textcolor{stringliteral}{"{}w"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier:}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ json.dump(nouvelle\_config,\ fichier,\ indent=4,\ ensure\_ascii=\textcolor{keyword}{False})}
+\DoxyCodeLine{00368\ \ \ \ \ \textcolor{keywordflow}{except}\ OSError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Impossible\ d'écrire\ la\ configuration\ :\ \{FICHIER\_CONFIG\}"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00371\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1configuration_a2033057f0565890f77e44d383638b521}\index{services.configuration@{services.configuration}!valider\_config\_boitier@{valider\_config\_boitier}}
+\index{valider\_config\_boitier@{valider\_config\_boitier}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{valider\_config\_boitier()}{valider\_config\_boitier()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a2033057f0565890f77e44d383638b521} 
+ None valider\+\_\+config\+\_\+boitier (\begin{DoxyParamCaption}\item[{dict}]{config\+\_\+boitier}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Valide la configuration métier du boîtier.
+
+@details
+La configuration locale peut représenter deux états :
+- boîtier non encore associé à une campagne : campagne_id vaut None ;
+- boîtier associé à une campagne : campagne_id est un entier positif.
+
+Une campagne ne peut être active que si un identifiant de campagne valide
+est présent. Les autres paramètres restent obligatoires afin de conserver
+une configuration exploitable dès le démarrage du programme.
+
+@param config_boitier Configuration locale du boîtier.
+@return Aucun retour.
+@raise ValueError Si une clé est absente ou si une valeur est incohérente.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00229}{229}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00229\ \textcolor{keyword}{def\ }valider\_config\_boitier(config\_boitier:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00231\ \textcolor{stringliteral}{\ \ \ \ @brief\ Valide\ la\ configuration\ métier\ du\ boîtier.}}
+\DoxyCodeLine{00232\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00233\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00234\ \textcolor{stringliteral}{\ \ \ \ La\ configuration\ locale\ peut\ représenter\ deux\ états\ :}}
+\DoxyCodeLine{00235\ \textcolor{stringliteral}{\ \ \ \ -\/\ boîtier\ non\ encore\ associé\ à\ une\ campagne\ :\ campagne\_id\ vaut\ None\ ;}}
+\DoxyCodeLine{00236\ \textcolor{stringliteral}{\ \ \ \ -\/\ boîtier\ associé\ à\ une\ campagne\ :\ campagne\_id\ est\ un\ entier\ positif.}}
+\DoxyCodeLine{00237\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00238\ \textcolor{stringliteral}{\ \ \ \ Une\ campagne\ ne\ peut\ être\ active\ que\ si\ un\ identifiant\ de\ campagne\ valide}}
+\DoxyCodeLine{00239\ \textcolor{stringliteral}{\ \ \ \ est\ présent.\ Les\ autres\ paramètres\ restent\ obligatoires\ afin\ de\ conserver}}
+\DoxyCodeLine{00240\ \textcolor{stringliteral}{\ \ \ \ une\ configuration\ exploitable\ dès\ le\ démarrage\ du\ programme.}}
+\DoxyCodeLine{00241\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00242\ \textcolor{stringliteral}{\ \ \ \ @param\ config\_boitier\ Configuration\ locale\ du\ boîtier.}}
+\DoxyCodeLine{00243\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00244\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ une\ clé\ est\ absente\ ou\ si\ une\ valeur\ est\ incohérente.}}
+\DoxyCodeLine{00245\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \ \ \ \ cles\ =\ [\textcolor{stringliteral}{"{}campagne\_id"{}},\ \textcolor{stringliteral}{"{}active"{}},\ \textcolor{stringliteral}{"{}frequence\_echantillonnage"{}},\ \textcolor{stringliteral}{"{}seuil\_bas\_co2"{}},\ \textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}]}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{keywordflow}{for}\ cle\ \textcolor{keywordflow}{in}\ cles:}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ cle\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ config\_boitier:}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(f\textcolor{stringliteral}{"{}Clé\ absente\ :\ \{cle\}"{}})}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(config\_boitier[\textcolor{stringliteral}{"{}active"{}}],\ bool):}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}active\ doit\ être\ booléen"{}})}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ campagne\_id\ =\ config\_boitier[\textcolor{stringliteral}{"{}campagne\_id"{}}]}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ frequence\ =\ int(config\_boitier[\textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}])}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ seuil\_bas\ =\ int(config\_boitier[\textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}])}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ seuil\_haut\ =\ int(config\_boitier[\textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}])}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ campagne\_id\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ campagne\_id\ =\ int(campagne\_id)}
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError)\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}campagne\_id\ doit\ être\ null\ ou\ un\ entier\ ;\ frequence\_echantillonnage,\ "{}}}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuil\_bas\_co2\ et\ seuil\_haut\_co2\ doivent\ être\ des\ entiers"{}}}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ )\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordflow}{if}\ campagne\_id\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ campagne\_id\ <=\ 0:}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}campagne\_id\ invalide"{}})}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{keywordflow}{if}\ campagne\_id\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ config\_boitier[\textcolor{stringliteral}{"{}active"{}}]:}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}active\ ne\ peut\ pas\ être\ vrai\ si\ campagne\_id\ est\ null"{}})}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keywordflow}{if}\ frequence\ <\ parametres.QAI\_FREQUENCE\_MIN\_S\ \textcolor{keywordflow}{or}\ frequence\ >\ parametres.QAI\_FREQUENCE\_MAX\_S:}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}frequence\_echantillonnage\ invalide\ :\ \{frequence\}\ "{}}}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}(attendu\ entre\ \{parametres.QAI\_FREQUENCE\_MIN\_S\}\ et\ \{parametres.QAI\_FREQUENCE\_MAX\_S\})"{}}}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \ \ \textcolor{keywordflow}{if}\ seuil\_bas\ <\ parametres.QAI\_CO2\_MIN\_PPM\ \textcolor{keywordflow}{or}\ seuil\_bas\ >\ parametres.QAI\_CO2\_MAX\_PPM:}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}seuil\_bas\_co2\ invalide\ :\ \{seuil\_bas\}\ "{}}}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}(attendu\ entre\ \{parametres.QAI\_CO2\_MIN\_PPM\}\ et\ \{parametres.QAI\_CO2\_MAX\_PPM\})"{}}}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{keywordflow}{if}\ seuil\_haut\ <\ parametres.QAI\_CO2\_MIN\_PPM\ \textcolor{keywordflow}{or}\ seuil\_haut\ >\ parametres.QAI\_CO2\_MAX\_PPM:}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}seuil\_haut\_co2\ invalide\ :\ \{seuil\_haut\}\ "{}}}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}(attendu\ entre\ \{parametres.QAI\_CO2\_MIN\_PPM\}\ et\ \{parametres.QAI\_CO2\_MAX\_PPM\})"{}}}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{keywordflow}{if}\ seuil\_bas\ >=\ seuil\_haut:}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}seuil\_bas\_co2\ doit\ être\ inférieur\ à\ seuil\_haut\_co2"{}})}
+\DoxyCodeLine{00296\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1configuration_a5ffac00530d0c30bba37768243e9d302}\index{services.configuration@{services.configuration}!valider\_config\_leds@{valider\_config\_leds}}
+\index{valider\_config\_leds@{valider\_config\_leds}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{valider\_config\_leds()}{valider\_config\_leds()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a5ffac00530d0c30bba37768243e9d302} 
+ None valider\+\_\+config\+\_\+leds (\begin{DoxyParamCaption}\item[{dict}]{config\+\_\+leds}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Valide la configuration GPIO des LEDs.
+
+@details
+Les trois broches GPIO doivent être présentes, entières, positives et
+différentes. Les noms des clés sont conservés pour rester compatibles avec
+les autres scripts.
+
+@param config_leds Configuration des LEDs.
+@return Aucun retour.
+@raise ValueError Si une broche est absente, invalide ou dupliquée.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00297}{297}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00297\ \textcolor{keyword}{def\ }valider\_config\_leds(config\_leds:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00298\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00299\ \textcolor{stringliteral}{\ \ \ \ @brief\ Valide\ la\ configuration\ GPIO\ des\ LEDs.}}
+\DoxyCodeLine{00300\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00301\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00302\ \textcolor{stringliteral}{\ \ \ \ Les\ trois\ broches\ GPIO\ doivent\ être\ présentes,\ entières,\ positives\ et}}
+\DoxyCodeLine{00303\ \textcolor{stringliteral}{\ \ \ \ différentes.\ Les\ noms\ des\ clés\ sont\ conservés\ pour\ rester\ compatibles\ avec}}
+\DoxyCodeLine{00304\ \textcolor{stringliteral}{\ \ \ \ les\ autres\ scripts.}}
+\DoxyCodeLine{00305\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00306\ \textcolor{stringliteral}{\ \ \ \ @param\ config\_leds\ Configuration\ des\ LEDs.}}
+\DoxyCodeLine{00307\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00308\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ une\ broche\ est\ absente,\ invalide\ ou\ dupliquée.}}
+\DoxyCodeLine{00309\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00311\ \ \ \ \ cles\ =\ [\textcolor{stringliteral}{"{}pinLedVerte"{}},\ \textcolor{stringliteral}{"{}pinLedOrange"{}},\ \textcolor{stringliteral}{"{}pinLedRouge"{}}]}
+\DoxyCodeLine{00312\ }
+\DoxyCodeLine{00313\ \ \ \ \ \textcolor{keywordflow}{for}\ cle\ \textcolor{keywordflow}{in}\ cles:}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ cle\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ config\_leds:}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(f\textcolor{stringliteral}{"{}Clé\ LED\ absente\ :\ \{cle\}"{}})}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ broches\ =\ [int(config\_leds[cle])\ \textcolor{keywordflow}{for}\ cle\ \textcolor{keywordflow}{in}\ cles]}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError)\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}Les\ broches\ LED\ doivent\ être\ des\ entiers"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00322\ \ \ \ \ \textcolor{keywordflow}{for}\ broche\ \textcolor{keywordflow}{in}\ broches:}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ broche\ <=\ 0:}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(f\textcolor{stringliteral}{"{}Broche\ GPIO\ LED\ invalide\ :\ \{broche\}"{}})}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00326\ \ \ \ \ \textcolor{keywordflow}{if}\ len(set(broches))\ !=\ len(broches):}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}Les\ broches\ GPIO\ des\ LEDs\ doivent\ être\ différentes"{}})}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00330\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{00331\ \textcolor{comment}{\#\ Chargement\ et\ sauvegarde\ configuration}}
+\DoxyCodeLine{00332\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{00333\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1configuration_ac064cc24f4ffaab0b3d1605fd7ba73a7}\index{services.configuration@{services.configuration}!verifier\_certificat\_tls@{verifier\_certificat\_tls}}
+\index{verifier\_certificat\_tls@{verifier\_certificat\_tls}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{verifier\_certificat\_tls()}{verifier\_certificat\_tls()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_ac064cc24f4ffaab0b3d1605fd7ba73a7} 
+ None verifier\+\_\+certificat\+\_\+tls (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie la présence du certificat TLS MQTT.
+
+@details
+Cette vérification est séparée des autres fichiers obligatoires afin que les
+services puissent distinguer une erreur TLS d'une erreur de configuration
+générale.
+
+@return Aucun retour.
+@raise RuntimeError Si le certificat TLS est introuvable.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00155}{155}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00155\ \textcolor{keyword}{def\ }verifier\_certificat\_tls()\ -\/>\ None:}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00157\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ la\ présence\ du\ certificat\ TLS\ MQTT.}}
+\DoxyCodeLine{00158\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00159\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00160\ \textcolor{stringliteral}{\ \ \ \ Cette\ vérification\ est\ séparée\ des\ autres\ fichiers\ obligatoires\ afin\ que\ les}}
+\DoxyCodeLine{00161\ \textcolor{stringliteral}{\ \ \ \ services\ puissent\ distinguer\ une\ erreur\ TLS\ d'une\ erreur\ de\ configuration}}
+\DoxyCodeLine{00162\ \textcolor{stringliteral}{\ \ \ \ générale.}}
+\DoxyCodeLine{00163\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00164\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00165\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ certificat\ TLS\ est\ introuvable.}}
+\DoxyCodeLine{00166\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ certificat\ =\ Path(parametres.MQTT\_CERT)}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ certificat.exists():}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Certificat\ TLS\ introuvable\ :\ \{certificat\}"{}})}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceservices_1_1configuration_ae6373e66782f78833326ad239fd30edc}\index{services.configuration@{services.configuration}!verifier\_fichiers\_obligatoires@{verifier\_fichiers\_obligatoires}}
+\index{verifier\_fichiers\_obligatoires@{verifier\_fichiers\_obligatoires}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{verifier\_fichiers\_obligatoires()}{verifier\_fichiers\_obligatoires()}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_ae6373e66782f78833326ad239fd30edc} 
+ None verifier\+\_\+fichiers\+\_\+obligatoires (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie les fichiers indispensables au démarrage du boîtier.
+
+@details
+La fonction contrôle la présence du fichier .env, de la configuration du
+boîtier, de la configuration des LEDs et du certificat TLS.
+
+@return Aucun retour.
+@raise RuntimeError Si un fichier obligatoire est absent.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00174}{174}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00174\ \textcolor{keyword}{def\ }verifier\_fichiers\_obligatoires()\ -\/>\ None:}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00176\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ les\ fichiers\ indispensables\ au\ démarrage\ du\ boîtier.}}
+\DoxyCodeLine{00177\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00178\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00179\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ contrôle\ la\ présence\ du\ fichier\ .env,\ de\ la\ configuration\ du}}
+\DoxyCodeLine{00180\ \textcolor{stringliteral}{\ \ \ \ boîtier,\ de\ la\ configuration\ des\ LEDs\ et\ du\ certificat\ TLS.}}
+\DoxyCodeLine{00181\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00182\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00183\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ un\ fichier\ obligatoire\ est\ absent.}}
+\DoxyCodeLine{00184\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordflow}{for}\ fichier\ \textcolor{keywordflow}{in}\ [FICHIER\_ENV,\ FICHIER\_CONFIG,\ FICHIER\_LEDS]:}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ fichier.exists():}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Fichier\ obligatoire\ introuvable\ :\ \{fichier\}"{}})}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \ \ \ \ verifier\_certificat\_tls()}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{00194\ \textcolor{comment}{\#\ Chargement\ fichiers\ JSON}}
+\DoxyCodeLine{00195\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{00196\ }
+
+\end{DoxyCode}
+
+
+\label{namespaceservices_1_1configuration_doc-var-members}
+\Hypertarget{namespaceservices_1_1configuration_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespaceservices_1_1configuration_a8238b66ee23b6a2b88ae4ac2632a7c77}\index{services.configuration@{services.configuration}!FICHIER\_BASELINE@{FICHIER\_BASELINE}}
+\index{FICHIER\_BASELINE@{FICHIER\_BASELINE}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{FICHIER\_BASELINE}{FICHIER\_BASELINE}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a8238b66ee23b6a2b88ae4ac2632a7c77} 
+str services.\+configuration.\+FICHIER\+\_\+\+BASELINE = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}sgp30\+\_\+baseline.\+json"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00034}{34}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+\Hypertarget{namespaceservices_1_1configuration_a161c667afd0944d72e146e8b8d699674}\index{services.configuration@{services.configuration}!FICHIER\_CONFIG@{FICHIER\_CONFIG}}
+\index{FICHIER\_CONFIG@{FICHIER\_CONFIG}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{FICHIER\_CONFIG}{FICHIER\_CONFIG}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a161c667afd0944d72e146e8b8d699674} 
+str services.\+configuration.\+FICHIER\+\_\+\+CONFIG = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}config\+\_\+boitier.\+json"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00032}{32}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+\Hypertarget{namespaceservices_1_1configuration_a2b400223cf25c0f010850b2440a51848}\index{services.configuration@{services.configuration}!FICHIER\_ENV@{FICHIER\_ENV}}
+\index{FICHIER\_ENV@{FICHIER\_ENV}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{FICHIER\_ENV}{FICHIER\_ENV}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a2b400223cf25c0f010850b2440a51848} 
+str services.\+configuration.\+FICHIER\+\_\+\+ENV = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}.env"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00031}{31}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+\Hypertarget{namespaceservices_1_1configuration_ad8aee8aedeab75a7eaf4a9ee1eca4007}\index{services.configuration@{services.configuration}!FICHIER\_ETAT\_ETALONNAGE@{FICHIER\_ETAT\_ETALONNAGE}}
+\index{FICHIER\_ETAT\_ETALONNAGE@{FICHIER\_ETAT\_ETALONNAGE}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{FICHIER\_ETAT\_ETALONNAGE}{FICHIER\_ETAT\_ETALONNAGE}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_ad8aee8aedeab75a7eaf4a9ee1eca4007} 
+str services.\+configuration.\+FICHIER\+\_\+\+ETAT\+\_\+\+ETALONNAGE = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}etat\+\_\+etalonnage.\+json"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00035}{35}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+\Hypertarget{namespaceservices_1_1configuration_ae97dee2a65168b1c0cbf76be6a37df15}\index{services.configuration@{services.configuration}!FICHIER\_LEDS@{FICHIER\_LEDS}}
+\index{FICHIER\_LEDS@{FICHIER\_LEDS}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{FICHIER\_LEDS}{FICHIER\_LEDS}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_ae97dee2a65168b1c0cbf76be6a37df15} 
+str services.\+configuration.\+FICHIER\+\_\+\+LEDS = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}leds\+\_\+config.\+json"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00033}{33}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+\Hypertarget{namespaceservices_1_1configuration_a98918a0b2c612a8b10889a0a5bf81445}\index{services.configuration@{services.configuration}!parametres@{parametres}}
+\index{parametres@{parametres}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{parametres}{parametres}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a98918a0b2c612a8b10889a0a5bf81445} 
+services.\+configuration.\+parametres = \doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres}{Parametres}}()}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00148}{148}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+\Hypertarget{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}\index{services.configuration@{services.configuration}!REPERTOIRE\_CONFIG@{REPERTOIRE\_CONFIG}}
+\index{REPERTOIRE\_CONFIG@{REPERTOIRE\_CONFIG}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_CONFIG}{REPERTOIRE\_CONFIG}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57} 
+str services.\+configuration.\+REPERTOIRE\+\_\+\+CONFIG = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a2755e2f838a2ffa160e8e3e37b199e98}{REPERTOIRE\+\_\+\+SCRIPT}} /\+ "{}config"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00029}{29}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+
+\Hypertarget{namespaceservices_1_1configuration_a2755e2f838a2ffa160e8e3e37b199e98}\index{services.configuration@{services.configuration}!REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}}
+\index{REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}!services.configuration@{services.configuration}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_SCRIPT}{REPERTOIRE\_SCRIPT}}
+{\footnotesize\ttfamily \label{namespaceservices_1_1configuration_a2755e2f838a2ffa160e8e3e37b199e98} 
+services.\+configuration.\+REPERTOIRE\+\_\+\+SCRIPT = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent.\+parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{configuration_8py_source_l00028}{28}} du fichier \doxymbox{\hyperlink{configuration_8py_source}{configuration.\+py}}.
+

@@ -1,0 +1,43 @@
+\doxysection{Référence du fichier Code/\+qai\+\_\+common/\+qai\+\_\+common/\+mqtt\+\_\+client.py}
+\hypertarget{mqtt__client_8py}{}\label{mqtt__client_8py}\index{Code/qai\_common/qai\_common/mqtt\_client.py@{Code/qai\_common/qai\_common/mqtt\_client.py}}
+\doxysubsubsection*{Espaces de nommage}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespaceqai__common}{qai\+\_\+common}}
+\item 
+namespace \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client}{qai\+\_\+common.\+mqtt\+\_\+client}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a0a16f0fa58d6f1f8be06b6a789074412}{qai\+\_\+common.\+mqtt\+\_\+client.\+verifier\+\_\+certificat\+\_\+mqtt}} ()
+\item 
+mqtt.\+Client \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a159a38a4edda5708658ad46517cb2581}{qai\+\_\+common.\+mqtt\+\_\+client.\+creer\+\_\+client\+\_\+mqtt}} (str client\+\_\+id)
+\item 
+None \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_acc4986415895cc8fa05e254edfae698d}{qai\+\_\+common.\+mqtt\+\_\+client.\+connecter\+\_\+client\+\_\+mqtt}} (mqtt.\+Client client)
+\item 
+bool \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a20613f9ef464e4200be96758628488c2}{qai\+\_\+common.\+mqtt\+\_\+client.\+publier\+\_\+json}} (mqtt.\+Client client, str topic, dict payload, int\texorpdfstring{$\vert$}{|}None taille\+\_\+max=None, bool attendre\+\_\+ack=True)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a1507252f4b1eb4ef513a2577b797201b}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+BROKER}} = lire\+\_\+env("{}MQTT\+\_\+\+BROKER"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a48bd161f7b04062667c59d0406dea399}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+PORT}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+PORT"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a219ae4b97c53c61726682683777248d4}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+USER}} = lire\+\_\+env("{}MQTT\+\_\+\+USER"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a40a9ab22c98b200d9dd983e93d021e75}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+PASSWORD}} = lire\+\_\+env("{}MQTT\+\_\+\+PASSWORD"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ac7464ce6c45b81f9914cff4dfd27d311}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+CERT}} = lire\+\_\+env("{}MQTT\+\_\+\+CERT"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ad379294e5c2c65da0a37acfa1c8deafe}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+KEEPALIVE}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+KEEPALIVE"{}, 10)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_afc4c3da0c54cb8dcb53efcc0888baf86}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+QOS}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+QOS"{}, 0)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a7f31d1bbbc984645c406d968bff14251}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+PUBLISH\+\_\+\+TIMEOUT}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+PUBLISH\+\_\+\+TIMEOUT"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ac9417773e414e40ad4fd67626709a080}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+RECONNECT\+\_\+\+MIN\+\_\+\+DELAY}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+RECONNECT\+\_\+\+MIN\+\_\+\+DELAY"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ad06399cfdfac734bfc43e5985b3dd068}{qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+RECONNECT\+\_\+\+MAX\+\_\+\+DELAY}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+RECONNECT\+\_\+\+MAX\+\_\+\+DELAY"{}, \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ac9417773e414e40ad4fd67626709a080}{MQTT\+\_\+\+RECONNECT\+\_\+\+MIN\+\_\+\+DELAY}})
+\end{DoxyCompactItemize}

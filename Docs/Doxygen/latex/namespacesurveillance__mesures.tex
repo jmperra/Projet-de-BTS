@@ -1,0 +1,1175 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage surveillance\+\_\+mesures}
+\hypertarget{namespacesurveillance__mesures}{}\label{namespacesurveillance__mesures}\index{surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str \doxymbox{\hyperlink{namespacesurveillance__mesures_a7740c037612abd4c1d6dd630fb39d2d8}{construire\+\_\+topic\+\_\+commande}} (str mac\+\_\+wifi)
+\item 
+str \doxymbox{\hyperlink{namespacesurveillance__mesures_ad8edf8f274fed3b6f97cac1fb679cfb3}{construire\+\_\+topic\+\_\+config}} (str mac\+\_\+wifi)
+\item 
+mqtt.\+Client \doxymbox{\hyperlink{namespacesurveillance__mesures_abefe39a62f002c62d209016bb83cf6b8}{connecter\+\_\+mqtt\+\_\+surveillance}} ()
+\item 
+mqtt.\+Client \doxymbox{\hyperlink{namespacesurveillance__mesures_a9afdefa3feb0cb5c9670cd9e25982249}{garantir\+\_\+connexion\+\_\+mqtt}} (mqtt.\+Client client\+\_\+mqtt)
+\item 
+None \doxymbox{\hyperlink{namespacesurveillance__mesures_a2e7ffd91431083a8d171a9a17c2c29e0}{garantir\+\_\+technicien\+\_\+systeme}} (connexion)
+\item 
+list\+[dict]\+ \doxymbox{\hyperlink{namespacesurveillance__mesures_a749eaa02d1b3e99243c0a166c77a96fb}{recuperer\+\_\+boitiers\+\_\+a\+\_\+surveiller}} (connexion)
+\item 
+None \doxymbox{\hyperlink{namespacesurveillance__mesures_a887c84ccf079850c47f32c402d77f43e}{marquer\+\_\+boitier\+\_\+deconnecte}} (connexion, dict boitier)
+\item 
+None \doxymbox{\hyperlink{namespacesurveillance__mesures_a5477109ebde5813c9c6e2ef8f404f34b}{journaliser\+\_\+relance}} (connexion, int id\+\_\+campagne, str detail)
+\item 
+None \doxymbox{\hyperlink{namespacesurveillance__mesures_a5f716e9e8cd28221d3d1ee7328ba4761}{mettre\+\_\+a\+\_\+jour\+\_\+date\+\_\+derniere\+\_\+relance}} (connexion, str mac\+\_\+wifi)
+\item 
+bool \doxymbox{\hyperlink{namespacesurveillance__mesures_a186c823f7957024bdde59024faecc343}{publier\+\_\+configuration\+\_\+boitier}} (mqtt.\+Client client\+\_\+mqtt, dict boitier)
+\item 
+bool \doxymbox{\hyperlink{namespacesurveillance__mesures_a2df63cc44920bbf7bc66e7bd8a3174be}{publier\+\_\+commande\+\_\+start}} (mqtt.\+Client client\+\_\+mqtt, str mac\+\_\+wifi)
+\item 
+int \doxymbox{\hyperlink{namespacesurveillance__mesures_aa236dba8116d3791b24bf2ff574ed2d7}{calculer\+\_\+delai\+\_\+maximal}} (int frequence\+\_\+echantillonnage)
+\item 
+tuple\+[bool, str]\+ \doxymbox{\hyperlink{namespacesurveillance__mesures_acaf4aab986c86cb1e034681e7aec6dcf}{relance\+\_\+autorisee}} (dict boitier)
+\item 
+tuple\+[bool, str, int]\+ \doxymbox{\hyperlink{namespacesurveillance__mesures_a1f12d956dfaf1f6db872614f9cc9c20c}{boitier\+\_\+doit\+\_\+etre\+\_\+relance}} (dict boitier)
+\item 
+bool \doxymbox{\hyperlink{namespacesurveillance__mesures_aa405fe577984bbe08adc35bc2fb270f8}{relancer\+\_\+boitier}} (mqtt.\+Client client\+\_\+mqtt, dict boitier)
+\item 
+mqtt.\+Client \doxymbox{\hyperlink{namespacesurveillance__mesures_ac21713449ecc480a61151f14a710cfdf}{surveiller\+\_\+une\+\_\+fois}} (connexion, mqtt.\+Client client\+\_\+mqtt)
+\item 
+None \doxymbox{\hyperlink{namespacesurveillance__mesures_a66926ffc4f0ed14a74bce714cd92b6df}{boucle\+\_\+principale}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a45e98fa7f1e7cd5a9621ced859d373e9}{QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+DEFAUT}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+DEFAUT"{}, 0)
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a3ee86dcb3435819bfef51c3427c32cb2}{QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+MAX}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+MAX"{}, \doxymbox{\hyperlink{namespacesurveillance__mesures_a45e98fa7f1e7cd5a9621ced859d373e9}{QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+DEFAUT}})
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_ab23880a21e590616d2a9c071c179e434}{QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MIN}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MIN"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a6c7fe749e0bc51a608ae2f906c2f5e0f}{QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MAX}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MAX"{}, \doxymbox{\hyperlink{namespacesurveillance__mesures_ab23880a21e590616d2a9c071c179e434}{QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MIN}})
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_afb96688b31929d7ca7f187e8d6dce48b}{QAI\+\_\+\+SEUIL\+\_\+\+CO2\+\_\+\+MIN}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+CO2\+\_\+\+MIN"{}, 0)
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_ae841e49d7aba05f6100c59052b87f784}{QAI\+\_\+\+SEUIL\+\_\+\+CO2\+\_\+\+MAX}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+CO2\+\_\+\+MAX"{}, \doxymbox{\hyperlink{namespacesurveillance__mesures_afb96688b31929d7ca7f187e8d6dce48b}{QAI\+\_\+\+SEUIL\+\_\+\+CO2\+\_\+\+MIN}})
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_aad55ce855f6a0d13ff6351697aec6b28}{QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+SORTANT}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+SORTANT"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a97f952e1f140ab5eeb8abbcdae130e80}{MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+SURVEILLANCE}} = lire\+\_\+env("{}MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+SURVEILLANCE"{})
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a412fe688deca1f0ec61fb738830d9385}{MQTT\+\_\+\+TOPIC\+\_\+\+CMD\+\_\+\+TEMPLATE}} = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+CMD\+\_\+\+TEMPLATE"{})
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a8c7afa52d05ce62286cc7be741c6c650}{MQTT\+\_\+\+TOPIC\+\_\+\+CONFIG\+\_\+\+TEMPLATE}} = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+CONFIG\+\_\+\+TEMPLATE"{})
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a46570d8bbe3734ee265d8fee33566126}{QAI\+\_\+\+RELANCE\+\_\+\+MULTIPLICATEUR\+\_\+\+ECHANTILLONNAGE}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+RELANCE\+\_\+\+MULTIPLICATEUR\+\_\+\+ECHANTILLONNAGE"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a979bdb1023a73007004776df382c2121}{QAI\+\_\+\+INTERVALLE\+\_\+\+SURVEILLANCE\+\_\+\+RELANCE}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+INTERVALLE\+\_\+\+SURVEILLANCE\+\_\+\+RELANCE"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a02d036d748bcea993d007c4c8af7270e}{QAI\+\_\+\+ID\+\_\+\+TECHNICIEN\+\_\+\+SYSTEME}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+ID\+\_\+\+TECHNICIEN\+\_\+\+SYSTEME"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_ae0c8fe95517f39be5a6223dbd9076c1c}{QAI\+\_\+\+DELAI\+\_\+\+MIN\+\_\+\+ENTRE\+\_\+\+RELANCES}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+DELAI\+\_\+\+MIN\+\_\+\+ENTRE\+\_\+\+RELANCES"{}, 0)
+\item 
+\doxymbox{\hyperlink{namespacesurveillance__mesures_a4ca026aa8f955733446e8986e542b6a8}{QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file surveillance_mesures.py
+@brief Surveillance automatique des mesures QAI.
+
+@details
+Ce service vérifie périodiquement que les boîtiers associés à une campagne
+active publient bien des mesures. Si aucune mesure n'est reçue ou si la dernière
+mesure est trop ancienne, il marque le boîtier comme déconnecté, republie sa
+configuration puis envoie une commande START.
+
+Le service applique aussi un délai anti-relance afin d'éviter de relancer en
+boucle un même boîtier en cas de panne capteur, réseau ou MQTT persistante.
+\end{DoxyVerb}
+ 
+
+\label{namespacesurveillance__mesures_doc-func-members}
+\Hypertarget{namespacesurveillance__mesures_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacesurveillance__mesures_a1f12d956dfaf1f6db872614f9cc9c20c}\index{surveillance\_mesures@{surveillance\_mesures}!boitier\_doit\_etre\_relance@{boitier\_doit\_etre\_relance}}
+\index{boitier\_doit\_etre\_relance@{boitier\_doit\_etre\_relance}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{boitier\_doit\_etre\_relance()}{boitier\_doit\_etre\_relance()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a1f12d956dfaf1f6db872614f9cc9c20c} 
+ tuple\+[bool, str, int]\+ boitier\+\_\+doit\+\_\+etre\+\_\+relance (\begin{DoxyParamCaption}\item[{dict}]{boitier}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Détermine si un boîtier doit être relancé.
+
+@param boitier Dictionnaire issu de la requête SQL.
+@return Tuple contenant le besoin de relance, la raison et le délai maximal.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00449}{449}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00449\ \textcolor{keyword}{def\ }boitier\_doit\_etre\_relance(boitier:\ dict)\ -\/>\ tuple[bool,\ str,\ int]:}
+\DoxyCodeLine{00450\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00451\ \textcolor{stringliteral}{\ \ \ \ @brief\ Détermine\ si\ un\ boîtier\ doit\ être\ relancé.}}
+\DoxyCodeLine{00452\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00453\ \textcolor{stringliteral}{\ \ \ \ @param\ boitier\ Dictionnaire\ issu\ de\ la\ requête\ SQL.}}
+\DoxyCodeLine{00454\ \textcolor{stringliteral}{\ \ \ \ @return\ Tuple\ contenant\ le\ besoin\ de\ relance,\ la\ raison\ et\ le\ délai\ maximal.}}
+\DoxyCodeLine{00455\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00456\ }
+\DoxyCodeLine{00457\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ delai\_max\ =\ calculer\_delai\_maximal(boitier[\textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}])}
+\DoxyCodeLine{00459\ \ \ \ \ \textcolor{keywordflow}{except}\ KeyError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False},\ f\textcolor{stringliteral}{"{}données\ surveillance\ invalides\ :\ champ\ absent\ \{erreur\}"{}},\ 0}
+\DoxyCodeLine{00461\ }
+\DoxyCodeLine{00462\ \ \ \ \ derniere\_mesure\ =\ boitier.get(\textcolor{stringliteral}{"{}date\_derniere\_mesure"{}})}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00464\ \ \ \ \ \textcolor{keywordflow}{if}\ derniere\_mesure\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True},\ \textcolor{stringliteral}{"{}aucune\ mesure\ reçue"{}},\ delai\_max}
+\DoxyCodeLine{00466\ }
+\DoxyCodeLine{00467\ \ \ \ \ age\_mesure\ =\ maintenant\_utc\_naif()\ -\/\ derniere\_mesure}
+\DoxyCodeLine{00468\ }
+\DoxyCodeLine{00469\ \ \ \ \ \textcolor{keywordflow}{if}\ age\_mesure\ >\ timedelta(seconds=delai\_max):}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True},\ f\textcolor{stringliteral}{"{}dernière\ mesure\ trop\ ancienne\ :\ \{age\_mesure\}"{}},\ delai\_max}
+\DoxyCodeLine{00471\ }
+\DoxyCodeLine{00472\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False},\ \textcolor{stringliteral}{"{}mesures\ reçues\ normalement"{}},\ delai\_max}
+\DoxyCodeLine{00473\ }
+\DoxyCodeLine{00474\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a66926ffc4f0ed14a74bce714cd92b6df}\index{surveillance\_mesures@{surveillance\_mesures}!boucle\_principale@{boucle\_principale}}
+\index{boucle\_principale@{boucle\_principale}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{boucle\_principale()}{boucle\_principale()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a66926ffc4f0ed14a74bce714cd92b6df} 
+ None boucle\+\_\+principale (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Boucle principale du service de surveillance.
+
+@details
+Le client MQTT reste connecté pendant toute la durée du service. Une
+connexion MariaDB est ouverte puis refermée à chaque cycle pour éviter de
+conserver une connexion inactive trop longtemps.
+
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00556}{556}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00556\ \textcolor{keyword}{def\ }boucle\_principale()\ -\/>\ None:}
+\DoxyCodeLine{00557\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00558\ \textcolor{stringliteral}{\ \ \ \ @brief\ Boucle\ principale\ du\ service\ de\ surveillance.}}
+\DoxyCodeLine{00559\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00560\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00561\ \textcolor{stringliteral}{\ \ \ \ Le\ client\ MQTT\ reste\ connecté\ pendant\ toute\ la\ durée\ du\ service.\ Une}}
+\DoxyCodeLine{00562\ \textcolor{stringliteral}{\ \ \ \ connexion\ MariaDB\ est\ ouverte\ puis\ refermée\ à\ chaque\ cycle\ pour\ éviter\ de}}
+\DoxyCodeLine{00563\ \textcolor{stringliteral}{\ \ \ \ conserver\ une\ connexion\ inactive\ trop\ longtemps.}}
+\DoxyCodeLine{00564\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00565\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00566\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00567\ }
+\DoxyCodeLine{00568\ \ \ \ \ client\_mqtt\ =\ connecter\_mqtt\_surveillance()}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00570\ \ \ \ \ print(\textcolor{stringliteral}{"{}[DEMARRAGE]\ Surveillance\ automatique\ des\ mesures\ QAI"{}})}
+\DoxyCodeLine{00571\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Fichier\ .env\ :\ \{FICHIER\_ENV\}"{}})}
+\DoxyCodeLine{00572\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Broker\ MQTT\ :\ \{MQTT\_BROKER\}:\{MQTT\_PORT\}"{}})}
+\DoxyCodeLine{00573\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Base\ MariaDB\ :\ \{MYSQL\_DATABASE\}"{}})}
+\DoxyCodeLine{00574\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Multiplicateur\ relance\ :\ \{QAI\_RELANCE\_MULTIPLICATEUR\_ECHANTILLONNAGE\}"{}})}
+\DoxyCodeLine{00575\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Intervalle\ surveillance\ :\ \{QAI\_INTERVALLE\_SURVEILLANCE\_RELANCE\}\ s"{}})}
+\DoxyCodeLine{00576\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Délai\ entre\ config\ et\ START\ :\ \{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\}\ s"{}})}
+\DoxyCodeLine{00577\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Délai\ minimum\ entre\ deux\ relances\ :\ \{QAI\_DELAI\_MIN\_ENTRE\_RELANCES\}\ s"{}})}
+\DoxyCodeLine{00578\ }
+\DoxyCodeLine{00579\ \ \ \ \ \textcolor{keywordflow}{while}\ \textcolor{keyword}{True}:}
+\DoxyCodeLine{00580\ \ \ \ \ \ \ \ \ connexion\ =\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00581\ }
+\DoxyCodeLine{00582\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00583\ \ \ \ \ \ \ \ \ \ \ \ \ connexion\ =\ connecter\_bdd()}
+\DoxyCodeLine{00584\ \ \ \ \ \ \ \ \ \ \ \ \ client\_mqtt\ =\ surveiller\_une\_fois(connexion,\ client\_mqtt)}
+\DoxyCodeLine{00585\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ mysql.connector.Error\ \textcolor{keyword}{as}\ erreur\_bdd:}
+\DoxyCodeLine{00586\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR\ BDD]\ \{erreur\_bdd\}"{}})}
+\DoxyCodeLine{00587\ }
+\DoxyCodeLine{00588\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ connexion:}
+\DoxyCodeLine{00589\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ connexion.rollback()}
+\DoxyCodeLine{00590\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00591\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ \{erreur\}"{}})}
+\DoxyCodeLine{00592\ }
+\DoxyCodeLine{00593\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ connexion:}
+\DoxyCodeLine{00594\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ connexion.rollback()}
+\DoxyCodeLine{00595\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{00596\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ connexion:}
+\DoxyCodeLine{00597\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ connexion.close()}
+\DoxyCodeLine{00598\ }
+\DoxyCodeLine{00599\ \ \ \ \ \ \ \ \ time.sleep(QAI\_INTERVALLE\_SURVEILLANCE\_RELANCE)}
+\DoxyCodeLine{00600\ }
+\DoxyCodeLine{00601\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_aa236dba8116d3791b24bf2ff574ed2d7}\index{surveillance\_mesures@{surveillance\_mesures}!calculer\_delai\_maximal@{calculer\_delai\_maximal}}
+\index{calculer\_delai\_maximal@{calculer\_delai\_maximal}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{calculer\_delai\_maximal()}{calculer\_delai\_maximal()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_aa236dba8116d3791b24bf2ff574ed2d7} 
+ int calculer\+\_\+delai\+\_\+maximal (\begin{DoxyParamCaption}\item[{int}]{frequence\+\_\+echantillonnage}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Calcule le délai maximal sans mesure avant relance.
+
+@param frequence_echantillonnage Fréquence d'échantillonnage en secondes.
+@return Délai maximal autorisé en secondes.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00409}{409}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00409\ \textcolor{keyword}{def\ }calculer\_delai\_maximal(frequence\_echantillonnage:\ int)\ -\/>\ int:}
+\DoxyCodeLine{00410\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00411\ \textcolor{stringliteral}{\ \ \ \ @brief\ Calcule\ le\ délai\ maximal\ sans\ mesure\ avant\ relance.}}
+\DoxyCodeLine{00412\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00413\ \textcolor{stringliteral}{\ \ \ \ @param\ frequence\_echantillonnage\ Fréquence\ d'échantillonnage\ en\ secondes.}}
+\DoxyCodeLine{00414\ \textcolor{stringliteral}{\ \ \ \ @return\ Délai\ maximal\ autorisé\ en\ secondes.}}
+\DoxyCodeLine{00415\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00416\ }
+\DoxyCodeLine{00417\ \ \ \ \ frequence\ =\ borner\_entier(}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ frequence\_echantillonnage,}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN,}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ QAI\_FREQUENCE\_ECHANTILLONNAGE\_MAX,}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN}
+\DoxyCodeLine{00422\ \ \ \ \ )}
+\DoxyCodeLine{00423\ }
+\DoxyCodeLine{00424\ \ \ \ \ \textcolor{keywordflow}{return}\ frequence\ *\ QAI\_RELANCE\_MULTIPLICATEUR\_ECHANTILLONNAGE}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00426\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_abefe39a62f002c62d209016bb83cf6b8}\index{surveillance\_mesures@{surveillance\_mesures}!connecter\_mqtt\_surveillance@{connecter\_mqtt\_surveillance}}
+\index{connecter\_mqtt\_surveillance@{connecter\_mqtt\_surveillance}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{connecter\_mqtt\_surveillance()}{connecter\_mqtt\_surveillance()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_abefe39a62f002c62d209016bb83cf6b8} 
+ mqtt.\+Client connecter\+\_\+mqtt\+\_\+surveillance (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Crée et connecte le client MQTT du service de surveillance.
+
+@return Client MQTT connecté avec boucle réseau démarrée.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00078}{78}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00078\ \textcolor{keyword}{def\ }connecter\_mqtt\_surveillance()\ -\/>\ mqtt.Client:}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00080\ \textcolor{stringliteral}{\ \ \ \ @brief\ Crée\ et\ connecte\ le\ client\ MQTT\ du\ service\ de\ surveillance.}}
+\DoxyCodeLine{00081\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00082\ \textcolor{stringliteral}{\ \ \ \ @return\ Client\ MQTT\ connecté\ avec\ boucle\ réseau\ démarrée.}}
+\DoxyCodeLine{00083\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ client\ =\ creer\_client\_mqtt(MQTT\_CLIENT\_ID\_SURVEILLANCE)}
+\DoxyCodeLine{00086\ \ \ \ \ connecter\_client\_mqtt(client)}
+\DoxyCodeLine{00087\ \ \ \ \ client.loop\_start()}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{return}\ client}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a7740c037612abd4c1d6dd630fb39d2d8}\index{surveillance\_mesures@{surveillance\_mesures}!construire\_topic\_commande@{construire\_topic\_commande}}
+\index{construire\_topic\_commande@{construire\_topic\_commande}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{construire\_topic\_commande()}{construire\_topic\_commande()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a7740c037612abd4c1d6dd630fb39d2d8} 
+ str construire\+\_\+topic\+\_\+commande (\begin{DoxyParamCaption}\item[{str}]{mac\+\_\+wifi}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Construit le topic MQTT de commande d'un boîtier.
+
+@param mac_wifi Adresse MAC Wi-Fi du boîtier.
+@return Topic MQTT de commande.
+@throw ValueError Si la MAC est invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00054}{54}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00054\ \textcolor{keyword}{def\ }construire\_topic\_commande(mac\_wifi:\ str)\ -\/>\ str:}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00056\ \textcolor{stringliteral}{\ \ \ \ @brief\ Construit\ le\ topic\ MQTT\ de\ commande\ d'un\ boîtier.}}
+\DoxyCodeLine{00057\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00058\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\_wifi\ Adresse\ MAC\ Wi-\/Fi\ du\ boîtier.}}
+\DoxyCodeLine{00059\ \textcolor{stringliteral}{\ \ \ \ @return\ Topic\ MQTT\ de\ commande.}}
+\DoxyCodeLine{00060\ \textcolor{stringliteral}{\ \ \ \ @throw\ ValueError\ Si\ la\ MAC\ est\ invalide.}}
+\DoxyCodeLine{00061\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{return}\ MQTT\_TOPIC\_CMD\_TEMPLATE.format(mac=normaliser\_mac\_topic(mac\_wifi))}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_ad8edf8f274fed3b6f97cac1fb679cfb3}\index{surveillance\_mesures@{surveillance\_mesures}!construire\_topic\_config@{construire\_topic\_config}}
+\index{construire\_topic\_config@{construire\_topic\_config}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{construire\_topic\_config()}{construire\_topic\_config()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_ad8edf8f274fed3b6f97cac1fb679cfb3} 
+ str construire\+\_\+topic\+\_\+config (\begin{DoxyParamCaption}\item[{str}]{mac\+\_\+wifi}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Construit le topic MQTT de configuration d'un boîtier.
+
+@param mac_wifi Adresse MAC Wi-Fi du boîtier.
+@return Topic MQTT de configuration.
+@throw ValueError Si la MAC est invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00066}{66}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00066\ \textcolor{keyword}{def\ }construire\_topic\_config(mac\_wifi:\ str)\ -\/>\ str:}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00068\ \textcolor{stringliteral}{\ \ \ \ @brief\ Construit\ le\ topic\ MQTT\ de\ configuration\ d'un\ boîtier.}}
+\DoxyCodeLine{00069\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00070\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\_wifi\ Adresse\ MAC\ Wi-\/Fi\ du\ boîtier.}}
+\DoxyCodeLine{00071\ \textcolor{stringliteral}{\ \ \ \ @return\ Topic\ MQTT\ de\ configuration.}}
+\DoxyCodeLine{00072\ \textcolor{stringliteral}{\ \ \ \ @throw\ ValueError\ Si\ la\ MAC\ est\ invalide.}}
+\DoxyCodeLine{00073\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordflow}{return}\ MQTT\_TOPIC\_CONFIG\_TEMPLATE.format(mac=normaliser\_mac\_topic(mac\_wifi))}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a9afdefa3feb0cb5c9670cd9e25982249}\index{surveillance\_mesures@{surveillance\_mesures}!garantir\_connexion\_mqtt@{garantir\_connexion\_mqtt}}
+\index{garantir\_connexion\_mqtt@{garantir\_connexion\_mqtt}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{garantir\_connexion\_mqtt()}{garantir\_connexion\_mqtt()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a9afdefa3feb0cb5c9670cd9e25982249} 
+ mqtt.\+Client garantir\+\_\+connexion\+\_\+mqtt (\begin{DoxyParamCaption}\item[{mqtt.\+Client}]{client\+\_\+mqtt}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie la connexion MQTT et recrée le client si nécessaire.
+
+@details
+Si la connexion MQTT est perdue durablement, l'ancien client est arrêté
+puis un nouveau client est créé et connecté.
+
+@param client_mqtt Client MQTT courant.
+@return Client MQTT connecté, ancien ou recréé.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00091}{91}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00091\ \textcolor{keyword}{def\ }garantir\_connexion\_mqtt(client\_mqtt:\ mqtt.Client)\ -\/>\ mqtt.Client:}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00093\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ la\ connexion\ MQTT\ et\ recrée\ le\ client\ si\ nécessaire.}}
+\DoxyCodeLine{00094\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00095\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00096\ \textcolor{stringliteral}{\ \ \ \ Si\ la\ connexion\ MQTT\ est\ perdue\ durablement,\ l'ancien\ client\ est\ arrêté}}
+\DoxyCodeLine{00097\ \textcolor{stringliteral}{\ \ \ \ puis\ un\ nouveau\ client\ est\ créé\ et\ connecté.}}
+\DoxyCodeLine{00098\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00099\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_mqtt\ Client\ MQTT\ courant.}}
+\DoxyCodeLine{00100\ \textcolor{stringliteral}{\ \ \ \ @return\ Client\ MQTT\ connecté,\ ancien\ ou\ recréé.}}
+\DoxyCodeLine{00101\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordflow}{if}\ client\_mqtt\ \textcolor{keywordflow}{and}\ client\_mqtt.is\_connected():}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ client\_mqtt}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Connexion\ perdue,\ tentative\ de\ reconnexion\ du\ client\ surveillance"{}})}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ client\_mqtt:}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ client\_mqtt.loop\_stop()}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ client\_mqtt.disconnect()}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Nettoyage\ ancien\ client\ impossible\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordflow}{return}\ connecter\_mqtt\_surveillance()}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a2e7ffd91431083a8d171a9a17c2c29e0}\index{surveillance\_mesures@{surveillance\_mesures}!garantir\_technicien\_systeme@{garantir\_technicien\_systeme}}
+\index{garantir\_technicien\_systeme@{garantir\_technicien\_systeme}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{garantir\_technicien\_systeme()}{garantir\_technicien\_systeme()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a2e7ffd91431083a8d171a9a17c2c29e0} 
+ None garantir\+\_\+technicien\+\_\+systeme (\begin{DoxyParamCaption}\item[{}]{connexion}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie l'existence du technicien système et le crée si nécessaire.
+
+@details
+Le service de surveillance utilise un compte technique pour journaliser les
+relances automatiques. Cette fonction garantit que l'identifiant défini par
+QAI_ID_TECHNICIEN_SYSTEME existe dans la table technicien.
+
+@param connexion Connexion MariaDB ouverte.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00118}{118}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00118\ \textcolor{keyword}{def\ }garantir\_technicien\_systeme(connexion)\ -\/>\ None:}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00120\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ l'existence\ du\ technicien\ système\ et\ le\ crée\ si\ nécessaire.}}
+\DoxyCodeLine{00121\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00122\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00123\ \textcolor{stringliteral}{\ \ \ \ Le\ service\ de\ surveillance\ utilise\ un\ compte\ technique\ pour\ journaliser\ les}}
+\DoxyCodeLine{00124\ \textcolor{stringliteral}{\ \ \ \ relances\ automatiques.\ Cette\ fonction\ garantit\ que\ l'identifiant\ défini\ par}}
+\DoxyCodeLine{00125\ \textcolor{stringliteral}{\ \ \ \ QAI\_ID\_TECHNICIEN\_SYSTEME\ existe\ dans\ la\ table\ technicien.}}
+\DoxyCodeLine{00126\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00127\ \textcolor{stringliteral}{\ \ \ \ @param\ connexion\ Connexion\ MariaDB\ ouverte.}}
+\DoxyCodeLine{00128\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00129\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ requete\_verification\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00132\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ SELECT\ id\_technicien}}
+\DoxyCodeLine{00133\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ FROM\ technicien}}
+\DoxyCodeLine{00134\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ WHERE\ id\_technicien\ =\ \%s}}
+\DoxyCodeLine{00135\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ LIMIT\ 1}}
+\DoxyCodeLine{00136\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ requete\_creation\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00139\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ INSERT\ INTO\ technicien}}
+\DoxyCodeLine{00140\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ (}}
+\DoxyCodeLine{00141\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ id\_technicien,}}
+\DoxyCodeLine{00142\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ login,}}
+\DoxyCodeLine{00143\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ mot\_de\_passe\_hash,}}
+\DoxyCodeLine{00144\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ nom,}}
+\DoxyCodeLine{00145\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ role,}}
+\DoxyCodeLine{00146\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ actif}}
+\DoxyCodeLine{00147\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ )}}
+\DoxyCodeLine{00148\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ VALUES}}
+\DoxyCodeLine{00149\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ (}}
+\DoxyCodeLine{00150\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s,}}
+\DoxyCodeLine{00151\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s,}}
+\DoxyCodeLine{00152\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s,}}
+\DoxyCodeLine{00153\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s,}}
+\DoxyCodeLine{00154\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s,}}
+\DoxyCodeLine{00155\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s}}
+\DoxyCodeLine{00156\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ )}}
+\DoxyCodeLine{00157\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \ \ \ \ curseur\ =\ connexion.cursor()}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ curseur.execute(requete\_verification,\ (QAI\_ID\_TECHNICIEN\_SYSTEME,))}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ curseur.fetchone():}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ curseur.execute(}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ requete\_creation,}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ (}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QAI\_ID\_TECHNICIEN\_SYSTEME,}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}systeme\_qai"{}},}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}COMPTE\_SYSTEME\_NON\_CONNECTABLE"{}},}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}SYSTEME\_QAI"{}},}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}systeme"{}},}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[BDD]\ Technicien\ système\ créé\ avec\ l'id\ \{QAI\_ID\_TECHNICIEN\_SYSTEME\}"{}})}
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ curseur.close()}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a5477109ebde5813c9c6e2ef8f404f34b}\index{surveillance\_mesures@{surveillance\_mesures}!journaliser\_relance@{journaliser\_relance}}
+\index{journaliser\_relance@{journaliser\_relance}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{journaliser\_relance()}{journaliser\_relance()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a5477109ebde5813c9c6e2ef8f404f34b} 
+ None journaliser\+\_\+relance (\begin{DoxyParamCaption}\item[{}]{connexion}{, }\item[{int}]{id\+\_\+campagne}{, }\item[{str}]{detail}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Journalise une relance automatique dans journal_technicien.
+
+@param connexion Connexion MariaDB ouverte.
+@param id_campagne Identifiant de la campagne concernée.
+@param detail Description de l'action de relance.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00267}{267}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00267\ \textcolor{keyword}{def\ }journaliser\_relance(connexion,\ id\_campagne:\ int,\ detail:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00268\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00269\ \textcolor{stringliteral}{\ \ \ \ @brief\ Journalise\ une\ relance\ automatique\ dans\ journal\_technicien.}}
+\DoxyCodeLine{00270\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00271\ \textcolor{stringliteral}{\ \ \ \ @param\ connexion\ Connexion\ MariaDB\ ouverte.}}
+\DoxyCodeLine{00272\ \textcolor{stringliteral}{\ \ \ \ @param\ id\_campagne\ Identifiant\ de\ la\ campagne\ concernée.}}
+\DoxyCodeLine{00273\ \textcolor{stringliteral}{\ \ \ \ @param\ detail\ Description\ de\ l'action\ de\ relance.}}
+\DoxyCodeLine{00274\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00275\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \ \ \ \ requete\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00278\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ INSERT\ INTO\ journal\_technicien}}
+\DoxyCodeLine{00279\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ (}}
+\DoxyCodeLine{00280\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ id\_technicien,}}
+\DoxyCodeLine{00281\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ id\_campagne,}}
+\DoxyCodeLine{00282\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ timestamp\_action,}}
+\DoxyCodeLine{00283\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ action,}}
+\DoxyCodeLine{00284\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ detail}}
+\DoxyCodeLine{00285\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ )}}
+\DoxyCodeLine{00286\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ VALUES}}
+\DoxyCodeLine{00287\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ (}}
+\DoxyCodeLine{00288\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s,}}
+\DoxyCodeLine{00289\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s,}}
+\DoxyCodeLine{00290\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s,}}
+\DoxyCodeLine{00291\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s,}}
+\DoxyCodeLine{00292\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \%s}}
+\DoxyCodeLine{00293\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ )}}
+\DoxyCodeLine{00294\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00296\ \ \ \ \ curseur\ =\ connexion.cursor()}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ curseur.execute(}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ requete,}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \ \ \ \ (QAI\_ID\_TECHNICIEN\_SYSTEME,\ id\_campagne,\ horodatage\_utc\_mariadb(),\ \textcolor{stringliteral}{"{}RELANCE\_AUTOMATIQUE\_MESURES"{}},\ detail[:1024])}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ curseur.close()}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00306\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a887c84ccf079850c47f32c402d77f43e}\index{surveillance\_mesures@{surveillance\_mesures}!marquer\_boitier\_deconnecte@{marquer\_boitier\_deconnecte}}
+\index{marquer\_boitier\_deconnecte@{marquer\_boitier\_deconnecte}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{marquer\_boitier\_deconnecte()}{marquer\_boitier\_deconnecte()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a887c84ccf079850c47f32c402d77f43e} 
+ None marquer\+\_\+boitier\+\_\+deconnecte (\begin{DoxyParamCaption}\item[{}]{connexion}{, }\item[{dict}]{boitier}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Marque un boîtier comme déconnecté côté base de données.
+
+@details
+Cette fonction est appelée par la surveillance lorsqu'un boîtier associé à
+une campagne active ne publie plus de mesures depuis un délai supérieur au
+seuil autorisé. Le champ etat_connexion est mis à jour afin que l'interface
+de supervision reflète l'absence de communication récente.
+
+La mise à jour est évitée si le boîtier est déjà marqué comme déconnecté,
+afin de limiter les écritures inutiles en base.
+
+@param connexion Connexion active à la base MariaDB/MySQL.
+@param boitier Dictionnaire contenant les informations du boîtier surveillé.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00231}{231}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00231\ \textcolor{keyword}{def\ }marquer\_boitier\_deconnecte(connexion,\ boitier:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00233\ \textcolor{stringliteral}{\ \ \ \ @brief\ Marque\ un\ boîtier\ comme\ déconnecté\ côté\ base\ de\ données.}}
+\DoxyCodeLine{00234\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00235\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00236\ \textcolor{stringliteral}{\ \ \ \ Cette\ fonction\ est\ appelée\ par\ la\ surveillance\ lorsqu'un\ boîtier\ associé\ à}}
+\DoxyCodeLine{00237\ \textcolor{stringliteral}{\ \ \ \ une\ campagne\ active\ ne\ publie\ plus\ de\ mesures\ depuis\ un\ délai\ supérieur\ au}}
+\DoxyCodeLine{00238\ \textcolor{stringliteral}{\ \ \ \ seuil\ autorisé.\ Le\ champ\ etat\_connexion\ est\ mis\ à\ jour\ afin\ que\ l'interface}}
+\DoxyCodeLine{00239\ \textcolor{stringliteral}{\ \ \ \ de\ supervision\ reflète\ l'absence\ de\ communication\ récente.}}
+\DoxyCodeLine{00240\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00241\ \textcolor{stringliteral}{\ \ \ \ La\ mise\ à\ jour\ est\ évitée\ si\ le\ boîtier\ est\ déjà\ marqué\ comme\ déconnecté,}}
+\DoxyCodeLine{00242\ \textcolor{stringliteral}{\ \ \ \ afin\ de\ limiter\ les\ écritures\ inutiles\ en\ base.}}
+\DoxyCodeLine{00243\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00244\ \textcolor{stringliteral}{\ \ \ \ @param\ connexion\ Connexion\ active\ à\ la\ base\ MariaDB/MySQL.}}
+\DoxyCodeLine{00245\ \textcolor{stringliteral}{\ \ \ \ @param\ boitier\ Dictionnaire\ contenant\ les\ informations\ du\ boîtier\ surveillé.}}
+\DoxyCodeLine{00246\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00247\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{keywordflow}{if}\ boitier.get(\textcolor{stringliteral}{"{}etat\_connexion"{}})\ ==\ \textcolor{stringliteral}{"{}deconnecte"{}}:}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \ \ \ \ requete\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00253\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ UPDATE\ boitier\_qai}}
+\DoxyCodeLine{00254\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ SET\ etat\_connexion\ =\ 'deconnecte'}}
+\DoxyCodeLine{00255\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ WHERE\ mac\_wifi\ =\ \%s}}
+\DoxyCodeLine{00256\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00258\ \ \ \ \ curseur\ =\ connexion.cursor()}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ curseur.execute(requete,\ (boitier[\textcolor{stringliteral}{"{}mac\_wifi"{}}],))}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[BDD]\ Boîtier\ \{boitier['mac\_wifi']\}\ marqué\ comme\ déconnecté"{}})}
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ curseur.close()}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a5f716e9e8cd28221d3d1ee7328ba4761}\index{surveillance\_mesures@{surveillance\_mesures}!mettre\_a\_jour\_date\_derniere\_relance@{mettre\_a\_jour\_date\_derniere\_relance}}
+\index{mettre\_a\_jour\_date\_derniere\_relance@{mettre\_a\_jour\_date\_derniere\_relance}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{mettre\_a\_jour\_date\_derniere\_relance()}{mettre\_a\_jour\_date\_derniere\_relance()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a5f716e9e8cd28221d3d1ee7328ba4761} 
+ None mettre\+\_\+a\+\_\+jour\+\_\+date\+\_\+derniere\+\_\+relance (\begin{DoxyParamCaption}\item[{}]{connexion}{, }\item[{str}]{mac\+\_\+wifi}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Met à jour la date UTC de dernière relance automatique d'un boîtier.
+
+@param connexion Connexion MariaDB ouverte.
+@param mac_wifi Adresse MAC Wi-Fi du boîtier relancé.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00307}{307}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00307\ \textcolor{keyword}{def\ }mettre\_a\_jour\_date\_derniere\_relance(connexion,\ mac\_wifi:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00308\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00309\ \textcolor{stringliteral}{\ \ \ \ @brief\ Met\ à\ jour\ la\ date\ UTC\ de\ dernière\ relance\ automatique\ d'un\ boîtier.}}
+\DoxyCodeLine{00310\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00311\ \textcolor{stringliteral}{\ \ \ \ @param\ connexion\ Connexion\ MariaDB\ ouverte.}}
+\DoxyCodeLine{00312\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\_wifi\ Adresse\ MAC\ Wi-\/Fi\ du\ boîtier\ relancé.}}
+\DoxyCodeLine{00313\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{00314\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00316\ \ \ \ \ requete\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00317\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ UPDATE\ boitier\_qai}}
+\DoxyCodeLine{00318\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ SET\ date\_derniere\_relance\ =\ \%s}}
+\DoxyCodeLine{00319\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ WHERE\ mac\_wifi\ =\ \%s}}
+\DoxyCodeLine{00320\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00322\ \ \ \ \ curseur\ =\ connexion.cursor()}
+\DoxyCodeLine{00323\ }
+\DoxyCodeLine{00324\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ curseur.execute(requete,\ (horodatage\_utc\_mariadb(),\ mac\_wifi))}
+\DoxyCodeLine{00326\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ curseur.close()}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a2df63cc44920bbf7bc66e7bd8a3174be}\index{surveillance\_mesures@{surveillance\_mesures}!publier\_commande\_start@{publier\_commande\_start}}
+\index{publier\_commande\_start@{publier\_commande\_start}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{publier\_commande\_start()}{publier\_commande\_start()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a2df63cc44920bbf7bc66e7bd8a3174be} 
+ bool publier\+\_\+commande\+\_\+start (\begin{DoxyParamCaption}\item[{mqtt.\+Client}]{client\+\_\+mqtt}{, }\item[{str}]{mac\+\_\+wifi}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Publie une commande START vers un boîtier.
+
+@param client_mqtt Client MQTT connecté.
+@param mac_wifi Adresse MAC Wi-Fi du boîtier.
+@return True si la commande START a été publiée et confirmée, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00379}{379}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00379\ \textcolor{keyword}{def\ }publier\_commande\_start(client\_mqtt:\ mqtt.Client,\ mac\_wifi:\ str)\ -\/>\ bool:}
+\DoxyCodeLine{00380\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00381\ \textcolor{stringliteral}{\ \ \ \ @brief\ Publie\ une\ commande\ START\ vers\ un\ boîtier.}}
+\DoxyCodeLine{00382\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00383\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_mqtt\ Client\ MQTT\ connecté.}}
+\DoxyCodeLine{00384\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\_wifi\ Adresse\ MAC\ Wi-\/Fi\ du\ boîtier.}}
+\DoxyCodeLine{00385\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ la\ commande\ START\ a\ été\ publiée\ et\ confirmée,\ False\ sinon.}}
+\DoxyCodeLine{00386\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00389\ \ \ \ \ \ \ \ \ topic\ =\ construire\_topic\_commande(mac\_wifi)}
+\DoxyCodeLine{00390\ \ \ \ \ \textcolor{keywordflow}{except}\ ValueError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ START\ non\ publié\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00393\ }
+\DoxyCodeLine{00394\ \ \ \ \ payload\ =\ \{}
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac"{}}:\ mac\_wifi,}
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}commande"{}}:\ \textcolor{stringliteral}{"{}START"{}},}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}origine"{}}:\ \textcolor{stringliteral}{"{}surveillance\_mesures"{}},}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date"{}}:\ horodatage\_utc\_iso()}
+\DoxyCodeLine{00399\ \ \ \ \ \}}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00401\ \ \ \ \ ok\ =\ publier\_json(client\_mqtt,\ topic,\ payload,\ QAI\_TAILLE\_MAX\_PAYLOAD\_SORTANT,\ attendre\_ack=\textcolor{keyword}{True})}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00403\ \ \ \ \ \textcolor{keywordflow}{if}\ ok:}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ START\ publié\ sur\ \{topic\}"{}})}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \ \ \ \ \textcolor{keywordflow}{return}\ ok}
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00408\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a186c823f7957024bdde59024faecc343}\index{surveillance\_mesures@{surveillance\_mesures}!publier\_configuration\_boitier@{publier\_configuration\_boitier}}
+\index{publier\_configuration\_boitier@{publier\_configuration\_boitier}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{publier\_configuration\_boitier()}{publier\_configuration\_boitier()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a186c823f7957024bdde59024faecc343} 
+ bool publier\+\_\+configuration\+\_\+boitier (\begin{DoxyParamCaption}\item[{mqtt.\+Client}]{client\+\_\+mqtt}{, }\item[{dict}]{boitier}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Publie la configuration complète vers un boîtier.
+
+@details
+La configuration publiée contient l'identifiant de campagne, l'état actif,
+la fréquence d'échantillonnage et les seuils CO2 nécessaires au boîtier pour
+redémarrer proprement une mesure.
+
+@param client_mqtt Client MQTT connecté.
+@param boitier Dictionnaire issu de la requête SQL.
+@return True si la configuration a été publiée et confirmée, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00330}{330}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00330\ \textcolor{keyword}{def\ }publier\_configuration\_boitier(client\_mqtt:\ mqtt.Client,\ boitier:\ dict)\ -\/>\ bool:}
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00332\ \textcolor{stringliteral}{\ \ \ \ @brief\ Publie\ la\ configuration\ complète\ vers\ un\ boîtier.}}
+\DoxyCodeLine{00333\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00334\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00335\ \textcolor{stringliteral}{\ \ \ \ La\ configuration\ publiée\ contient\ l'identifiant\ de\ campagne,\ l'état\ actif,}}
+\DoxyCodeLine{00336\ \textcolor{stringliteral}{\ \ \ \ la\ fréquence\ d'échantillonnage\ et\ les\ seuils\ CO2\ nécessaires\ au\ boîtier\ pour}}
+\DoxyCodeLine{00337\ \textcolor{stringliteral}{\ \ \ \ redémarrer\ proprement\ une\ mesure.}}
+\DoxyCodeLine{00338\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00339\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_mqtt\ Client\ MQTT\ connecté.}}
+\DoxyCodeLine{00340\ \textcolor{stringliteral}{\ \ \ \ @param\ boitier\ Dictionnaire\ issu\ de\ la\ requête\ SQL.}}
+\DoxyCodeLine{00341\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ la\ configuration\ a\ été\ publiée\ et\ confirmée,\ False\ sinon.}}
+\DoxyCodeLine{00342\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00344\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ frequence\ =\ borner\_entier(}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ boitier[\textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}],}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN,}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ QAI\_FREQUENCE\_ECHANTILLONNAGE\_MAX,}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \ \ \ \ QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ seuil\_bas\ =\ borner\_entier(boitier[\textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}],\ QAI\_SEUIL\_CO2\_MIN,\ QAI\_SEUIL\_CO2\_MAX,\ QAI\_SEUIL\_CO2\_MIN)}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ seuil\_haut\ =\ borner\_entier(boitier[\textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}],\ QAI\_SEUIL\_CO2\_MIN,\ QAI\_SEUIL\_CO2\_MAX,\ QAI\_SEUIL\_CO2\_MAX)}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ seuil\_bas\ >=\ seuil\_haut:}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(f\textcolor{stringliteral}{"{}Seuils\ CO2\ incohérents\ :\ bas=\{seuil\_bas\},\ haut=\{seuil\_haut\}"{}})}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ topic\ =\ construire\_topic\_config(boitier[\textcolor{stringliteral}{"{}mac\_wifi"{}}])}
+\DoxyCodeLine{00358\ \ \ \ \ \textcolor{keywordflow}{except}\ (KeyError,\ ValueError)\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Configuration\ non\ publiée\ :\ données\ boîtier\ invalides\ (\{erreur\})"{}})}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00362\ \ \ \ \ payload\ =\ \{}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac"{}}:\ boitier[\textcolor{stringliteral}{"{}mac\_wifi"{}}],}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}campagne\_id"{}}:\ int(boitier[\textcolor{stringliteral}{"{}id\_campagne"{}}]),}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}active"{}}:\ \textcolor{keyword}{True},}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}:\ frequence,}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}:\ seuil\_bas,}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}:\ seuil\_haut}
+\DoxyCodeLine{00369\ \ \ \ \ \}}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00371\ \ \ \ \ ok\ =\ publier\_json(client\_mqtt,\ topic,\ payload,\ QAI\_TAILLE\_MAX\_PAYLOAD\_SORTANT,\ attendre\_ack=\textcolor{keyword}{True})}
+\DoxyCodeLine{00372\ }
+\DoxyCodeLine{00373\ \ \ \ \ \textcolor{keywordflow}{if}\ ok:}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ CONFIG\ publiée\ sur\ \{topic\}"{}})}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{keywordflow}{return}\ ok}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_a749eaa02d1b3e99243c0a166c77a96fb}\index{surveillance\_mesures@{surveillance\_mesures}!recuperer\_boitiers\_a\_surveiller@{recuperer\_boitiers\_a\_surveiller}}
+\index{recuperer\_boitiers\_a\_surveiller@{recuperer\_boitiers\_a\_surveiller}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{recuperer\_boitiers\_a\_surveiller()}{recuperer\_boitiers\_a\_surveiller()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a749eaa02d1b3e99243c0a166c77a96fb} 
+ list\+[dict]\+ recuperer\+\_\+boitiers\+\_\+a\+\_\+surveiller (\begin{DoxyParamCaption}\item[{}]{connexion}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Récupère les boîtiers associés à des campagnes actives.
+
+@details
+Seuls les boîtiers associés à une pièce, à une campagne active et marqués
+comme appairés sont surveillés. La requête récupère aussi l'état de
+connexion et l'identifiant du boîtier afin de pouvoir le marquer comme
+déconnecté si les mesures ne sont plus reçues.
+
+@param connexion Connexion MariaDB ouverte.
+@return Liste de dictionnaires décrivant les boîtiers à surveiller.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00183}{183}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00183\ \textcolor{keyword}{def\ }recuperer\_boitiers\_a\_surveiller(connexion)\ -\/>\ list[dict]:}
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00185\ \textcolor{stringliteral}{\ \ \ \ @brief\ Récupère\ les\ boîtiers\ associés\ à\ des\ campagnes\ actives.}}
+\DoxyCodeLine{00186\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00187\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00188\ \textcolor{stringliteral}{\ \ \ \ Seuls\ les\ boîtiers\ associés\ à\ une\ pièce,\ à\ une\ campagne\ active\ et\ marqués}}
+\DoxyCodeLine{00189\ \textcolor{stringliteral}{\ \ \ \ comme\ appairés\ sont\ surveillés.\ La\ requête\ récupère\ aussi\ l'état\ de}}
+\DoxyCodeLine{00190\ \textcolor{stringliteral}{\ \ \ \ connexion\ et\ l'identifiant\ du\ boîtier\ afin\ de\ pouvoir\ le\ marquer\ comme}}
+\DoxyCodeLine{00191\ \textcolor{stringliteral}{\ \ \ \ déconnecté\ si\ les\ mesures\ ne\ sont\ plus\ reçues.}}
+\DoxyCodeLine{00192\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00193\ \textcolor{stringliteral}{\ \ \ \ @param\ connexion\ Connexion\ MariaDB\ ouverte.}}
+\DoxyCodeLine{00194\ \textcolor{stringliteral}{\ \ \ \ @return\ Liste\ de\ dictionnaires\ décrivant\ les\ boîtiers\ à\ surveiller.}}
+\DoxyCodeLine{00195\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00197\ \ \ \ \ requete\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00198\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ SELECT}}
+\DoxyCodeLine{00199\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ b.mac\_wifi,}}
+\DoxyCodeLine{00200\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ b.hostname,}}
+\DoxyCodeLine{00201\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ b.ip,}}
+\DoxyCodeLine{00202\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ b.status\_mesure,}}
+\DoxyCodeLine{00203\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ b.etat\_connexion,}}
+\DoxyCodeLine{00204\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ b.date\_dernier\_contact,}}
+\DoxyCodeLine{00205\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ b.date\_derniere\_mesure,}}
+\DoxyCodeLine{00206\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ b.date\_derniere\_relance,}}
+\DoxyCodeLine{00207\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ p.id\_piece,}}
+\DoxyCodeLine{00208\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ p.nom\ AS\ nom\_piece,}}
+\DoxyCodeLine{00209\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ c.id\_campagne,}}
+\DoxyCodeLine{00210\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ c.nom\ AS\ nom\_campagne,}}
+\DoxyCodeLine{00211\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ c.frequence\_echantillonnage,}}
+\DoxyCodeLine{00212\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ c.seuil\_bas\_co2,}}
+\DoxyCodeLine{00213\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ c.seuil\_haut\_co2}}
+\DoxyCodeLine{00214\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ FROM\ piece\ p}}
+\DoxyCodeLine{00215\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ INNER\ JOIN\ boitier\_qai\ b\ ON\ p.mac\_wifi\_boitier\ =\ b.mac\_wifi}}
+\DoxyCodeLine{00216\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ INNER\ JOIN\ campagne\_mesure\ c\ ON\ p.id\_campagne\ =\ c.id\_campagne}}
+\DoxyCodeLine{00217\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ WHERE\ c.active\ =\ 1}}
+\DoxyCodeLine{00218\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ AND\ p.mac\_wifi\_boitier\ IS\ NOT\ NULL}}
+\DoxyCodeLine{00219\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ AND\ b.status\_mesure\ =\ 'start'}}
+\DoxyCodeLine{00220\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ curseur\ =\ connexion.cursor(dictionary=\textcolor{keyword}{True})}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ curseur.execute(requete)}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ curseur.fetchall()}
+\DoxyCodeLine{00227\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ curseur.close()}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00230\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_acaf4aab986c86cb1e034681e7aec6dcf}\index{surveillance\_mesures@{surveillance\_mesures}!relance\_autorisee@{relance\_autorisee}}
+\index{relance\_autorisee@{relance\_autorisee}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{relance\_autorisee()}{relance\_autorisee()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_acaf4aab986c86cb1e034681e7aec6dcf} 
+ tuple\+[bool, str]\+ relance\+\_\+autorisee (\begin{DoxyParamCaption}\item[{dict}]{boitier}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie le délai anti-relance d'un boîtier.
+
+@param boitier Dictionnaire issu de la requête SQL.
+@return Tuple contenant l'autorisation de relance et la raison associée.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00427}{427}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00427\ \textcolor{keyword}{def\ }relance\_autorisee(boitier:\ dict)\ -\/>\ tuple[bool,\ str]:}
+\DoxyCodeLine{00428\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00429\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ le\ délai\ anti-\/relance\ d'un\ boîtier.}}
+\DoxyCodeLine{00430\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00431\ \textcolor{stringliteral}{\ \ \ \ @param\ boitier\ Dictionnaire\ issu\ de\ la\ requête\ SQL.}}
+\DoxyCodeLine{00432\ \textcolor{stringliteral}{\ \ \ \ @return\ Tuple\ contenant\ l'autorisation\ de\ relance\ et\ la\ raison\ associée.}}
+\DoxyCodeLine{00433\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00434\ }
+\DoxyCodeLine{00435\ \ \ \ \ derniere\_relance\ =\ boitier.get(\textcolor{stringliteral}{"{}date\_derniere\_relance"{}})}
+\DoxyCodeLine{00436\ }
+\DoxyCodeLine{00437\ \ \ \ \ \textcolor{keywordflow}{if}\ derniere\_relance\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True},\ \textcolor{stringliteral}{"{}aucune\ relance\ précédente"{}}}
+\DoxyCodeLine{00439\ }
+\DoxyCodeLine{00440\ \ \ \ \ age\_relance\ =\ maintenant\_utc\_naif()\ -\/\ derniere\_relance}
+\DoxyCodeLine{00441\ }
+\DoxyCodeLine{00442\ \ \ \ \ \textcolor{keywordflow}{if}\ age\_relance\ <\ timedelta(seconds=QAI\_DELAI\_MIN\_ENTRE\_RELANCES):}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ reste\ =\ timedelta(seconds=QAI\_DELAI\_MIN\_ENTRE\_RELANCES)\ -\/\ age\_relance}
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False},\ f\textcolor{stringliteral}{"{}anti-\/relance\ actif,\ prochaine\ relance\ possible\ dans\ \{reste\}"{}}}
+\DoxyCodeLine{00445\ }
+\DoxyCodeLine{00446\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True},\ f\textcolor{stringliteral}{"{}dernière\ relance\ ancienne\ :\ \{age\_relance\}"{}}}
+\DoxyCodeLine{00447\ }
+\DoxyCodeLine{00448\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_aa405fe577984bbe08adc35bc2fb270f8}\index{surveillance\_mesures@{surveillance\_mesures}!relancer\_boitier@{relancer\_boitier}}
+\index{relancer\_boitier@{relancer\_boitier}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{relancer\_boitier()}{relancer\_boitier()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_aa405fe577984bbe08adc35bc2fb270f8} 
+ bool relancer\+\_\+boitier (\begin{DoxyParamCaption}\item[{mqtt.\+Client}]{client\+\_\+mqtt}{, }\item[{dict}]{boitier}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Relance un boîtier en envoyant une configuration puis START.
+
+@param client_mqtt Client MQTT connecté.
+@param boitier Dictionnaire décrivant le boîtier et la campagne.
+@return True si la configuration et la commande START ont été publiées.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00475}{475}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00475\ \textcolor{keyword}{def\ }relancer\_boitier(client\_mqtt:\ mqtt.Client,\ boitier:\ dict)\ -\/>\ bool:}
+\DoxyCodeLine{00476\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00477\ \textcolor{stringliteral}{\ \ \ \ @brief\ Relance\ un\ boîtier\ en\ envoyant\ une\ configuration\ puis\ START.}}
+\DoxyCodeLine{00478\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00479\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_mqtt\ Client\ MQTT\ connecté.}}
+\DoxyCodeLine{00480\ \textcolor{stringliteral}{\ \ \ \ @param\ boitier\ Dictionnaire\ décrivant\ le\ boîtier\ et\ la\ campagne.}}
+\DoxyCodeLine{00481\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ la\ configuration\ et\ la\ commande\ START\ ont\ été\ publiées.}}
+\DoxyCodeLine{00482\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00483\ }
+\DoxyCodeLine{00484\ \ \ \ \ config\_ok\ =\ publier\_configuration\_boitier(client\_mqtt,\ boitier)}
+\DoxyCodeLine{00485\ }
+\DoxyCodeLine{00486\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ config\_ok:}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \ \ \ \ time.sleep(QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START)}
+\DoxyCodeLine{00490\ \ \ \ \ \textcolor{keywordflow}{return}\ publier\_commande\_start(client\_mqtt,\ boitier[\textcolor{stringliteral}{"{}mac\_wifi"{}}])}
+\DoxyCodeLine{00491\ }
+\DoxyCodeLine{00492\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacesurveillance__mesures_ac21713449ecc480a61151f14a710cfdf}\index{surveillance\_mesures@{surveillance\_mesures}!surveiller\_une\_fois@{surveiller\_une\_fois}}
+\index{surveiller\_une\_fois@{surveiller\_une\_fois}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{surveiller\_une\_fois()}{surveiller\_une\_fois()}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_ac21713449ecc480a61151f14a710cfdf} 
+ mqtt.\+Client surveiller\+\_\+une\+\_\+fois (\begin{DoxyParamCaption}\item[{}]{connexion}{, }\item[{mqtt.\+Client}]{client\+\_\+mqtt}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Exécute un cycle complet de surveillance.
+
+@details
+Pour chaque boîtier en campagne active, la fonction vérifie l'âge de la
+dernière mesure. Si le boîtier ne publie plus, il est marqué comme
+déconnecté avant la tentative de relance MQTT.
+
+@param connexion Connexion MariaDB ouverte.
+@param client_mqtt Client MQTT courant.
+@return Client MQTT utilisable pour le cycle suivant.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00493}{493}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00493\ \textcolor{keyword}{def\ }surveiller\_une\_fois(connexion,\ client\_mqtt:\ mqtt.Client)\ -\/>\ mqtt.Client:}
+\DoxyCodeLine{00494\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00495\ \textcolor{stringliteral}{\ \ \ \ @brief\ Exécute\ un\ cycle\ complet\ de\ surveillance.}}
+\DoxyCodeLine{00496\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00497\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00498\ \textcolor{stringliteral}{\ \ \ \ Pour\ chaque\ boîtier\ en\ campagne\ active,\ la\ fonction\ vérifie\ l'âge\ de\ la}}
+\DoxyCodeLine{00499\ \textcolor{stringliteral}{\ \ \ \ dernière\ mesure.\ Si\ le\ boîtier\ ne\ publie\ plus,\ il\ est\ marqué\ comme}}
+\DoxyCodeLine{00500\ \textcolor{stringliteral}{\ \ \ \ déconnecté\ avant\ la\ tentative\ de\ relance\ MQTT.}}
+\DoxyCodeLine{00501\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00502\ \textcolor{stringliteral}{\ \ \ \ @param\ connexion\ Connexion\ MariaDB\ ouverte.}}
+\DoxyCodeLine{00503\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_mqtt\ Client\ MQTT\ courant.}}
+\DoxyCodeLine{00504\ \textcolor{stringliteral}{\ \ \ \ @return\ Client\ MQTT\ utilisable\ pour\ le\ cycle\ suivant.}}
+\DoxyCodeLine{00505\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00507\ \ \ \ \ client\_mqtt\ =\ garantir\_connexion\_mqtt(client\_mqtt)}
+\DoxyCodeLine{00508\ \ \ \ \ garantir\_technicien\_systeme(connexion)}
+\DoxyCodeLine{00509\ \ \ \ \ boitiers\ =\ recuperer\_boitiers\_a\_surveiller(connexion)}
+\DoxyCodeLine{00510\ }
+\DoxyCodeLine{00511\ \ \ \ \ \textcolor{keywordflow}{for}\ boitier\ \textcolor{keywordflow}{in}\ boitiers:}
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ doit\_relancer,\ raison,\ delai\_max\ =\ boitier\_doit\_etre\_relance(boitier)}
+\DoxyCodeLine{00513\ }
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ doit\_relancer:}
+\DoxyCodeLine{00515\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ raison.startswith(\textcolor{stringliteral}{"{}données\ surveillance\ invalides"{}}):}
+\DoxyCodeLine{00516\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[SURVEILLANCE]\ Boîtier\ ignoré\ :\ \{raison\}"{}})}
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue}}
+\DoxyCodeLine{00518\ }
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ marquer\_boitier\_deconnecte(connexion,\ boitier)}
+\DoxyCodeLine{00520\ \ \ \ \ \ \ \ \ autorisee,\ raison\_anti\_relance\ =\ relance\_autorisee(boitier)}
+\DoxyCodeLine{00521\ }
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ autorisee:}
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[SURVEILLANCE]\ Relance\ ignorée\ pour\ \{boitier['mac\_wifi']\}\ :\ \{raison\_anti\_relance\}"{}})}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue}}
+\DoxyCodeLine{00525\ }
+\DoxyCodeLine{00526\ \ \ \ \ \ \ \ \ relance\_ok\ =\ relancer\_boitier(client\_mqtt,\ boitier)}
+\DoxyCodeLine{00527\ \ \ \ \ \ \ \ \ id\_campagne\ =\ boitier[\textcolor{stringliteral}{"{}id\_campagne"{}}]}
+\DoxyCodeLine{00528\ \ \ \ \ \ \ \ \ mac\_wifi\ =\ boitier[\textcolor{stringliteral}{"{}mac\_wifi"{}}]}
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ resultat\ =\ \textcolor{stringliteral}{"{}succès"{}}\ \textcolor{keywordflow}{if}\ relance\_ok\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{"{}échec"{}}}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00531\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ relance\_ok:}
+\DoxyCodeLine{00532\ \ \ \ \ \ \ \ \ \ \ \ \ mettre\_a\_jour\_date\_derniere\_relance(connexion,\ mac\_wifi)}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00534\ \ \ \ \ \ \ \ \ detail\ =\ (}
+\DoxyCodeLine{00535\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Relance\ automatique\ du\ boîtier\ \{mac\_wifi\}\ "{}}}
+\DoxyCodeLine{00536\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}pour\ la\ campagne\ \{id\_campagne\}\ "{}}}
+\DoxyCodeLine{00537\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}(\{boitier['nom\_campagne']\}).\ "{}}}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Pièce\ :\ \{boitier['nom\_piece']\}.\ "{}}}
+\DoxyCodeLine{00539\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Raison\ :\ \{raison\}.\ "{}}}
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Anti-\/relance\ :\ \{raison\_anti\_relance\}.\ "{}}}
+\DoxyCodeLine{00541\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Fréquence\ échantillonnage\ :\ \{boitier['frequence\_echantillonnage']\}\ s.\ "{}}}
+\DoxyCodeLine{00542\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Seuil\ bas\ CO2\ :\ \{boitier['seuil\_bas\_co2']\}\ ppm.\ "{}}}
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Seuil\ haut\ CO2\ :\ \{boitier['seuil\_haut\_co2']\}\ ppm.\ "{}}}
+\DoxyCodeLine{00544\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Multiplicateur\ :\ \{QAI\_RELANCE\_MULTIPLICATEUR\_ECHANTILLONNAGE\}.\ "{}}}
+\DoxyCodeLine{00545\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Délai\ maximal\ :\ \{delai\_max\}\ s.\ "{}}}
+\DoxyCodeLine{00546\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Résultat\ publication\ MQTT\ :\ \{resultat\}."{}}}
+\DoxyCodeLine{00547\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00548\ }
+\DoxyCodeLine{00549\ \ \ \ \ \ \ \ \ journaliser\_relance(connexion,\ id\_campagne,\ detail)}
+\DoxyCodeLine{00550\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[RELANCE]\ \{detail\}"{}})}
+\DoxyCodeLine{00551\ }
+\DoxyCodeLine{00552\ \ \ \ \ connexion.commit()}
+\DoxyCodeLine{00553\ \ \ \ \ \textcolor{keywordflow}{return}\ client\_mqtt}
+\DoxyCodeLine{00554\ }
+\DoxyCodeLine{00555\ }
+
+\end{DoxyCode}
+
+
+\label{namespacesurveillance__mesures_doc-var-members}
+\Hypertarget{namespacesurveillance__mesures_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacesurveillance__mesures_a97f952e1f140ab5eeb8abbcdae130e80}\index{surveillance\_mesures@{surveillance\_mesures}!MQTT\_CLIENT\_ID\_SURVEILLANCE@{MQTT\_CLIENT\_ID\_SURVEILLANCE}}
+\index{MQTT\_CLIENT\_ID\_SURVEILLANCE@{MQTT\_CLIENT\_ID\_SURVEILLANCE}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{MQTT\_CLIENT\_ID\_SURVEILLANCE}{MQTT\_CLIENT\_ID\_SURVEILLANCE}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a97f952e1f140ab5eeb8abbcdae130e80} 
+surveillance\+\_\+mesures.\+MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+SURVEILLANCE = lire\+\_\+env("{}MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+SURVEILLANCE"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00038}{38}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_a412fe688deca1f0ec61fb738830d9385}\index{surveillance\_mesures@{surveillance\_mesures}!MQTT\_TOPIC\_CMD\_TEMPLATE@{MQTT\_TOPIC\_CMD\_TEMPLATE}}
+\index{MQTT\_TOPIC\_CMD\_TEMPLATE@{MQTT\_TOPIC\_CMD\_TEMPLATE}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{MQTT\_TOPIC\_CMD\_TEMPLATE}{MQTT\_TOPIC\_CMD\_TEMPLATE}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a412fe688deca1f0ec61fb738830d9385} 
+surveillance\+\_\+mesures.\+MQTT\+\_\+\+TOPIC\+\_\+\+CMD\+\_\+\+TEMPLATE = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+CMD\+\_\+\+TEMPLATE"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00039}{39}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_a8c7afa52d05ce62286cc7be741c6c650}\index{surveillance\_mesures@{surveillance\_mesures}!MQTT\_TOPIC\_CONFIG\_TEMPLATE@{MQTT\_TOPIC\_CONFIG\_TEMPLATE}}
+\index{MQTT\_TOPIC\_CONFIG\_TEMPLATE@{MQTT\_TOPIC\_CONFIG\_TEMPLATE}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{MQTT\_TOPIC\_CONFIG\_TEMPLATE}{MQTT\_TOPIC\_CONFIG\_TEMPLATE}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a8c7afa52d05ce62286cc7be741c6c650} 
+surveillance\+\_\+mesures.\+MQTT\+\_\+\+TOPIC\+\_\+\+CONFIG\+\_\+\+TEMPLATE = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+CONFIG\+\_\+\+TEMPLATE"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00040}{40}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_a4ca026aa8f955733446e8986e542b6a8}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START@{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START}}
+\index{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START@{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START}{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a4ca026aa8f955733446e8986e542b6a8} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START}
+
+{\bfseries Valeur initiale :\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ borner\_entier(}
+\DoxyCodeLine{\ \ \ \ lire\_env\_int\_optionnelle(\textcolor{stringliteral}{"{}QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START"{}},\ QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_DEFAUT,\ 0),}
+\DoxyCodeLine{\ \ \ \ 0,}
+\DoxyCodeLine{\ \ \ \ QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_MAX,}
+\DoxyCodeLine{\ \ \ \ QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_DEFAUT}
+\DoxyCodeLine{)}
+
+\end{DoxyCode}
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00046}{46}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_a45e98fa7f1e7cd5a9621ced859d373e9}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_DEFAUT@{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_DEFAUT}}
+\index{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_DEFAUT@{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_DEFAUT}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_DEFAUT}{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_DEFAUT}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a45e98fa7f1e7cd5a9621ced859d373e9} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+DEFAUT = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+DEFAUT"{}, 0)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00030}{30}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_a3ee86dcb3435819bfef51c3427c32cb2}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_MAX@{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_MAX}}
+\index{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_MAX@{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_MAX}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_MAX}{QAI\_DELAI\_ENTRE\_CONFIG\_ET\_START\_MAX}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a3ee86dcb3435819bfef51c3427c32cb2} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+MAX = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+MAX"{}, \doxymbox{\hyperlink{namespacesurveillance__mesures_a45e98fa7f1e7cd5a9621ced859d373e9}{QAI\+\_\+\+DELAI\+\_\+\+ENTRE\+\_\+\+CONFIG\+\_\+\+ET\+\_\+\+START\+\_\+\+DEFAUT}})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00031}{31}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_ae0c8fe95517f39be5a6223dbd9076c1c}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_DELAI\_MIN\_ENTRE\_RELANCES@{QAI\_DELAI\_MIN\_ENTRE\_RELANCES}}
+\index{QAI\_DELAI\_MIN\_ENTRE\_RELANCES@{QAI\_DELAI\_MIN\_ENTRE\_RELANCES}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_DELAI\_MIN\_ENTRE\_RELANCES}{QAI\_DELAI\_MIN\_ENTRE\_RELANCES}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_ae0c8fe95517f39be5a6223dbd9076c1c} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+DELAI\+\_\+\+MIN\+\_\+\+ENTRE\+\_\+\+RELANCES = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+DELAI\+\_\+\+MIN\+\_\+\+ENTRE\+\_\+\+RELANCES"{}, 0)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00045}{45}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_a6c7fe749e0bc51a608ae2f906c2f5e0f}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_FREQUENCE\_ECHANTILLONNAGE\_MAX@{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MAX}}
+\index{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MAX@{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MAX}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MAX}{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MAX}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a6c7fe749e0bc51a608ae2f906c2f5e0f} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MAX = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MAX"{}, \doxymbox{\hyperlink{namespacesurveillance__mesures_ab23880a21e590616d2a9c071c179e434}{QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MIN}})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00033}{33}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_ab23880a21e590616d2a9c071c179e434}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN@{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN}}
+\index{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN@{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN}{QAI\_FREQUENCE\_ECHANTILLONNAGE\_MIN}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_ab23880a21e590616d2a9c071c179e434} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MIN = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+FREQUENCE\+\_\+\+ECHANTILLONNAGE\+\_\+\+MIN"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00032}{32}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_a02d036d748bcea993d007c4c8af7270e}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_ID\_TECHNICIEN\_SYSTEME@{QAI\_ID\_TECHNICIEN\_SYSTEME}}
+\index{QAI\_ID\_TECHNICIEN\_SYSTEME@{QAI\_ID\_TECHNICIEN\_SYSTEME}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_ID\_TECHNICIEN\_SYSTEME}{QAI\_ID\_TECHNICIEN\_SYSTEME}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a02d036d748bcea993d007c4c8af7270e} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+ID\+\_\+\+TECHNICIEN\+\_\+\+SYSTEME = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+ID\+\_\+\+TECHNICIEN\+\_\+\+SYSTEME"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00044}{44}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_a979bdb1023a73007004776df382c2121}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_INTERVALLE\_SURVEILLANCE\_RELANCE@{QAI\_INTERVALLE\_SURVEILLANCE\_RELANCE}}
+\index{QAI\_INTERVALLE\_SURVEILLANCE\_RELANCE@{QAI\_INTERVALLE\_SURVEILLANCE\_RELANCE}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_INTERVALLE\_SURVEILLANCE\_RELANCE}{QAI\_INTERVALLE\_SURVEILLANCE\_RELANCE}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a979bdb1023a73007004776df382c2121} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+INTERVALLE\+\_\+\+SURVEILLANCE\+\_\+\+RELANCE = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+INTERVALLE\+\_\+\+SURVEILLANCE\+\_\+\+RELANCE"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00043}{43}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_a46570d8bbe3734ee265d8fee33566126}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_RELANCE\_MULTIPLICATEUR\_ECHANTILLONNAGE@{QAI\_RELANCE\_MULTIPLICATEUR\_ECHANTILLONNAGE}}
+\index{QAI\_RELANCE\_MULTIPLICATEUR\_ECHANTILLONNAGE@{QAI\_RELANCE\_MULTIPLICATEUR\_ECHANTILLONNAGE}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_RELANCE\_MULTIPLICATEUR\_ECHANTILLONNAGE}{QAI\_RELANCE\_MULTIPLICATEUR\_ECHANTILLONNAGE}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_a46570d8bbe3734ee265d8fee33566126} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+RELANCE\+\_\+\+MULTIPLICATEUR\+\_\+\+ECHANTILLONNAGE = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+RELANCE\+\_\+\+MULTIPLICATEUR\+\_\+\+ECHANTILLONNAGE"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00042}{42}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_ae841e49d7aba05f6100c59052b87f784}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_SEUIL\_CO2\_MAX@{QAI\_SEUIL\_CO2\_MAX}}
+\index{QAI\_SEUIL\_CO2\_MAX@{QAI\_SEUIL\_CO2\_MAX}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_SEUIL\_CO2\_MAX}{QAI\_SEUIL\_CO2\_MAX}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_ae841e49d7aba05f6100c59052b87f784} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+SEUIL\+\_\+\+CO2\+\_\+\+MAX = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+CO2\+\_\+\+MAX"{}, \doxymbox{\hyperlink{namespacesurveillance__mesures_afb96688b31929d7ca7f187e8d6dce48b}{QAI\+\_\+\+SEUIL\+\_\+\+CO2\+\_\+\+MIN}})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00035}{35}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_afb96688b31929d7ca7f187e8d6dce48b}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_SEUIL\_CO2\_MIN@{QAI\_SEUIL\_CO2\_MIN}}
+\index{QAI\_SEUIL\_CO2\_MIN@{QAI\_SEUIL\_CO2\_MIN}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_SEUIL\_CO2\_MIN}{QAI\_SEUIL\_CO2\_MIN}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_afb96688b31929d7ca7f187e8d6dce48b} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+SEUIL\+\_\+\+CO2\+\_\+\+MIN = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+CO2\+\_\+\+MIN"{}, 0)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00034}{34}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+
+\Hypertarget{namespacesurveillance__mesures_aad55ce855f6a0d13ff6351697aec6b28}\index{surveillance\_mesures@{surveillance\_mesures}!QAI\_TAILLE\_MAX\_PAYLOAD\_SORTANT@{QAI\_TAILLE\_MAX\_PAYLOAD\_SORTANT}}
+\index{QAI\_TAILLE\_MAX\_PAYLOAD\_SORTANT@{QAI\_TAILLE\_MAX\_PAYLOAD\_SORTANT}!surveillance\_mesures@{surveillance\_mesures}}
+\doxysubsubsection{\texorpdfstring{QAI\_TAILLE\_MAX\_PAYLOAD\_SORTANT}{QAI\_TAILLE\_MAX\_PAYLOAD\_SORTANT}}
+{\footnotesize\ttfamily \label{namespacesurveillance__mesures_aad55ce855f6a0d13ff6351697aec6b28} 
+surveillance\+\_\+mesures.\+QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+SORTANT = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+SORTANT"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{surveillance__mesures_8py_source_l00036}{36}} du fichier \doxymbox{\hyperlink{surveillance__mesures_8py_source}{surveillance\+\_\+mesures.\+py}}.
+

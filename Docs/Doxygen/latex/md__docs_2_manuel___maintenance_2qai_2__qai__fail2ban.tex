@@ -1,0 +1,382 @@
+\chapter{Fiche configuration de Fail2\+Ban }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban}\index{Fiche configuration de Fail2Ban@{Fiche configuration de Fail2Ban}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md972}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md972}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md973}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md973}
+Fail2\+Ban est un outil de sécurité permettant de protéger automatiquement le boîtier QAI contre les tentatives d\textquotesingle{}intrusion.
+
+Son fonctionnement repose sur l\textquotesingle{}analyse des journaux système afin de détecter les échecs répétés d\textquotesingle{}authentification. Lorsqu\textquotesingle{}un comportement suspect est identifié, l\textquotesingle{}adresse IP concernée est temporairement bloquée via le pare-\/feu.
+
+Dans le projet QAI, Fail2\+Ban est principalement utilisé pour protéger le service SSH exposé sur le réseau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md975}{}\doxysection{\texorpdfstring{2. Architecture}{2. Architecture}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md975}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md976}{}\doxysubsection{\texorpdfstring{Service système}{Service système}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md976}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban.service}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md977}{}\doxysubsection{\texorpdfstring{Processus principal}{Processus principal}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md977}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/server}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md978}{}\doxysubsection{\texorpdfstring{Service protégé}{Service protégé}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md978}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh.service}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md979}{}\doxysubsection{\texorpdfstring{Pare-\/feu utilisé}{Pare-\/feu utilisé}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md979}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{UFW}
+
+\end{DoxyCode}
+
+
+Le blocage des adresses IP est réalisé directement par l\textquotesingle{}ajout de règles dans le pare-\/feu UFW.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md981}{}\doxysection{\texorpdfstring{3. Fonctionnement}{3. Fonctionnement}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md981}
+Le mécanisme de protection suit les étapes suivantes :\+
+
+
+\begin{DoxyEnumerate}
+\item Un utilisateur tente de se connecter en SSH.
+\item Les événements sont enregistrés dans les journaux système.
+\item Fail2\+Ban analyse les journaux.
+\item Plusieurs échecs consécutifs sont détectés.
+\item L\textquotesingle{}adresse IP est considérée comme suspecte.
+\item Une règle de blocage est ajoutée dans UFW.
+\item Toute nouvelle connexion provenant de cette adresse est rejetée.
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md983}{}\doxysection{\texorpdfstring{4. Configuration observée}{4. Configuration observée}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md983}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md984}{}\doxysubsection{\texorpdfstring{État du service}{État du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md984}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md985}{}\doxysubsection{\texorpdfstring{Jails actives}{Jails actives}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md985}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Number\ of\ jail:\ 1}
+\DoxyCodeLine{Jail\ list:\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md986}{}\doxysubsection{\texorpdfstring{Jail configurée}{Jail configurée}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md986}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd}
+
+\end{DoxyCode}
+
+
+Cette jail protège exclusivement le serveur SSH du boîtier.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md988}{}\doxysection{\texorpdfstring{5. Fichiers de configuration}{5. Fichiers de configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md988}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md989}{}\doxysubsection{\texorpdfstring{Configuration principale}{Configuration principale}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md989}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/fail2ban/jail.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md990}{}\doxysubsection{\texorpdfstring{Configuration locale}{Configuration locale}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md990}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/fail2ban/jail.local}
+
+\end{DoxyCode}
+
+
+La configuration personnalisée du projet est réalisée dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/fail2ban/jail.local}
+
+\end{DoxyCode}
+
+
+Cette méthode évite l\textquotesingle{}écrasement de la configuration lors des mises à jour du système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md992}{}\doxysection{\texorpdfstring{6. Vérification du fonctionnement}{6. Vérification du fonctionnement}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md992}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md993}{}\doxysubsection{\texorpdfstring{État général}{État général}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md993}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status}
+\DoxyCodeLine{|-\/\ Number\ of\ jail:\ 1}
+\DoxyCodeLine{\`{}-\/\ Jail\ list:\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md994}{}\doxysubsection{\texorpdfstring{Détails de la jail SSH}{Détails de la jail SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md994}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status\ for\ the\ jail:\ sshd}
+\DoxyCodeLine{|-\/\ Currently\ failed:\ 0}
+\DoxyCodeLine{|-\/\ Total\ failed:\ 0}
+\DoxyCodeLine{|-\/\ Currently\ banned:\ 0}
+\DoxyCodeLine{|-\/\ Total\ banned:\ 0}
+\DoxyCodeLine{\`{}-\/\ Banned\ IP\ list:}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md996}{}\doxysection{\texorpdfstring{7. Consultation des journaux}{7. Consultation des journaux}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md996}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md997}{}\doxysubsection{\texorpdfstring{Journal du service}{Journal du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md997}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md998}{}\doxysubsection{\texorpdfstring{Journal SSH}{Journal SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md998}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ssh}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md999}{}\doxysubsection{\texorpdfstring{Journal d\textquotesingle{}authentification}{Journal d\textquotesingle{}authentification}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md999}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tail\ -\/f\ /var/log/auth.log}
+
+\end{DoxyCode}
+
+
+Ces journaux permettent d\textquotesingle{}analyser :\+
+
+
+\begin{DoxyItemize}
+\item les tentatives de connexion ;
+\item les blocages effectués ;
+\item les adresses IP bannies ;
+\item les éventuelles erreurs de configuration.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1001}{}\doxysection{\texorpdfstring{8. Administration}{8. Administration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1001}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1002}{}\doxysubsection{\texorpdfstring{Redémarrer le service}{Redémarrer le service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1002}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1003}{}\doxysubsection{\texorpdfstring{Recharger la configuration}{Recharger la configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1003}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ reload}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1004}{}\doxysubsection{\texorpdfstring{Vérifier l\textquotesingle{}activation au démarrage}{Vérifier l\textquotesingle{}activation au démarrage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1004}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ fail2ban}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1006}{}\doxysection{\texorpdfstring{9. Gestion des bannissements}{9. Gestion des bannissements}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1006}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1007}{}\doxysubsection{\texorpdfstring{Afficher les adresses bannies}{Afficher les adresses bannies}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1007}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1008}{}\doxysubsection{\texorpdfstring{Débannir une adresse IP}{Débannir une adresse IP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1008}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ set\ sshd\ unbanip\ 192.168.1.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1009}{}\doxysubsection{\texorpdfstring{Bannir manuellement une adresse IP}{Bannir manuellement une adresse IP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1009}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ set\ sshd\ banip\ 192.168.1.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1010}{}\doxysubsection{\texorpdfstring{Débannir une adresse IP}{Débannir une adresse IP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1010}
+Pour retirer manuellement une adresse IP de la liste des adresses bannies :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ set\ sshd\ unbanip\ 192.168.1.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1011}{}\doxysubsection{\texorpdfstring{Réinitialiser tous les bannissements}{Réinitialiser tous les bannissements}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1011}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ stop\ sshd}
+\DoxyCodeLine{fail2ban-\/client\ start\ sshd}
+\DoxyCodeLine{}
+\DoxyCodeLine{ou}
+\DoxyCodeLine{}
+\DoxyCodeLine{systemctl\ restart\ fail2ban}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1013}{}\doxysection{\texorpdfstring{10. Test de fonctionnement}{10. Test de fonctionnement}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1013}
+Une procédure de validation peut être réalisée :\+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1014}{}\doxysubsection{\texorpdfstring{Depuis une autre machine}{Depuis une autre machine}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1014}
+Effectuer plusieurs connexions SSH avec un mot de passe incorrect.
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh\ utilisateur@adresse\_ip}
+
+\end{DoxyCode}
+
+
+Après plusieurs échecs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}adresse IP doit apparaître dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Banned\ IP\ list}
+
+\end{DoxyCode}
+
+
+Le pare-\/feu bloque alors toute nouvelle tentative de connexion.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1016}{}\doxysection{\texorpdfstring{11. Interaction avec les autres mécanismes de sécurité}{11. Interaction avec les autres mécanismes de sécurité}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1016}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1017}{}\doxysubsection{\texorpdfstring{SSH}{SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1017}
+Service protégé par Fail2\+Ban.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1018}{}\doxysubsection{\texorpdfstring{UFW}{UFW}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1018}
+Application des règles de blocage.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1019}{}\doxysubsection{\texorpdfstring{Auditd}{Auditd}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1019}
+Traçabilité des modifications de configuration.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1020}{}\doxysubsection{\texorpdfstring{Journald et Rsyslog}{Journald et Rsyslog}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1020}
+Fourniture des journaux analysés par Fail2\+Ban.
+
+L\textquotesingle{}architecture de sécurité est la suivante :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SSH}
+\DoxyCodeLine{\ │}
+\DoxyCodeLine{\ ▼}
+\DoxyCodeLine{Journaux\ système}
+\DoxyCodeLine{\ │}
+\DoxyCodeLine{\ ▼}
+\DoxyCodeLine{Fail2Ban}
+\DoxyCodeLine{\ │}
+\DoxyCodeLine{\ ▼}
+\DoxyCodeLine{UFW}
+\DoxyCodeLine{\ │}
+\DoxyCodeLine{\ ▼}
+\DoxyCodeLine{Blocage\ de\ l'adresse\ IP}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1022}{}\doxysection{\texorpdfstring{12. Procédure de contrôle}{12. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1022}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1023}{}\doxysubsection{\texorpdfstring{Vérifier que le service est actif}{Vérifier que le service est actif}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1023}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1024}{}\doxysubsection{\texorpdfstring{Vérifier les jails}{Vérifier les jails}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1024}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1025}{}\doxysubsection{\texorpdfstring{Vérifier la jail SSH}{Vérifier la jail SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1025}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1026}{}\doxysubsection{\texorpdfstring{Consulter les journaux}{Consulter les journaux}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1026}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1027}{}\doxysubsection{\texorpdfstring{Vérifier les règles UFW}{Vérifier les règles UFW}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1027}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ numbered}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1029}{}\doxysection{\texorpdfstring{13. Intérêt dans le projet QAI}{13. Intérêt dans le projet QAI}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__fail2ban_autotoc_md1029}
+Fail2\+Ban participe au durcissement du boîtier QAI en :\+
+
+
+\begin{DoxyItemize}
+\item protégeant l\textquotesingle{}accès SSH ;
+\item bloquant automatiquement les attaques par force brute ;
+\item réduisant les risques de compromission ;
+\item limitant les tentatives d\textquotesingle{}accès non autorisées ;
+\item complétant les mécanismes de sécurité assurés par UFW et Auditd.
+\end{DoxyItemize}
+
+Cette solution permet d\textquotesingle{}améliorer significativement la sécurité du Raspberry Pi tout en nécessitant peu de ressources système. 

@@ -1,0 +1,135 @@
+\doxysection{Répertoire de référence de Docs/\+\+Manuel\+\_\+\+Maintenance/\+vmhome}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7}{}\label{dir_685939d6a3111660a0d642da9efe96d7}\index{Répertoire de référence de Docs/Manuel\_Maintenance/vmhome@{Répertoire de référence de Docs/Manuel\_Maintenance/vmhome}}
+Graphe des dépendances de répertoires pour vmhome:\+
+% FIG 0
+
+
+\doxysubsection{Description détaillée}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1850}{}\doxysubsection{\texorpdfstring{VMHome}{VMHome}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1850}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1851}{}\doxysubsection{\texorpdfstring{Présentation}{Présentation}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1851}
+VMHome est le serveur central de l\textquotesingle{}infrastructure du projet QAI.
+
+Il héberge les principaux services d\textquotesingle{}administration, de supervision et de centralisation :\+
+
+
+\begin{DoxyItemize}
+\item GLPI ;
+\item Zabbix ;
+\item Apache Reverse Proxy ;
+\item VPN IPsec ;
+\item Rsyslog ;
+\item Services Docker.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1853}{}\doxysubsection{\texorpdfstring{Documentation}{Documentation}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1853}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1854}{}\doxysubsubsection{\texorpdfstring{Infrastructure réseau}{Infrastructure réseau}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1854}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1855}{}\doxysubsubsubsection{\texorpdfstring{Réseau et pare-\/feu}{Réseau et pare-\/feu}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1855}
+Configuration réseau, adressage IP, services exposés et filtrage UFW.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw}{Configuration réseau et pare-\/feu}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1857}{}\doxysubsubsection{\texorpdfstring{Communications sécurisées}{Communications sécurisées}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1857}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1858}{}\doxysubsubsubsection{\texorpdfstring{Tunnel VPN IPsec}{Tunnel VPN IPsec}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1858}
+Configuration du tunnel VPN entre vm\+Monitoring et VMHome.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec}{Configuration VPN IPsec}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1860}{}\doxysubsubsection{\texorpdfstring{Publication HTTPS}{Publication HTTPS}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1860}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1861}{}\doxysubsubsubsection{\texorpdfstring{Apache Reverse Proxy}{Apache Reverse Proxy}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1861}
+Configuration d\textquotesingle{}Apache2 pour publier les services Docker en HTTPS.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2}{Apache Reverse Proxy}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1863}{}\doxysubsubsection{\texorpdfstring{Gestion de parc}{Gestion de parc}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1863}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1864}{}\doxysubsubsubsection{\texorpdfstring{GLPI}{GLPI}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1864}
+Déploiement et configuration de GLPI.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur}{Serveur GLPI}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1866}{}\doxysubsubsection{\texorpdfstring{Supervision}{Supervision}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1866}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1867}{}\doxysubsubsubsection{\texorpdfstring{Zabbix}{Zabbix}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1867}
+Installation et configuration de Zabbix 7.\+4 sous Docker.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix}{Plateforme Zabbix}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1869}{}\doxysubsubsection{\texorpdfstring{Centralisation des journaux}{Centralisation des journaux}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1869}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1870}{}\doxysubsubsubsection{\texorpdfstring{Rsyslog}{Rsyslog}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1870}
+Configuration du serveur de collecte des journaux système.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m}{Centralisation Syslog}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1872}{}\doxysubsection{\texorpdfstring{Reconstruction complète du serveur}{Reconstruction complète du serveur}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1872}
+Ordre recommandé :\+
+
+
+\begin{DoxyEnumerate}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw}{Configuration réseau et pare-\/feu}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec}{Configuration VPN IPsec}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2}{Apache Reverse Proxy}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur}{Serveur GLPI}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix}{Plateforme Zabbix}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m}{Centralisation Syslog}{0}
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1874}{}\doxysubsection{\texorpdfstring{Services hébergés}{Services hébergés}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1874}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1875}{}\doxysubsubsection{\texorpdfstring{Services système}{Services système}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1875}
+
+\begin{DoxyItemize}
+\item SSH
+\item Apache2
+\item Strong\+Swan
+\item Rsyslog
+\item UFW
+\end{DoxyItemize}\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1876}{}\doxysubsubsection{\texorpdfstring{Services Docker}{Services Docker}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1876}
+
+\begin{DoxyItemize}
+\item GLPI
+\item Maria\+DB GLPI
+\item Zabbix Server
+\item Zabbix Web
+\item Maria\+DB Zabbix
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1878}{}\doxysubsection{\texorpdfstring{Arborescence}{Arborescence}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1878}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmhome/}
+\DoxyCodeLine{├──\ README.md}
+\DoxyCodeLine{├──\ \_vmhome\_reseau\_ufw.md}
+\DoxyCodeLine{├──\ \_vmhome\_ipsec.md}
+\DoxyCodeLine{├──\ \_vmhome\_reverseProxyApache2.md}
+\DoxyCodeLine{├──\ \_vmhome\_glpiServeur.md}
+\DoxyCodeLine{├──\ \_vmhome\_zabbix.md}
+\DoxyCodeLine{└──\ \_vmhome\_rsyslogVM.md}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1880}{}\doxysubsection{\texorpdfstring{Accès rapide}{Accès rapide}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1880}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Domaine  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  \\
+Réseau et pare-\/feu  &\doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw}{📄 \+\_\+vmhome\+\_\+reseau\+\_\+ufw.md}{0}  \\
+VPN IPsec  &\doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec}{📄 \+\_\+vmhome\+\_\+ipsec.md}{0}  \\
+Reverse Proxy Apache  &\doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2}{📄 \+\_\+vmhome\+\_\+reverse\+Proxy\+Apache2.md}{0}  \\
+GLPI  &\doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur}{📄 \+\_\+vmhome\+\_\+glpi\+Serveur.md}{0}  \\
+Zabbix  &\doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix}{📄 \+\_\+vmhome\+\_\+zabbix.md}{0}  \\
+Rsyslog  &\doxysectlink{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m}{📄 \+\_\+vmhome\+\_\+rsyslog\+VM.md}{0}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1882}{}\doxysubsection{\texorpdfstring{Remarque}{Remarque}}\label{dir_685939d6a3111660a0d642da9efe96d7_autotoc_md1882}
+Les mots de passe, certificats privés, secrets VPN, identifiants Docker et informations sensibles ne doivent pas être intégrés dans la documentation.
+
+Les exemples présents dans les fiches doivent être anonymisés avant publication de la documentation Doxygen. 

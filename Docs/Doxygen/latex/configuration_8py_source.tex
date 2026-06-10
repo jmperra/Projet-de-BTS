@@ -1,0 +1,390 @@
+\doxysection{configuration.\+py}
+\hypertarget{configuration_8py_source}{}\label{configuration_8py_source}\index{Code/qai/scripts/services/configuration.py@{Code/qai/scripts/services/configuration.py}}
+\doxymbox{\hyperlink{configuration_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00001}\doxymbox{\hyperlink{namespaceservices_1_1configuration}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ configuration.py}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Gestion\ de\ la\ configuration\ du\ boîtier\ QAI.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ module\ centralise\ les\ chemins\ du\ projet,\ le\ chargement\ du\ fichier\ .env,\ la}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00010}00010\ \textcolor{stringliteral}{lecture\ des\ variables\ d'environnement,\ le\ chargement\ des\ fichiers\ JSON\ et\ la}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00011}00011\ \textcolor{stringliteral}{validation\ des\ configurations\ locales.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00012}00012\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00013}00013\ \textcolor{stringliteral}{Les\ erreurs\ levées\ par\ ce\ module\ sont\ traitées\ par\ les\ services\ appelants\ :}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00014}00014\ \textcolor{stringliteral}{-\/\ CONFIG\_ERR\ pour\ une\ configuration\ absente\ ou\ incohérente\ ;}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00015}00015\ \textcolor{stringliteral}{-\/\ TLS\_ERR\ pour\ un\ certificat\ TLS\ absent\ ou\ invalide.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00016}00016\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00018}00018\ \textcolor{keyword}{import}\ json}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00019}00019\ \textcolor{keyword}{from}\ pathlib\ \textcolor{keyword}{import}\ Path}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00021}00021\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1config}{qai\_common.config}}\ \textcolor{keyword}{import}\ lire\_env,\ lire\_env\_int}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00024}00024\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00025}00025\ \textcolor{comment}{\#\ Chemins\ projet}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00026}00026\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00028}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a2755e2f838a2ffa160e8e3e37b199e98}{00028}}\ REPERTOIRE\_SCRIPT\ =\ Path(\_\_file\_\_).resolve().parent.parent}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00029}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{00029}}\ REPERTOIRE\_CONFIG\ =\ REPERTOIRE\_SCRIPT\ /\ \textcolor{stringliteral}{"{}config"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00031}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a2b400223cf25c0f010850b2440a51848}{00031}}\ FICHIER\_ENV\ =\ REPERTOIRE\_CONFIG\ /\ \textcolor{stringliteral}{"{}.env"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00032}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a161c667afd0944d72e146e8b8d699674}{00032}}\ FICHIER\_CONFIG\ =\ REPERTOIRE\_CONFIG\ /\ \textcolor{stringliteral}{"{}config\_boitier.json"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00033}\doxymbox{\hyperlink{namespaceservices_1_1configuration_ae97dee2a65168b1c0cbf76be6a37df15}{00033}}\ FICHIER\_LEDS\ =\ REPERTOIRE\_CONFIG\ /\ \textcolor{stringliteral}{"{}leds\_config.json"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00034}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a8238b66ee23b6a2b88ae4ac2632a7c77}{00034}}\ FICHIER\_BASELINE\ =\ REPERTOIRE\_CONFIG\ /\ \textcolor{stringliteral}{"{}sgp30\_baseline.json"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00035}\doxymbox{\hyperlink{namespaceservices_1_1configuration_ad8aee8aedeab75a7eaf4a9ee1eca4007}{00035}}\ FICHIER\_ETAT\_ETALONNAGE\ =\ REPERTOIRE\_CONFIG\ /\ \textcolor{stringliteral}{"{}etat\_etalonnage.json"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00038}00038\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00039}00039\ \textcolor{comment}{\#\ Lecture\ variables\ environnement}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00040}00040\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00042}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{00042}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{lire\_variable\_env}}(nom:\ str)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00043}00043\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00044}00044\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ obligatoire\ du\ fichier\ .env.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00045}00045\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00046}00046\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00047}00047\ \textcolor{stringliteral}{\ \ \ \ La\ lecture\ réelle\ est\ déléguée\ à\ qai\_common.config\ afin\ de\ partager\ la\ même}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00048}00048\ \textcolor{stringliteral}{\ \ \ \ logique\ de\ contrôle\ entre\ les\ scripts\ du\ boîtier\ et\ les\ scripts\ serveur.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00049}00049\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00050}00050\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ d'environnement.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00051}00051\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ de\ la\ variable\ sans\ espaces\ en\ début\ ou\ fin.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00052}00052\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ la\ variable\ est\ absente\ ou\ vide.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00053}00053\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00055}00055\ \ \ \ \ \textcolor{keywordflow}{return}\ lire\_env(nom)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00058}\doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{00058}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(nom:\ str,\ minimum:\ int\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ int:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00059}00059\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00060}00060\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ entière\ obligatoire\ du\ fichier\ .env.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00061}00061\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00062}00062\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00063}00063\ \textcolor{stringliteral}{\ \ \ \ La\ conversion\ et\ le\ contrôle\ de\ borne\ minimale\ sont\ délégués\ à}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00064}00064\ \textcolor{stringliteral}{\ \ \ \ qai\_common.config\ afin\ d'éviter\ de\ dupliquer\ la\ logique\ de\ lecture\ des}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00065}00065\ \textcolor{stringliteral}{\ \ \ \ variables\ d'environnement.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00066}00066\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00067}00067\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ d'environnement.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00068}00068\ \textcolor{stringliteral}{\ \ \ \ @param\ minimum\ Valeur\ minimale\ autorisée,\ ou\ None\ si\ aucun\ minimum.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00069}00069\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ entière\ de\ la\ variable.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00070}00070\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ la\ variable\ est\ absente,\ vide,\ non\ entière\ ou\ trop\ petite.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00071}00071\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00073}00073\ \ \ \ \ \textcolor{keywordflow}{return}\ lire\_env\_int(nom,\ minimum)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00076}00076\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00077}00077\ \textcolor{comment}{\#\ Paramètres\ globaux}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00078}00078\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00080}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres}{00080}}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres}{Parametres}}:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00081}00081\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00082}00082\ \textcolor{stringliteral}{\ \ \ \ @class\ Parametres}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00083}00083\ \textcolor{stringliteral}{\ \ \ \ @brief\ Regroupe\ les\ paramètres\ globaux\ du\ boîtier\ QAI.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00084}00084\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00085}00085\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00086}00086\ \textcolor{stringliteral}{\ \ \ \ Les\ attributs\ sont\ chargés\ depuis\ le\ fichier\ .env\ au\ démarrage\ du\ programme.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00087}00087\ \textcolor{stringliteral}{\ \ \ \ Cette\ classe\ évite\ de\ relire\ les\ variables\ d'environnement\ dans\ chaque}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00088}00088\ \textcolor{stringliteral}{\ \ \ \ service.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00089}00089\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00090}00090\ \textcolor{stringliteral}{\ \ \ \ Les\ valeurs\ sensibles,\ comme\ le\ mot\ de\ passe\ MQTT,\ ne\ doivent\ pas\ être}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00091}00091\ \textcolor{stringliteral}{\ \ \ \ affichées\ dans\ les\ logs.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00092}00092\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00094}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a47c95adc4c0485a1bff894ce3da96f95}{00094}}\ \ \ \ \ MQTT\_BROKER\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{lire\_variable\_env}}(\textcolor{stringliteral}{"{}MQTT\_BROKER"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00095}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a38799776c129e22e62a58bb04c8c0b8e}{00095}}\ \ \ \ \ MQTT\_PORT\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}MQTT\_PORT"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00096}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a30bf8491fba8edcf1493b76227efedb7}{00096}}\ \ \ \ \ MQTT\_USER\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{lire\_variable\_env}}(\textcolor{stringliteral}{"{}MQTT\_USER"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00097}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a5fbbc81253c1cb8834d20f154c726d0e}{00097}}\ \ \ \ \ MQTT\_PASSWORD\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{lire\_variable\_env}}(\textcolor{stringliteral}{"{}MQTT\_PASSWORD"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00098}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a1fec8e98b987fb68548546b8da9de749}{00098}}\ \ \ \ \ MQTT\_CERT\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{lire\_variable\_env}}(\textcolor{stringliteral}{"{}MQTT\_CERT"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00100}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_aac424039466c2aa64d54992f4b8661c9}{00100}}\ \ \ \ \ MQTT\_KEEPALIVE\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}MQTT\_KEEPALIVE"{}},\ 10)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00101}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_af0445b33d57d015195a43752f23433ae}{00101}}\ \ \ \ \ MQTT\_RECONNECT\_MIN\_DELAY\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MIN\_DELAY"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00102}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a5ece497f65e43b9430c548a28799ab80}{00102}}\ \ \ \ \ MQTT\_RECONNECT\_MAX\_DELAY\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MAX\_DELAY"{}},}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ MQTT\_RECONNECT\_MIN\_DELAY}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00105}00105\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00107}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a2172378a81a16dfd3559ef9faaa5bf8e}{00107}}\ \ \ \ \ MQTT\_TOPIC\_ANNONCE\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{lire\_variable\_env}}(\textcolor{stringliteral}{"{}MQTT\_TOPIC\_ANNONCE"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00108}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a230c14a853c9a440d1b20d5cedf1b363}{00108}}\ \ \ \ \ QAI\_TOPIC\_PREFIX\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{lire\_variable\_env}}(\textcolor{stringliteral}{"{}QAI\_TOPIC\_PREFIX"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00110}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_af9212485d8b576be9b76bc890ba84c7e}{00110}}\ \ \ \ \ QAI\_INTERVALLE\_STATUS\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}QAI\_INTERVALLE\_STATUS"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00111}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_af52da8f4a2c380f265524bbdce15b802}{00111}}\ \ \ \ \ QAI\_INTERVALLE\_ATTENTE\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}QAI\_INTERVALLE\_ATTENTE"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00112}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a3d47db1ef4a68fb443395ae3048cc1b2}{00112}}\ \ \ \ \ QAI\_FREQUENCE\_MIN\_S\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}QAI\_FREQUENCE\_MIN\_S"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00113}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a45ee206a210a71dab4780792898e47e6}{00113}}\ \ \ \ \ QAI\_FREQUENCE\_MAX\_S\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}QAI\_FREQUENCE\_MAX\_S"{}},\ QAI\_FREQUENCE\_MIN\_S)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00115}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a4c392e8c572473dbc1e3dedbf7dc5f10}{00115}}\ \ \ \ \ QAI\_CO2\_MIN\_PPM\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}QAI\_CO2\_MIN\_PPM"{}},\ 0)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00116}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a96d33982c897b6b15c70637373ef962a}{00116}}\ \ \ \ \ QAI\_CO2\_MAX\_PPM\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}QAI\_CO2\_MAX\_PPM"{}},\ QAI\_CO2\_MIN\_PPM)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00117}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a13476ebc359dcf2a296372cbbee2cff3}{00117}}\ \ \ \ \ QAI\_INTERVALLE\_SAUVEGARDE\_BASELINE\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_INTERVALLE\_SAUVEGARDE\_BASELINE"{}},}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ 60}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00120}00120\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00121}00121\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00122}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a35759463f725d2e3e9a68126da174525}{00122}}\ \ \ \ \ QAI\_ETALONNAGE\_DUREE\_DEFAUT\_S\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00123}00123\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_DUREE\_DEFAUT\_S"{}},}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00124}00124\ \ \ \ \ \ \ \ \ 60}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00125}00125\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00126}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_aed00a8f02f5af88a8132ebd9d2dfd8df}{00126}}\ \ \ \ \ QAI\_ETALONNAGE\_DUREE\_MIN\_S\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00127}00127\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_DUREE\_MIN\_S"{}},}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00128}00128\ \ \ \ \ \ \ \ \ 30}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00129}00129\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00130}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a2073510c69008b05d3812e1eb165ceb3}{00130}}\ \ \ \ \ QAI\_ETALONNAGE\_DUREE\_MAX\_S\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00131}00131\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_DUREE\_MAX\_S"{}},}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00132}00132\ \ \ \ \ \ \ \ \ QAI\_ETALONNAGE\_DUREE\_DEFAUT\_S}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00133}00133\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00134}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a37a27c37b3b622ed18cc188d82a38a41}{00134}}\ \ \ \ \ QAI\_ETALONNAGE\_INTERVALLE\_LECTURE\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_INTERVALLE\_LECTURE"{}},}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ 1}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00137}00137\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00138}\doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres_a8511ed811831aa3aa314a293f1064d81}{00138}}\ \ \ \ \ QAI\_ETALONNAGE\_INTERVALLE\_SAUVEGARDE\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_INTERVALLE\_SAUVEGARDE"{}},}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00140}00140\ \ \ \ \ \ \ \ \ 1}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00141}00141\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00142}00142\ \ \ \ \ QAI\_ETALONNAGE\_DUREE\_MIN\_S\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(\textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_DUREE\_MIN\_S"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00143}00143\ \ \ \ \ QAI\_ETALONNAGE\_DUREE\_MAX\_S\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{lire\_variable\_env\_int}}(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_DUREE\_MAX\_S"{}},}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ QAI\_ETALONNAGE\_DUREE\_MIN\_S}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00146}00146\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00148}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a98918a0b2c612a8b10889a0a5bf81445}{00148}}\ parametres\ =\ \doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres}{Parametres}}()}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00149}00149\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00150}00150\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00151}00151\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00152}00152\ \textcolor{comment}{\#\ Vérifications\ fichiers}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00153}00153\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00154}00154\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00155}\doxymbox{\hyperlink{namespaceservices_1_1configuration_ac064cc24f4ffaab0b3d1605fd7ba73a7}{00155}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_ac064cc24f4ffaab0b3d1605fd7ba73a7}{verifier\_certificat\_tls}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00156}00156\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00157}00157\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ la\ présence\ du\ certificat\ TLS\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00158}00158\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00159}00159\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00160}00160\ \textcolor{stringliteral}{\ \ \ \ Cette\ vérification\ est\ séparée\ des\ autres\ fichiers\ obligatoires\ afin\ que\ les}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00161}00161\ \textcolor{stringliteral}{\ \ \ \ services\ puissent\ distinguer\ une\ erreur\ TLS\ d'une\ erreur\ de\ configuration}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00162}00162\ \textcolor{stringliteral}{\ \ \ \ générale.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00163}00163\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00164}00164\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00165}00165\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ certificat\ TLS\ est\ introuvable.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00166}00166\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00167}00167\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00168}00168\ \ \ \ \ certificat\ =\ Path(parametres.MQTT\_CERT)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00169}00169\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00170}00170\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ certificat.exists():}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00171}00171\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Certificat\ TLS\ introuvable\ :\ \{certificat\}"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00172}00172\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00173}00173\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00174}\doxymbox{\hyperlink{namespaceservices_1_1configuration_ae6373e66782f78833326ad239fd30edc}{00174}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_ae6373e66782f78833326ad239fd30edc}{verifier\_fichiers\_obligatoires}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00175}00175\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00176}00176\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ les\ fichiers\ indispensables\ au\ démarrage\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00177}00177\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00178}00178\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00179}00179\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ contrôle\ la\ présence\ du\ fichier\ .env,\ de\ la\ configuration\ du}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00180}00180\ \textcolor{stringliteral}{\ \ \ \ boîtier,\ de\ la\ configuration\ des\ LEDs\ et\ du\ certificat\ TLS.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00181}00181\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00182}00182\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00183}00183\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ un\ fichier\ obligatoire\ est\ absent.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00184}00184\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00185}00185\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00186}00186\ \ \ \ \ \textcolor{keywordflow}{for}\ fichier\ \textcolor{keywordflow}{in}\ [FICHIER\_ENV,\ FICHIER\_CONFIG,\ FICHIER\_LEDS]:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00187}00187\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ fichier.exists():}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Fichier\ obligatoire\ introuvable\ :\ \{fichier\}"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00189}00189\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00190}00190\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1configuration_ac064cc24f4ffaab0b3d1605fd7ba73a7}{verifier\_certificat\_tls}}()}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00191}00191\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00192}00192\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00193}00193\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00194}00194\ \textcolor{comment}{\#\ Chargement\ fichiers\ JSON}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00195}00195\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00196}00196\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00197}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a9571d56eb0f3b6057dd3d238e985748b}{00197}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_a9571d56eb0f3b6057dd3d238e985748b}{charger\_json}}(chemin\_fichier:\ Path)\ -\/>\ dict:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00198}00198\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00199}00199\ \textcolor{stringliteral}{\ \ \ \ @brief\ Charge\ un\ fichier\ JSON\ sous\ forme\ de\ dictionnaire.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00200}00200\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00201}00201\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00202}00202\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ vérifie\ que\ le\ fichier\ existe,\ que\ son\ contenu\ est\ un\ JSON}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00203}00203\ \textcolor{stringliteral}{\ \ \ \ valide\ et\ que\ la\ racine\ du\ JSON\ est\ un\ objet.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00204}00204\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00205}00205\ \textcolor{stringliteral}{\ \ \ \ @param\ chemin\_fichier\ Chemin\ du\ fichier\ JSON\ à\ charger.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00206}00206\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ issu\ du\ fichier\ JSON.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00207}00207\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ fichier\ est\ absent,\ invalide\ ou\ mal\ structuré.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00208}00208\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00209}00209\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00210}00210\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ chemin\_fichier.exists():}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00211}00211\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Fichier\ JSON\ introuvable\ :\ \{chemin\_fichier\}"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00212}00212\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00213}00213\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00214}00214\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(chemin\_fichier,\ \textcolor{stringliteral}{"{}r"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00215}00215\ \ \ \ \ \ \ \ \ \ \ \ \ contenu\ =\ json.load(fichier)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00216}00216\ \ \ \ \ \textcolor{keywordflow}{except}\ json.JSONDecodeError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00217}00217\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}JSON\ invalide\ dans\ \{chemin\_fichier\}\ :\ \{erreur\}"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00218}00218\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00219}00219\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(contenu,\ dict):}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00220}00220\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Le\ fichier\ JSON\ doit\ contenir\ un\ objet\ :\ \{chemin\_fichier\}"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00221}00221\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00222}00222\ \ \ \ \ \textcolor{keywordflow}{return}\ contenu}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00223}00223\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00224}00224\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00225}00225\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00226}00226\ \textcolor{comment}{\#\ Validation\ configuration\ boîtier}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00227}00227\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00228}00228\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00229}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a2033057f0565890f77e44d383638b521}{00229}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_a2033057f0565890f77e44d383638b521}{valider\_config\_boitier}}(config\_boitier:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00230}00230\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00231}00231\ \textcolor{stringliteral}{\ \ \ \ @brief\ Valide\ la\ configuration\ métier\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00232}00232\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00233}00233\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00234}00234\ \textcolor{stringliteral}{\ \ \ \ La\ configuration\ locale\ peut\ représenter\ deux\ états\ :}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00235}00235\ \textcolor{stringliteral}{\ \ \ \ -\/\ boîtier\ non\ encore\ associé\ à\ une\ campagne\ :\ campagne\_id\ vaut\ None\ ;}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00236}00236\ \textcolor{stringliteral}{\ \ \ \ -\/\ boîtier\ associé\ à\ une\ campagne\ :\ campagne\_id\ est\ un\ entier\ positif.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00237}00237\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00238}00238\ \textcolor{stringliteral}{\ \ \ \ Une\ campagne\ ne\ peut\ être\ active\ que\ si\ un\ identifiant\ de\ campagne\ valide}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00239}00239\ \textcolor{stringliteral}{\ \ \ \ est\ présent.\ Les\ autres\ paramètres\ restent\ obligatoires\ afin\ de\ conserver}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00240}00240\ \textcolor{stringliteral}{\ \ \ \ une\ configuration\ exploitable\ dès\ le\ démarrage\ du\ programme.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00241}00241\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00242}00242\ \textcolor{stringliteral}{\ \ \ \ @param\ config\_boitier\ Configuration\ locale\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00243}00243\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00244}00244\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ une\ clé\ est\ absente\ ou\ si\ une\ valeur\ est\ incohérente.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00245}00245\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00246}00246\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00247}00247\ \ \ \ \ cles\ =\ [\textcolor{stringliteral}{"{}campagne\_id"{}},\ \textcolor{stringliteral}{"{}active"{}},\ \textcolor{stringliteral}{"{}frequence\_echantillonnage"{}},\ \textcolor{stringliteral}{"{}seuil\_bas\_co2"{}},\ \textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}]}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00248}00248\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00249}00249\ \ \ \ \ \textcolor{keywordflow}{for}\ cle\ \textcolor{keywordflow}{in}\ cles:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00250}00250\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ cle\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ config\_boitier:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00251}00251\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(f\textcolor{stringliteral}{"{}Clé\ absente\ :\ \{cle\}"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00252}00252\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00253}00253\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(config\_boitier[\textcolor{stringliteral}{"{}active"{}}],\ bool):}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00254}00254\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}active\ doit\ être\ booléen"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00255}00255\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00256}00256\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00257}00257\ \ \ \ \ \ \ \ \ campagne\_id\ =\ config\_boitier[\textcolor{stringliteral}{"{}campagne\_id"{}}]}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00258}00258\ \ \ \ \ \ \ \ \ frequence\ =\ int(config\_boitier[\textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}])}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00259}00259\ \ \ \ \ \ \ \ \ seuil\_bas\ =\ int(config\_boitier[\textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}])}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00260}00260\ \ \ \ \ \ \ \ \ seuil\_haut\ =\ int(config\_boitier[\textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}])}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00261}00261\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00262}00262\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ campagne\_id\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00263}00263\ \ \ \ \ \ \ \ \ \ \ \ \ campagne\_id\ =\ int(campagne\_id)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00264}00264\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError)\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00265}00265\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00266}00266\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}campagne\_id\ doit\ être\ null\ ou\ un\ entier\ ;\ frequence\_echantillonnage,\ "{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00267}00267\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuil\_bas\_co2\ et\ seuil\_haut\_co2\ doivent\ être\ des\ entiers"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00268}00268\ \ \ \ \ \ \ \ \ )\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00269}00269\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00270}00270\ \ \ \ \ \textcolor{keywordflow}{if}\ campagne\_id\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ campagne\_id\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00271}00271\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}campagne\_id\ invalide"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00272}00272\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00273}00273\ \ \ \ \ \textcolor{keywordflow}{if}\ campagne\_id\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ config\_boitier[\textcolor{stringliteral}{"{}active"{}}]:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00274}00274\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}active\ ne\ peut\ pas\ être\ vrai\ si\ campagne\_id\ est\ null"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00275}00275\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00276}00276\ \ \ \ \ \textcolor{keywordflow}{if}\ frequence\ <\ parametres.QAI\_FREQUENCE\_MIN\_S\ \textcolor{keywordflow}{or}\ frequence\ >\ parametres.QAI\_FREQUENCE\_MAX\_S:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00277}00277\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00278}00278\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}frequence\_echantillonnage\ invalide\ :\ \{frequence\}\ "{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00279}00279\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}(attendu\ entre\ \{parametres.QAI\_FREQUENCE\_MIN\_S\}\ et\ \{parametres.QAI\_FREQUENCE\_MAX\_S\})"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00280}00280\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00281}00281\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00282}00282\ \ \ \ \ \textcolor{keywordflow}{if}\ seuil\_bas\ <\ parametres.QAI\_CO2\_MIN\_PPM\ \textcolor{keywordflow}{or}\ seuil\_bas\ >\ parametres.QAI\_CO2\_MAX\_PPM:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00283}00283\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00284}00284\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}seuil\_bas\_co2\ invalide\ :\ \{seuil\_bas\}\ "{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00285}00285\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}(attendu\ entre\ \{parametres.QAI\_CO2\_MIN\_PPM\}\ et\ \{parametres.QAI\_CO2\_MAX\_PPM\})"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00286}00286\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00287}00287\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00288}00288\ \ \ \ \ \textcolor{keywordflow}{if}\ seuil\_haut\ <\ parametres.QAI\_CO2\_MIN\_PPM\ \textcolor{keywordflow}{or}\ seuil\_haut\ >\ parametres.QAI\_CO2\_MAX\_PPM:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00289}00289\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00290}00290\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}seuil\_haut\_co2\ invalide\ :\ \{seuil\_haut\}\ "{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00291}00291\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}(attendu\ entre\ \{parametres.QAI\_CO2\_MIN\_PPM\}\ et\ \{parametres.QAI\_CO2\_MAX\_PPM\})"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00292}00292\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00293}00293\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00294}00294\ \ \ \ \ \textcolor{keywordflow}{if}\ seuil\_bas\ >=\ seuil\_haut:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00295}00295\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}seuil\_bas\_co2\ doit\ être\ inférieur\ à\ seuil\_haut\_co2"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00296}00296\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00297}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a5ffac00530d0c30bba37768243e9d302}{00297}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_a5ffac00530d0c30bba37768243e9d302}{valider\_config\_leds}}(config\_leds:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00298}00298\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00299}00299\ \textcolor{stringliteral}{\ \ \ \ @brief\ Valide\ la\ configuration\ GPIO\ des\ LEDs.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00300}00300\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00301}00301\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00302}00302\ \textcolor{stringliteral}{\ \ \ \ Les\ trois\ broches\ GPIO\ doivent\ être\ présentes,\ entières,\ positives\ et}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00303}00303\ \textcolor{stringliteral}{\ \ \ \ différentes.\ Les\ noms\ des\ clés\ sont\ conservés\ pour\ rester\ compatibles\ avec}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00304}00304\ \textcolor{stringliteral}{\ \ \ \ les\ autres\ scripts.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00305}00305\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00306}00306\ \textcolor{stringliteral}{\ \ \ \ @param\ config\_leds\ Configuration\ des\ LEDs.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00307}00307\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00308}00308\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ une\ broche\ est\ absente,\ invalide\ ou\ dupliquée.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00309}00309\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00310}00310\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00311}00311\ \ \ \ \ cles\ =\ [\textcolor{stringliteral}{"{}pinLedVerte"{}},\ \textcolor{stringliteral}{"{}pinLedOrange"{}},\ \textcolor{stringliteral}{"{}pinLedRouge"{}}]}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00312}00312\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00313}00313\ \ \ \ \ \textcolor{keywordflow}{for}\ cle\ \textcolor{keywordflow}{in}\ cles:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00314}00314\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ cle\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ config\_leds:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00315}00315\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(f\textcolor{stringliteral}{"{}Clé\ LED\ absente\ :\ \{cle\}"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00316}00316\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00317}00317\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00318}00318\ \ \ \ \ \ \ \ \ broches\ =\ [int(config\_leds[cle])\ \textcolor{keywordflow}{for}\ cle\ \textcolor{keywordflow}{in}\ cles]}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00319}00319\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError)\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00320}00320\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}Les\ broches\ LED\ doivent\ être\ des\ entiers"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00321}00321\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00322}00322\ \ \ \ \ \textcolor{keywordflow}{for}\ broche\ \textcolor{keywordflow}{in}\ broches:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00323}00323\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ broche\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00324}00324\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(f\textcolor{stringliteral}{"{}Broche\ GPIO\ LED\ invalide\ :\ \{broche\}"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00325}00325\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00326}00326\ \ \ \ \ \textcolor{keywordflow}{if}\ len(set(broches))\ !=\ len(broches):}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00327}00327\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{"{}Les\ broches\ GPIO\ des\ LEDs\ doivent\ être\ différentes"{}})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00328}00328\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00329}00329\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00330}00330\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00331}00331\ \textcolor{comment}{\#\ Chargement\ et\ sauvegarde\ configuration}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00332}00332\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00333}00333\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00334}\doxymbox{\hyperlink{namespaceservices_1_1configuration_ae6b855cddbaea23777318833a362d366}{00334}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_ae6b855cddbaea23777318833a362d366}{charger\_config\_boitier}}()\ -\/>\ dict:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00335}00335\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00336}00336\ \textcolor{stringliteral}{\ \ \ \ @brief\ Charge\ et\ valide\ la\ configuration\ locale\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00337}00337\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00338}00338\ \textcolor{stringliteral}{\ \ \ \ @return\ Configuration\ locale\ validée.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00339}00339\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ fichier\ JSON\ est\ absent\ ou\ invalide.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00340}00340\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ la\ configuration\ métier\ est\ incohérente.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00341}00341\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00342}00342\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00343}00343\ \ \ \ \ config\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a9571d56eb0f3b6057dd3d238e985748b}{charger\_json}}(FICHIER\_CONFIG)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00344}00344\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a2033057f0565890f77e44d383638b521}{valider\_config\_boitier}}(config)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00345}00345\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00346}00346\ \ \ \ \ \textcolor{keywordflow}{return}\ config}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00347}00347\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00348}00348\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00349}\doxymbox{\hyperlink{namespaceservices_1_1configuration_abfac7c3e7f915823f1bd0cab8d1a5fce}{00349}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_abfac7c3e7f915823f1bd0cab8d1a5fce}{sauvegarder\_config\_boitier}}(nouvelle\_config:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00350}00350\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00351}00351\ \textcolor{stringliteral}{\ \ \ \ @brief\ Valide\ puis\ sauvegarde\ la\ configuration\ locale\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00352}00352\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00353}00353\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00354}00354\ \textcolor{stringliteral}{\ \ \ \ La\ validation\ avant\ écriture\ évite\ d'enregistrer\ une\ configuration}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00355}00355\ \textcolor{stringliteral}{\ \ \ \ incohérente\ dans\ config\_boitier.json.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00356}00356\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00357}00357\ \textcolor{stringliteral}{\ \ \ \ @param\ nouvelle\_config\ Nouvelle\ configuration\ à\ enregistrer.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00358}00358\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00359}00359\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ la\ nouvelle\ configuration\ est\ invalide.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00360}00360\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ l'écriture\ du\ fichier\ échoue.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00361}00361\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00362}00362\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00363}00363\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a2033057f0565890f77e44d383638b521}{valider\_config\_boitier}}(nouvelle\_config)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00364}00364\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00365}00365\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00366}00366\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(FICHIER\_CONFIG,\ \textcolor{stringliteral}{"{}w"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00367}00367\ \ \ \ \ \ \ \ \ \ \ \ \ json.dump(nouvelle\_config,\ fichier,\ indent=4,\ ensure\_ascii=\textcolor{keyword}{False})}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00368}00368\ \ \ \ \ \textcolor{keywordflow}{except}\ OSError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00369}00369\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Impossible\ d'écrire\ la\ configuration\ :\ \{FICHIER\_CONFIG\}"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00370}00370\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00371}00371\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00372}\doxymbox{\hyperlink{namespaceservices_1_1configuration_a015a0df0095f1dd7ee60892ad620f9f0}{00372}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1configuration_a015a0df0095f1dd7ee60892ad620f9f0}{charger\_config\_leds}}()\ -\/>\ dict:}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00373}00373\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00374}00374\ \textcolor{stringliteral}{\ \ \ \ @brief\ Charge\ et\ valide\ la\ configuration\ des\ LEDs.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00375}00375\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00376}00376\ \textcolor{stringliteral}{\ \ \ \ @return\ Configuration\ LEDs\ validée.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00377}00377\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ fichier\ JSON\ est\ absent\ ou\ invalide.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00378}00378\ \textcolor{stringliteral}{\ \ \ \ @raise\ ValueError\ Si\ la\ configuration\ des\ LEDs\ est\ incohérente.}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00379}00379\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00380}00380\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00381}00381\ \ \ \ \ config\_leds\ =\ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a9571d56eb0f3b6057dd3d238e985748b}{charger\_json}}(FICHIER\_LEDS)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00382}00382\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1configuration_a5ffac00530d0c30bba37768243e9d302}{valider\_config\_leds}}(config\_leds)}
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00383}00383\ }
+\DoxyCodeLine{\Hypertarget{configuration_8py_source_l00384}00384\ \ \ \ \ \textcolor{keywordflow}{return}\ config\_leds}
+
+\end{DoxyCode}

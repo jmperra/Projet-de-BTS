@@ -1,0 +1,696 @@
+\chapter{Fiche configuration et durcissement du noyau Linux avec Sysctl sur vmmonitoring }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl}\index{Fiche configuration et durcissement du noyau Linux avec Sysctl sur vmmonitoring@{Fiche configuration et durcissement du noyau Linux avec Sysctl sur vmmonitoring}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2349}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2349}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2350}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2350}
+Le noyau Linux propose de nombreux paramètres de sécurité configurables à l\textquotesingle{}aide du mécanisme {\bfseries{Sysctl}}. Ces paramètres permettent de renforcer la sécurité réseau, de limiter certaines attaques locales et d\textquotesingle{}améliorer le durcissement général du système.
+
+Dans le cadre du projet QAI, le serveur {\bfseries{vmmonitoring}} dispose d\textquotesingle{}une configuration Sysctl spécifique afin d\textquotesingle{}appliquer automatiquement plusieurs mesures de sécurité au démarrage.
+
+Le serveur utilise principalement deux fichiers de configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/sysctl.d/99-\/e6-\/hardening.conf}
+\DoxyCodeLine{/etc/sysctl.d/99-\/ipsec.conf}
+
+\end{DoxyCode}
+
+
+Le fichier {\ttfamily 99-\/e6-\/hardening.\+conf} contient les paramètres de durcissement principaux.
+
+Le fichier {\ttfamily 99-\/ipsec.\+conf} contient des paramètres complémentaires liés au fonctionnement réseau, notamment pour conserver le routage IPv4 nécessaire à certains usages de la VM.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2352}{}\doxysection{\texorpdfstring{1. Principe de fonctionnement}{1. Principe de fonctionnement}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2352}
+Sysctl permet de modifier des paramètres du noyau Linux sans recompiler le système.
+
+Les paramètres sont accessibles dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/proc/sys/}
+
+\end{DoxyCode}
+
+
+Ils peuvent être consultés avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ <paramètre>}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ net.ipv4.tcp\_syncookies}
+
+\end{DoxyCode}
+
+
+Les fichiers présents dans {\ttfamily /\+etc/\+sysctl.d/\+} sont appliqués automatiquement au démarrage du système.
+
+Ils peuvent aussi être rechargés manuellement avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ -\/-\/system}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2354}{}\doxysection{\texorpdfstring{2. Fichiers de configuration présents sur vmmonitoring}{2. Fichiers de configuration présents sur vmmonitoring}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2354}
+La commande suivante permet de lister les fichiers Sysctl :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/l\ /etc/sysctl.d/}
+
+\end{DoxyCode}
+
+
+Résultat observé sur vmmonitoring :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{99-\/e6-\/hardening.conf}
+\DoxyCodeLine{99-\/ipsec.conf}
+\DoxyCodeLine{README.sysctl}
+
+\end{DoxyCode}
+
+
+Le fichier principal de durcissement est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/sysctl.d/99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+Le fichier complémentaire est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/sysctl.d/99-\/ipsec.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2356}{}\doxysection{\texorpdfstring{3. Protection contre l\textquotesingle{}usurpation d\textquotesingle{}adresse IP}{3. Protection contre l\textquotesingle{}usurpation d\textquotesingle{}adresse IP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2356}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2357}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2357}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.rp\_filter\ =\ 1}
+\DoxyCodeLine{net.ipv4.conf.default.rp\_filter\ =\ 1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2358}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2358}
+Le filtrage inverse des routes, appelé {\bfseries{Reverse Path Filtering}}, permet de détecter les paquets dont l\textquotesingle{}adresse source est incohérente avec la table de routage.
+
+Cette mesure limite certaines attaques de type :\+
+
+
+\begin{DoxyItemize}
+\item IP spoofing ;
+\item usurpation d\textquotesingle{}identité réseau ;
+\item trafic réseau incohérent.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2360}{}\doxysection{\texorpdfstring{4. Désactivation des redirections ICMP}{4. Désactivation des redirections ICMP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2360}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2361}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2361}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_redirects\ =\ 0}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2362}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2362}
+Les redirections ICMP permettent à un routeur de modifier dynamiquement les routes utilisées par une machine.
+
+Sur un serveur, cette fonctionnalité n\textquotesingle{}est généralement pas nécessaire.
+
+Sa désactivation réduit les risques :\+
+
+
+\begin{DoxyItemize}
+\item de détournement de trafic ;
+\item de modification malveillante des routes ;
+\item d\textquotesingle{}attaque de type man-\/in-\/the-\/middle.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2364}{}\doxysection{\texorpdfstring{5. Désactivation de l\textquotesingle{}envoi de redirections ICMP}{5. Désactivation de l\textquotesingle{}envoi de redirections ICMP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2364}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2365}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2365}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.send\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.default.send\_redirects\ =\ 0}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2366}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2366}
+Cette configuration empêche le serveur d\textquotesingle{}envoyer des redirections ICMP à d\textquotesingle{}autres machines.
+
+Sur vmmonitoring, cette désactivation renforce la sécurité réseau tout en conservant les fonctions nécessaires au routage configurées séparément.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2368}{}\doxysection{\texorpdfstring{6. Désactivation du source routing}{6. Désactivation du source routing}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2368}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2369}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2369}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_source\_route\ =\ 0}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2370}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2370}
+Le {\bfseries{source routing}} permet à l\textquotesingle{}émetteur d\textquotesingle{}un paquet de spécifier le chemin réseau à emprunter.
+
+Cette fonctionnalité est rarement utile sur un serveur et peut faciliter certaines attaques réseau.
+
+Elle est donc désactivée sur vmmonitoring.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2372}{}\doxysection{\texorpdfstring{7. Détection des paquets suspects}{7. Détection des paquets suspects}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2372}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2373}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2373}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.log\_martians\ =\ 1}
+\DoxyCodeLine{net.ipv4.conf.default.log\_martians\ =\ 1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2374}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2374}
+Les paquets dits {\bfseries{Martians}} possèdent des adresses IP invalides, incohérentes ou suspectes.
+
+Leur journalisation permet de faciliter la détection :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}erreurs de configuration réseau ;
+\item d\textquotesingle{}activités suspectes ;
+\item de tentatives d\textquotesingle{}attaque ;
+\item de paquets provenant d\textquotesingle{}adresses incohérentes.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2376}{}\doxysection{\texorpdfstring{8. Protection contre les attaques SYN Flood}{8. Protection contre les attaques SYN Flood}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2376}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2377}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2377}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.tcp\_syncookies\ =\ 1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2378}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2378}
+Les {\bfseries{SYN Cookies}} permettent de limiter l\textquotesingle{}impact des attaques de type :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SYN\ Flood}
+
+\end{DoxyCode}
+
+
+Cette protection réduit le risque de saturation des connexions TCP entrantes.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2380}{}\doxysection{\texorpdfstring{9. Durcissement mémoire et noyau}{9. Durcissement mémoire et noyau}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2380}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2381}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2381}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.randomize\_va\_space\ =\ 2}
+\DoxyCodeLine{kernel.kptr\_restrict\ =\ 2}
+\DoxyCodeLine{kernel.dmesg\_restrict\ =\ 1}
+\DoxyCodeLine{kernel.yama.ptrace\_scope\ =\ 1}
+\DoxyCodeLine{kernel.sysrq\ =\ 0}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2383}{}\doxysubsection{\texorpdfstring{ASLR}{ASLR}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2383}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.randomize\_va\_space\ =\ 2}
+
+\end{DoxyCode}
+
+
+Active l\textquotesingle{}{\bfseries{Address Space Layout Randomization}}.
+
+Les zones mémoire des programmes sont placées de manière aléatoire afin de compliquer certaines attaques mémoire.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2385}{}\doxysubsection{\texorpdfstring{Protection des adresses du noyau}{Protection des adresses du noyau}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2385}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.kptr\_restrict\ =\ 2}
+
+\end{DoxyCode}
+
+
+Masque les adresses mémoire du noyau dans les journaux système.
+
+Cette mesure limite les informations exploitables par un attaquant.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2387}{}\doxysubsection{\texorpdfstring{Restriction de dmesg}{Restriction de dmesg}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2387}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.dmesg\_restrict\ =\ 1}
+
+\end{DoxyCode}
+
+
+Empêche les utilisateurs non privilégiés de consulter les messages du noyau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2389}{}\doxysubsection{\texorpdfstring{Restriction ptrace}{Restriction ptrace}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2389}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.yama.ptrace\_scope\ =\ 1}
+
+\end{DoxyCode}
+
+
+Limite la possibilité pour un processus d\textquotesingle{}observer ou de manipuler un autre processus.
+
+Cette mesure réduit les risques liés à certaines attaques locales.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2391}{}\doxysubsection{\texorpdfstring{Désactivation des fonctions Sys\+Rq}{Désactivation des fonctions Sys\+Rq}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2391}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.sysrq\ =\ 0}
+
+\end{DoxyCode}
+
+
+Désactive les commandes d\textquotesingle{}administration d\textquotesingle{}urgence du noyau.
+
+Ces commandes peuvent être utiles en dépannage, mais elles sont désactivées ici afin de réduire la surface d\textquotesingle{}action disponible.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2393}{}\doxysection{\texorpdfstring{10. Durcissement BPF}{10. Durcissement BPF}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2393}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2394}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2394}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.unprivileged\_bpf\_disabled\ =\ 1}
+\DoxyCodeLine{net.core.bpf\_jit\_harden\ =\ 2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2396}{}\doxysubsection{\texorpdfstring{Désactivation du BPF non privilégié}{Désactivation du BPF non privilégié}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2396}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.unprivileged\_bpf\_disabled\ =\ 1}
+
+\end{DoxyCode}
+
+
+Empêche les utilisateurs non administrateurs d\textquotesingle{}utiliser e\+BPF.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2398}{}\doxysubsection{\texorpdfstring{Durcissement du compilateur JIT BPF}{Durcissement du compilateur JIT BPF}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2398}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.core.bpf\_jit\_harden\ =\ 2}
+
+\end{DoxyCode}
+
+
+Active le niveau maximal de protection du compilateur JIT BPF.
+
+Cette mesure limite certaines techniques d\textquotesingle{}exploitation du noyau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2400}{}\doxysection{\texorpdfstring{11. Protection des liens symboliques, hardlinks et fichiers spéciaux}{11. Protection des liens symboliques, hardlinks et fichiers spéciaux}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2400}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2401}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2401}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fs.protected\_hardlinks\ =\ 1}
+\DoxyCodeLine{fs.protected\_symlinks\ =\ 1}
+\DoxyCodeLine{fs.protected\_fifos\ =\ 2}
+\DoxyCodeLine{fs.protected\_regular\ =\ 2}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2402}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2402}
+Ces protections limitent les attaques utilisant :\+
+
+
+\begin{DoxyItemize}
+\item les liens symboliques ;
+\item les hardlinks ;
+\item les fichiers FIFO ;
+\item les fichiers réguliers placés dans des répertoires partagés.
+\end{DoxyItemize}
+
+Elles renforcent l\textquotesingle{}isolation entre les utilisateurs du système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2404}{}\doxysection{\texorpdfstring{12. Désactivation du chargement automatique des line disciplines}{12. Désactivation du chargement automatique des line disciplines}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2404}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2405}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2405}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dev.tty.ldisc\_autoload\ =\ 0}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2406}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2406}
+Cette directive désactive le chargement automatique de certaines {\bfseries{line disciplines}} du sous-\/système TTY.
+
+Elle réduit la surface d\textquotesingle{}attaque locale du noyau.
+
+Sur vmmonitoring, ce paramètre est appliqué et ne bloque pas le fonctionnement constaté de la machine.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2408}{}\doxysection{\texorpdfstring{13. Routage IPv4 conservé sur vmmonitoring}{13. Routage IPv4 conservé sur vmmonitoring}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2408}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2409}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2409}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.ip\_forward\ =\ 1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2410}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2410}
+Le routage IPv4 est activé sur vmmonitoring.
+
+Contrairement à une configuration de durcissement stricte qui désactiverait systématiquement le routage, ce paramètre est conservé car la VM peut avoir besoin de fonctions réseau avancées.
+
+Le commentaire présent dans la configuration indique explicitement que {\ttfamily net.\+ipv4.\+ip\+\_\+forward} n\textquotesingle{}est pas forcé dans le fichier principal de durcissement afin d\textquotesingle{}éviter de casser :\+
+
+
+\begin{DoxyItemize}
+\item Docker ;
+\item le NAT ;
+\item le routage ;
+\item un rôle éventuel de VM routeur.
+\end{DoxyItemize}
+
+Dans la configuration effective de vmmonitoring, le fichier complémentaire {\ttfamily 99-\/ipsec.\+conf} active cependant :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.ip\_forward\ =\ 1}
+
+\end{DoxyCode}
+
+
+Ce choix est donc documenté comme un paramètre volontairement conservé pour compatibilité réseau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2412}{}\doxysection{\texorpdfstring{14. Paramètres volontairement non activés}{14. Paramètres volontairement non activés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2412}
+Certaines protections ne sont pas activées afin de conserver la compatibilité du système.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2413}{}\doxysubsection{\texorpdfstring{Désactivation définitive du chargement de modules}{Désactivation définitive du chargement de modules}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2413}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.modules\_disabled\ =\ 1}
+
+\end{DoxyCode}
+
+
+Non activé.
+
+Cette option empêcherait définitivement le chargement de nouveaux modules du noyau après le démarrage.
+
+Elle peut compliquer l\textquotesingle{}administration, les mises à jour et certains services système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2415}{}\doxysection{\texorpdfstring{15. Vérification de la configuration}{15. Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2415}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2416}{}\doxysubsection{\texorpdfstring{Rechargement complet}{Rechargement complet}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2416}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ -\/-\/system}
+
+\end{DoxyCode}
+
+
+Résultat observé sur vmmonitoring :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{*\ Applique\ /etc/sysctl.d/99-\/e6-\/hardening.conf\ …}
+\DoxyCodeLine{*\ Applique\ /etc/sysctl.d/99-\/ipsec.conf\ …}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2418}{}\doxysubsection{\texorpdfstring{Vérification des principaux paramètres}{Vérification des principaux paramètres}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2418}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.rp\_filter\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.rp\_filter\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_source\_route\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_source\_route\ \(\backslash\)}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_source\_route\ \(\backslash\)}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_source\_route\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.send\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.send\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.log\_martians\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.log\_martians\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.tcp\_syncookies\ \(\backslash\)}
+\DoxyCodeLine{kernel.randomize\_va\_space\ \(\backslash\)}
+\DoxyCodeLine{kernel.kptr\_restrict\ \(\backslash\)}
+\DoxyCodeLine{kernel.dmesg\_restrict\ \(\backslash\)}
+\DoxyCodeLine{kernel.yama.ptrace\_scope\ \(\backslash\)}
+\DoxyCodeLine{kernel.sysrq\ \(\backslash\)}
+\DoxyCodeLine{kernel.unprivileged\_bpf\_disabled\ \(\backslash\)}
+\DoxyCodeLine{net.core.bpf\_jit\_harden\ \(\backslash\)}
+\DoxyCodeLine{fs.protected\_hardlinks\ \(\backslash\)}
+\DoxyCodeLine{fs.protected\_symlinks\ \(\backslash\)}
+\DoxyCodeLine{fs.protected\_fifos\ \(\backslash\)}
+\DoxyCodeLine{fs.protected\_regular\ \(\backslash\)}
+\DoxyCodeLine{dev.tty.ldisc\_autoload\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.ip\_forward}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2420}{}\doxysubsection{\texorpdfstring{Paramètres confirmés}{Paramètres confirmés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2420}
+Les paramètres suivants ont été appliqués correctement sur vmmonitoring :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.rp\_filter\ =\ 1}
+\DoxyCodeLine{net.ipv4.conf.default.rp\_filter\ =\ 1}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.all.send\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.default.send\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.all.log\_martians\ =\ 1}
+\DoxyCodeLine{net.ipv4.conf.default.log\_martians\ =\ 1}
+\DoxyCodeLine{net.ipv4.tcp\_syncookies\ =\ 1}
+\DoxyCodeLine{kernel.randomize\_va\_space\ =\ 2}
+\DoxyCodeLine{kernel.kptr\_restrict\ =\ 2}
+\DoxyCodeLine{kernel.dmesg\_restrict\ =\ 1}
+\DoxyCodeLine{kernel.yama.ptrace\_scope\ =\ 1}
+\DoxyCodeLine{kernel.sysrq\ =\ 0}
+\DoxyCodeLine{kernel.unprivileged\_bpf\_disabled\ =\ 1}
+\DoxyCodeLine{net.core.bpf\_jit\_harden\ =\ 2}
+\DoxyCodeLine{fs.protected\_hardlinks\ =\ 1}
+\DoxyCodeLine{fs.protected\_symlinks\ =\ 1}
+\DoxyCodeLine{fs.protected\_fifos\ =\ 2}
+\DoxyCodeLine{fs.protected\_regular\ =\ 2}
+\DoxyCodeLine{dev.tty.ldisc\_autoload\ =\ 0}
+\DoxyCodeLine{net.ipv4.ip\_forward\ =\ 1}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2422}{}\doxysection{\texorpdfstring{16. Remarque sur l\textquotesingle{}ordre d\textquotesingle{}application}{16. Remarque sur l\textquotesingle{}ordre d\textquotesingle{}application}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2422}
+Les fichiers Sysctl sont appliqués dans l\textquotesingle{}ordre alphabétique.
+
+Sur vmmonitoring, le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/sysctl.d/99-\/ipsec.conf}
+
+\end{DoxyCode}
+
+
+est appliqué après :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/sysctl.d/99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+Il peut donc compléter ou modifier certains paramètres réseau.
+
+Dans l\textquotesingle{}état observé, cela ne casse pas le durcissement principal. Le paramètre important à documenter est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.ip\_forward\ =\ 1}
+
+\end{DoxyCode}
+
+
+car il est volontairement conservé pour compatibilité réseau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2424}{}\doxysection{\texorpdfstring{Intérêt pour la sécurité}{Intérêt pour la sécurité}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2424}
+Les paramètres Sysctl appliqués sur vmmonitoring permettent :\+
+
+
+\begin{DoxyItemize}
+\item de limiter les attaques réseau ;
+\item de réduire les risques d\textquotesingle{}usurpation IP ;
+\item de désactiver les redirections ICMP ;
+\item de désactiver le source routing ;
+\item de journaliser les paquets suspects ;
+\item de renforcer la protection mémoire ;
+\item de protéger les informations du noyau ;
+\item de limiter certaines attaques locales ;
+\item de renforcer l\textquotesingle{}isolation entre utilisateurs ;
+\item de durcir le comportement général du système Linux.
+\end{DoxyItemize}
+
+Ces mesures complètent les autres mécanismes de sécurité du projet QAI :\+
+
+
+\begin{DoxyItemize}
+\item SSH durci ;
+\item UFW ;
+\item Fail2ban ;
+\item Auditd ;
+\item Unattended-\/\+Upgrades ;
+\item supervision et journalisation centralisée.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2426}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2426}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2427}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2427}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/sysctl.d/99-\/e6-\/hardening.conf}
+\DoxyCodeLine{/etc/sysctl.d/99-\/ipsec.conf}
+\DoxyCodeLine{/etc/sysctl.d/README.sysctl}
+\DoxyCodeLine{/proc/sys/}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2428}{}\doxysubsection{\texorpdfstring{Commandes utiles}{Commandes utiles}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2428}
+Afficher un paramètre :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ <paramètre>}
+
+\end{DoxyCode}
+
+
+Afficher tous les paramètres :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ -\/a}
+
+\end{DoxyCode}
+
+
+Recharger la configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ -\/-\/system}
+
+\end{DoxyCode}
+
+
+Lister les fichiers de configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/l\ /etc/sysctl.d/}
+
+\end{DoxyCode}
+
+
+Afficher les fichiers de configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/sysctl.d/*.conf}
+
+\end{DoxyCode}
+
+
+Vérifier les paramètres principaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.rp\_filter\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.rp\_filter\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_source\_route\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_source\_route\ \(\backslash\)}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_source\_route\ \(\backslash\)}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_source\_route\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.send\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.send\_redirects\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.log\_martians\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.default.log\_martians\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.tcp\_syncookies\ \(\backslash\)}
+\DoxyCodeLine{kernel.randomize\_va\_space\ \(\backslash\)}
+\DoxyCodeLine{kernel.kptr\_restrict\ \(\backslash\)}
+\DoxyCodeLine{kernel.dmesg\_restrict\ \(\backslash\)}
+\DoxyCodeLine{kernel.yama.ptrace\_scope\ \(\backslash\)}
+\DoxyCodeLine{kernel.sysrq\ \(\backslash\)}
+\DoxyCodeLine{kernel.unprivileged\_bpf\_disabled\ \(\backslash\)}
+\DoxyCodeLine{net.core.bpf\_jit\_harden\ \(\backslash\)}
+\DoxyCodeLine{fs.protected\_hardlinks\ \(\backslash\)}
+\DoxyCodeLine{fs.protected\_symlinks\ \(\backslash\)}
+\DoxyCodeLine{fs.protected\_fifos\ \(\backslash\)}
+\DoxyCodeLine{fs.protected\_regular\ \(\backslash\)}
+\DoxyCodeLine{dev.tty.ldisc\_autoload\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.ip\_forward}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2430}{}\doxysection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl_autotoc_md2430}
+Le durcissement Sysctl mis en œuvre sur {\bfseries{vmmonitoring}} renforce la sécurité du noyau Linux et du réseau sans impacter le fonctionnement normal de la VM.
+
+La configuration applique les protections principales contre l\textquotesingle{}usurpation IP, les redirections ICMP, le source routing, les attaques SYN Flood et plusieurs attaques locales.
+
+Le routage IPv4 reste activé avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.ip\_forward\ =\ 1}
+
+\end{DoxyCode}
+
+
+Ce paramètre est volontairement documenté comme nécessaire à la compatibilité réseau de vmmonitoring, notamment pour les usages liés au routage, au NAT, à Docker ou à une configuration IPsec. 

@@ -1,0 +1,278 @@
+\chapter{T09 — Perte capteur SGP30 }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur}\index{T09 — Perte capteur SGP30@{T09 — Perte capteur SGP30}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3564}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3564}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3565}{}\doxysection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3565}
+Vérifier le comportement du boîtier QAI lors d’un défaut matériel du capteur SGP30.
+
+Le test valide :\+
+
+
+\begin{DoxyItemize}
+\item la détection du défaut capteur ;
+\item la signalisation locale ;
+\item l’absence d’insertion de mesures incohérentes ;
+\item la stabilité du service principal.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3567}{}\doxysection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3567}
+Le boîtier doit être fonctionnel avant le test :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ qai.service}
+
+\end{DoxyCode}
+
+
+Observer les logs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+Observer le status MQTT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/+/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3569}{}\doxysection{\texorpdfstring{Étape 1 — Arrêt du service boîtier}{Étape 1 — Arrêt du service boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3569}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3570}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3570}
+Sur le Raspberry Pi :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ stop\ qai.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3572}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3572}
+Le service s’arrête proprement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3574}{}\doxysection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3574}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Sur\ boitier\ :\ }
+\DoxyCodeLine{}
+\DoxyCodeLine{adminmonitor@qai:\string~\ \$\ sudo\ systemctl\ stop\ qai.service}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 21:56:03\ qai\ systemd[1]:\ qai.service:\ Deactivated\ successfully.}
+\DoxyCodeLine{May\ 15\ 21:56:03\ qai\ systemd[1]:\ Stopped\ qai.service\ -\/\ Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT.}
+\DoxyCodeLine{May\ 15\ 21:56:03\ qai\ systemd[1]:\ qai.service:\ Consumed\ 1min\ 43.746s\ CPU\ time.}
+\DoxyCodeLine{}
+\DoxyCodeLine{Aucune\ erreur\ systemd\ n’est\ observée\ lors\ de\ l’arrêt.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3576}{}\doxysection{\texorpdfstring{Conclusion étape 1}{Conclusion étape 1}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3576}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 1\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3578}{}\doxysection{\texorpdfstring{Étape 2 — Déconnexion du capteur SGP30}{Étape 2 — Déconnexion du capteur SGP30}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3578}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3579}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3579}
+Débrancher physiquement le capteur Grove SGP30 du Raspberry Pi.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3581}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3581}
+Le capteur devient inaccessible au redémarrage.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3583}{}\doxysection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3583}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Débranchement\ du\ cable\ du\ capteur}
+\DoxyCodeLine{}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T20:02:38.871808+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{"{}CAPTEUR\_ERR"{}:\ "{}Lecture\ capteur\ impossible"{}\},\ "{}codes\_led\_actifs"{}:\ ["{}MESURE\_OK"{},\ "{}CAPTEUR\_ERR"{}]\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{Led\ rouge\ clignotante\ rapide}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3585}{}\doxysection{\texorpdfstring{Conclusion étape 2}{Conclusion étape 2}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3585}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 2\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3587}{}\doxysection{\texorpdfstring{Étape 3 — Redémarrage du service boîtier}{Étape 3 — Redémarrage du service boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3587}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3588}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3588}
+Rebrancher le capteur Relancer le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ restart\ qai.service}
+
+\end{DoxyCode}
+
+
+Observer les logs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3590}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3590}
+Le boîtier détecte l’absence du capteur.
+
+Logs attendus :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MEsure\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3592}{}\doxysection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3592}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Reprise\ de\ la\ marche\ normale}
+\DoxyCodeLine{}
+\DoxyCodeLine{Led\ verte\ fixe}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 22:06:17\ qai\ python[19915]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T20:06:17.358273+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 7,\ "{}co2"{}:\ 850,\ "{}tvoc"{}:\ 923\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3594}{}\doxysection{\texorpdfstring{Conclusion étape 3}{Conclusion étape 3}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3594}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 3\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+
+
+\#\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3596}{}\doxysection{\texorpdfstring{Conclusion étape 4}{Conclusion étape 4}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3596}
+
+\begin{DoxyCode}{0}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3598}{}\doxysection{\texorpdfstring{Étape 5 — Vérification Maria\+DB}{Étape 5 — Vérification Maria\+DB}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3598}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3599}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3599}
+Contrôler l’absence de mesures incohérentes :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ id\_mesure,}
+\DoxyCodeLine{\ \ \ \ timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ co2,}
+\DoxyCodeLine{\ \ \ \ tvoc,}
+\DoxyCodeLine{\ \ \ \ qualite\_air}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ id\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{60};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3601}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3601}
+Aucune mesure incohérente ne doit être insérée après perte du capteur.
+
+Exemples interdits :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{co2\ =\ 0}
+\DoxyCodeLine{co2\ =\ NULL}
+\DoxyCodeLine{tvoc\ =\ NULL}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3603}{}\doxysection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3603}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ id\_mesure\ |\ timestamp\_mesure\ \ \ \ |\ co2\ \ |\ tvoc\ |\ qualite\_air\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ \ \ \ \ 4427\ |\ 2026-\/05-\/15\ 20:07:08\ |\ \ 842\ |\ \ 753\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4426\ |\ 2026-\/05-\/15\ 20:06:58\ |\ \ 844\ |\ \ 775\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4425\ |\ 2026-\/05-\/15\ 20:06:48\ |\ \ 859\ |\ \ 810\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4424\ |\ 2026-\/05-\/15\ 20:06:37\ |\ \ 839\ |\ \ 817\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4423\ |\ 2026-\/05-\/15\ 20:06:27\ |\ \ 855\ |\ \ 851\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4422\ |\ 2026-\/05-\/15\ 20:06:17\ |\ \ 850\ |\ \ 923\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4421\ |\ 2026-\/05-\/15\ 20:06:07\ |\ 1156\ |\ 1056\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4420\ |\ 2026-\/05-\/15\ 20:05:56\ |\ \ 851\ |\ \ 863\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4419\ |\ 2026-\/05-\/15\ 20:05:46\ |\ \ 844\ |\ \ 924\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4418\ |\ 2026-\/05-\/15\ 20:02:28\ |\ \ 400\ |\ \ \ \ 0\ |\ VERT\ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4417\ |\ 2026-\/05-\/15\ 20:02:18\ |\ \ 400\ |\ \ \ \ 0\ |\ VERT\ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4416\ |\ 2026-\/05-\/15\ 20:02:08\ |\ \ 400\ |\ \ \ \ 0\ |\ VERT\ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4415\ |\ 2026-\/05-\/15\ 19:56:02\ |\ 1025\ |\ \ 641\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4414\ |\ 2026-\/05-\/15\ 19:55:52\ |\ 1021\ |\ \ 665\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4413\ |\ 2026-\/05-\/15\ 19:55:42\ |\ 1026\ |\ \ 653\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4412\ |\ 2026-\/05-\/15\ 19:55:31\ |\ 1079\ |\ \ 701\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4411\ |\ 2026-\/05-\/15\ 19:55:21\ |\ 1034\ |\ \ 696\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4410\ |\ 2026-\/05-\/15\ 19:55:11\ |\ 1007\ |\ \ 667\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4409\ |\ 2026-\/05-\/15\ 19:55:01\ |\ 1072\ |\ \ 702\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4408\ |\ 2026-\/05-\/15\ 19:54:50\ |\ 1069\ |\ \ 713\ |\ ROUGE\ \ \ \ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{}
+\DoxyCodeLine{Pas\ de\ mesures\ incohérentes}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3605}{}\doxysection{\texorpdfstring{Conclusion étape 5}{Conclusion étape 5}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3605}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 5\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3607}{}\doxysection{\texorpdfstring{Résultat global T09}{Résultat global T09}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t09___resilience___capteur_autotoc_md3607}
+\texorpdfstring{$\vert$}{|} Élément \texorpdfstring{$\vert$}{|} Valeur \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|}---\texorpdfstring{$\vert$}{|}---\texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} Test réalisé par \texorpdfstring{$\vert$}{|}\+JMP\texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} Date \texorpdfstring{$\vert$}{|}26/\+05/\+2026 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} Résultat global \texorpdfstring{$\vert$}{|}\+OK\texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} Observations \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|}
+
+\DoxyHorRuler{0}
+ 

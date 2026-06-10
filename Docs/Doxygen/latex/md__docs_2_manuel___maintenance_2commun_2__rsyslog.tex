@@ -1,0 +1,851 @@
+\chapter{Fiche configuration de la centralisation et de l\textquotesingle{}archivage des journaux }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog}{}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog}\index{Fiche configuration de la centralisation et de l\textquotesingle{}archivage des journaux@{Fiche configuration de la centralisation et de l\textquotesingle{}archivage des journaux}}
+\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md666}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md666}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md667}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md667}
+Les serveurs du projet QAI utilisent le service {\bfseries{Rsyslog}} pour collecter, stocker, centraliser et transmettre les journaux système.
+
+Les journaux sont :\+
+
+
+\begin{DoxyItemize}
+\item enregistrés localement sur chaque serveur ;
+\item archivés automatiquement grâce à Logrotate ;
+\item transmis vers un serveur de centralisation distant ;
+\item protégés par une connexion TLS.
+\end{DoxyItemize}
+
+Dans l\textquotesingle{}architecture du projet, la centralisation des journaux est assurée par le serveur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmhome}
+\DoxyCodeLine{192.168.20.22}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}ensemble des machines du projet (vmmonitoring, vmreplication et futures VM) transmettent leurs journaux vers ce serveur à l\textquotesingle{}aide du protocole Syslog sécurisé par TLS.
+
+Cette architecture permet :\+
+
+
+\begin{DoxyItemize}
+\item la supervision des infrastructures ;
+\item la détection d\textquotesingle{}incidents ;
+\item la traçabilité des actions d\textquotesingle{}administration ;
+\item la conservation des traces de sécurité ;
+\item la préservation des journaux en cas de panne d\textquotesingle{}une machine ;
+\item la centralisation des événements sur une plateforme unique.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md669}{}\doxysection{\texorpdfstring{1. Architecture}{1. Architecture}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md669}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ vmhome\ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ Serveur\ Syslog\ TLS\ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ 192.168.20.22:6514\ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \string^}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ TLS\ /\ TCP}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Serveur\ Debian\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ (vmmonitoring,\ vmreplication,\ etc.)\ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ Applications\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ v\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ Journald\ /\ Rsyslog\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ +-\/-\/-\/-\/>\ Stockage\ local\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ (/var/log)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ +-\/-\/-\/-\/>\ Centralisation\ TLS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ Logrotate\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ \ \ \ \ +-\/-\/-\/-\/>\ Archivage\ et\ compression\ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md671}{}\doxysection{\texorpdfstring{2. Installation des services}{2. Installation des services}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md671}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md672}{}\doxysubsection{\texorpdfstring{Installation de Rsyslog}{Installation de Rsyslog}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md672}
+Rsyslog est utilisé pour la collecte, le traitement et la transmission des journaux système.
+
+Installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ rsyslog\ -\/y}
+
+\end{DoxyCode}
+
+
+Activation du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ enable\ rsyslog}
+\DoxyCodeLine{systemctl\ start\ rsyslog}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ rsyslog}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md674}{}\doxysubsection{\texorpdfstring{Installation de Logrotate}{Installation de Logrotate}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md674}
+Logrotate permet l\textquotesingle{}archivage automatique des journaux afin d\textquotesingle{}éviter leur croissance excessive.
+
+Installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ logrotate\ -\/y}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{which\ logrotate}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/sbin/logrotate}
+
+\end{DoxyCode}
+
+
+Vérification du déclenchement automatique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ logrotate.timer}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (waiting)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md676}{}\doxysection{\texorpdfstring{3. Fichiers de configuration}{3. Fichiers de configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md676}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md677}{}\doxysubsection{\texorpdfstring{Configuration principale Rsyslog}{Configuration principale Rsyslog}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md677}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rsyslog.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md678}{}\doxysubsection{\texorpdfstring{Configuration de centralisation}{Configuration de centralisation}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md678}
+Selon la machine :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rsyslog.d/90-\/centralisation.conf}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rsyslog.d/90-\/vmmonitoring.conf}
+\DoxyCodeLine{/etc/rsyslog.d/90-\/vmreplication.conf}
+\DoxyCodeLine{/etc/rsyslog.d/90-\/vmhome.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md679}{}\doxysubsection{\texorpdfstring{Journal dédié UFW}{Journal dédié UFW}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md679}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rsyslog.d/20-\/ufw.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md680}{}\doxysubsection{\texorpdfstring{Autorité de certification}{Autorité de certification}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md680}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rsyslog/certs/ca.crt}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md681}{}\doxysubsection{\texorpdfstring{Configuration générale Logrotate}{Configuration générale Logrotate}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md681}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md682}{}\doxysubsection{\texorpdfstring{Configurations spécifiques}{Configurations spécifiques}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md682}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.d/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md684}{}\doxysection{\texorpdfstring{4. Journaux enregistrés localement}{4. Journaux enregistrés localement}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md684}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md685}{}\doxysubsection{\texorpdfstring{Journaux système}{Journaux système}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md685}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+/\+var/\+log/\+syslog  &Journal général du système  \\
+/\+var/\+log/\+auth.log  &Authentification  \\
+/\+var/\+log/\+cron.log  &Tâches planifiées  \\
+/\+var/\+log/\+kern.log  &Messages du noyau Linux  \\
+/\+var/\+log/\+user.log  &Applications utilisateur  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md687}{}\doxysubsection{\texorpdfstring{Journaux de sécurité}{Journaux de sécurité}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md687}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+/\+var/\+log/\+fail2ban.log  &Activité Fail2\+Ban  \\
+/\+var/\+log/\+ufw.log  &Activité du pare-\/feu  \\
+/\+var/\+log/\+audit/\+  &Journaux Auditd  \\
+/\+var/\+log/\+rkhunter.log  &Contrôle d\textquotesingle{}intégrité  \\
+/\+var/\+log/\+lynis.log  &Audits de sécurité  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md689}{}\doxysubsection{\texorpdfstring{Journaux applicatifs}{Journaux applicatifs}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md689}
+Les journaux applicatifs dépendent du rôle du serveur.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Répertoire  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  \\
+/\+var/\+log/\+mosquitto/\+  &Broker MQTT  \\
+/\+var/\+log/\+zabbix/\+  &Agent Zabbix  \\
+/\+var/\+log/\+exim4/\+  &Service mail  \\
+/\+var/\+log/\+mysql/\+  &Maria\+DB  \\
+/\+var/\+log/\+nginx/\+  &Nginx  \\
+/\+var/\+log/\+nodered/\+  &Node-\/\+RED  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md691}{}\doxysection{\texorpdfstring{5. Mise en place de la centralisation TLS}{5. Mise en place de la centralisation TLS}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md691}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md692}{}\doxysubsection{\texorpdfstring{Création du répertoire des certificats}{Création du répertoire des certificats}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md692}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mkdir\ -\/p\ /etc/rsyslog/certs}
+
+\end{DoxyCode}
+
+
+Copie du certificat de l\textquotesingle{}autorité de certification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cp\ ca.crt\ /etc/rsyslog/certs/}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/l\ /etc/rsyslog/certs/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md694}{}\doxysubsection{\texorpdfstring{Création du fichier de configuration}{Création du fichier de configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md694}
+Créer le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rsyslog.d/90-\/centralisation.conf}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{global(}
+\DoxyCodeLine{\ \ DefaultNetstreamDriver="{}gtls"{}}
+\DoxyCodeLine{\ \ DefaultNetstreamDriverCAFile="{}/etc/rsyslog/certs/ca.crt"{}}
+\DoxyCodeLine{)}
+\DoxyCodeLine{}
+\DoxyCodeLine{*.*\ action(}
+\DoxyCodeLine{\ \ type="{}omfwd"{}}
+\DoxyCodeLine{\ \ target="{}192.168.20.22"{}}
+\DoxyCodeLine{\ \ port="{}6514"{}}
+\DoxyCodeLine{\ \ protocol="{}tcp"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ StreamDriver="{}gtls"{}}
+\DoxyCodeLine{\ \ StreamDriverMode="{}1"{}}
+\DoxyCodeLine{\ \ StreamDriverAuthMode="{}anon"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ queue.type="{}linkedList"{}}
+\DoxyCodeLine{\ \ queue.size="{}10000"{}}
+\DoxyCodeLine{\ \ queue.filename="{}syslog-\/forward"{}}
+\DoxyCodeLine{\ \ queue.saveonshutdown="{}on"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ action.resumeRetryCount="{}-\/1"{}}
+\DoxyCodeLine{)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md696}{}\doxysubsection{\texorpdfstring{Explication de la configuration}{Explication de la configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md696}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md697}{}\doxysubsubsection{\texorpdfstring{Chiffrement TLS}{Chiffrement TLS}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md697}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DefaultNetstreamDriver="{}gtls"{}}
+
+\end{DoxyCode}
+
+
+Active le chiffrement TLS des journaux.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md698}{}\doxysubsubsection{\texorpdfstring{Autorité de certification}{Autorité de certification}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md698}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DefaultNetstreamDriverCAFile="{}/etc/rsyslog/certs/ca.crt"{}}
+
+\end{DoxyCode}
+
+
+Permet de faire confiance à l\textquotesingle{}autorité de certification utilisée par vmhome.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md699}{}\doxysubsubsection{\texorpdfstring{Serveur distant}{Serveur distant}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md699}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{target="{}192.168.20.22"{}}
+
+\end{DoxyCode}
+
+
+Adresse IP du serveur de centralisation.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md700}{}\doxysubsubsection{\texorpdfstring{Port TLS}{Port TLS}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md700}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{port="{}6514"{}}
+
+\end{DoxyCode}
+
+
+Port Syslog sécurisé.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md701}{}\doxysubsubsection{\texorpdfstring{Authentification}{Authentification}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md701}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{StreamDriverAuthMode="{}anon"{}}
+
+\end{DoxyCode}
+
+
+Les journaux sont chiffrés mais le nom du serveur n\textquotesingle{}est pas vérifié.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md702}{}\doxysubsubsection{\texorpdfstring{File d\textquotesingle{}attente locale}{File d\textquotesingle{}attente locale}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md702}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{queue.type="{}linkedList"{}}
+\DoxyCodeLine{queue.size="{}10000"{}}
+
+\end{DoxyCode}
+
+
+Les journaux sont conservés localement si vmhome devient temporairement indisponible.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md703}{}\doxysubsubsection{\texorpdfstring{Sauvegarde à l\textquotesingle{}arrêt}{Sauvegarde à l\textquotesingle{}arrêt}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md703}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{queue.saveonshutdown="{}on"{}}
+
+\end{DoxyCode}
+
+
+Préserve les journaux non transmis lors de l\textquotesingle{}arrêt du serveur.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md704}{}\doxysubsubsection{\texorpdfstring{Reconnexion automatique}{Reconnexion automatique}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md704}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{action.resumeRetryCount="{}-\/1"{}}
+
+\end{DoxyCode}
+
+
+Tentatives illimitées de reconnexion.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md706}{}\doxysubsection{\texorpdfstring{Vérification de la configuration}{Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md706}
+Contrôle de la syntaxe :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rsyslogd\ -\/N1}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rsyslogd:\ End\ of\ config\ validation\ run.\ Bye.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md708}{}\doxysubsection{\texorpdfstring{Redémarrage du service}{Redémarrage du service}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md708}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ rsyslog}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ rsyslog}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md710}{}\doxysubsection{\texorpdfstring{Vérification de la connexion TLS}{Vérification de la connexion TLS}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md710}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tanp\ |\ grep\ 6514}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ESTAB\ <IP\_VM>:xxxxx\ 192.168.20.22:6514}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md712}{}\doxysubsection{\texorpdfstring{Test de transmission}{Test de transmission}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md712}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{logger\ "{}Test\ centralisation\ vers\ vmhome"{}}
+
+\end{DoxyCode}
+
+
+Le message doit apparaître sur le serveur vmhome.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md714}{}\doxysection{\texorpdfstring{6. Journal dédié au pare-\/feu}{6. Journal dédié au pare-\/feu}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md714}
+Le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rsyslog.d/20-\/ufw.conf}
+
+\end{DoxyCode}
+
+
+contient :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{:msg,contains,"{}[UFW\ "{}\ /var/log/ufw.log}
+
+\end{DoxyCode}
+
+
+Cette règle enregistre les événements du pare-\/feu dans un journal dédié.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md716}{}\doxysection{\texorpdfstring{7. Rotation des journaux avec Logrotate}{7. Rotation des journaux avec Logrotate}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md716}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md717}{}\doxysubsection{\texorpdfstring{Configuration générale}{Configuration générale}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md717}
+Le fichier principal est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.conf}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{weekly}
+\DoxyCodeLine{rotate\ 4}
+\DoxyCodeLine{create}
+\DoxyCodeLine{include\ /etc/logrotate.d}
+
+\end{DoxyCode}
+
+
+Cette configuration réalise :\+
+
+
+\begin{DoxyItemize}
+\item une rotation hebdomadaire ;
+\item la conservation de quatre archives ;
+\item la création automatique du nouveau fichier ;
+\item le chargement des configurations spécifiques.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md719}{}\doxysection{\texorpdfstring{8. Rotation des journaux système}{8. Rotation des journaux système}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md719}
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.d/rsyslog}
+
+\end{DoxyCode}
+
+
+Paramètres :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rotate\ 4}
+\DoxyCodeLine{weekly}
+\DoxyCodeLine{compress}
+\DoxyCodeLine{delaycompress}
+
+\end{DoxyCode}
+
+
+Les archives sont conservées sous la forme :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{syslog}
+\DoxyCodeLine{syslog.1}
+\DoxyCodeLine{syslog.2.gz}
+\DoxyCodeLine{syslog.3.gz}
+\DoxyCodeLine{syslog.4.gz}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md721}{}\doxysection{\texorpdfstring{9. Rotation des journaux de sécurité}{9. Rotation des journaux de sécurité}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md721}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md722}{}\doxysubsection{\texorpdfstring{Fail2\+Ban}{Fail2\+Ban}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md722}
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.d/fail2ban}
+
+\end{DoxyCode}
+
+
+Paramètres :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{weekly}
+\DoxyCodeLine{rotate\ 4}
+\DoxyCodeLine{compress}
+\DoxyCodeLine{delaycompress}
+
+\end{DoxyCode}
+
+
+Après rotation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{postrotate}
+\DoxyCodeLine{\ \ \ \ fail2ban-\/client\ flushlogs}
+\DoxyCodeLine{endscript}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md724}{}\doxysubsection{\texorpdfstring{UFW}{UFW}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md724}
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.d/ufw}
+
+\end{DoxyCode}
+
+
+Rotation hebdomadaire avec compression.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md726}{}\doxysubsection{\texorpdfstring{RKHunter}{RKHunter}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md726}
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.d/rkhunter}
+
+\end{DoxyCode}
+
+
+Rotation hebdomadaire avec conservation de quatre archives.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md728}{}\doxysection{\texorpdfstring{10. Rotation des journaux applicatifs}{10. Rotation des journaux applicatifs}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md728}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md729}{}\doxysubsection{\texorpdfstring{Mosquitto}{Mosquitto}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md729}
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.d/mosquitto}
+
+\end{DoxyCode}
+
+
+Paramètres :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{daily}
+\DoxyCodeLine{rotate\ 7}
+\DoxyCodeLine{compress}
+\DoxyCodeLine{size\ 100k}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md731}{}\doxysubsection{\texorpdfstring{Zabbix}{Zabbix}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md731}
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.d/zabbix-\/agent2}
+
+\end{DoxyCode}
+
+
+Paramètres :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{weekly}
+\DoxyCodeLine{rotate\ 12}
+\DoxyCodeLine{compress}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md733}{}\doxysubsection{\texorpdfstring{Exemple personnalisé}{Exemple personnalisé}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md733}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/logrotate.d/mon-\/application}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/log/mon-\/application.log\ \{}
+\DoxyCodeLine{\ \ \ \ weekly}
+\DoxyCodeLine{\ \ \ \ rotate\ 4}
+\DoxyCodeLine{\ \ \ \ compress}
+\DoxyCodeLine{\ \ \ \ delaycompress}
+\DoxyCodeLine{\ \ \ \ missingok}
+\DoxyCodeLine{\ \ \ \ notifempty}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md735}{}\doxysection{\texorpdfstring{11. Vérifications}{11. Vérifications}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md735}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md736}{}\doxysubsection{\texorpdfstring{Vérifier la configuration Rsyslog}{Vérifier la configuration Rsyslog}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md736}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rsyslogd\ -\/N1}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md738}{}\doxysubsection{\texorpdfstring{Vérifier le service}{Vérifier le service}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md738}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ rsyslog}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md740}{}\doxysubsection{\texorpdfstring{Vérifier la connexion TLS}{Vérifier la connexion TLS}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md740}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tanp\ |\ grep\ 6514}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md742}{}\doxysubsection{\texorpdfstring{Vérifier les rotations}{Vérifier les rotations}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md742}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /var/lib/logrotate/status}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md744}{}\doxysubsection{\texorpdfstring{Vérifier les archives}{Vérifier les archives}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md744}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/lh\ /var/log}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md746}{}\doxysubsection{\texorpdfstring{Générer un événement de test}{Générer un événement de test}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md746}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{logger\ "{}Test\ centralisation"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md748}{}\doxysection{\texorpdfstring{12. Dépannage}{12. Dépannage}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md748}
+Vérifier la présence du certificat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/l\ /etc/rsyslog/certs/}
+
+\end{DoxyCode}
+
+
+Vérifier la connectivité du serveur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ 192.168.20.22}
+
+\end{DoxyCode}
+
+
+Vérifier la connexion TLS :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tan\ |\ grep\ 6514}
+
+\end{DoxyCode}
+
+
+Redémarrer Rsyslog :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ rsyslog}
+
+\end{DoxyCode}
+
+
+Simulation Logrotate :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{logrotate\ -\/d\ /etc/logrotate.conf}
+
+\end{DoxyCode}
+
+
+Forcer une rotation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{logrotate\ -\/f\ /etc/logrotate.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md750}{}\doxysection{\texorpdfstring{Intérêt pour la sécurité}{Intérêt pour la sécurité}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md750}
+Cette architecture permet :\+
+
+
+\begin{DoxyItemize}
+\item la conservation locale des journaux ;
+\item leur archivage automatique ;
+\item leur transmission sécurisée vers vmhome ;
+\item la centralisation des événements de l\textquotesingle{}ensemble des VM ;
+\item la traçabilité des opérations d\textquotesingle{}administration ;
+\item l\textquotesingle{}analyse des incidents ;
+\item la supervision de l\textquotesingle{}infrastructure ;
+\item la conservation des preuves en cas d\textquotesingle{}incident de sécurité.
+\end{DoxyItemize}
+
+L\textquotesingle{}association de {\bfseries{Rsyslog TLS}}, {\bfseries{Logrotate}} et du serveur central {\bfseries{vmhome}} garantit la disponibilité, la confidentialité et la pérennité des journaux du système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md752}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md752}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md753}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md753}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rsyslog.conf}
+\DoxyCodeLine{/etc/rsyslog.d/90-\/centralisation.conf}
+\DoxyCodeLine{/etc/rsyslog.d/20-\/ufw.conf}
+\DoxyCodeLine{/etc/rsyslog/certs/ca.crt}
+\DoxyCodeLine{/etc/logrotate.conf}
+\DoxyCodeLine{/etc/logrotate.d/}
+\DoxyCodeLine{/var/lib/logrotate/status}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md754}{}\doxysubsection{\texorpdfstring{Commandes utiles}{Commandes utiles}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md754}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ rsyslog}
+\DoxyCodeLine{systemctl\ is-\/enabled\ rsyslog}
+\DoxyCodeLine{rsyslogd\ -\/N1}
+\DoxyCodeLine{systemctl\ restart\ rsyslog}
+\DoxyCodeLine{ss\ -\/tan\ |\ grep\ 6514}
+\DoxyCodeLine{logger\ "{}Test\ centralisation"{}}
+\DoxyCodeLine{logrotate\ -\/d\ /etc/logrotate.conf}
+\DoxyCodeLine{logrotate\ -\/f\ /etc/logrotate.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md755}{}\doxysection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2commun_2__rsyslog_autotoc_md755}
+Les serveurs du projet QAI utilisent Rsyslog pour transmettre leurs journaux vers le serveur de centralisation vmhome. Les communications sont protégées par TLS et les journaux sont archivés automatiquement grâce à Logrotate. Cette architecture assure la disponibilité, la traçabilité et la conservation des événements nécessaires à l\textquotesingle{}exploitation et à la sécurité de l\textquotesingle{}infrastructure. 

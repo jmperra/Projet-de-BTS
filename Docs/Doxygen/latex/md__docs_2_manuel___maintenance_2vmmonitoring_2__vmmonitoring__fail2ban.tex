@@ -1,0 +1,600 @@
+\chapter{Fiche configuration de Fail2\+Ban }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban}\index{Fiche configuration de Fail2Ban@{Fiche configuration de Fail2Ban}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1940}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1940}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1941}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1941}
+Fail2\+Ban est un outil de sécurité permettant de protéger automatiquement la VMReplication contre les tentatives d\textquotesingle{}intrusion.
+
+Son fonctionnement repose sur l\textquotesingle{}analyse des journaux système afin de détecter les échecs répétés d\textquotesingle{}authentification. Lorsqu\textquotesingle{}un comportement suspect est identifié, l\textquotesingle{}adresse IP concernée est temporairement bloquée via le pare-\/feu.
+
+Dans le projet QAI, Fail2\+Ban protège plusieurs services exposés sur le réseau :\+
+
+
+\begin{DoxyItemize}
+\item SSH ;
+\item Mosquitto (MQTT) ;
+\item Node-\/\+RED ;
+\item Maria\+DB.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1943}{}\doxysection{\texorpdfstring{2. Architecture}{2. Architecture}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1943}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1944}{}\doxysubsection{\texorpdfstring{Service système}{Service système}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1944}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban.service}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1945}{}\doxysubsection{\texorpdfstring{Processus principal}{Processus principal}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1945}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/server}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1946}{}\doxysubsection{\texorpdfstring{Services protégés}{Services protégés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1946}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd}
+\DoxyCodeLine{mosquitto}
+\DoxyCodeLine{nodered}
+\DoxyCodeLine{mysqld-\/auth}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1947}{}\doxysubsection{\texorpdfstring{Pare-\/feu utilisé}{Pare-\/feu utilisé}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1947}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nftables}
+
+\end{DoxyCode}
+
+
+Le blocage des adresses IP est réalisé directement par l\textquotesingle{}ajout de règles dynamiques dans nftables.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1949}{}\doxysection{\texorpdfstring{3. Fonctionnement}{3. Fonctionnement}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1949}
+Le mécanisme de protection suit les étapes suivantes :\+
+
+
+\begin{DoxyEnumerate}
+\item Un client tente de se connecter à un service.
+\item Les événements sont enregistrés dans les journaux.
+\item Fail2\+Ban analyse les journaux.
+\item Plusieurs échecs consécutifs sont détectés.
+\item L\textquotesingle{}adresse IP est considérée comme suspecte.
+\item Une règle de blocage est créée dans nftables.
+\item Toute nouvelle connexion provenant de cette adresse est rejetée.
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1951}{}\doxysection{\texorpdfstring{4. Configuration observée}{4. Configuration observée}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1951}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1952}{}\doxysubsection{\texorpdfstring{Version}{Version}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1952}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ version}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1.1.0}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1953}{}\doxysubsection{\texorpdfstring{État du service}{État du service}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1953}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1954}{}\doxysubsection{\texorpdfstring{Jails actives}{Jails actives}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1954}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status}
+\DoxyCodeLine{|-\/\ Number\ of\ jail:\ 4}
+\DoxyCodeLine{\`{}-\/\ Jail\ list:\ mosquitto,\ mysqld-\/auth,\ nodered,\ sshd}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1956}{}\doxysection{\texorpdfstring{5. Configuration globale}{5. Configuration globale}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1956}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/fail2ban/jail.local}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[DEFAULT]}
+\DoxyCodeLine{bantime\ =\ 1h}
+\DoxyCodeLine{findtime\ =\ 10m}
+\DoxyCodeLine{maxretry\ =\ 5}
+\DoxyCodeLine{backend\ =\ systemd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1957}{}\doxysubsection{\texorpdfstring{Signification}{Signification}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1957}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+bantime  &1h  &Durée du bannissement  \\
+findtime  &10m  &Fenêtre d\textquotesingle{}observation  \\
+maxretry  &5  &Nombre d\textquotesingle{}échecs autorisés  \\
+backend  &systemd  &Lecture des journaux via journald  \\
+\end{DoxyTable}
+
+
+Une adresse IP effectuant plus de 5 échecs en moins de 10 minutes est bannie pendant 1 heure.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1959}{}\doxysection{\texorpdfstring{6. Services protégés}{6. Services protégés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1959}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1960}{}\doxysubsection{\texorpdfstring{SSH}{SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1960}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[sshd]}
+\DoxyCodeLine{enabled\ =\ true}
+\DoxyCodeLine{port\ =\ ssh}
+
+\end{DoxyCode}
+
+
+Protection contre les attaques par force brute SSH.
+
+Port surveillé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/TCP}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1962}{}\doxysubsection{\texorpdfstring{Mosquitto}{Mosquitto}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1962}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[mosquitto]}
+\DoxyCodeLine{enabled\ =\ true}
+\DoxyCodeLine{port\ =\ 1883,8883}
+\DoxyCodeLine{filter\ =\ mosquitto}
+\DoxyCodeLine{logpath\ =\ /var/log/mosquitto/mosquitto.log}
+\DoxyCodeLine{maxretry\ =\ 5}
+
+\end{DoxyCode}
+
+
+Protection du broker MQTT.
+
+Ports surveillés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1883/TCP}
+\DoxyCodeLine{8883/TCP}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1964}{}\doxysubsection{\texorpdfstring{Node-\/\+RED}{Node-\/\+RED}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1964}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[nodered]}
+\DoxyCodeLine{enabled\ =\ true}
+\DoxyCodeLine{port\ =\ 1880,1881}
+\DoxyCodeLine{filter\ =\ nodered}
+\DoxyCodeLine{logpath\ =\ /var/log/nodered/nodered.log}
+\DoxyCodeLine{maxretry\ =\ 5}
+
+\end{DoxyCode}
+
+
+Protection de l\textquotesingle{}interface d\textquotesingle{}administration Node-\/\+RED.
+
+Ports surveillés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1880/TCP}
+\DoxyCodeLine{1881/TCP}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1966}{}\doxysubsection{\texorpdfstring{Maria\+DB}{Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1966}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[mysqld-\/auth]}
+\DoxyCodeLine{enabled\ =\ true}
+\DoxyCodeLine{port\ =\ 3306}
+\DoxyCodeLine{filter\ =\ mysqld-\/auth}
+\DoxyCodeLine{logpath\ =\ /var/log/mysql/error.log}
+\DoxyCodeLine{maxretry\ =\ 5}
+
+\end{DoxyCode}
+
+
+Protection de la base de données Maria\+DB.
+
+Port surveillé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{3306/TCP}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1968}{}\doxysection{\texorpdfstring{7. Configuration nftables}{7. Configuration nftables}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1968}
+Configuration Debian :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/fail2ban/jail.d/defaults-\/debian.conf}
+
+\end{DoxyCode}
+
+
+Paramètres :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[DEFAULT]}
+\DoxyCodeLine{banaction\ =\ nftables}
+\DoxyCodeLine{banaction\_allports\ =\ nftables[type=allports]}
+
+\end{DoxyCode}
+
+
+Fail2\+Ban crée automatiquement une table dédiée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{inet\ f2b-\/table}
+
+\end{DoxyCode}
+
+
+contenant les adresses IP bannies.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1970}{}\doxysection{\texorpdfstring{8. Vérification du fonctionnement}{8. Vérification du fonctionnement}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1970}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1971}{}\doxysubsection{\texorpdfstring{État général}{État général}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1971}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1972}{}\doxysubsection{\texorpdfstring{Détail de la jail SSH}{Détail de la jail SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1972}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1973}{}\doxysubsection{\texorpdfstring{Détail de la jail Mosquitto}{Détail de la jail Mosquitto}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1973}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ mosquitto}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1974}{}\doxysubsection{\texorpdfstring{Détail de la jail Node-\/\+RED}{Détail de la jail Node-\/\+RED}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1974}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ nodered}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1975}{}\doxysubsection{\texorpdfstring{Détail de la jail Maria\+DB}{Détail de la jail Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1975}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ mysqld-\/auth}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1977}{}\doxysection{\texorpdfstring{9. Consultation des journaux}{9. Consultation des journaux}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1977}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1978}{}\doxysubsection{\texorpdfstring{Journal Fail2\+Ban}{Journal Fail2\+Ban}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1978}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1979}{}\doxysubsection{\texorpdfstring{Journal SSH}{Journal SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1979}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ssh}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1980}{}\doxysubsection{\texorpdfstring{Journal Mosquitto}{Journal Mosquitto}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1980}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tail\ -\/f\ /var/log/mosquitto/mosquitto.log}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1981}{}\doxysubsection{\texorpdfstring{Journal Node-\/\+RED}{Journal Node-\/\+RED}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1981}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tail\ -\/f\ /var/log/nodered/nodered.log}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1982}{}\doxysubsection{\texorpdfstring{Journal Maria\+DB}{Journal Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1982}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tail\ -\/f\ /var/log/mysql/error.log}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1984}{}\doxysection{\texorpdfstring{10. Administration}{10. Administration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1984}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1985}{}\doxysubsection{\texorpdfstring{Redémarrer le service}{Redémarrer le service}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1985}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1986}{}\doxysubsection{\texorpdfstring{Recharger la configuration}{Recharger la configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1986}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ reload}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1987}{}\doxysubsection{\texorpdfstring{Vérifier l\textquotesingle{}activation au démarrage}{Vérifier l\textquotesingle{}activation au démarrage}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1987}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ fail2ban}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1989}{}\doxysection{\texorpdfstring{11. Gestion des bannissements}{11. Gestion des bannissements}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1989}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1990}{}\doxysubsection{\texorpdfstring{Afficher les adresses bannies}{Afficher les adresses bannies}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1990}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ mosquitto}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ nodered}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ mysqld-\/auth}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1991}{}\doxysubsection{\texorpdfstring{Bannir manuellement une adresse IP}{Bannir manuellement une adresse IP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1991}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ set\ sshd\ banip\ 192.168.1.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1992}{}\doxysubsection{\texorpdfstring{Débannir une adresse IP}{Débannir une adresse IP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1992}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ set\ sshd\ unbanip\ 192.168.1.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1993}{}\doxysubsection{\texorpdfstring{Réinitialiser tous les bannissements}{Réinitialiser tous les bannissements}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1993}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ fail2ban}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1995}{}\doxysection{\texorpdfstring{12. Vérification des règles nftables}{12. Vérification des règles nftables}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1995}
+Afficher les règles créées par Fail2\+Ban :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ table\ inet\ f2b-\/table}
+
+\end{DoxyCode}
+
+
+Afficher les adresses bannies SSH :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ set\ inet\ f2b-\/table\ addr-\/set-\/sshd}
+
+\end{DoxyCode}
+
+
+Afficher les adresses bannies Mosquitto :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ set\ inet\ f2b-\/table\ addr-\/set-\/mosquitto}
+
+\end{DoxyCode}
+
+
+Afficher les adresses bannies Node-\/\+RED :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ set\ inet\ f2b-\/table\ addr-\/set-\/nodered}
+
+\end{DoxyCode}
+
+
+Afficher les adresses bannies Maria\+DB :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ set\ inet\ f2b-\/table\ addr-\/set-\/mysqld-\/auth}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1997}{}\doxysection{\texorpdfstring{13. Test de fonctionnement}{13. Test de fonctionnement}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1997}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1998}{}\doxysubsection{\texorpdfstring{SSH}{SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md1998}
+Depuis une autre machine :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh\ utilisateur@adresse\_ip}
+
+\end{DoxyCode}
+
+
+Effectuer plusieurs tentatives avec un mot de passe erroné.
+
+Contrôler ensuite :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}adresse IP doit apparaître dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Banned\ IP\ list}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2000}{}\doxysection{\texorpdfstring{14. Interaction avec les autres mécanismes de sécurité}{14. Interaction avec les autres mécanismes de sécurité}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2000}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2001}{}\doxysubsection{\texorpdfstring{SSH}{SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2001}
+Protection contre les attaques par force brute.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2002}{}\doxysubsection{\texorpdfstring{Mosquitto}{Mosquitto}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2002}
+Protection contre les tentatives répétées d\textquotesingle{}authentification MQTT.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2003}{}\doxysubsection{\texorpdfstring{Node-\/\+RED}{Node-\/\+RED}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2003}
+Protection de l\textquotesingle{}interface d\textquotesingle{}administration.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2004}{}\doxysubsection{\texorpdfstring{Maria\+DB}{Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2004}
+Protection contre les tentatives d\textquotesingle{}accès à la base de données.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2005}{}\doxysubsection{\texorpdfstring{nftables}{nftables}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2005}
+Application des règles de blocage.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2006}{}\doxysubsection{\texorpdfstring{Journald}{Journald}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2006}
+Source des événements analysés.
+
+Architecture :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Services\ réseau}
+\DoxyCodeLine{\ │}
+\DoxyCodeLine{\ ▼}
+\DoxyCodeLine{Journald}
+\DoxyCodeLine{\ │}
+\DoxyCodeLine{\ ▼}
+\DoxyCodeLine{Fail2Ban}
+\DoxyCodeLine{\ │}
+\DoxyCodeLine{\ ▼}
+\DoxyCodeLine{nftables}
+\DoxyCodeLine{\ │}
+\DoxyCodeLine{\ ▼}
+\DoxyCodeLine{Blocage\ de\ l'adresse\ IP}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2008}{}\doxysection{\texorpdfstring{15. Procédure de contrôle}{15. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2008}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2009}{}\doxysubsection{\texorpdfstring{Vérifier que le service est actif}{Vérifier que le service est actif}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2009}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2010}{}\doxysubsection{\texorpdfstring{Vérifier les jails}{Vérifier les jails}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2010}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2011}{}\doxysubsection{\texorpdfstring{Vérifier les statistiques d\textquotesingle{}une jail}{Vérifier les statistiques d\textquotesingle{}une jail}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2011}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2012}{}\doxysubsection{\texorpdfstring{Consulter les journaux}{Consulter les journaux}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2012}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2013}{}\doxysubsection{\texorpdfstring{Vérifier les règles nftables}{Vérifier les règles nftables}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2013}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ table\ inet\ f2b-\/table}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2015}{}\doxysection{\texorpdfstring{16. Intérêt dans le projet QAI}{16. Intérêt dans le projet QAI}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban_autotoc_md2015}
+Fail2\+Ban participe au durcissement de la VMReplication en :\+
+
+
+\begin{DoxyItemize}
+\item protégeant SSH ;
+\item protégeant le broker MQTT ;
+\item protégeant l\textquotesingle{}interface Node-\/\+RED ;
+\item protégeant Maria\+DB ;
+\item bloquant automatiquement les attaques par force brute ;
+\item réduisant les risques de compromission ;
+\item complétant les mécanismes de sécurité assurés par nftables, Auditd et RKHunter.
+\end{DoxyItemize}
+
+Cette solution permet d\textquotesingle{}améliorer significativement la sécurité de l\textquotesingle{}infrastructure tout en nécessitant peu de ressources système. 

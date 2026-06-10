@@ -1,0 +1,294 @@
+\chapter{Fiche debsums }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum}{}\label{md__docs_2_manuel___maintenance_2commun_2__debsum}\index{Fiche debsums@{Fiche debsums}}
+\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md423}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md423}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md424}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md424}
+{\ttfamily debsums} est un outil permettant de vérifier l\textquotesingle{}intégrité des fichiers installés par les paquets Debian. Il compare les sommes de contrôle (MD5) des fichiers présents sur le système avec celles enregistrées dans les paquets installés.
+
+Cette vérification permet de détecter :\+
+
+
+\begin{DoxyItemize}
+\item Les fichiers modifiés.
+\item Les fichiers corrompus.
+\item Les fichiers supprimés.
+\item D\textquotesingle{}éventuelles altérations suite à une compromission.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md426}{}\doxysection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md426}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md427}{}\doxysubsection{\texorpdfstring{Mise à jour du système}{Mise à jour du système}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md427}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md428}{}\doxysubsection{\texorpdfstring{Installation de debsums}{Installation de debsums}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md428}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ debsums}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md429}{}\doxysubsection{\texorpdfstring{Vérification de l\textquotesingle{}installation}{Vérification de l\textquotesingle{}installation}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md429}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{debsums\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+Exemple de résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{debsums\ version\ 3.0.2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md431}{}\doxysection{\texorpdfstring{Vérification de l\textquotesingle{}intégrité du système}{Vérification de l\textquotesingle{}intégrité du système}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md431}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md432}{}\doxysubsection{\texorpdfstring{Vérifier tous les paquets}{Vérifier tous les paquets}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md432}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ debsums}
+
+\end{DoxyCode}
+
+
+Cette commande contrôle l\textquotesingle{}ensemble des fichiers des paquets installés.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md434}{}\doxysubsection{\texorpdfstring{Afficher uniquement les erreurs}{Afficher uniquement les erreurs}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md434}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ debsums\ -\/s}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Option  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+{\ttfamily -\/s}  &Affiche uniquement les fichiers modifiés ou manquants  \\
+\end{DoxyTable}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{debsums:\ changed\ file\ /usr/bin/exemple}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md436}{}\doxysubsection{\texorpdfstring{Vérifier un paquet spécifique}{Vérifier un paquet spécifique}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md436}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{debsums\ openssh-\/server}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ debsums\ apache2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md438}{}\doxysubsection{\texorpdfstring{Rechercher les fichiers manquants}{Rechercher les fichiers manquants}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md438}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ debsums\ -\/m}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{missing\ file\ /usr/bin/exemple}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md440}{}\doxysubsection{\texorpdfstring{Vérifier uniquement les fichiers de configuration}{Vérifier uniquement les fichiers de configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md440}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ debsums\ -\/ec}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Option  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+{\ttfamily -\/e}  &Affiche les fichiers modifiés  \\
+{\ttfamily -\/c}  &Limite la vérification aux fichiers de configuration  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md442}{}\doxysection{\texorpdfstring{Analyse des résultats}{Analyse des résultats}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md442}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md443}{}\doxysubsection{\texorpdfstring{Aucun résultat}{Aucun résultat}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md443}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ debsums\ -\/s}
+
+\end{DoxyCode}
+
+
+Si aucune ligne n\textquotesingle{}est affichée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[aucune\ sortie]}
+
+\end{DoxyCode}
+
+
+Tous les fichiers vérifiés sont conformes aux sommes de contrôle enregistrées.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md445}{}\doxysubsection{\texorpdfstring{Fichier modifié}{Fichier modifié}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md445}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{debsums:\ changed\ file\ /usr/bin/ssh}
+
+\end{DoxyCode}
+
+
+Le fichier a été modifié depuis son installation.
+
+Causes possibles :\+
+
+
+\begin{DoxyItemize}
+\item Mise à jour incomplète.
+\item Modification manuelle.
+\item Corruption.
+\item Compromission du système.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md447}{}\doxysubsection{\texorpdfstring{Fichier manquant}{Fichier manquant}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md447}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{debsums:\ missing\ file\ /usr/bin/programme}
+
+\end{DoxyCode}
+
+
+Le fichier n\textquotesingle{}existe plus alors qu\textquotesingle{}il devrait être présent.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md449}{}\doxysection{\texorpdfstring{Réinstallation d\textquotesingle{}un paquet compromis}{Réinstallation d\textquotesingle{}un paquet compromis}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md449}
+Identifier le paquet concerné :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dpkg\ -\/S\ /usr/bin/ssh}
+
+\end{DoxyCode}
+
+
+Réinstaller le paquet :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ -\/-\/reinstall\ openssh-\/client}
+
+\end{DoxyCode}
+
+
+Vérifier à nouveau :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ debsums\ openssh-\/client}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md451}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md451}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md452}{}\doxysubsection{\texorpdfstring{Exécutable}{Exécutable}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md452}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/bin/debsums}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md453}{}\doxysubsection{\texorpdfstring{Documentation}{Documentation}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md453}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/share/doc/debsums/}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md454}{}\doxysubsection{\texorpdfstring{Base de données des paquets}{Base de données des paquets}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md454}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/lib/dpkg/}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md455}{}\doxysubsection{\texorpdfstring{Page de manuel}{Page de manuel}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md455}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{man\ debsums}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md457}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md457}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md458}{}\doxysubsection{\texorpdfstring{Commandes essentielles}{Commandes essentielles}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md458}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Installation}
+\DoxyCodeLine{sudo\ apt\ install\ debsums}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Vérification\ complète}
+\DoxyCodeLine{sudo\ debsums}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Afficher\ uniquement\ les\ erreurs}
+\DoxyCodeLine{sudo\ debsums\ -\/s}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Vérifier\ un\ paquet}
+\DoxyCodeLine{debsums\ openssh-\/server}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Rechercher\ les\ fichiers\ manquants}
+\DoxyCodeLine{sudo\ debsums\ -\/m}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Vérifier\ les\ fichiers\ de\ configuration}
+\DoxyCodeLine{sudo\ debsums\ -\/ec}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md459}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md459}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{y/usr/share/doc/debsums//usr/share/doc/debsums/}
+\DoxyCodeLine{/var/lib/dpkg/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md461}{}\doxysection{\texorpdfstring{Utilisation en cybersécurité}{Utilisation en cybersécurité}}\label{md__docs_2_manuel___maintenance_2commun_2__debsum_autotoc_md461}
+{\ttfamily debsums} est couramment utilisé lors :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}audits de sécurité ;
+\item d\textquotesingle{}analyses post-\/compromission ;
+\item de contrôles d\textquotesingle{}intégrité système ;
+\item de vérifications après mise à jour ou incident.
+\end{DoxyItemize}
+
+Il constitue un outil simple et efficace pour détecter des modifications non autorisées sur les fichiers installés par les paquets Debian. 

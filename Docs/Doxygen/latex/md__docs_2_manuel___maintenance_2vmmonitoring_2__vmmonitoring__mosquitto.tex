@@ -1,0 +1,86 @@
+\chapter{Configuration des ACL }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mosquitto}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mosquitto}\index{Configuration des ACL@{Configuration des ACL}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mosquitto_autotoc_md2111}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mosquitto_autotoc_md2111}%
+
+
+Création du fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ nano\ /etc/mosquitto/acl}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ ==========================================================}
+\DoxyCodeLine{\#\ ACL\ MQTT\ -\/\ Projet\ QAI}
+\DoxyCodeLine{\#\ ==========================================================}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Utilisateur\ commun\ à\ tous\ les\ boîtiers\ QAI}
+\DoxyCodeLine{user\ boitier\_qai}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Publications\ autorisées\ depuis\ les\ boîtiers}
+\DoxyCodeLine{topic\ write\ qai/boitiers/annonce}
+\DoxyCodeLine{topic\ write\ qai/boitiers/+/status}
+\DoxyCodeLine{topic\ write\ qai/mesures/+}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Lectures\ autorisées\ par\ les\ boîtiers}
+\DoxyCodeLine{topic\ read\ qai/boitiers/+/config}
+\DoxyCodeLine{topic\ read\ qai/boitiers/+/cmd}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Utilisateur\ applicatif\ du\ serveur\ de\ monitoring}
+\DoxyCodeLine{user\ serveur\_qai}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Lecture\ des\ données\ envoyées\ par\ les\ boîtiers}
+\DoxyCodeLine{topic\ read\ qai/boitiers/annonce}
+\DoxyCodeLine{topic\ read\ qai/boitiers/+/status}
+\DoxyCodeLine{topic\ read\ qai/mesures/+}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Écriture\ des\ actions\ serveur\ vers\ les\ boîtiers}
+\DoxyCodeLine{topic\ write\ qai/boitiers/+/config}
+\DoxyCodeLine{topic\ write\ qai/boitiers/+/cmd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mosquitto_autotoc_md2112}{}\doxysection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mosquitto_autotoc_md2112}
+Afficher la configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/mosquitto/acl}
+
+\end{DoxyCode}
+
+
+Vérifier les permissions :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/l\ /etc/mosquitto/acl}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/rw-\/r-\/-\/-\/-\/-\/\ mosquitto\ mosquitto\ /etc/mosquitto/acl}
+
+\end{DoxyCode}
+
+
+Après toute modification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ restart\ mosquitto}
+\DoxyCodeLine{sudo\ systemctl\ status\ mosquitto}
+
+\end{DoxyCode}
+ 

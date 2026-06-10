@@ -1,0 +1,554 @@
+\chapter{Fiche – Installation et configuration du serveur NTP Chrony sur vmmonitoring }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp}\index{Fiche – Installation et configuration du serveur NTP Chrony sur vmmonitoring@{Fiche – Installation et configuration du serveur NTP Chrony sur vmmonitoring}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2526}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2526}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2527}{}\doxysection{\texorpdfstring{1. Objectif}{1. Objectif}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2527}
+Le serveur {\bfseries{vmmonitoring}} assure la synchronisation horaire de l\textquotesingle{}infrastructure du projet QAI.
+
+La cohérence temporelle est indispensable pour :\+
+
+
+\begin{DoxyItemize}
+\item l\textquotesingle{}horodatage des mesures de qualité de l\textquotesingle{}air ;
+\item les journaux système ;
+\item les journaux de sécurité ;
+\item la supervision Zabbix ;
+\item les communications MQTT ;
+\item la réplication Maria\+DB.
+\end{DoxyItemize}
+
+Le serveur vmmonitoring agit à la fois comme :\+
+
+
+\begin{DoxyItemize}
+\item client NTP synchronisé sur Internet ;
+\item serveur NTP interne pour les équipements du projet.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2529}{}\doxysection{\texorpdfstring{2. Présentation de Chrony}{2. Présentation de Chrony}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2529}
+Chrony est une implémentation moderne du protocole NTP ({\itshape Network Time Protocol}).
+
+Service utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chrony.service}
+
+\end{DoxyCode}
+
+
+Processus principal :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chronyd}
+
+\end{DoxyCode}
+
+
+Version observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{4.6.1}
+
+\end{DoxyCode}
+
+
+Chrony a été retenu pour :\+
+
+
+\begin{DoxyItemize}
+\item sa précision ;
+\item sa rapidité de synchronisation ;
+\item sa faible consommation de ressources ;
+\item son bon fonctionnement dans les environnements virtualisés.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2531}{}\doxysection{\texorpdfstring{3. Installation}{3. Installation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2531}
+Mise à jour du système :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ upgrade\ -\/y}
+
+\end{DoxyCode}
+
+
+Installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ chrony\ -\/y}
+
+\end{DoxyCode}
+
+
+Activation au démarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ enable\ chrony}
+
+\end{DoxyCode}
+
+
+Démarrage du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ start\ chrony}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2533}{}\doxysection{\texorpdfstring{4. Configuration du serveur}{4. Configuration du serveur}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2533}
+Fichier principal :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/chrony/chrony.conf}
+
+\end{DoxyCode}
+
+
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Sources\ NTP\ externes}
+\DoxyCodeLine{pool\ pool.ntp.org\ iburst}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Autoriser\ le\ réseau\ local\ des\ boîtiers}
+\DoxyCodeLine{allow\ 192.168.70.0/24}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Servir\ l'heure\ même\ sans\ Internet}
+\DoxyCodeLine{local\ stratum\ 10}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Source\ Debian}
+\DoxyCodeLine{pool\ 2.debian.pool.ntp.org\ iburst}
+\DoxyCodeLine{}
+\DoxyCodeLine{sourcedir\ /run/chrony-\/dhcp}
+\DoxyCodeLine{sourcedir\ /etc/chrony/sources.d}
+\DoxyCodeLine{}
+\DoxyCodeLine{keyfile\ /etc/chrony/chrony.keys}
+\DoxyCodeLine{}
+\DoxyCodeLine{driftfile\ /var/lib/chrony/chrony.drift}
+\DoxyCodeLine{}
+\DoxyCodeLine{ntsdumpdir\ /var/lib/chrony}
+\DoxyCodeLine{}
+\DoxyCodeLine{logdir\ /var/log/chrony}
+\DoxyCodeLine{}
+\DoxyCodeLine{maxupdateskew\ 100.0}
+\DoxyCodeLine{}
+\DoxyCodeLine{rtcsync}
+\DoxyCodeLine{}
+\DoxyCodeLine{makestep\ 1\ 3}
+\DoxyCodeLine{}
+\DoxyCodeLine{leapseclist\ /usr/share/zoneinfo/leap-\/seconds.list}
+\DoxyCodeLine{}
+\DoxyCodeLine{confdir\ /etc/chrony/conf.d}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2535}{}\doxysection{\texorpdfstring{5. Explication des paramètres}{5. Explication des paramètres}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2535}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2536}{}\doxysubsection{\texorpdfstring{Sources de temps}{Sources de temps}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2536}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pool\ pool.ntp.org\ iburst}
+\DoxyCodeLine{pool\ 2.debian.pool.ntp.org\ iburst}
+
+\end{DoxyCode}
+
+
+Ces pools fournissent plusieurs serveurs NTP publics assurant la synchronisation du serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2538}{}\doxysubsection{\texorpdfstring{Réseau autorisé}{Réseau autorisé}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2538}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{allow\ 192.168.70.0/24}
+
+\end{DoxyCode}
+
+
+Autorise les boîtiers QAI du réseau :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24}
+
+\end{DoxyCode}
+
+
+à interroger le serveur NTP.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2540}{}\doxysubsection{\texorpdfstring{Fonctionnement hors ligne}{Fonctionnement hors ligne}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2540}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{local\ stratum\ 10}
+
+\end{DoxyCode}
+
+
+Le serveur continue à fournir l\textquotesingle{}heure aux clients même en cas de perte temporaire d\textquotesingle{}accès Internet.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2542}{}\doxysubsection{\texorpdfstring{Compensation de dérive}{Compensation de dérive}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2542}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{driftfile\ /var/lib/chrony/chrony.drift}
+
+\end{DoxyCode}
+
+
+Chrony mémorise la dérive de l\textquotesingle{}horloge système afin d\textquotesingle{}améliorer la précision.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2544}{}\doxysubsection{\texorpdfstring{Synchronisation RTC}{Synchronisation RTC}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2544}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rtcsync}
+
+\end{DoxyCode}
+
+
+Synchronise périodiquement l\textquotesingle{}horloge matérielle avec l\textquotesingle{}horloge système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2546}{}\doxysubsection{\texorpdfstring{Correction rapide au démarrage}{Correction rapide au démarrage}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2546}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{makestep\ 1\ 3}
+
+\end{DoxyCode}
+
+
+Permet de corriger immédiatement un décalage important lors du démarrage.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2548}{}\doxysection{\texorpdfstring{6. État du service}{6. État du service}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2548}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ chrony}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chrony.service\ -\/\ chrony,\ an\ NTP\ client/server}
+\DoxyCodeLine{Loaded:\ loaded}
+\DoxyCodeLine{Active:\ active\ (running)}
+\DoxyCodeLine{Enabled:\ yes}
+\DoxyCodeLine{Main\ PID:\ 872\ (chronyd)}
+\DoxyCodeLine{Version:\ 4.6.1}
+
+\end{DoxyCode}
+
+
+Le service est actif et démarré automatiquement au lancement du système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2550}{}\doxysection{\texorpdfstring{7. Sources NTP utilisées}{7. Sources NTP utilisées}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2550}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chronyc\ sources}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pool.ntp.org}
+\DoxyCodeLine{2.debian.pool.ntp.org}
+\DoxyCodeLine{time.cloudflare.com}
+\DoxyCodeLine{meshflow.net}
+\DoxyCodeLine{neel.ch}
+
+\end{DoxyCode}
+
+
+Source actuellement sélectionnée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\string^*\ neel.ch}
+
+\end{DoxyCode}
+
+
+Le symbole :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{*}
+
+\end{DoxyCode}
+
+
+indique la source actuellement utilisée pour la synchronisation.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2552}{}\doxysection{\texorpdfstring{8. État de la synchronisation}{8. État de la synchronisation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2552}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chronyc\ tracking}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Reference\ ID\ \ \ \ :\ 4F8FFA21\ (neel.ch)}
+\DoxyCodeLine{Stratum\ \ \ \ \ \ \ \ \ :\ 2}
+\DoxyCodeLine{System\ time\ \ \ \ \ :\ 0.000325614\ seconds\ fast\ of\ NTP\ time}
+\DoxyCodeLine{Last\ offset\ \ \ \ \ :\ +0.000076187\ seconds}
+\DoxyCodeLine{RMS\ offset\ \ \ \ \ \ :\ 0.000283534\ seconds}
+\DoxyCodeLine{Frequency\ \ \ \ \ \ \ :\ 2.673\ ppm\ slow}
+\DoxyCodeLine{Residual\ freq\ \ \ :\ +0.003\ ppm}
+\DoxyCodeLine{Skew\ \ \ \ \ \ \ \ \ \ \ \ :\ 0.027\ ppm}
+\DoxyCodeLine{Root\ delay\ \ \ \ \ \ :\ 0.026418392\ seconds}
+\DoxyCodeLine{Root\ dispersion\ :\ 0.001093297\ seconds}
+\DoxyCodeLine{Update\ interval\ :\ 1043.3\ seconds}
+\DoxyCodeLine{Leap\ status\ \ \ \ \ :\ Normal}
+
+\end{DoxyCode}
+
+
+Cette sortie montre que l\textquotesingle{}horloge du serveur est synchronisée avec une précision de l\textquotesingle{}ordre de quelques microsecondes.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2554}{}\doxysection{\texorpdfstring{9. Fonctionnement comme serveur NTP}{9. Fonctionnement comme serveur NTP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2554}
+Chrony écoute sur le port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{123/udp}
+
+\end{DoxyCode}
+
+
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/lun\ |\ grep\ 123}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{UNCONN\ 0\ 0\ 0.0.0.0:123\ 0.0.0.0:*}
+
+\end{DoxyCode}
+
+
+Le service écoute sur toutes les interfaces IPv4 du serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2556}{}\doxysection{\texorpdfstring{10. Configuration du pare-\/feu}{10. Configuration du pare-\/feu}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2556}
+Règles observées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ |\ grep\ 123}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{123/udp\ ALLOW\ 192.168.70.0/24}
+\DoxyCodeLine{123/udp\ ALLOW\ 192.168.72.0/30}
+
+\end{DoxyCode}
+
+
+Les requêtes NTP sont autorisées depuis :\+
+
+
+\begin{DoxyItemize}
+\item le réseau des boîtiers QAI ;
+\item le réseau d\textquotesingle{}administration.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2558}{}\doxysection{\texorpdfstring{11. Architecture de synchronisation}{11. Architecture de synchronisation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2558}
+Le serveur joue deux rôles.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2559}{}\doxysubsection{\texorpdfstring{Client NTP}{Client NTP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2559}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmmonitoring}
+\DoxyCodeLine{\ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ ├──\ pool.ntp.org}
+\DoxyCodeLine{\ \ \ \ ├──\ 2.debian.pool.ntp.org}
+\DoxyCodeLine{\ \ \ \ ├──\ time.cloudflare.com}
+\DoxyCodeLine{\ \ \ \ └──\ autres\ serveurs\ du\ pool}
+
+\end{DoxyCode}
+
+
+Le serveur récupère l\textquotesingle{}heure de référence sur Internet.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2561}{}\doxysubsection{\texorpdfstring{Serveur NTP interne}{Serveur NTP interne}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2561}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmmonitoring}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ ├──\ Boîtiers\ QAI}
+\DoxyCodeLine{\ \ \ \ \ \ ├──\ vmreplication}
+\DoxyCodeLine{\ \ \ \ \ \ ├──\ vmhome}
+\DoxyCodeLine{\ \ \ \ \ \ └──\ Réseau\ administration}
+
+\end{DoxyCode}
+
+
+Le serveur redistribue ensuite cette heure à l\textquotesingle{}infrastructure interne.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2563}{}\doxysection{\texorpdfstring{12. Journaux}{12. Journaux}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2563}
+Afficher les événements Chrony :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ chrony}
+
+\end{DoxyCode}
+
+
+Afficher les derniers événements :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ chrony\ -\/n\ 50}
+
+\end{DoxyCode}
+
+
+Exemples observés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Selected\ source\ 162.159.200.1\ (pool.ntp.org)}
+\DoxyCodeLine{Selected\ source\ 79.143.250.33\ (2.debian.pool.ntp.org)}
+\DoxyCodeLine{Selected\ source\ neel.ch}
+\DoxyCodeLine{System\ clock\ TAI\ offset\ set\ to\ 37\ seconds}
+
+\end{DoxyCode}
+
+
+Ces événements permettent de suivre les changements de source de temps.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2565}{}\doxysection{\texorpdfstring{13. Procédure de contrôle}{13. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2565}
+Vérifier le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ chrony}
+
+\end{DoxyCode}
+
+
+Vérifier les sources :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chronyc\ sources}
+
+\end{DoxyCode}
+
+
+Vérifier la synchronisation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chronyc\ tracking}
+
+\end{DoxyCode}
+
+
+Vérifier l\textquotesingle{}écoute réseau :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/lun\ |\ grep\ 123}
+
+\end{DoxyCode}
+
+
+Vérifier les règles UFW :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ |\ grep\ 123}
+
+\end{DoxyCode}
+
+
+Consulter les journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ chrony\ -\/n\ 50}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2567}{}\doxysection{\texorpdfstring{14. Fichiers importants}{14. Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2567}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+chrony/\+chrony.conf}  &Configuration principale  \\
+{\ttfamily /\+etc/\+chrony/\+chrony.keys}  &Clés d\textquotesingle{}authentification  \\
+{\ttfamily /\+var/\+lib/\+chrony/\+chrony.drift}  &Compensation de dérive  \\
+{\ttfamily /\+var/\+log/\+chrony/\+}  &Journaux Chrony  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+}  &Services systemd  \\
+{\ttfamily /\+etc/\+hosts}  &Résolution locale  \\
+{\ttfamily /\+etc/\+resolv.conf}  &Configuration DNS  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2569}{}\doxysection{\texorpdfstring{15. Validation}{15. Validation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp_autotoc_md2569}
+Les contrôles réalisés montrent :\+
+
+
+\begin{DoxyItemize}
+\item Chrony installé ;
+\item service actif ;
+\item démarrage automatique activé ;
+\item synchronisation NTP opérationnelle ;
+\item serveur NTP accessible sur le port UDP 123 ;
+\item pare-\/feu correctement configuré ;
+\item source de temps sélectionnée ;
+\item précision inférieure à la milliseconde.
+\end{DoxyItemize}
+
+Le serveur {\bfseries{vmmonitoring}} assure correctement la synchronisation horaire de l\textquotesingle{}infrastructure QAI et constitue la référence temporelle interne du projet. 

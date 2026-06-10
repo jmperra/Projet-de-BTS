@@ -1,0 +1,327 @@
+\chapter{Fiche configuration du service {\ttfamily qai-\/hostname.\+service} }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service}\index{Fiche configuration du service $<$tt$>$qai-\/hostname.service$<$/tt$>$@{Fiche configuration du service $<$tt$>$qai-\/hostname.service$<$/tt$>$}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1227}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1227}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1228}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1228}
+Le service {\ttfamily qai-\/hostname.\+service} est un service système personnalisé développé pour le projet QAI.
+
+Son objectif est d\textquotesingle{}attribuer automatiquement un nom d\textquotesingle{}hôte unique à chaque boîtier lors du démarrage en utilisant l\textquotesingle{}adresse MAC de l\textquotesingle{}interface Wi-\/\+Fi.
+
+Cette approche permet :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}identifier facilement chaque boîtier sur le réseau ;
+\item d\textquotesingle{}éviter les conflits de noms d\textquotesingle{}hôtes ;
+\item de simplifier les opérations de supervision et de maintenance ;
+\item d\textquotesingle{}assurer une cohérence entre le nom du système et son adresse matérielle.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1230}{}\doxysection{\texorpdfstring{2. Architecture du service}{2. Architecture du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1230}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1231}{}\doxysubsection{\texorpdfstring{Fichier de service systemd}{Fichier de service systemd}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1231}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/qai-\/hostname.service}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1232}{}\doxysubsection{\texorpdfstring{Script exécuté}{Script exécuté}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1232}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/local/sbin/qai\_hostname\_wifi.sh}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1234}{}\doxysection{\texorpdfstring{3. Fonctionnement}{3. Fonctionnement}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1234}
+Au démarrage du système :\+
+
+
+\begin{DoxyEnumerate}
+\item Le service est exécuté avant l\textquotesingle{}initialisation complète du réseau.
+\item Le script récupère l\textquotesingle{}adresse MAC de l\textquotesingle{}interface Wi-\/\+Fi {\ttfamily wlan0}.
+\item Les séparateurs ({\ttfamily :\+}) sont supprimés.
+\item Les six derniers caractères de l\textquotesingle{}adresse MAC sont extraits.
+\item Le nom d\textquotesingle{}hôte est construit sous la forme :\+
+\end{DoxyEnumerate}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai-\/XXXXXX}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MAC\ Wi-\/Fi\ :\ dc:a6:32:dd:16:44}
+\DoxyCodeLine{Hostname\ :\ qai-\/dd1644}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyEnumerate}
+\item Le script met à jour :\+
+\begin{DoxyItemize}
+\item {\ttfamily /\+etc/\+hostname}
+\item le hostname système via {\ttfamily hostnamectl}
+\item {\ttfamily /\+etc/\+hosts}
+\end{DoxyItemize}
+\item Une entrée est ajoutée dans les journaux système.
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1236}{}\doxysection{\texorpdfstring{4. Configuration du service}{4. Configuration du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1236}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1237}{}\doxysubsection{\texorpdfstring{Contenu du fichier systemd}{Contenu du fichier systemd}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1237}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Unit]}
+\DoxyCodeLine{Description=Configuration\ automatique\ du\ hostname\ QAI\ avec\ MAC\ Wi-\/Fi}
+\DoxyCodeLine{After=local-\/fs.target}
+\DoxyCodeLine{Before=network-\/pre.target}
+\DoxyCodeLine{Wants=network-\/pre.target}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Service]}
+\DoxyCodeLine{Type=oneshot}
+\DoxyCodeLine{ExecStart=/usr/local/sbin/qai\_hostname\_wifi.sh}
+\DoxyCodeLine{RemainAfterExit=yes}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Install]}
+\DoxyCodeLine{WantedBy=multi-\/user.target}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1238}{}\doxysubsection{\texorpdfstring{Explications}{Explications}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1238}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Directive  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+Description  &Description du service  \\
+After  &Exécution après le montage des systèmes de fichiers  \\
+Before  &Exécution avant l\textquotesingle{}initialisation réseau  \\
+Type=oneshot  &Exécution unique puis arrêt  \\
+Exec\+Start  &Script lancé par systemd  \\
+Remain\+After\+Exit  &Conserve l\textquotesingle{}état « actif » après exécution  \\
+Wanted\+By  &Activation au démarrage du système  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1240}{}\doxysection{\texorpdfstring{5. Script de génération du hostname}{5. Script de génération du hostname}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1240}
+Le script utilise l\textquotesingle{}interface :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{wlan0}
+
+\end{DoxyCode}
+
+
+Le domaine local utilisé est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{local}
+
+\end{DoxyCode}
+
+
+Le nom complet (FQDN) est généré sous la forme :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai-\/dd1644.local}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1242}{}\doxysection{\texorpdfstring{6. Fichiers modifiés}{6. Fichiers modifiés}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1242}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1243}{}\doxysubsection{\texorpdfstring{Hostname système}{Hostname système}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1243}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/hostname}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai-\/dd1644}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1244}{}\doxysubsection{\texorpdfstring{Fichier hosts}{Fichier hosts}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1244}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/hosts}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1\ localhost}
+\DoxyCodeLine{127.0.1.1\ qai-\/dd1644.local\ qai-\/dd1644}
+\DoxyCodeLine{}
+\DoxyCodeLine{::1\ localhost\ ip6-\/localhost\ ip6-\/loopback}
+\DoxyCodeLine{ff02::1\ ip6-\/allnodes}
+\DoxyCodeLine{ff02::2\ ip6-\/allrouters}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1245}{}\doxysubsection{\texorpdfstring{Sauvegarde automatique}{Sauvegarde automatique}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1245}
+Avant toute modification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/hosts.qai.bak}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1247}{}\doxysection{\texorpdfstring{7. Journalisation}{7. Journalisation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1247}
+Les événements sont enregistrés dans le journal système grâce à la commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{logger}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{QAI\ hostname:\ hostname\ défini\ sur\ qai-\/dd1644,\ FQDN\ qai-\/dd1644.local}
+
+\end{DoxyCode}
+
+
+Consultation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ |\ grep\ "{}QAI\ hostname"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1249}{}\doxysection{\texorpdfstring{8. Vérification du fonctionnement}{8. Vérification du fonctionnement}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1249}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1250}{}\doxysubsection{\texorpdfstring{Vérifier l\textquotesingle{}état du service}{Vérifier l\textquotesingle{}état du service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1250}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ qai-\/hostname.service}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1251}{}\doxysubsection{\texorpdfstring{Vérifier le hostname actif}{Vérifier le hostname actif}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1251}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{hostname}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai-\/dd1644}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1252}{}\doxysubsection{\texorpdfstring{Vérifier le FQDN}{Vérifier le FQDN}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1252}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{hostname\ -\/f}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai-\/dd1644.local}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1253}{}\doxysubsection{\texorpdfstring{Vérifier les journaux}{Vérifier les journaux}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1253}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai-\/hostname.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1255}{}\doxysection{\texorpdfstring{9. Administration}{9. Administration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1255}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1256}{}\doxysubsection{\texorpdfstring{Redémarrer le service}{Redémarrer le service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1256}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ qai-\/hostname.service}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1257}{}\doxysubsection{\texorpdfstring{Réactiver après modification}{Réactiver après modification}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1257}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ daemon-\/reload}
+\DoxyCodeLine{systemctl\ restart\ qai-\/hostname.service}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1258}{}\doxysubsection{\texorpdfstring{Vérifier l\textquotesingle{}activation au démarrage}{Vérifier l\textquotesingle{}activation au démarrage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1258}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ qai-\/hostname.service}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1260}{}\doxysection{\texorpdfstring{10. Sécurité et robustesse}{10. Sécurité et robustesse}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1260}
+Le script vérifie l\textquotesingle{}existence de l\textquotesingle{}interface Wi-\/\+Fi avant toute modification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{if\ [\ !\ -\/f\ "{}/sys/class/net/wlan0/address"{}\ ]}
+
+\end{DoxyCode}
+
+
+Si l\textquotesingle{}interface est absente :\+
+
+
+\begin{DoxyItemize}
+\item aucune modification n\textquotesingle{}est réalisée ;
+\item une entrée d\textquotesingle{}erreur est enregistrée dans les journaux ;
+\item le script se termine avec un code d\textquotesingle{}erreur.
+\end{DoxyItemize}
+
+Cette vérification évite toute configuration incorrecte du hostname en cas de panne ou d\textquotesingle{}absence de l\textquotesingle{}interface réseau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1262}{}\doxysection{\texorpdfstring{11. Intérêt dans le projet QAI}{11. Intérêt dans le projet QAI}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__qai-hostname_8service_autotoc_md1262}
+L\textquotesingle{}utilisation d\textquotesingle{}un hostname dérivé de l\textquotesingle{}adresse MAC permet :\+
+
+
+\begin{DoxyItemize}
+\item l\textquotesingle{}identification unique de chaque boîtier ;
+\item une supervision simplifiée dans Zabbix ;
+\item un inventaire cohérent dans GLPI ;
+\item une administration facilitée via SSH ;
+\item une correspondance directe entre le matériel physique et les équipements visibles sur le réseau. 
+\end{DoxyItemize}

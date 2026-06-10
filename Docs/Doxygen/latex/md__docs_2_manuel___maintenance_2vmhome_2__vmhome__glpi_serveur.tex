@@ -1,0 +1,538 @@
+\chapter{Fiche installation de GLPI sur VMHome }
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur}{}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur}\index{Fiche installation de GLPI sur VMHome@{Fiche installation de GLPI sur VMHome}}
+\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1574}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1574}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1575}{}\doxysection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1575}
+Déployer la solution de gestion de parc informatique {\bfseries{GLPI}} sur le serveur {\bfseries{VMHome}} à l\textquotesingle{}aide de Docker, puis publier l\textquotesingle{}application en HTTPS grâce à un reverse proxy Apache.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1577}{}\doxysection{\texorpdfstring{Architecture}{Architecture}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1577}
+L\textquotesingle{}architecture retenue est la suivante :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Utilisateur}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{HTTPS\ 443}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{Apache\ Reverse\ Proxy}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{HTTP\ 8080}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{Conteneur\ GLPI}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{MySQL}
+
+\end{DoxyCode}
+
+
+Le serveur Apache assure :\+
+
+
+\begin{DoxyItemize}
+\item la redirection HTTP vers HTTPS ;
+\item la gestion du certificat TLS ;
+\item le reverse proxy vers le conteneur Docker.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1579}{}\doxysection{\texorpdfstring{Prérequis}{Prérequis}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1579}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1580}{}\doxysubsection{\texorpdfstring{Système}{Système}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1580}
+
+\begin{DoxyItemize}
+\item Debian 12
+\item Docker Engine
+\item Docker Compose
+\item Apache2
+\item Certificat SSL installé
+\end{DoxyItemize}
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ -\/-\/version}
+\DoxyCodeLine{docker\ compose\ version}
+\DoxyCodeLine{apache2\ -\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1582}{}\doxysection{\texorpdfstring{Arborescence du projet}{Arborescence du projet}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1582}
+Répertoire d\textquotesingle{}installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/glpi}
+\DoxyCodeLine{├──\ docker-\/compose.yml}
+\DoxyCodeLine{└──\ .env}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ /opt/glpi}
+\DoxyCodeLine{ls\ -\/la}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1584}{}\doxysection{\texorpdfstring{Configuration des variables d\textquotesingle{}environnement}{Configuration des variables d\textquotesingle{}environnement}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1584}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/glpi/.env}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{GLPI\_DB\_NAME=glpidb}
+\DoxyCodeLine{GLPI\_DB\_USER=glpiuser}
+\DoxyCodeLine{GLPI\_DB\_PASSWORD=MotDePasseFort}
+
+\end{DoxyCode}
+
+
+Ces variables sont utilisées automatiquement par Docker Compose pour créer la base de données et le compte associé.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1586}{}\doxysection{\texorpdfstring{Configuration Docker Compose}{Configuration Docker Compose}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1586}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/glpi/docker-\/compose.yml}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{name:\ glpi}
+\DoxyCodeLine{}
+\DoxyCodeLine{services:}
+\DoxyCodeLine{\ \ glpi:}
+\DoxyCodeLine{\ \ \ \ image:\ "{}glpi/glpi:latest"{}}
+\DoxyCodeLine{\ \ \ \ restart:\ "{}unless-\/stopped"{}}
+\DoxyCodeLine{\ \ \ \ volumes:}
+\DoxyCodeLine{\ \ \ \ \ \ -\/\ glpi\_data:/var/glpi}
+\DoxyCodeLine{\ \ \ \ env\_file:\ .env}
+\DoxyCodeLine{\ \ \ \ depends\_on:}
+\DoxyCodeLine{\ \ \ \ \ \ -\/\ db}
+\DoxyCodeLine{\ \ \ \ ports:}
+\DoxyCodeLine{\ \ \ \ \ \ -\/\ "{}8080:80"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ db:}
+\DoxyCodeLine{\ \ \ \ image:\ "{}mysql"{}}
+\DoxyCodeLine{\ \ \ \ restart:\ "{}unless-\/stopped"{}}
+\DoxyCodeLine{\ \ \ \ volumes:}
+\DoxyCodeLine{\ \ \ \ \ \ -\/\ db\_data:/var/lib/mysql}
+\DoxyCodeLine{\ \ \ \ environment:}
+\DoxyCodeLine{\ \ \ \ \ \ MYSQL\_RANDOM\_ROOT\_PASSWORD:\ "{}yes"{}}
+\DoxyCodeLine{\ \ \ \ \ \ MYSQL\_DATABASE:\ \$\{GLPI\_DB\_NAME\}}
+\DoxyCodeLine{\ \ \ \ \ \ MYSQL\_USER:\ \$\{GLPI\_DB\_USER\}}
+\DoxyCodeLine{\ \ \ \ \ \ MYSQL\_PASSWORD:\ \$\{GLPI\_DB\_PASSWORD\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{volumes:}
+\DoxyCodeLine{\ \ glpi\_data:}
+\DoxyCodeLine{\ \ db\_data:}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1588}{}\doxysection{\texorpdfstring{Démarrage des conteneurs}{Démarrage des conteneurs}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1588}
+Depuis le répertoire du projet :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ /opt/glpi}
+\DoxyCodeLine{docker\ compose\ up\ -\/d}
+
+\end{DoxyCode}
+
+
+Vérifier l\textquotesingle{}état des services :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ ps}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{NAME\ \ \ \ \ \ \ \ \ STATUS}
+\DoxyCodeLine{glpi-\/glpi-\/1\ \ Up}
+\DoxyCodeLine{glpi-\/db-\/1\ \ \ \ Up}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1590}{}\doxysection{\texorpdfstring{Vérification des volumes}{Vérification des volumes}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1590}
+Afficher les volumes créés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ volume\ ls}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpi\_glpi\_data}
+\DoxyCodeLine{glpi\_db\_data}
+
+\end{DoxyCode}
+
+
+Ces volumes assurent la persistance des données.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1592}{}\doxysection{\texorpdfstring{Configuration Apache Reverse Proxy}{Configuration Apache Reverse Proxy}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1592}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1593}{}\doxysubsection{\texorpdfstring{Modules nécessaires}{Modules nécessaires}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1593}
+Activer les modules requis :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{a2enmod\ ssl}
+\DoxyCodeLine{a2enmod\ proxy}
+\DoxyCodeLine{a2enmod\ proxy\_http}
+\DoxyCodeLine{a2enmod\ headers}
+
+\end{DoxyCode}
+
+
+Redémarrer Apache :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ apache2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1595}{}\doxysubsection{\texorpdfstring{Création du Virtual\+Host}{Création du Virtual\+Host}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1595}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/sites-\/available/glpi.conf}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{<VirtualHost\ *:80>}
+\DoxyCodeLine{\ \ \ \ ServerName\ vmhome.eryann.lan}
+\DoxyCodeLine{\ \ \ \ Redirect\ permanent\ /\ https://glpi.eryann.lan/}
+\DoxyCodeLine{</VirtualHost>}
+\DoxyCodeLine{}
+\DoxyCodeLine{<VirtualHost\ *:443>}
+\DoxyCodeLine{\ \ \ \ ServerName\ glpi.eryann.lan}
+\DoxyCodeLine{\ \ \ \ ServerAlias\ vmhome.eryann.lan}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ SSLEngine\ on}
+\DoxyCodeLine{\ \ \ \ SSLCertificateFile\ /etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{\ \ \ \ SSLCertificateKeyFile\ /etc/ssl/private/vmhome.eryann.lan.key}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ ProxyPreserveHost\ On}
+\DoxyCodeLine{\ \ \ \ RequestHeader\ set\ X-\/Forwarded-\/Proto\ "{}https"{}}
+\DoxyCodeLine{\ \ \ \ RequestHeader\ set\ X-\/Forwarded-\/Port\ "{}443"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ ProxyPass\ /\ http://127.0.0.1:8080/}
+\DoxyCodeLine{\ \ \ \ ProxyPassReverse\ /\ http://127.0.0.1:8080/}
+\DoxyCodeLine{</VirtualHost>}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1597}{}\doxysubsection{\texorpdfstring{Activation du site}{Activation du site}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1597}
+Activer le Virtual\+Host :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{a2ensite\ glpi.conf}
+
+\end{DoxyCode}
+
+
+Tester la configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apachectl\ configtest}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Syntax\ OK}
+
+\end{DoxyCode}
+
+
+Recharger Apache :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ reload\ apache2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1599}{}\doxysection{\texorpdfstring{Vérifications réseau}{Vérifications réseau}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1599}
+Vérifier qu\textquotesingle{}Apache écoute sur les ports HTTP et HTTPS :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tlnp\ |\ grep\ apache}
+
+\end{DoxyCode}
+
+
+Vérifier le conteneur GLPI :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ ps}
+
+\end{DoxyCode}
+
+
+Vérifier le proxy local :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{curl\ http://127.0.0.1:8080}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1601}{}\doxysection{\texorpdfstring{Installation de GLPI}{Installation de GLPI}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1601}
+Ouvrir un navigateur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{https://glpi.eryann.lan}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}assistant d\textquotesingle{}installation apparaît.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1603}{}\doxysubsection{\texorpdfstring{Paramètres de connexion à la base}{Paramètres de connexion à la base}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1603}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1604}{}\doxysubsubsection{\texorpdfstring{Serveur My\+SQL}{Serveur My\+SQL}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1604}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{db}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1605}{}\doxysubsubsection{\texorpdfstring{Utilisateur}{Utilisateur}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1605}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpiuser}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1606}{}\doxysubsubsection{\texorpdfstring{Mot de passe}{Mot de passe}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1606}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MotDePasseFort}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1607}{}\doxysubsubsection{\texorpdfstring{Base de données}{Base de données}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1607}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpidb}
+
+\end{DoxyCode}
+
+
+Valider puis lancer l\textquotesingle{}installation.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1609}{}\doxysection{\texorpdfstring{Comptes par défaut}{Comptes par défaut}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1609}
+Après l\textquotesingle{}installation :\+
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Profil  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Identifiant  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Mot de passe  \\
+Super-\/\+Admin  &glpi  &glpi  \\
+Administrateur  &tech  &tech  \\
+Utilisateur  &normal  &normal  \\
+Ticket uniquement  &post-\/only  &post-\/only  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1611}{}\doxysection{\texorpdfstring{Sécurisation}{Sécurisation}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1611}
+Après la première connexion :\+
+
+
+\begin{DoxyItemize}
+\item Modifier immédiatement les mots de passe par défaut ;
+\item Créer un compte administrateur nominatif ;
+\item Désactiver ou supprimer les comptes inutilisés ;
+\item Sauvegarder régulièrement les données ;
+\item Limiter l\textquotesingle{}accès au serveur depuis le réseau interne.
+\end{DoxyItemize}
+
+Exemple UFW :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ allow\ from\ 192.168.1.0/24\ to\ any\ port\ 443}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1613}{}\doxysection{\texorpdfstring{Maintenance}{Maintenance}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1613}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1614}{}\doxysubsection{\texorpdfstring{Consultation des journaux}{Consultation des journaux}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1614}
+GLPI :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ logs\ -\/f\ glpi}
+
+\end{DoxyCode}
+
+
+My\+SQL :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ logs\ -\/f\ db}
+
+\end{DoxyCode}
+
+
+Apache :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ apache2\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1616}{}\doxysubsection{\texorpdfstring{Mise à jour}{Mise à jour}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1616}
+Mettre à jour les images :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ /opt/glpi}
+\DoxyCodeLine{docker\ compose\ pull}
+\DoxyCodeLine{docker\ compose\ up\ -\/d}
+
+\end{DoxyCode}
+
+
+Vérifier les conteneurs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ ps}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1618}{}\doxysubsection{\texorpdfstring{Arrêt du service}{Arrêt du service}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1618}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ compose\ down}
+
+\end{DoxyCode}
+
+
+Les données restent stockées dans les volumes Docker.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1620}{}\doxysection{\texorpdfstring{Sauvegarde}{Sauvegarde}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1620}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1621}{}\doxysubsection{\texorpdfstring{Sauvegarde de la base My\+SQL}{Sauvegarde de la base My\+SQL}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1621}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ exec\ glpi-\/db-\/1\ mysqldump\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ glpiuser\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ glpidb\ >\ sauvegarde\_glpi.sql}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1623}{}\doxysubsection{\texorpdfstring{Sauvegarde des données GLPI}{Sauvegarde des données GLPI}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1623}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ run\ -\/-\/rm\ \(\backslash\)}
+\DoxyCodeLine{-\/v\ glpi\_glpi\_data:/source\ \(\backslash\)}
+\DoxyCodeLine{-\/v\ \$(pwd):/backup\ \(\backslash\)}
+\DoxyCodeLine{alpine\ tar\ czf\ /backup/glpi\_data.tar.gz\ -\/C\ /source\ .}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1625}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1625}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/glpi/docker-\/compose.yml}
+\DoxyCodeLine{/opt/glpi/.env}
+\DoxyCodeLine{}
+\DoxyCodeLine{/etc/apache2/sites-\/available/glpi.conf}
+\DoxyCodeLine{}
+\DoxyCodeLine{/etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{/etc/ssl/private/vmhome.eryann.lan.key}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1627}{}\doxysection{\texorpdfstring{Résumé}{Résumé}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__glpi_serveur_autotoc_md1627}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Serveur  &VMHome  \\
+Application  &GLPI  \\
+Conteneur Web  &glpi/\+glpi  \\
+Base de données  &My\+SQL  \\
+Répertoire  &/\+opt/\+glpi  \\
+Port interne GLPI  &8080  \\
+Port externe  &443  \\
+URL  &\href{https://glpi.eryann.lan}{\texttt{https:\+/\+/\+glpi.\+eryann.\+lan}}  \\
+Reverse Proxy  &Apache2  \\
+Stockage  &Volumes Docker  \\
+Certificat  &vmhome.\+eryann.\+lan.\+crt  \\
+Clé privée  &vmhome.\+eryann.\+lan.\+key  \\
+\end{DoxyTable}

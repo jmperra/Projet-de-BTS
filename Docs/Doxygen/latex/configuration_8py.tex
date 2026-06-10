@@ -1,0 +1,56 @@
+\doxysection{Référence du fichier Code/\+qai/\+scripts/\+services/\+configuration.py}
+\hypertarget{configuration_8py}{}\label{configuration_8py}\index{Code/qai/scripts/services/configuration.py@{Code/qai/scripts/services/configuration.py}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres}{services.\+configuration.\+Parametres}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Espaces de nommage}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespaceservices}{services}}
+\item 
+namespace \doxymbox{\hyperlink{namespaceservices_1_1configuration}{services.\+configuration}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a805ff8666f217acd4b79df6d9f070bd1}{services.\+configuration.\+lire\+\_\+variable\+\_\+env}} (str nom)
+\item 
+int \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae7c32f6a61e11e3be835faee0b44c808}{services.\+configuration.\+lire\+\_\+variable\+\_\+env\+\_\+int}} (str nom, int\texorpdfstring{$\vert$}{|}None minimum=None)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_ac064cc24f4ffaab0b3d1605fd7ba73a7}{services.\+configuration.\+verifier\+\_\+certificat\+\_\+tls}} ()
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae6373e66782f78833326ad239fd30edc}{services.\+configuration.\+verifier\+\_\+fichiers\+\_\+obligatoires}} ()
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1configuration_a9571d56eb0f3b6057dd3d238e985748b}{services.\+configuration.\+charger\+\_\+json}} (Path chemin\+\_\+fichier)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_a2033057f0565890f77e44d383638b521}{services.\+configuration.\+valider\+\_\+config\+\_\+boitier}} (dict config\+\_\+boitier)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_a5ffac00530d0c30bba37768243e9d302}{services.\+configuration.\+valider\+\_\+config\+\_\+leds}} (dict config\+\_\+leds)
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae6b855cddbaea23777318833a362d366}{services.\+configuration.\+charger\+\_\+config\+\_\+boitier}} ()
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1configuration_abfac7c3e7f915823f1bd0cab8d1a5fce}{services.\+configuration.\+sauvegarder\+\_\+config\+\_\+boitier}} (dict nouvelle\+\_\+config)
+\item 
+dict \doxymbox{\hyperlink{namespaceservices_1_1configuration_a015a0df0095f1dd7ee60892ad620f9f0}{services.\+configuration.\+charger\+\_\+config\+\_\+leds}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1configuration_a2755e2f838a2ffa160e8e3e37b199e98}{services.\+configuration.\+REPERTOIRE\+\_\+\+SCRIPT}} = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent.\+parent
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{services.\+configuration.\+REPERTOIRE\+\_\+\+CONFIG}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a2755e2f838a2ffa160e8e3e37b199e98}{REPERTOIRE\+\_\+\+SCRIPT}} /\+ "{}config"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a2b400223cf25c0f010850b2440a51848}{services.\+configuration.\+FICHIER\+\_\+\+ENV}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}.env"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a161c667afd0944d72e146e8b8d699674}{services.\+configuration.\+FICHIER\+\_\+\+CONFIG}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}config\+\_\+boitier.\+json"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_ae97dee2a65168b1c0cbf76be6a37df15}{services.\+configuration.\+FICHIER\+\_\+\+LEDS}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}leds\+\_\+config.\+json"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_a8238b66ee23b6a2b88ae4ac2632a7c77}{services.\+configuration.\+FICHIER\+\_\+\+BASELINE}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}sgp30\+\_\+baseline.\+json"{}
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1configuration_ad8aee8aedeab75a7eaf4a9ee1eca4007}{services.\+configuration.\+FICHIER\+\_\+\+ETAT\+\_\+\+ETALONNAGE}} = \doxymbox{\hyperlink{namespaceservices_1_1configuration_a7d8525b20c92b3b6034c9d92a8ce1f57}{REPERTOIRE\+\_\+\+CONFIG}} /\+ "{}etat\+\_\+etalonnage.\+json"{}
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1configuration_a98918a0b2c612a8b10889a0a5bf81445}{services.\+configuration.\+parametres}} = \doxymbox{\hyperlink{classservices_1_1configuration_1_1_parametres}{Parametres}}()
+\end{DoxyCompactItemize}

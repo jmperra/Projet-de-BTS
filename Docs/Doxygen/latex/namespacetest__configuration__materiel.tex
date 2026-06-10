@@ -1,0 +1,743 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage test\+\_\+configuration\+\_\+materiel}
+\hypertarget{namespacetest__configuration__materiel}{}\label{namespacetest__configuration__materiel}\index{test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\+\_\+titre}} (str titre)
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\+\_\+appel}} (str methode, dict\texorpdfstring{$\vert$}{|}None attributs=None)
+\item 
+str \doxymbox{\hyperlink{namespacetest__configuration__materiel_af19024fd83b12b35bb0ad092a856dd77}{masquer\+\_\+secret}} (str valeur)
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_ac2e746529114c476f6630b314e5b3e8c}{afficher\+\_\+chemins\+\_\+configuration}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a3a8ddf99a7e0c20862167ec62b3c9e8f}{tester\+\_\+presence\+\_\+fichiers}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a5427f8b481980db82b80b6a76d2ac60a}{tester\+\_\+variables\+\_\+env}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a8aa3cf5bc7cbc46f5650e619ac3e06c6}{tester\+\_\+variables\+\_\+env\+\_\+int}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_aa13bdfd880547b43320cbdf242f5a2fe}{afficher\+\_\+parametres}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a19b54cf67c81a014eb53ef3efb6d668f}{tester\+\_\+verifications\+\_\+fichiers}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a6e129d8d53326d3a463716da9091cf9c}{tester\+\_\+chargement\+\_\+json}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a7bedba5f1ee8f2b06ace70b49aaae409}{tester\+\_\+config\+\_\+boitier}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a83af39bade03cbc266e38006b680f163}{tester\+\_\+config\+\_\+leds}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a454c8173408ffe8c4d1329458e0aae2a}{tester\+\_\+validations\+\_\+invalides}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a2ca3f37e62374726bf334172fff34821}{tester\+\_\+sauvegarde\+\_\+config\+\_\+boitier}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__configuration__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacetest__configuration__materiel_a06fa6928034dae961aeb355c17cf59a2}{REPERTOIRE\+\_\+\+SCRIPT}} = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent
+\item 
+\doxymbox{\hyperlink{namespacetest__configuration__materiel_ab4f0079dd233fa3d0d81922a07d4a46c}{REPERTOIRE\+\_\+\+PROJET}} = REPERTOIRE\+\_\+\+SCRIPT.\+parent
+\item 
+str \doxymbox{\hyperlink{namespacetest__configuration__materiel_ab58e3682036c76341a66d2c54a2cd80f}{REPERTOIRE\+\_\+\+SERVICES}} = \doxymbox{\hyperlink{namespacetest__configuration__materiel_ab4f0079dd233fa3d0d81922a07d4a46c}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}services"{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file test_configuration_materiel.py
+@brief Test réel du module services.configuration.
+
+@details
+Ce script teste le module de configuration du boîtier QAI avec les vrais fichiers
+présents sur le Raspberry Pi.
+
+Il vérifie :
+- l'import du module services.configuration ;
+- les chemins projet ;
+- la présence des fichiers obligatoires ;
+- la lecture des variables .env ;
+- les attributs chargés dans parametres ;
+- le chargement des fichiers JSON ;
+- la validation de config_boitier.json ;
+- la validation de leds_config.json ;
+- la sauvegarde contrôlée de config_boitier.json.
+
+Les valeurs sensibles comme MQTT_PASSWORD ne sont pas affichées en clair.
+\end{DoxyVerb}
+ 
+
+\label{namespacetest__configuration__materiel_doc-func-members}
+\Hypertarget{namespacetest__configuration__materiel_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacetest__configuration__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!afficher\_appel@{afficher\_appel}}
+\index{afficher\_appel@{afficher\_appel}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_appel()}{afficher\_appel()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a7309ccef40e15efd4fd0d30a1d5cf078} 
+ None afficher\+\_\+appel (\begin{DoxyParamCaption}\item[{str}]{methode}{, }\item[{dict \texorpdfstring{$\vert$}{|} None }]{attributs}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche une méthode appelée et les informations associées.
+
+@param methode Nom de la fonction ou méthode appelée.
+@param attributs Dictionnaire des paramètres, retours ou attributs.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00056}{56}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00056\ \textcolor{keyword}{def\ }afficher\_appel(methode:\ str,\ attributs:\ dict\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00058\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ une\ méthode\ appelée\ et\ les\ informations\ associées. }}
+\DoxyCodeLine{00059\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00060\ \textcolor{stringliteral}{\ \ \ \ @param\ methode\ Nom\ de\ la\ fonction\ ou\ méthode\ appelée. }}
+\DoxyCodeLine{00061\ \textcolor{stringliteral}{\ \ \ \ @param\ attributs\ Dictionnaire\ des\ paramètres,\ retours\ ou\ attributs. }}
+\DoxyCodeLine{00062\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00063\  }
+\DoxyCodeLine{00064\ \ \ \ \ print() }
+\DoxyCodeLine{00065\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[APPEL]\ \{methode\}"{}}) }
+\DoxyCodeLine{00066\  }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{if}\ attributs: }
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ nom,\ valeur\ \textcolor{keywordflow}{in}\ attributs.items(): }
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \{nom\}\ =\ \{valeur\}"{}}) }
+\DoxyCodeLine{00070\  }
+\DoxyCodeLine{00071\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_ac2e746529114c476f6630b314e5b3e8c}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!afficher\_chemins\_configuration@{afficher\_chemins\_configuration}}
+\index{afficher\_chemins\_configuration@{afficher\_chemins\_configuration}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_chemins\_configuration()}{afficher\_chemins\_configuration()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_ac2e746529114c476f6630b314e5b3e8c} 
+ None afficher\+\_\+chemins\+\_\+configuration (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche les chemins définis dans services.configuration.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00091}{91}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00091\ \textcolor{keyword}{def\ }afficher\_chemins\_configuration()\ -\/>\ None: }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00093\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ chemins\ définis\ dans\ services.configuration. }}
+\DoxyCodeLine{00094\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00095\  }
+\DoxyCodeLine{00096\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Chemins\ du\ module\ configuration"{}}) }
+\DoxyCodeLine{00097\  }
+\DoxyCodeLine{00098\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}attributs\ chemins"{}}, }
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}REPERTOIRE\_SCRIPT"{}}:\ configuration.REPERTOIRE\_SCRIPT, }
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}REPERTOIRE\_CONFIG"{}}:\ configuration.REPERTOIRE\_CONFIG, }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}FICHIER\_ENV"{}}:\ configuration.FICHIER\_ENV, }
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}FICHIER\_CONFIG"{}}:\ configuration.FICHIER\_CONFIG, }
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}FICHIER\_LEDS"{}}:\ configuration.FICHIER\_LEDS, }
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}FICHIER\_BASELINE"{}}:\ configuration.FICHIER\_BASELINE, }
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}FICHIER\_ETAT\_ETALONNAGE"{}}:\ configuration.FICHIER\_ETAT\_ETALONNAGE }
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00109\ \ \ \ \ ) }
+\DoxyCodeLine{00110\  }
+\DoxyCodeLine{00111\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_aa13bdfd880547b43320cbdf242f5a2fe}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!afficher\_parametres@{afficher\_parametres}}
+\index{afficher\_parametres@{afficher\_parametres}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_parametres()}{afficher\_parametres()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_aa13bdfd880547b43320cbdf242f5a2fe} 
+ None afficher\+\_\+parametres (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche les attributs chargés dans configuration.parametres.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00209}{209}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00209\ \textcolor{keyword}{def\ }afficher\_parametres()\ -\/>\ None: }
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00211\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ attributs\ chargés\ dans\ configuration.parametres. }}
+\DoxyCodeLine{00212\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00213\  }
+\DoxyCodeLine{00214\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Attributs\ de\ configuration.parametres"{}}) }
+\DoxyCodeLine{00215\  }
+\DoxyCodeLine{00216\ \ \ \ \ p\ =\ configuration.parametres }
+\DoxyCodeLine{00217\  }
+\DoxyCodeLine{00218\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}configuration.parametres"{}}, }
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_BROKER"{}}:\ p.MQTT\_BROKER, }
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_PORT"{}}:\ p.MQTT\_PORT, }
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_USER"{}}:\ p.MQTT\_USER, }
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_PASSWORD"{}}:\ masquer\_secret(p.MQTT\_PASSWORD), }
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_CERT"{}}:\ p.MQTT\_CERT, }
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_KEEPALIVE"{}}:\ p.MQTT\_KEEPALIVE, }
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MIN\_DELAY"{}}:\ p.MQTT\_RECONNECT\_MIN\_DELAY, }
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MAX\_DELAY"{}}:\ p.MQTT\_RECONNECT\_MAX\_DELAY, }
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_TOPIC\_ANNONCE"{}}:\ p.MQTT\_TOPIC\_ANNONCE, }
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_TOPIC\_PREFIX"{}}:\ p.QAI\_TOPIC\_PREFIX, }
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_INTERVALLE\_STATUS"{}}:\ p.QAI\_INTERVALLE\_STATUS, }
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_INTERVALLE\_ATTENTE"{}}:\ p.QAI\_INTERVALLE\_ATTENTE, }
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_INTERVALLE\_SAUVEGARDE\_BASELINE"{}}:\ p.QAI\_INTERVALLE\_SAUVEGARDE\_BASELINE, }
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_DUREE\_DEFAUT\_S"{}}:\ p.QAI\_ETALONNAGE\_DUREE\_DEFAUT\_S, }
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_INTERVALLE\_LECTURE"{}}:\ p.QAI\_ETALONNAGE\_INTERVALLE\_LECTURE, }
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_INTERVALLE\_SAUVEGARDE"{}}:\ p.QAI\_ETALONNAGE\_INTERVALLE\_SAUVEGARDE }
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00238\ \ \ \ \ ) }
+\DoxyCodeLine{00239\  }
+\DoxyCodeLine{00240\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a499f25ed9e8922d9b82a1f69afc2782b}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!afficher\_titre@{afficher\_titre}}
+\index{afficher\_titre@{afficher\_titre}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_titre()}{afficher\_titre()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a499f25ed9e8922d9b82a1f69afc2782b} 
+ None afficher\+\_\+titre (\begin{DoxyParamCaption}\item[{str}]{titre}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche un titre de section.
+
+@param titre Titre à afficher.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00043}{43}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00043\ \textcolor{keyword}{def\ }afficher\_titre(titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00045\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ titre\ de\ section. }}
+\DoxyCodeLine{00046\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00047\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Titre\ à\ afficher. }}
+\DoxyCodeLine{00048\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00049\  }
+\DoxyCodeLine{00050\ \ \ \ \ print() }
+\DoxyCodeLine{00051\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00052\ \ \ \ \ print(titre) }
+\DoxyCodeLine{00053\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00054\  }
+\DoxyCodeLine{00055\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!main@{main}}
+\index{main@{main}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6} 
+ None main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lance tous les tests réels du module configuration.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00400}{400}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00400\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain}{main}}()\ -\/>\ None: }
+\DoxyCodeLine{00401\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00402\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ tous\ les\ tests\ réels\ du\ module\ configuration. }}
+\DoxyCodeLine{00403\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00404\  }
+\DoxyCodeLine{00405\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Démarrage\ test\ configuration.py"{}}) }
+\DoxyCodeLine{00406\  }
+\DoxyCodeLine{00407\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Répertoire\ projet\ :\ \{REPERTOIRE\_PROJET\}"{}}) }
+\DoxyCodeLine{00408\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Répertoire\ services\ :\ \{REPERTOIRE\_SERVICES\}"{}}) }
+\DoxyCodeLine{00409\  }
+\DoxyCodeLine{00410\ \ \ \ \ afficher\_chemins\_configuration() }
+\DoxyCodeLine{00411\ \ \ \ \ tester\_presence\_fichiers() }
+\DoxyCodeLine{00412\ \ \ \ \ tester\_variables\_env() }
+\DoxyCodeLine{00413\ \ \ \ \ tester\_variables\_env\_int() }
+\DoxyCodeLine{00414\ \ \ \ \ afficher\_parametres() }
+\DoxyCodeLine{00415\ \ \ \ \ tester\_verifications\_fichiers() }
+\DoxyCodeLine{00416\ \ \ \ \ tester\_chargement\_json() }
+\DoxyCodeLine{00417\ \ \ \ \ tester\_config\_boitier() }
+\DoxyCodeLine{00418\ \ \ \ \ tester\_config\_leds() }
+\DoxyCodeLine{00419\ \ \ \ \ tester\_validations\_invalides() }
+\DoxyCodeLine{00420\ \ \ \ \ tester\_sauvegarde\_config\_boitier() }
+\DoxyCodeLine{00421\  }
+\DoxyCodeLine{00422\ \ \ \ \ print() }
+\DoxyCodeLine{00423\ \ \ \ \ print(\textcolor{stringliteral}{"{}[FIN]\ Test\ configuration.py\ terminé."{}}) }
+\DoxyCodeLine{00424\  }
+\DoxyCodeLine{00425\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_af19024fd83b12b35bb0ad092a856dd77}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!masquer\_secret@{masquer\_secret}}
+\index{masquer\_secret@{masquer\_secret}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{masquer\_secret()}{masquer\_secret()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_af19024fd83b12b35bb0ad092a856dd77} 
+ str masquer\+\_\+secret (\begin{DoxyParamCaption}\item[{str}]{valeur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Masque une valeur sensible.
+
+@param valeur Chaîne à masquer.
+@return Chaîne masquée.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00072}{72}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00072\ \textcolor{keyword}{def\ }masquer\_secret(valeur:\ str)\ -\/>\ str: }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{\ \ \ \ @brief\ Masque\ une\ valeur\ sensible. }}
+\DoxyCodeLine{00075\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00076\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Chaîne\ à\ masquer. }}
+\DoxyCodeLine{00077\ \textcolor{stringliteral}{\ \ \ \ @return\ Chaîne\ masquée. }}
+\DoxyCodeLine{00078\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00079\  }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}None"{}} }
+\DoxyCodeLine{00082\  }
+\DoxyCodeLine{00083\ \ \ \ \ valeur\ =\ str(valeur) }
+\DoxyCodeLine{00084\  }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordflow}{if}\ len(valeur)\ <=\ 4: }
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}****"{}} }
+\DoxyCodeLine{00087\  }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{return}\ valeur[:2]\ +\ \textcolor{stringliteral}{"{}****"{}}\ +\ valeur[-\/2:] }
+\DoxyCodeLine{00089\  }
+\DoxyCodeLine{00090\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a6e129d8d53326d3a463716da9091cf9c}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!tester\_chargement\_json@{tester\_chargement\_json}}
+\index{tester\_chargement\_json@{tester\_chargement\_json}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_chargement\_json()}{tester\_chargement\_json()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a6e129d8d53326d3a463716da9091cf9c} 
+ None tester\+\_\+chargement\+\_\+json (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste charger_json() sur les fichiers JSON du projet.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00263}{263}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00263\ \textcolor{keyword}{def\ }tester\_chargement\_json()\ -\/>\ None: }
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00265\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ charger\_json()\ sur\ les\ fichiers\ JSON\ du\ projet. }}
+\DoxyCodeLine{00266\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00267\  }
+\DoxyCodeLine{00268\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Chargement\ JSON"{}}) }
+\DoxyCodeLine{00269\  }
+\DoxyCodeLine{00270\ \ \ \ \ fichiers\ =\ [ }
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ configuration.FICHIER\_CONFIG, }
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ configuration.FICHIER\_LEDS, }
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ configuration.FICHIER\_BASELINE, }
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ configuration.FICHIER\_ETAT\_ETALONNAGE }
+\DoxyCodeLine{00275\ \ \ \ \ ] }
+\DoxyCodeLine{00276\  }
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordflow}{for}\ fichier\ \textcolor{keywordflow}{in}\ fichiers: }
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.charger\_json(chemin\_fichier)"{}},\ \{\textcolor{stringliteral}{"{}chemin\_fichier"{}}:\ fichier\}) }
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ donnees\ =\ configuration.charger\_json(fichier) }
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ charger\_json"{}},\ \{\textcolor{stringliteral}{"{}type"{}}:\ type(donnees).\_\_name\_\_,\ \textcolor{stringliteral}{"{}contenu"{}}:\ json.dumps(donnees,\ ensure\_ascii=\textcolor{keyword}{False})\}) }
+\DoxyCodeLine{00282\  }
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ charger\_json(\{fichier\})\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00285\  }
+\DoxyCodeLine{00286\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a7bedba5f1ee8f2b06ace70b49aaae409}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!tester\_config\_boitier@{tester\_config\_boitier}}
+\index{tester\_config\_boitier@{tester\_config\_boitier}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_config\_boitier()}{tester\_config\_boitier()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a7bedba5f1ee8f2b06ace70b49aaae409} 
+ None tester\+\_\+config\+\_\+boitier (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste charger_config_boitier() et valider_config_boitier().
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00287}{287}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00287\ \textcolor{keyword}{def\ }tester\_config\_boitier()\ -\/>\ None: }
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00289\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ charger\_config\_boitier()\ et\ valider\_config\_boitier(). }}
+\DoxyCodeLine{00290\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00291\  }
+\DoxyCodeLine{00292\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Configuration\ boîtier"{}}) }
+\DoxyCodeLine{00293\  }
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.charger\_config\_boitier()"{}}) }
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ config\ =\ configuration.charger\_config\_boitier() }
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ charger\_config\_boitier"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ json.dumps(config,\ ensure\_ascii=\textcolor{keyword}{False})\}) }
+\DoxyCodeLine{00298\  }
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.valider\_config\_boitier(config)"{}},\ \{\textcolor{stringliteral}{"{}config"{}}:\ config\}) }
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ retour\ =\ configuration.valider\_config\_boitier(config) }
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ valider\_config\_boitier"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00302\  }
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Configuration\ boîtier\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00305\  }
+\DoxyCodeLine{00306\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a83af39bade03cbc266e38006b680f163}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!tester\_config\_leds@{tester\_config\_leds}}
+\index{tester\_config\_leds@{tester\_config\_leds}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_config\_leds()}{tester\_config\_leds()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a83af39bade03cbc266e38006b680f163} 
+ None tester\+\_\+config\+\_\+leds (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste charger_config_leds() et valider_config_leds().
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00307}{307}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00307\ \textcolor{keyword}{def\ }tester\_config\_leds()\ -\/>\ None: }
+\DoxyCodeLine{00308\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00309\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ charger\_config\_leds()\ et\ valider\_config\_leds(). }}
+\DoxyCodeLine{00310\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00311\  }
+\DoxyCodeLine{00312\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Configuration\ LEDs"{}}) }
+\DoxyCodeLine{00313\  }
+\DoxyCodeLine{00314\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.charger\_config\_leds()"{}}) }
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ config\_leds\ =\ configuration.charger\_config\_leds() }
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ charger\_config\_leds"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ json.dumps(config\_leds,\ ensure\_ascii=\textcolor{keyword}{False})\}) }
+\DoxyCodeLine{00318\  }
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.valider\_config\_leds(config\_leds)"{}},\ \{\textcolor{stringliteral}{"{}config\_leds"{}}:\ config\_leds\}) }
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ retour\ =\ configuration.valider\_config\_leds(config\_leds) }
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ valider\_config\_leds"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00322\  }
+\DoxyCodeLine{00323\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Configuration\ LEDs\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00325\  }
+\DoxyCodeLine{00326\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a3a8ddf99a7e0c20862167ec62b3c9e8f}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!tester\_presence\_fichiers@{tester\_presence\_fichiers}}
+\index{tester\_presence\_fichiers@{tester\_presence\_fichiers}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_presence\_fichiers()}{tester\_presence\_fichiers()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a3a8ddf99a7e0c20862167ec62b3c9e8f} 
+ None tester\+\_\+presence\+\_\+fichiers (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie la présence des fichiers attendus.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00112}{112}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00112\ \textcolor{keyword}{def\ }tester\_presence\_fichiers()\ -\/>\ None: }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00114\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ la\ présence\ des\ fichiers\ attendus. }}
+\DoxyCodeLine{00115\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00116\  }
+\DoxyCodeLine{00117\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Présence\ des\ fichiers\ de\ configuration"{}}) }
+\DoxyCodeLine{00118\  }
+\DoxyCodeLine{00119\ \ \ \ \ fichiers\ =\ [ }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ configuration.FICHIER\_ENV, }
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ configuration.FICHIER\_CONFIG, }
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ configuration.FICHIER\_LEDS, }
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ configuration.FICHIER\_BASELINE, }
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ configuration.FICHIER\_ETAT\_ETALONNAGE }
+\DoxyCodeLine{00125\ \ \ \ \ ] }
+\DoxyCodeLine{00126\  }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordflow}{for}\ fichier\ \textcolor{keywordflow}{in}\ fichiers: }
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Path.exists()"{}}, }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}fichier"{}}:\ fichier, }
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}existe"{}}:\ fichier.exists() }
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00135\  }
+\DoxyCodeLine{00136\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a2ca3f37e62374726bf334172fff34821}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!tester\_sauvegarde\_config\_boitier@{tester\_sauvegarde\_config\_boitier}}
+\index{tester\_sauvegarde\_config\_boitier@{tester\_sauvegarde\_config\_boitier}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_sauvegarde\_config\_boitier()}{tester\_sauvegarde\_config\_boitier()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a2ca3f37e62374726bf334172fff34821} 
+ None tester\+\_\+sauvegarde\+\_\+config\+\_\+boitier (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste sauvegarder_config_boitier() avec sauvegarde de sécurité.
+
+@details
+Le test réécrit exactement la configuration actuelle puis restaure le fichier
+original depuis une copie .testbak. Il ne change donc pas la configuration du
+boîtier.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00365}{365}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00365\ \textcolor{keyword}{def\ }tester\_sauvegarde\_config\_boitier()\ -\/>\ None: }
+\DoxyCodeLine{00366\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00367\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ sauvegarder\_config\_boitier()\ avec\ sauvegarde\ de\ sécurité. }}
+\DoxyCodeLine{00368\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00369\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00370\ \textcolor{stringliteral}{\ \ \ \ Le\ test\ réécrit\ exactement\ la\ configuration\ actuelle\ puis\ restaure\ le\ fichier }}
+\DoxyCodeLine{00371\ \textcolor{stringliteral}{\ \ \ \ original\ depuis\ une\ copie\ .testbak.\ Il\ ne\ change\ donc\ pas\ la\ configuration\ du }}
+\DoxyCodeLine{00372\ \textcolor{stringliteral}{\ \ \ \ boîtier. }}
+\DoxyCodeLine{00373\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00374\  }
+\DoxyCodeLine{00375\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Sauvegarde\ contrôlée\ config\_boitier.json"{}}) }
+\DoxyCodeLine{00376\  }
+\DoxyCodeLine{00377\ \ \ \ \ fichier\ =\ configuration.FICHIER\_CONFIG }
+\DoxyCodeLine{00378\ \ \ \ \ sauvegarde\ =\ fichier.with\_suffix(fichier.suffix\ +\ \textcolor{stringliteral}{"{}.testbak"{}}) }
+\DoxyCodeLine{00379\  }
+\DoxyCodeLine{00380\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}copie\ de\ sécurité"{}},\ \{\textcolor{stringliteral}{"{}source"{}}:\ fichier,\ \textcolor{stringliteral}{"{}destination"{}}:\ sauvegarde\}) }
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ shutil.copy2(fichier,\ sauvegarde) }
+\DoxyCodeLine{00383\  }
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ config\ =\ configuration.charger\_config\_boitier() }
+\DoxyCodeLine{00385\  }
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.sauvegarder\_config\_boitier(config)"{}},\ \{\textcolor{stringliteral}{"{}config"{}}:\ config\}) }
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ retour\ =\ configuration.sauvegarder\_config\_boitier(config) }
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ sauvegarder\_config\_boitier"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00389\  }
+\DoxyCodeLine{00390\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Sauvegarde\ contrôlée\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00392\  }
+\DoxyCodeLine{00393\ \ \ \ \ \textcolor{keywordflow}{finally}: }
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ sauvegarde.exists(): }
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}restauration\ config\_boitier.json"{}},\ \{\textcolor{stringliteral}{"{}source"{}}:\ sauvegarde,\ \textcolor{stringliteral}{"{}destination"{}}:\ fichier\}) }
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \ \ \ \ shutil.copy2(sauvegarde,\ fichier) }
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \ \ \ \ sauvegarde.unlink() }
+\DoxyCodeLine{00398\  }
+\DoxyCodeLine{00399\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a454c8173408ffe8c4d1329458e0aae2a}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!tester\_validations\_invalides@{tester\_validations\_invalides}}
+\index{tester\_validations\_invalides@{tester\_validations\_invalides}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_validations\_invalides()}{tester\_validations\_invalides()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a454c8173408ffe8c4d1329458e0aae2a} 
+ None tester\+\_\+validations\+\_\+invalides (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste quelques configurations invalides sans modifier les fichiers.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00327}{327}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00327\ \textcolor{keyword}{def\ }tester\_validations\_invalides()\ -\/>\ None: }
+\DoxyCodeLine{00328\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00329\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ quelques\ configurations\ invalides\ sans\ modifier\ les\ fichiers. }}
+\DoxyCodeLine{00330\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00331\  }
+\DoxyCodeLine{00332\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Tests\ de\ validations\ invalides"{}}) }
+\DoxyCodeLine{00333\  }
+\DoxyCodeLine{00334\ \ \ \ \ configs\_invalides\ =\ [ }
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \{\}, }
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}campagne\_id"{}}:\ 1,\ \textcolor{stringliteral}{"{}active"{}}:\ \textcolor{stringliteral}{"{}true"{}},\ \textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}:\ 10,\ \textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}:\ 800,\ \textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}:\ 1200\}, }
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}campagne\_id"{}}:\ 1,\ \textcolor{stringliteral}{"{}active"{}}:\ \textcolor{keyword}{True},\ \textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}:\ 0,\ \textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}:\ 800,\ \textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}:\ 1200\}, }
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}campagne\_id"{}}:\ 1,\ \textcolor{stringliteral}{"{}active"{}}:\ \textcolor{keyword}{True},\ \textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}:\ 10,\ \textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}:\ 1200,\ \textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}:\ 800\} }
+\DoxyCodeLine{00339\ \ \ \ \ ] }
+\DoxyCodeLine{00340\  }
+\DoxyCodeLine{00341\ \ \ \ \ \textcolor{keywordflow}{for}\ config\ \textcolor{keywordflow}{in}\ configs\_invalides: }
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.valider\_config\_boitier(config\_invalide)"{}},\ \{\textcolor{stringliteral}{"{}config"{}}:\ config\}) }
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ configuration.valider\_config\_boitier(config) }
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Une\ configuration\ invalide\ a\ été\ acceptée."{}}) }
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[OK]\ Erreur\ attendue\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00348\  }
+\DoxyCodeLine{00349\ \ \ \ \ leds\_invalides\ =\ [ }
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \{\}, }
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}pinLedVerte"{}}:\ 17,\ \textcolor{stringliteral}{"{}pinLedOrange"{}}:\ 17,\ \textcolor{stringliteral}{"{}pinLedRouge"{}}:\ 22\}, }
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}pinLedVerte"{}}:\ 17,\ \textcolor{stringliteral}{"{}pinLedOrange"{}}:\ \textcolor{stringliteral}{"{}abc"{}},\ \textcolor{stringliteral}{"{}pinLedRouge"{}}:\ 22\}, }
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}pinLedVerte"{}}:\ 17,\ \textcolor{stringliteral}{"{}pinLedOrange"{}}:\ 27,\ \textcolor{stringliteral}{"{}pinLedRouge"{}}:\ 0\} }
+\DoxyCodeLine{00354\ \ \ \ \ ] }
+\DoxyCodeLine{00355\  }
+\DoxyCodeLine{00356\ \ \ \ \ \textcolor{keywordflow}{for}\ config\_leds\ \textcolor{keywordflow}{in}\ leds\_invalides: }
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.valider\_config\_leds(config\_leds\_invalide)"{}},\ \{\textcolor{stringliteral}{"{}config\_leds"{}}:\ config\_leds\}) }
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ configuration.valider\_config\_leds(config\_leds) }
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Une\ configuration\ LED\ invalide\ a\ été\ acceptée."{}}) }
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[OK]\ Erreur\ attendue\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00363\  }
+\DoxyCodeLine{00364\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a5427f8b481980db82b80b6a76d2ac60a}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!tester\_variables\_env@{tester\_variables\_env}}
+\index{tester\_variables\_env@{tester\_variables\_env}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_variables\_env()}{tester\_variables\_env()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a5427f8b481980db82b80b6a76d2ac60a} 
+ None tester\+\_\+variables\+\_\+env (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste la lecture de variables d'environnement.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00137}{137}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00137\ \textcolor{keyword}{def\ }tester\_variables\_env()\ -\/>\ None: }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00139\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ lecture\ de\ variables\ d'environnement. }}
+\DoxyCodeLine{00140\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00141\  }
+\DoxyCodeLine{00142\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Lecture\ des\ variables\ .env"{}}) }
+\DoxyCodeLine{00143\  }
+\DoxyCodeLine{00144\ \ \ \ \ variables\ =\ [ }
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_BROKER"{}}, }
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_PORT"{}}, }
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_USER"{}}, }
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_PASSWORD"{}}, }
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_CERT"{}}, }
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_KEEPALIVE"{}}, }
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MIN\_DELAY"{}}, }
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MAX\_DELAY"{}}, }
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_TOPIC\_ANNONCE"{}}, }
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_TOPIC\_PREFIX"{}}, }
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_INTERVALLE\_STATUS"{}}, }
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_INTERVALLE\_ATTENTE"{}}, }
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_INTERVALLE\_SAUVEGARDE\_BASELINE"{}}, }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_DUREE\_DEFAUT\_S"{}}, }
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_INTERVALLE\_LECTURE"{}}, }
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_INTERVALLE\_SAUVEGARDE"{}} }
+\DoxyCodeLine{00161\ \ \ \ \ ] }
+\DoxyCodeLine{00162\  }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordflow}{for}\ nom\ \textcolor{keywordflow}{in}\ variables: }
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.lire\_variable\_env(nom)"{}},\ \{\textcolor{stringliteral}{"{}nom"{}}:\ nom\}) }
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ valeur\ =\ configuration.lire\_variable\_env(nom) }
+\DoxyCodeLine{00167\  }
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{stringliteral}{"{}PASSWORD"{}}\ \textcolor{keywordflow}{in}\ nom: }
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ valeur\_affichee\ =\ masquer\_secret(valeur) }
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}: }
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ valeur\_affichee\ =\ valeur }
+\DoxyCodeLine{00172\  }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ lire\_variable\_env"{}},\ \{\textcolor{stringliteral}{"{}nom"{}}:\ nom,\ \textcolor{stringliteral}{"{}retour"{}}:\ valeur\_affichee\}) }
+\DoxyCodeLine{00174\  }
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ \{nom\}\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00177\  }
+\DoxyCodeLine{00178\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a8aa3cf5bc7cbc46f5650e619ac3e06c6}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!tester\_variables\_env\_int@{tester\_variables\_env\_int}}
+\index{tester\_variables\_env\_int@{tester\_variables\_env\_int}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_variables\_env\_int()}{tester\_variables\_env\_int()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a8aa3cf5bc7cbc46f5650e619ac3e06c6} 
+ None tester\+\_\+variables\+\_\+env\+\_\+int (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste la lecture des variables entières d'environnement.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00179}{179}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00179\ \textcolor{keyword}{def\ }tester\_variables\_env\_int()\ -\/>\ None: }
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00181\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ lecture\ des\ variables\ entières\ d'environnement. }}
+\DoxyCodeLine{00182\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00183\  }
+\DoxyCodeLine{00184\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Lecture\ des\ variables\ .env\ entières"{}}) }
+\DoxyCodeLine{00185\  }
+\DoxyCodeLine{00186\ \ \ \ \ tests\ =\ [ }
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}MQTT\_PORT"{}},\ 1), }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}MQTT\_KEEPALIVE"{}},\ 10), }
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MIN\_DELAY"{}},\ 1), }
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MAX\_DELAY"{}},\ 1), }
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}QAI\_INTERVALLE\_STATUS"{}},\ 1), }
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}QAI\_INTERVALLE\_ATTENTE"{}},\ 1), }
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}QAI\_INTERVALLE\_SAUVEGARDE\_BASELINE"{}},\ 60), }
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_DUREE\_DEFAUT\_S"{}},\ 60), }
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_INTERVALLE\_LECTURE"{}},\ 1), }
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}QAI\_ETALONNAGE\_INTERVALLE\_SAUVEGARDE"{}},\ 1) }
+\DoxyCodeLine{00197\ \ \ \ \ ] }
+\DoxyCodeLine{00198\  }
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordflow}{for}\ nom,\ minimum\ \textcolor{keywordflow}{in}\ tests: }
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.lire\_variable\_env\_int(nom,\ minimum)"{}},\ \{\textcolor{stringliteral}{"{}nom"{}}:\ nom,\ \textcolor{stringliteral}{"{}minimum"{}}:\ minimum\}) }
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ valeur\ =\ configuration.lire\_variable\_env\_int(nom,\ minimum) }
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ lire\_variable\_env\_int"{}},\ \{\textcolor{stringliteral}{"{}nom"{}}:\ nom,\ \textcolor{stringliteral}{"{}retour"{}}:\ valeur\}) }
+\DoxyCodeLine{00204\  }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ \{nom\}\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00207\  }
+\DoxyCodeLine{00208\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__configuration__materiel_a19b54cf67c81a014eb53ef3efb6d668f}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!tester\_verifications\_fichiers@{tester\_verifications\_fichiers}}
+\index{tester\_verifications\_fichiers@{tester\_verifications\_fichiers}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_verifications\_fichiers()}{tester\_verifications\_fichiers()}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a19b54cf67c81a014eb53ef3efb6d668f} 
+ None tester\+\_\+verifications\+\_\+fichiers (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste verifier_certificat_tls() et verifier_fichiers_obligatoires().
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00241}{241}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00241\ \textcolor{keyword}{def\ }tester\_verifications\_fichiers()\ -\/>\ None: }
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00243\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ verifier\_certificat\_tls()\ et\ verifier\_fichiers\_obligatoires(). }}
+\DoxyCodeLine{00244\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00245\  }
+\DoxyCodeLine{00246\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Vérifications\ fichiers\ obligatoires"{}}) }
+\DoxyCodeLine{00247\  }
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.verifier\_certificat\_tls()"{}}) }
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ retour\ =\ configuration.verifier\_certificat\_tls() }
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ verifier\_certificat\_tls"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ verifier\_certificat\_tls\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00254\  }
+\DoxyCodeLine{00255\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}configuration.verifier\_fichiers\_obligatoires()"{}}) }
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ retour\ =\ configuration.verifier\_fichiers\_obligatoires() }
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ verifier\_fichiers\_obligatoires"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00259\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ verifier\_fichiers\_obligatoires\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00261\  }
+\DoxyCodeLine{00262\  }
+
+\end{DoxyCode}
+
+
+\label{namespacetest__configuration__materiel_doc-var-members}
+\Hypertarget{namespacetest__configuration__materiel_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacetest__configuration__materiel_ab4f0079dd233fa3d0d81922a07d4a46c}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}}
+\index{REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_PROJET}{REPERTOIRE\_PROJET}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_ab4f0079dd233fa3d0d81922a07d4a46c} 
+test\+\_\+configuration\+\_\+materiel.\+REPERTOIRE\+\_\+\+PROJET = REPERTOIRE\+\_\+\+SCRIPT.\+parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00033}{33}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__configuration__materiel_a06fa6928034dae961aeb355c17cf59a2}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}}
+\index{REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_SCRIPT}{REPERTOIRE\_SCRIPT}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_a06fa6928034dae961aeb355c17cf59a2} 
+test\+\_\+configuration\+\_\+materiel.\+REPERTOIRE\+\_\+\+SCRIPT = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00032}{32}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__configuration__materiel_ab58e3682036c76341a66d2c54a2cd80f}\index{test\_configuration\_materiel@{test\_configuration\_materiel}!REPERTOIRE\_SERVICES@{REPERTOIRE\_SERVICES}}
+\index{REPERTOIRE\_SERVICES@{REPERTOIRE\_SERVICES}!test\_configuration\_materiel@{test\_configuration\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_SERVICES}{REPERTOIRE\_SERVICES}}
+{\footnotesize\ttfamily \label{namespacetest__configuration__materiel_ab58e3682036c76341a66d2c54a2cd80f} 
+str test\+\_\+configuration\+\_\+materiel.\+REPERTOIRE\+\_\+\+SERVICES = \doxymbox{\hyperlink{namespacetest__configuration__materiel_ab4f0079dd233fa3d0d81922a07d4a46c}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}services"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__configuration__materiel_8py_source_l00034}{34}} du fichier \doxymbox{\hyperlink{test__configuration__materiel_8py_source}{test\+\_\+configuration\+\_\+materiel.\+py}}.
+

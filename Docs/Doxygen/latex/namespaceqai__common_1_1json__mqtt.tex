@@ -1,0 +1,73 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage qai\+\_\+common.\+json\+\_\+mqtt}
+\hypertarget{namespaceqai__common_1_1json__mqtt}{}\label{namespaceqai__common_1_1json__mqtt}\index{qai\_common.json\_mqtt@{qai\_common.json\_mqtt}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+dict\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespaceqai__common_1_1json__mqtt_a9b0d563cdd17f8b69abf724647ae9ed6}{decoder\+\_\+payload\+\_\+json}} (bytes payload\+\_\+bytes, int taille\+\_\+max)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file json_mqtt.py
+@brief Décodage sécurisé des payloads JSON reçus par MQTT.
+
+@details
+Ce module évite de répéter dans chaque callback MQTT les mêmes contrôles :
+décodage UTF-8, limite de taille, décodage JSON et vérification que le payload
+correspond bien à un objet JSON.
+\end{DoxyVerb}
+ 
+
+\label{namespaceqai__common_1_1json__mqtt_doc-func-members}
+\Hypertarget{namespaceqai__common_1_1json__mqtt_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespaceqai__common_1_1json__mqtt_a9b0d563cdd17f8b69abf724647ae9ed6}\index{qai\_common.json\_mqtt@{qai\_common.json\_mqtt}!decoder\_payload\_json@{decoder\_payload\_json}}
+\index{decoder\_payload\_json@{decoder\_payload\_json}!qai\_common.json\_mqtt@{qai\_common.json\_mqtt}}
+\doxysubsubsection{\texorpdfstring{decoder\_payload\_json()}{decoder\_payload\_json()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1json__mqtt_a9b0d563cdd17f8b69abf724647ae9ed6} 
+ dict \texorpdfstring{$\vert$}{|} None decoder\+\_\+payload\+\_\+json (\begin{DoxyParamCaption}\item[{bytes}]{payload\+\_\+bytes}{, }\item[{int}]{taille\+\_\+max}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Décode un payload MQTT JSON en dictionnaire Python.
+
+@param payload_bytes Payload brut reçu depuis paho-mqtt.
+@param taille_max Taille maximale autorisée en caractères après décodage UTF-8.
+@return Dictionnaire décodé, ou None si le payload est invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{json__mqtt_8py_source_l00017}{17}} du fichier \doxymbox{\hyperlink{json__mqtt_8py_source}{json\+\_\+mqtt.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00017\ \textcolor{keyword}{def\ }decoder\_payload\_json(payload\_bytes:\ bytes,\ taille\_max:\ int)\ -\/>\ dict\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00019\ \textcolor{stringliteral}{\ \ \ \ @brief\ Décode\ un\ payload\ MQTT\ JSON\ en\ dictionnaire\ Python.}}
+\DoxyCodeLine{00020\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00021\ \textcolor{stringliteral}{\ \ \ \ @param\ payload\_bytes\ Payload\ brut\ reçu\ depuis\ paho-\/mqtt.}}
+\DoxyCodeLine{00022\ \textcolor{stringliteral}{\ \ \ \ @param\ taille\_max\ Taille\ maximale\ autorisée\ en\ caractères\ après\ décodage\ UTF-\/8.}}
+\DoxyCodeLine{00023\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ décodé,\ ou\ None\ si\ le\ payload\ est\ invalide.}}
+\DoxyCodeLine{00024\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ payload\ =\ payload\_bytes.decode(\textcolor{stringliteral}{"{}utf-\/8"{}})}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordflow}{except}\ UnicodeDecodeError:}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Message\ MQTT\ non\ valide\ :\ encodage\ UTF-\/8\ incorrect"{}})}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordflow}{if}\ len(payload)\ >\ taille\_max:}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Payload\ MQTT\ ignoré\ :\ taille\ excessive"{}})}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ donnees\ =\ json.loads(payload)}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordflow}{except}\ json.JSONDecodeError:}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Message\ MQTT\ non\ valide\ :\ JSON\ incorrect"{}})}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(donnees,\ dict):}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Payload\ MQTT\ ignoré\ :\ objet\ JSON\ attendu"{}})}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordflow}{return}\ donnees}
+
+\end{DoxyCode}

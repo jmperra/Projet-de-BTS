@@ -1,0 +1,61 @@
+\doxysection{Référence du fichier Code/\+qaimonitor/\+scripts/\+reception\+\_\+status\+\_\+boitier.py}
+\hypertarget{reception__status__boitier_8py}{}\label{reception__status__boitier_8py}\index{Code/qaimonitor/scripts/reception\_status\_boitier.py@{Code/qaimonitor/scripts/reception\_status\_boitier.py}}
+\doxysubsubsection*{Espaces de nommage}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacereception__status__boitier}{reception\+\_\+status\+\_\+boitier}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__status__boitier_aaa79332a17907e18a212402027b15345}{reception\+\_\+status\+\_\+boitier.\+extraire\+\_\+mac\+\_\+topic\+\_\+status}} (str topic)
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__status__boitier_ae676a540cba31dfafa2d787c0c2eff1c}{reception\+\_\+status\+\_\+boitier.\+verifier\+\_\+coherence\+\_\+topic\+\_\+payload}} (str topic, dict donnees)
+\item 
+list \doxymbox{\hyperlink{namespacereception__status__boitier_a6b382c6402b243ac01665ec35a2d6d05}{reception\+\_\+status\+\_\+boitier.\+extraire\+\_\+liste}} (dict donnees, str cle)
+\item 
+dict \doxymbox{\hyperlink{namespacereception__status__boitier_a17bc67124a412674dc2efdb4e98a2dff}{reception\+\_\+status\+\_\+boitier.\+extraire\+\_\+erreurs\+\_\+actives}} (dict donnees)
+\item 
+dict\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__status__boitier_a2ff09c41d28d988c0feba04a258ecce5}{reception\+\_\+status\+\_\+boitier.\+lire\+\_\+etat\+\_\+boitier}} (curseur, str mac)
+\item 
+bool \doxymbox{\hyperlink{namespacereception__status__boitier_ae415fc9c905d92498579c82156d9d698}{reception\+\_\+status\+\_\+boitier.\+journaliser\+\_\+evenement}} (curseur, str mac, str action, str detail, int\texorpdfstring{$\vert$}{|}None id\+\_\+campagne=None, int\texorpdfstring{$\vert$}{|}None delai\+\_\+antirebond\+\_\+s=None)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a523bd1c2350e3c30441fa102c14b51bc}{reception\+\_\+status\+\_\+boitier.\+journaliser\+\_\+changement\+\_\+status\+\_\+mesure}} (curseur, str mac, str\texorpdfstring{$\vert$}{|}None ancien\+\_\+status, str nouveau\+\_\+status, int\texorpdfstring{$\vert$}{|}None id\+\_\+campagne)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a738dd111cdade1bcda01415a13fa8ae3}{reception\+\_\+status\+\_\+boitier.\+journaliser\+\_\+changement\+\_\+etalonnage}} (curseur, str mac, str\texorpdfstring{$\vert$}{|}None ancien\+\_\+etat, str nouvel\+\_\+etat, int\texorpdfstring{$\vert$}{|}None baseline\+\_\+eco2, int\texorpdfstring{$\vert$}{|}None baseline\+\_\+tvoc, int\texorpdfstring{$\vert$}{|}None id\+\_\+campagne)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a5043d36ac6b631e01388a8997af03cbf}{reception\+\_\+status\+\_\+boitier.\+journaliser\+\_\+erreurs\+\_\+actives}} (curseur, str mac, dict erreurs\+\_\+actives, int\texorpdfstring{$\vert$}{|}None id\+\_\+campagne)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a0be640ed28daa461cf0f2237206ba7ba}{reception\+\_\+status\+\_\+boitier.\+mettre\+\_\+a\+\_\+jour\+\_\+boitier}} (dict donnees, str topic)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_ac147cd9d49f19989e4bb3af8974c2493}{reception\+\_\+status\+\_\+boitier.\+on\+\_\+connect}} (client, userdata, flags, reason\+\_\+code, properties=None)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_af37cd92370413f3631c058c8f730e6d1}{reception\+\_\+status\+\_\+boitier.\+on\+\_\+disconnect}} (client, userdata, disconnect\+\_\+flags, reason\+\_\+code, properties=None)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_ab264f37ccb291efb9c7d60f24d7e1892}{reception\+\_\+status\+\_\+boitier.\+on\+\_\+message}} (client, userdata, msg)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{reception\+\_\+status\+\_\+boitier.\+main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacereception__status__boitier_a30b70bfaa6f5b82609ea32e127649088}{reception\+\_\+status\+\_\+boitier.\+MQTT\+\_\+\+TOPIC\+\_\+\+STATUS}} = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+STATUS"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__status__boitier_af0f456a41cbb3254a7caab670ee80ad4}{reception\+\_\+status\+\_\+boitier.\+MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+STATUS}} = lire\+\_\+env("{}MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+STATUS"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__status__boitier_a9d2b8016d0d3c5ac972dda4cff1cad66}{reception\+\_\+status\+\_\+boitier.\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+STATUS"{}, 1)
+\item 
+int \doxymbox{\hyperlink{namespacereception__status__boitier_a67fc8f0cacf3ff26abd15fcc59323d4e}{reception\+\_\+status\+\_\+boitier.\+ID\+\_\+\+TECHNICIEN\+\_\+\+SYSTEME}} = 1
+\item 
+int \doxymbox{\hyperlink{namespacereception__status__boitier_a5367cc1c5560ab6398aa3c3d4dd926da}{reception\+\_\+status\+\_\+boitier.\+DELAI\+\_\+\+ANTIREBOND\+\_\+\+ERREUR\+\_\+S}} = 600
+\item 
+list \doxymbox{\hyperlink{namespacereception__status__boitier_ad77877863e955c662c95da3d4af4c35b}{reception\+\_\+status\+\_\+boitier.\+STATUTS\+\_\+\+MESURE\+\_\+\+AUTORISES}} = \+["{}stop"{}, "{}start"{}, "{}mesure"{}, "{}etalonnage"{}]\+
+\item 
+list \doxymbox{\hyperlink{namespacereception__status__boitier_ad068f37fd19b2752bf9e6553e778cbe2}{reception\+\_\+status\+\_\+boitier.\+ETATS\+\_\+\+ETALONNAGE\+\_\+\+AUTORISES}}
+\item 
+dict \doxymbox{\hyperlink{namespacereception__status__boitier_accbd4b0b82912641be158185beedefb2}{reception\+\_\+status\+\_\+boitier.\+ACTIONS\+\_\+\+STATUT\+\_\+\+MESURE}}
+\item 
+dict \doxymbox{\hyperlink{namespacereception__status__boitier_a3aa8dfe452e04bd5802a95d64f59e886}{reception\+\_\+status\+\_\+boitier.\+ACTIONS\+\_\+\+ETALONNAGE}}
+\item 
+list \doxymbox{\hyperlink{namespacereception__status__boitier_a5cacb198d233dc5e7eb1f8ea8e1f8897}{reception\+\_\+status\+\_\+boitier.\+CODES\+\_\+\+LED\+\_\+\+ERREUR}}
+\end{DoxyCompactItemize}

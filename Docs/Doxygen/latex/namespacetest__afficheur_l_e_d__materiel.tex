@@ -1,0 +1,562 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage test\+\_\+afficheur\+LED\+\_\+materiel}
+\hypertarget{namespacetest__afficheur_l_e_d__materiel}{}\label{namespacetest__afficheur_l_e_d__materiel}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\+\_\+titre}} (str titre)
+\item 
+None \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\+\_\+appel}} (str methode, dict\texorpdfstring{$\vert$}{|}None attributs=None)
+\item 
+None \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a16cf46fe2c22993ddafbe3283244b2f4}{afficher\+\_\+attributs\+\_\+afficheur}} (\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}} afficheur, str contexte)
+\item 
+dict \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a015a0df0095f1dd7ee60892ad620f9f0}{charger\+\_\+config\+\_\+leds}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a81d9b09689e13629aead4fc7792157bc}{pause}} (str message, int duree=\doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a3826ddbfd585927604491e664a353c98}{DUREE\+\_\+\+ETAT\+\_\+\+FIXE}})
+\item 
+None \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a9347a989372c9bbd8cfccf19c883f99a}{tester\+\_\+codes\+\_\+simples}} (\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}} afficheur)
+\item 
+None \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_ab5d08fc31602357620baf60c212cfac4}{tester\+\_\+etat\+\_\+co2}} (\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}} afficheur)
+\item 
+None \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_ad414d50e131c42f6635670348a7d0288}{tester\+\_\+animations}} (\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}} afficheur)
+\item 
+None \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a7c8329922d7e4f23a219f8005f96cbe9}{tester\+\_\+priorites}} (\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}} afficheur)
+\item 
+None \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_abbc0c443e88ef22126004b24e2079c43}{REPERTOIRE\+\_\+\+SCRIPT}} = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent
+\item 
+\doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_ac447d5669e6209f0fc4d428225d9960a}{REPERTOIRE\+\_\+\+PROJET}} = REPERTOIRE\+\_\+\+SCRIPT.\+parent
+\item 
+str \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a51f4375d26ea402ad862be8a3e8b2d2e}{REPERTOIRE\+\_\+\+MODULES}} = \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_ac447d5669e6209f0fc4d428225d9960a}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}modules"{}
+\item 
+str \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_aac01ac17e5ae82d24008b1ee63e6406f}{FICHIER\+\_\+\+LEDS}} = \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_ac447d5669e6209f0fc4d428225d9960a}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}config"{} /\+ "{}leds\+\_\+config.\+json"{}
+\item 
+int \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a3826ddbfd585927604491e664a353c98}{DUREE\+\_\+\+ETAT\+\_\+\+FIXE}} = 2
+\item 
+int \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a40501a94850f8d4e00bb4a68e88fd40d}{DUREE\+\_\+\+ANIMATION}} = 5
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file test_afficheurLED_materiel.py
+@brief Test matériel réel de la bibliothèque afficheurLED.py.
+
+@details
+Ce script teste physiquement les LEDs verte, orange et rouge du boîtier QAI.
+
+Il affiche :
+- les méthodes appelées ;
+- les paramètres utilisés ;
+- les attributs internes de AfficheurLED ;
+- l'état courant mémorisé ;
+- les broches GPIO utilisées.
+
+Les broches GPIO sont lues depuis config/leds_config.json.
+\end{DoxyVerb}
+ 
+
+\label{namespacetest__afficheur_l_e_d__materiel_doc-func-members}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!afficher\_appel@{afficher\_appel}}
+\index{afficher\_appel@{afficher\_appel}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_appel()}{afficher\_appel()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a7309ccef40e15efd4fd0d30a1d5cf078} 
+ None afficher\+\_\+appel (\begin{DoxyParamCaption}\item[{str}]{methode}{, }\item[{dict \texorpdfstring{$\vert$}{|} None }]{attributs}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche une méthode appelée et les attributs associés.
+
+@param methode Nom de la méthode appelée.
+@param attributs Dictionnaire des paramètres, retours ou attributs.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00054}{54}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00054\ \textcolor{keyword}{def\ }afficher\_appel(methode:\ str,\ attributs:\ dict\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00056\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ une\ méthode\ appelée\ et\ les\ attributs\ associés. }}
+\DoxyCodeLine{00057\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00058\ \textcolor{stringliteral}{\ \ \ \ @param\ methode\ Nom\ de\ la\ méthode\ appelée. }}
+\DoxyCodeLine{00059\ \textcolor{stringliteral}{\ \ \ \ @param\ attributs\ Dictionnaire\ des\ paramètres,\ retours\ ou\ attributs. }}
+\DoxyCodeLine{00060\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00061\  }
+\DoxyCodeLine{00062\ \ \ \ \ print() }
+\DoxyCodeLine{00063\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[APPEL]\ \{methode\}"{}}) }
+\DoxyCodeLine{00064\  }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordflow}{if}\ attributs: }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ nom,\ valeur\ \textcolor{keywordflow}{in}\ attributs.items(): }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \{nom\}\ =\ \{valeur\}"{}}) }
+\DoxyCodeLine{00068\  }
+\DoxyCodeLine{00069\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a16cf46fe2c22993ddafbe3283244b2f4}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!afficher\_attributs\_afficheur@{afficher\_attributs\_afficheur}}
+\index{afficher\_attributs\_afficheur@{afficher\_attributs\_afficheur}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_attributs\_afficheur()}{afficher\_attributs\_afficheur()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a16cf46fe2c22993ddafbe3283244b2f4} 
+ None afficher\+\_\+attributs\+\_\+afficheur (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}}}]{afficheur}{, }\item[{str}]{contexte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche les attributs internes importants de AfficheurLED.
+
+@param afficheur Instance de AfficheurLED.
+@param contexte Texte décrivant le moment de l'affichage.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00070}{70}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00070\ \textcolor{keyword}{def\ }afficher\_attributs\_afficheur(afficheur:\ AfficheurLED,\ contexte:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00072\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ attributs\ internes\ importants\ de\ AfficheurLED. }}
+\DoxyCodeLine{00073\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{\ \ \ \ @param\ afficheur\ Instance\ de\ AfficheurLED. }}
+\DoxyCodeLine{00075\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Texte\ décrivant\ le\ moment\ de\ l'affichage. }}
+\DoxyCodeLine{00076\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00077\  }
+\DoxyCodeLine{00078\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ contexte, }
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pinLedVerte"{}}:\ afficheur.pinLedVerte, }
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pinLedOrange"{}}:\ afficheur.pinLedOrange, }
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pinLedRouge"{}}:\ afficheur.pinLedRouge, }
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etatCourant"{}}:\ afficheur.etatCourant, }
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ledVerte.value"{}}:\ afficheur.ledVerte.value, }
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ledOrange.value"{}}:\ afficheur.ledOrange.value, }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ledRouge.value"{}}:\ afficheur.ledRouge.value, }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\_\_animationActive"{}}:\ getattr(afficheur,\ \textcolor{stringliteral}{"{}\_AfficheurLED\_\_animationActive"{}}), }
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\_\_threadAnimation"{}}:\ getattr(afficheur,\ \textcolor{stringliteral}{"{}\_AfficheurLED\_\_threadAnimation"{}}) }
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00091\ \ \ \ \ ) }
+\DoxyCodeLine{00092\  }
+\DoxyCodeLine{00093\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a499f25ed9e8922d9b82a1f69afc2782b}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!afficher\_titre@{afficher\_titre}}
+\index{afficher\_titre@{afficher\_titre}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_titre()}{afficher\_titre()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a499f25ed9e8922d9b82a1f69afc2782b} 
+ None afficher\+\_\+titre (\begin{DoxyParamCaption}\item[{str}]{titre}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche un titre de section.
+
+@param titre Titre à afficher.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00041}{41}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00041\ \textcolor{keyword}{def\ }afficher\_titre(titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00043\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ titre\ de\ section. }}
+\DoxyCodeLine{00044\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00045\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Titre\ à\ afficher. }}
+\DoxyCodeLine{00046\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00047\  }
+\DoxyCodeLine{00048\ \ \ \ \ print() }
+\DoxyCodeLine{00049\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00050\ \ \ \ \ print(titre) }
+\DoxyCodeLine{00051\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00052\  }
+\DoxyCodeLine{00053\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a015a0df0095f1dd7ee60892ad620f9f0}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!charger\_config\_leds@{charger\_config\_leds}}
+\index{charger\_config\_leds@{charger\_config\_leds}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{charger\_config\_leds()}{charger\_config\_leds()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a015a0df0095f1dd7ee60892ad620f9f0} 
+ dict charger\+\_\+config\+\_\+leds (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Charge la configuration des broches LED.
+
+@return Dictionnaire contenant pinLedVerte, pinLedOrange et pinLedRouge.
+@raise RuntimeError Si le fichier est absent ou incomplet.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00094}{94}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00094\ \textcolor{keyword}{def\ }charger\_config\_leds()\ -\/>\ dict: }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00096\ \textcolor{stringliteral}{\ \ \ \ @brief\ Charge\ la\ configuration\ des\ broches\ LED. }}
+\DoxyCodeLine{00097\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00098\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ contenant\ pinLedVerte,\ pinLedOrange\ et\ pinLedRouge. }}
+\DoxyCodeLine{00099\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ le\ fichier\ est\ absent\ ou\ incomplet. }}
+\DoxyCodeLine{00100\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00101\  }
+\DoxyCodeLine{00102\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}charger\_config\_leds()"{}},\ \{\textcolor{stringliteral}{"{}FICHIER\_LEDS"{}}:\ FICHIER\_LEDS\}) }
+\DoxyCodeLine{00103\  }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ FICHIER\_LEDS.exists(): }
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Fichier\ leds\_config.json\ introuvable\ :\ \{FICHIER\_LEDS\}"{}}) }
+\DoxyCodeLine{00106\  }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keyword}{with}\ open(FICHIER\_LEDS,\ \textcolor{stringliteral}{"{}r"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier: }
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ config\ =\ json.load(fichier) }
+\DoxyCodeLine{00109\  }
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordflow}{for}\ cle\ \textcolor{keywordflow}{in}\ [\textcolor{stringliteral}{"{}pinLedVerte"{}},\ \textcolor{stringliteral}{"{}pinLedOrange"{}},\ \textcolor{stringliteral}{"{}pinLedRouge"{}}]: }
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ cle\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ config: }
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Clé\ absente\ dans\ leds\_config.json\ :\ \{cle\}"{}}) }
+\DoxyCodeLine{00113\  }
+\DoxyCodeLine{00114\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ charger\_config\_leds()"{}}, }
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pinLedVerte"{}}:\ config[\textcolor{stringliteral}{"{}pinLedVerte"{}}], }
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pinLedOrange"{}}:\ config[\textcolor{stringliteral}{"{}pinLedOrange"{}}], }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pinLedRouge"{}}:\ config[\textcolor{stringliteral}{"{}pinLedRouge"{}}] }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00121\ \ \ \ \ ) }
+\DoxyCodeLine{00122\  }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keywordflow}{return}\ config }
+\DoxyCodeLine{00124\  }
+\DoxyCodeLine{00125\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!main@{main}}
+\index{main@{main}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6} 
+ None main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lance le test matériel complet de l'afficheur LED.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00254}{254}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00254\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain}{main}}()\ -\/>\ None: }
+\DoxyCodeLine{00255\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00256\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ le\ test\ matériel\ complet\ de\ l'afficheur\ LED. }}
+\DoxyCodeLine{00257\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00258\  }
+\DoxyCodeLine{00259\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Démarrage\ test\ matériel\ AfficheurLED"{}}) }
+\DoxyCodeLine{00260\  }
+\DoxyCodeLine{00261\ \ \ \ \ config\_leds\ =\ charger\_config\_leds() }
+\DoxyCodeLine{00262\  }
+\DoxyCodeLine{00263\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}AfficheurLED(pin\_led\_verte,\ pin\_led\_orange,\ pin\_led\_rouge)"{}}, }
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pin\_led\_verte"{}}:\ int(config\_leds[\textcolor{stringliteral}{"{}pinLedVerte"{}}]), }
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pin\_led\_orange"{}}:\ int(config\_leds[\textcolor{stringliteral}{"{}pinLedOrange"{}}]), }
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pin\_led\_rouge"{}}:\ int(config\_leds[\textcolor{stringliteral}{"{}pinLedRouge"{}}]) }
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00270\ \ \ \ \ ) }
+\DoxyCodeLine{00271\  }
+\DoxyCodeLine{00272\ \ \ \ \ afficheur\ =\ AfficheurLED( }
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ pin\_led\_verte=int(config\_leds[\textcolor{stringliteral}{"{}pinLedVerte"{}}]), }
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ pin\_led\_orange=int(config\_leds[\textcolor{stringliteral}{"{}pinLedOrange"{}}]), }
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ pin\_led\_rouge=int(config\_leds[\textcolor{stringliteral}{"{}pinLedRouge"{}}]) }
+\DoxyCodeLine{00276\ \ \ \ \ ) }
+\DoxyCodeLine{00277\  }
+\DoxyCodeLine{00278\ \ \ \ \ afficher\_attributs\_afficheur(afficheur,\ \textcolor{stringliteral}{"{}attributs\ après\ création\ AfficheurLED"{}}) }
+\DoxyCodeLine{00279\  }
+\DoxyCodeLine{00280\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ tester\_codes\_simples(afficheur) }
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ tester\_etat\_co2(afficheur) }
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ tester\_animations(afficheur) }
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ tester\_priorites(afficheur) }
+\DoxyCodeLine{00285\  }
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{keywordflow}{finally}: }
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}afficheur.eteindre()\ final"{}}) }
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ afficheur.eteindre() }
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ afficher\_attributs\_afficheur(afficheur,\ \textcolor{stringliteral}{"{}attributs\ après\ extinction\ finale"{}}) }
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}\(\backslash\)n[FIN]\ Test\ terminé,\ LEDs\ éteintes."{}}) }
+\DoxyCodeLine{00291\  }
+\DoxyCodeLine{00292\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a81d9b09689e13629aead4fc7792157bc}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!pause@{pause}}
+\index{pause@{pause}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{pause()}{pause()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a81d9b09689e13629aead4fc7792157bc} 
+ None pause (\begin{DoxyParamCaption}\item[{str}]{message}{, }\item[{int }]{duree}{ = {\ttfamily \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_a3826ddbfd585927604491e664a353c98}{DUREE\+\_\+\+ETAT\+\_\+\+FIXE}}}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche une étape de test et attend.
+
+@param message Description de l'état attendu.
+@param duree Durée d'observation en secondes.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00126}{126}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00126\ \textcolor{keyword}{def\ }pause(message:\ str,\ duree:\ int\ =\ DUREE\_ETAT\_FIXE)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00128\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ une\ étape\ de\ test\ et\ attend. }}
+\DoxyCodeLine{00129\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00130\ \textcolor{stringliteral}{\ \ \ \ @param\ message\ Description\ de\ l'état\ attendu. }}
+\DoxyCodeLine{00131\ \textcolor{stringliteral}{\ \ \ \ @param\ duree\ Durée\ d'observation\ en\ secondes. }}
+\DoxyCodeLine{00132\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00133\  }
+\DoxyCodeLine{00134\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\(\backslash\)n[TEST]\ \{message\}"{}}) }
+\DoxyCodeLine{00135\ \ \ \ \ time.sleep(duree) }
+\DoxyCodeLine{00136\  }
+\DoxyCodeLine{00137\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_ad414d50e131c42f6635670348a7d0288}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!tester\_animations@{tester\_animations}}
+\index{tester\_animations@{tester\_animations}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_animations()}{tester\_animations()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_ad414d50e131c42f6635670348a7d0288} 
+ None tester\+\_\+animations (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}}}]{afficheur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste les codes animés.
+
+@param afficheur Instance de AfficheurLED.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00193}{193}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00193\ \textcolor{keyword}{def\ }tester\_animations(afficheur:\ AfficheurLED)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00195\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ les\ codes\ animés. }}
+\DoxyCodeLine{00196\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00197\ \textcolor{stringliteral}{\ \ \ \ @param\ afficheur\ Instance\ de\ AfficheurLED. }}
+\DoxyCodeLine{00198\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00199\  }
+\DoxyCodeLine{00200\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Tests\ des\ animations"{}}) }
+\DoxyCodeLine{00201\  }
+\DoxyCodeLine{00202\ \ \ \ \ tests\ =\ [ }
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}INIT"{}},\ \textcolor{stringliteral}{"{}LED\ verte\ clignotante\ moyenne"{}}), }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}NON\_APPAIRE"{}},\ \textcolor{stringliteral}{"{}LED\ orange\ clignotante\ lente"{}}), }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}APPAIRAGE"{}},\ \textcolor{stringliteral}{"{}alias\ NON\_APPAIRE\ :\ LED\ orange\ clignotante\ lente"{}}), }
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}CAMPAGNE\_INACTIVE"{}},\ \textcolor{stringliteral}{"{}LED\ orange\ clignotante\ moyenne"{}}), }
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}ETALONNAGE"{}},\ \textcolor{stringliteral}{"{}LED\ verte\ et\ orange\ alternées\ lentement"{}}), }
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ \textcolor{stringliteral}{"{}LED\ rouge\ et\ orange\ alternées\ rapidement"{}}), }
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}WIFI\_ERR"{}},\ \textcolor{stringliteral}{"{}LED\ orange\ clignotante\ rapide"{}}), }
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}MQTT\_ERR"{}},\ \textcolor{stringliteral}{"{}LED\ rouge\ clignotante\ lente"{}}), }
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}TLS\_ERR"{}},\ \textcolor{stringliteral}{"{}LED\ rouge\ clignotante\ moyenne"{}}), }
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}CONFIG\_ERR"{}},\ \textcolor{stringliteral}{"{}LED\ rouge\ clignotante\ moyenne"{}}), }
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}CAPTEUR\_ERR"{}},\ \textcolor{stringliteral}{"{}LED\ rouge\ clignotante\ rapide"{}}), }
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}LED\ rouge\ presque\ fixe\ avec\ extinction\ courte"{}}) }
+\DoxyCodeLine{00215\ \ \ \ \ ] }
+\DoxyCodeLine{00216\  }
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{keywordflow}{for}\ code,\ description\ \textcolor{keywordflow}{in}\ tests: }
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}afficheur.afficherCode(code)"{}},\ \{\textcolor{stringliteral}{"{}code"{}}:\ code\}) }
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ afficheur.afficherCode(code) }
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ afficher\_attributs\_afficheur(afficheur,\ f\textcolor{stringliteral}{"{}attributs\ après\ afficherCode('\{code\}')"{}}) }
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ pause(f\textcolor{stringliteral}{"{}\{code\}\ :\ \{description\}"{}},\ DUREE\_ANIMATION) }
+\DoxyCodeLine{00222\  }
+\DoxyCodeLine{00223\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a9347a989372c9bbd8cfccf19c883f99a}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!tester\_codes\_simples@{tester\_codes\_simples}}
+\index{tester\_codes\_simples@{tester\_codes\_simples}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_codes\_simples()}{tester\_codes\_simples()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a9347a989372c9bbd8cfccf19c883f99a} 
+ None tester\+\_\+codes\+\_\+simples (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}}}]{afficheur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste les codes fixes principaux.
+
+@param afficheur Instance de AfficheurLED.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00138}{138}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00138\ \textcolor{keyword}{def\ }tester\_codes\_simples(afficheur:\ AfficheurLED)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00140\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ les\ codes\ fixes\ principaux. }}
+\DoxyCodeLine{00141\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00142\ \textcolor{stringliteral}{\ \ \ \ @param\ afficheur\ Instance\ de\ AfficheurLED. }}
+\DoxyCodeLine{00143\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00144\  }
+\DoxyCodeLine{00145\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Tests\ des\ codes\ fixes"{}}) }
+\DoxyCodeLine{00146\  }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordflow}{for}\ code,\ description\ \textcolor{keywordflow}{in}\ [ }
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}MESURE\_OK"{}},\ \textcolor{stringliteral}{"{}LED\ verte\ fixe\ attendue"{}}), }
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}AIR\_MOYEN"{}},\ \textcolor{stringliteral}{"{}LED\ orange\ fixe\ attendue"{}}), }
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{"{}AIR\_DEGRADE"{}},\ \textcolor{stringliteral}{"{}LED\ rouge\ fixe\ attendue"{}}) }
+\DoxyCodeLine{00151\ \ \ \ \ ]: }
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}afficheur.afficherCode(code)"{}},\ \{\textcolor{stringliteral}{"{}code"{}}:\ code\}) }
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ afficheur.afficherCode(code) }
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ afficher\_attributs\_afficheur(afficheur,\ f\textcolor{stringliteral}{"{}attributs\ après\ afficherCode('\{code\}')"{}}) }
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ pause(f\textcolor{stringliteral}{"{}\{code\}\ :\ \{description\}"{}}) }
+\DoxyCodeLine{00156\  }
+\DoxyCodeLine{00157\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}afficheur.eteindre()"{}}) }
+\DoxyCodeLine{00158\ \ \ \ \ afficheur.eteindre() }
+\DoxyCodeLine{00159\ \ \ \ \ afficher\_attributs\_afficheur(afficheur,\ \textcolor{stringliteral}{"{}attributs\ après\ eteindre()"{}}) }
+\DoxyCodeLine{00160\ \ \ \ \ pause(\textcolor{stringliteral}{"{}Toutes\ les\ LEDs\ doivent\ être\ éteintes"{}},\ 1) }
+\DoxyCodeLine{00161\  }
+\DoxyCodeLine{00162\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_ab5d08fc31602357620baf60c212cfac4}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!tester\_etat\_co2@{tester\_etat\_co2}}
+\index{tester\_etat\_co2@{tester\_etat\_co2}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_etat\_co2()}{tester\_etat\_co2()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_ab5d08fc31602357620baf60c212cfac4} 
+ None tester\+\_\+etat\+\_\+co2 (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}}}]{afficheur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste l'affichage basé sur les seuils CO2.
+
+@param afficheur Instance de AfficheurLED.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00163}{163}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00163\ \textcolor{keyword}{def\ }tester\_etat\_co2(afficheur:\ AfficheurLED)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00165\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ l'affichage\ basé\ sur\ les\ seuils\ CO2. }}
+\DoxyCodeLine{00166\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00167\ \textcolor{stringliteral}{\ \ \ \ @param\ afficheur\ Instance\ de\ AfficheurLED. }}
+\DoxyCodeLine{00168\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00169\  }
+\DoxyCodeLine{00170\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Tests\ afficherEtatCO2()"{}}) }
+\DoxyCodeLine{00171\  }
+\DoxyCodeLine{00172\ \ \ \ \ tests\ =\ [ }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ (600,\ 800,\ 1200,\ \textcolor{stringliteral}{"{}LED\ verte\ fixe\ attendue"{}}), }
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ (950,\ 800,\ 1200,\ \textcolor{stringliteral}{"{}LED\ orange\ fixe\ attendue"{}}), }
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ (1400,\ 800,\ 1200,\ \textcolor{stringliteral}{"{}LED\ rouge\ fixe\ attendue"{}}) }
+\DoxyCodeLine{00176\ \ \ \ \ ] }
+\DoxyCodeLine{00177\  }
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{keywordflow}{for}\ co2,\ seuil\_bas,\ seuil\_haut,\ description\ \textcolor{keywordflow}{in}\ tests: }
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}afficheur.afficherEtatCO2(valeurCO2,\ seuilBasCO2,\ seuilHautCO2)"{}}, }
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}valeurCO2"{}}:\ co2, }
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuilBasCO2"{}}:\ seuil\_bas, }
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuilHautCO2"{}}:\ seuil\_haut }
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00187\  }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ afficheur.afficherEtatCO2(co2,\ seuil\_bas,\ seuil\_haut) }
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ afficher\_attributs\_afficheur(afficheur,\ f\textcolor{stringliteral}{"{}attributs\ après\ afficherEtatCO2(\{co2\},\ \{seuil\_bas\},\ \{seuil\_haut\})"{}}) }
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ pause(f\textcolor{stringliteral}{"{}CO2\ =\ \{co2\}\ ppm\ :\ \{description\}"{}}) }
+\DoxyCodeLine{00191\  }
+\DoxyCodeLine{00192\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a7c8329922d7e4f23a219f8005f96cbe9}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!tester\_priorites@{tester\_priorites}}
+\index{tester\_priorites@{tester\_priorites}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_priorites()}{tester\_priorites()}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a7c8329922d7e4f23a219f8005f96cbe9} 
+ None tester\+\_\+priorites (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d}{Afficheur\+LED}}}]{afficheur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste la priorité entre plusieurs codes actifs.
+
+@param afficheur Instance de AfficheurLED.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00224}{224}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00224\ \textcolor{keyword}{def\ }tester\_priorites(afficheur:\ AfficheurLED)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00226\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ priorité\ entre\ plusieurs\ codes\ actifs. }}
+\DoxyCodeLine{00227\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00228\ \textcolor{stringliteral}{\ \ \ \ @param\ afficheur\ Instance\ de\ AfficheurLED. }}
+\DoxyCodeLine{00229\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00230\  }
+\DoxyCodeLine{00231\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Tests\ afficherCodePrioritaire()"{}}) }
+\DoxyCodeLine{00232\  }
+\DoxyCodeLine{00233\ \ \ \ \ tests\ =\ [ }
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ ([\textcolor{stringliteral}{"{}MESURE\_OK"{}},\ \textcolor{stringliteral}{"{}MQTT\_ERR"{}}],\ \textcolor{stringliteral}{"{}Priorité\ MQTT\_ERR\ :\ LED\ rouge\ clignotante\ lente\ attendue"{}}), }
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ ([\textcolor{stringliteral}{"{}AIR\_DEGRADE"{}},\ \textcolor{stringliteral}{"{}WIFI\_ERR"{}},\ \textcolor{stringliteral}{"{}CONFIG\_ERR"{}}],\ \textcolor{stringliteral}{"{}Priorité\ CONFIG\_ERR\ :\ LED\ rouge\ clignotante\ moyenne\ attendue"{}}), }
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ ([\textcolor{stringliteral}{"{}CAMPAGNE\_INACTIVE"{}},\ \textcolor{stringliteral}{"{}ETALONNAGE"{}}],\ \textcolor{stringliteral}{"{}Priorité\ ETALONNAGE\ :\ LEDs\ verte\ et\ orange\ alternées\ attendues"{}}), }
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ ([],\ \textcolor{stringliteral}{"{}Liste\ vide\ :\ toutes\ les\ LEDs\ doivent\ être\ éteintes"{}}) }
+\DoxyCodeLine{00238\ \ \ \ \ ] }
+\DoxyCodeLine{00239\  }
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keywordflow}{for}\ codes,\ description\ \textcolor{keywordflow}{in}\ tests: }
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}afficheur.afficherCodePrioritaire(codesActifs)"{}}, }
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}codesActifs"{}}:\ codes, }
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}PRIORITES\_CODES"{}}:\ AfficheurLED.PRIORITES\_CODES }
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00248\  }
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ afficheur.afficherCodePrioritaire(codes) }
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ afficher\_attributs\_afficheur(afficheur,\ f\textcolor{stringliteral}{"{}attributs\ après\ afficherCodePrioritaire(\{codes\})"{}}) }
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ pause(description,\ DUREE\_ANIMATION\ \textcolor{keywordflow}{if}\ codes\ \textcolor{keywordflow}{else}\ 1) }
+\DoxyCodeLine{00252\  }
+\DoxyCodeLine{00253\  }
+
+\end{DoxyCode}
+
+
+\label{namespacetest__afficheur_l_e_d__materiel_doc-var-members}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a40501a94850f8d4e00bb4a68e88fd40d}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!DUREE\_ANIMATION@{DUREE\_ANIMATION}}
+\index{DUREE\_ANIMATION@{DUREE\_ANIMATION}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{DUREE\_ANIMATION}{DUREE\_ANIMATION}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a40501a94850f8d4e00bb4a68e88fd40d} 
+int test\+\_\+afficheur\+LED\+\_\+materiel.\+DUREE\+\_\+\+ANIMATION = 5}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00038}{38}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a3826ddbfd585927604491e664a353c98}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!DUREE\_ETAT\_FIXE@{DUREE\_ETAT\_FIXE}}
+\index{DUREE\_ETAT\_FIXE@{DUREE\_ETAT\_FIXE}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{DUREE\_ETAT\_FIXE}{DUREE\_ETAT\_FIXE}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a3826ddbfd585927604491e664a353c98} 
+int test\+\_\+afficheur\+LED\+\_\+materiel.\+DUREE\+\_\+\+ETAT\+\_\+\+FIXE = 2}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00037}{37}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_aac01ac17e5ae82d24008b1ee63e6406f}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!FICHIER\_LEDS@{FICHIER\_LEDS}}
+\index{FICHIER\_LEDS@{FICHIER\_LEDS}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{FICHIER\_LEDS}{FICHIER\_LEDS}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_aac01ac17e5ae82d24008b1ee63e6406f} 
+str test\+\_\+afficheur\+LED\+\_\+materiel.\+FICHIER\+\_\+\+LEDS = \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_ac447d5669e6209f0fc4d428225d9960a}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}config"{} /\+ "{}leds\+\_\+config.\+json"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00035}{35}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_a51f4375d26ea402ad862be8a3e8b2d2e}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!REPERTOIRE\_MODULES@{REPERTOIRE\_MODULES}}
+\index{REPERTOIRE\_MODULES@{REPERTOIRE\_MODULES}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_MODULES}{REPERTOIRE\_MODULES}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_a51f4375d26ea402ad862be8a3e8b2d2e} 
+str test\+\_\+afficheur\+LED\+\_\+materiel.\+REPERTOIRE\+\_\+\+MODULES = \doxymbox{\hyperlink{namespacetest__afficheur_l_e_d__materiel_ac447d5669e6209f0fc4d428225d9960a}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}modules"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00028}{28}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_ac447d5669e6209f0fc4d428225d9960a}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}}
+\index{REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_PROJET}{REPERTOIRE\_PROJET}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_ac447d5669e6209f0fc4d428225d9960a} 
+test\+\_\+afficheur\+LED\+\_\+materiel.\+REPERTOIRE\+\_\+\+PROJET = REPERTOIRE\+\_\+\+SCRIPT.\+parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00027}{27}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__afficheur_l_e_d__materiel_abbc0c443e88ef22126004b24e2079c43}\index{test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}!REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}}
+\index{REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}!test\_afficheurLED\_materiel@{test\_afficheurLED\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_SCRIPT}{REPERTOIRE\_SCRIPT}}
+{\footnotesize\ttfamily \label{namespacetest__afficheur_l_e_d__materiel_abbc0c443e88ef22126004b24e2079c43} 
+test\+\_\+afficheur\+LED\+\_\+materiel.\+REPERTOIRE\+\_\+\+SCRIPT = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source_l00026}{26}} du fichier \doxymbox{\hyperlink{test__afficheur_l_e_d__materiel_8py_source}{test\+\_\+afficheur\+LED\+\_\+materiel.\+py}}.
+

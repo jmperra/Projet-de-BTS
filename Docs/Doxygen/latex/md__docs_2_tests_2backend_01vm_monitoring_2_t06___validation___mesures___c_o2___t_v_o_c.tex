@@ -1,0 +1,254 @@
+\chapter{T06 — Validation des mesures CO2 /\+ TVOC }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c}\index{T06 — Validation des mesures CO2 / TVOC@{T06 — Validation des mesures CO2 / TVOC}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3440}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3440}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3441}{}\doxysection{\texorpdfstring{1. Objectif}{1. Objectif}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3441}
+Vérifier que le service {\ttfamily qaimonitor-\/mesures.\+service} n’insère dans Maria\+DB que des mesures MQTT valides.
+
+Les contrôles portent sur :\+
+
+
+\begin{DoxyItemize}
+\item les bornes CO2 ;
+\item les bornes TVOC ;
+\item les champs obligatoires ;
+\item le format JSON ;
+\item la taille du payload ;
+\item la cohérence générale du message MQTT.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3443}{}\doxysection{\texorpdfstring{2. Prérequis}{2. Prérequis}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3443}
+Services actifs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Chargement des variables MQTT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{set\ -\/a}
+\DoxyCodeLine{source\ /opt/qaimonitor/scripts/config/.env}
+\DoxyCodeLine{set\ +a}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3445}{}\doxysection{\texorpdfstring{3. Point de référence avant tests}{3. Point de référence avant tests}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3445}
+Relever le dernier identifiant de mesure avant les injections :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ MAX(id\_mesure)\ \textcolor{keyword}{AS}\ dernier\_id\_avant\_test}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure;}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3447}{}\doxysection{\texorpdfstring{4. Tests}{4. Tests}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3447}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3448}{}\doxysection{\texorpdfstring{4.\+1 Mesure valide}{4.\+1 Mesure valide}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3448}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3449}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3449}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T18:00:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:650,"{}tvoc"{}:220\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3450}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3450}
+Enregistrement ajouté\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3451}{}\doxysubsection{\texorpdfstring{Réalisation}{Réalisation}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3451}
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT MAX(id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test FROM mesure; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4317 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)
+
+root@qai:\+/\+opt/\+qai\# mosquitto\+\_\+pub -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} -\/t "{}qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T18:\+00:\+00+00:\+00"{},"{}mac"{}:\+"{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{},"{}mac\+\_\+topic"{}:\+"{}\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{},"{}campagne\+\_\+id"{}:\+7,"{}co2"{}:\+650,"{}tvoc"{}:\+220\}\textquotesingle{}
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT MAX(id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test FROM mesure; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4318 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)
+
+Enregistrement ajouté\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3452}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3452}
+Etape 4.\+1 OK
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3454}{}\doxysection{\texorpdfstring{4.\+2 CO2 trop bas}{4.\+2 CO2 trop bas}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3454}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3455}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3455}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T18:01:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:-\/10,"{}tvoc"{}:220\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3456}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3456}
+Message rejeté, aucune insertion.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3458}{}\doxysubsection{\texorpdfstring{Réalisation}{Réalisation}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3458}
+root@qai:\+/\+opt/\+qai\# mosquitto\+\_\+pub -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} -\/t "{}qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T18:\+01:\+00+00:\+00"{},"{}mac"{}:\+"{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{},"{}mac\+\_\+topic"{}:\+"{}\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{},"{}campagne\+\_\+id"{}:\+7,"{}co2"{}:\+-\/10,"{}tvoc"{}:\+220\}\textquotesingle{}
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT MAX(id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test FROM mesure; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4318 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)
+
+pas d\textquotesingle{}enregistrement ajouté\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3459}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3459}
+Etape 4.\+2 validé\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3460}{}\doxysection{\texorpdfstring{4.\+3 CO2 trop haut}{4.\+3 CO2 trop haut}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3460}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3461}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3461}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T18:02:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:999999,"{}tvoc"{}:220\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3462}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3462}
+Message rejeté, aucune insertion.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3464}{}\doxysubsection{\texorpdfstring{Réalisation}{Réalisation}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3464}
+root@qai:\+/\+opt/\+qai\# mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{} \textbackslash{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T18:\+02:\+00+00:\+00"{},"{}mac"{}:\+"{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{},"{}mac\+\_\+topic"{}:\+"{}\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{},"{}campagne\+\_\+id"{}:\+7,"{}co2"{}:\+999999,"{}tvoc"{}:\+220\}\textquotesingle{} root@qai:\+/\+opt/\+qai\#
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT MAX(id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test FROM mesure; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4318 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)
+
+pas d\textquotesingle{}enregistrement ajouté\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3465}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3465}
+Etape 4.\+3 validé\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3466}{}\doxysection{\texorpdfstring{4.\+4 TVOC invalide}{4.\+4 TVOC invalide}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3466}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3467}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3467}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T18:03:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:650,"{}tvoc"{}:-\/500\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3468}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3468}
+Message rejeté, aucune insertion.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3470}{}\doxysubsection{\texorpdfstring{Réalisation}{Réalisation}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3470}
+root@qai:\+/\+opt/\+qai\# mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{} \textbackslash{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T18:\+03:\+00+00:\+00"{},"{}mac"{}:\+"{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{},"{}mac\+\_\+topic"{}:\+"{}\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{},"{}campagne\+\_\+id"{}:\+7,"{}co2"{}:\+650,"{}tvoc"{}:\+-\/500\}\textquotesingle{} root@qai:\+/\+opt/\+qai\#
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT MAX(id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test FROM mesure; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4318 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)
+
+pas d\textquotesingle{}enregistrement ajouté\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3471}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3471}
+Etape 4.\+4 validé\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3472}{}\doxysection{\texorpdfstring{4.\+5 Champ manquant}{4.\+5 Champ manquant}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3472}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3473}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3473}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T18:04:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}campagne\_id"{}:7,"{}co2"{}:650\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3474}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3474}
+Message rejeté.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3476}{}\doxysubsection{\texorpdfstring{Réalisation}{Réalisation}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3476}
+root@qai:\+/\+opt/\+qai\# mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{} \textbackslash{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T18:\+04:\+00+00:\+00"{},"{}mac"{}:\+"{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{},"{}campagne\+\_\+id"{}:\+7,"{}co2"{}:\+650\}\textquotesingle{} root@qai:\+/\+opt/\+qai\#
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT MAX(id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test FROM mesure; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4318 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)
+
+pas d\textquotesingle{}enregistrement ajouté\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3477}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3477}
+Etape 4.\+5 validé\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3478}{}\doxysection{\texorpdfstring{4.\+6 JSON invalide}{4.\+6 JSON invalide}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3478}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3479}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3479}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T18:05:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},INVALID\_JSON\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3480}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3480}
+Message ignoré.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3482}{}\doxysubsection{\texorpdfstring{Réalisation}{Réalisation}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3482}
+root@qai:\+/\+opt/\+qai\# mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{} \textbackslash{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T18:\+05:\+00+00:\+00"{},"{}mac"{}:\+"{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{},INVALID\+\_\+\+JSON\}\textquotesingle{}
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT MAX(id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test FROM mesure; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4318 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)
+
+pas d\textquotesingle{}enregistrement ajouté\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3483}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3483}
+Etape 4.\+6 validé\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3484}{}\doxysection{\texorpdfstring{4.\+7 Payload trop gros}{4.\+7 Payload trop gros}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3484}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3485}{}\doxysubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3485}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python3\ -\/c\ 'print("{}\{\(\backslash\)"{}data\(\backslash\)"{}:\(\backslash\)"{}"{}\ +\ "{}A"{}*20000\ +\ "{}\(\backslash\)"{}\}"{})'\ >\ payload.txt}
+\DoxyCodeLine{}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/f\ payload.txt}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3486}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3486}
+Payload rejeté ou ignoré.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3488}{}\doxysubsection{\texorpdfstring{Réalisation}{Réalisation}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3488}
+root@qai:\+/\+opt/\+qai\# python3 -\/c \textquotesingle{}print("{}\{\textbackslash{}"{}data\textbackslash{}"{}:\+\textbackslash{}"{}"{} + "{}\+A"{}\texorpdfstring{$\ast$}{*}20000 + "{}\textbackslash{}"{}\}"{})\textquotesingle{} \texorpdfstring{$>$}{>} payload.\+txt
+
+mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{} \textbackslash{} -\/f payload.\+txt root@qai:\+/\+opt/\+qai\#
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT MAX(id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test FROM mesure; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4318 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)
+
+pas d\textquotesingle{}enregistrement ajouté\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3489}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3489}
+Etape 4.\+7 validé\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3490}{}\doxysection{\texorpdfstring{6. Critères de réussite}{6. Critères de réussite}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3490}
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item seule la mesure valide est insérée ;
+\item les payloads invalides sont rejetés ;
+\item aucun crash n’apparaît dans les logs ;
+\item le service MQTT reste actif ;
+\item Maria\+DB ne contient aucune valeur aberrante injectée.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3492}{}\doxysection{\texorpdfstring{7. Résultat global}{7. Résultat global}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c_autotoc_md3492}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Test réalisé par  &JMP  \\
+Date  &\\
+Résultat global  &OK  \\
+Observations  &\\
+\end{DoxyTable}

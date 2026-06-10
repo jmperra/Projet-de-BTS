@@ -1,0 +1,55 @@
+\doxysection{Référence du fichier Code/\+qai/\+scripts/\+services/\+mqtt\+\_\+service.py}
+\hypertarget{mqtt__service_8py}{}\label{mqtt__service_8py}\index{Code/qai/scripts/services/mqtt\_service.py@{Code/qai/scripts/services/mqtt\_service.py}}
+\doxysubsubsection*{Espaces de nommage}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespaceservices}{services}}
+\item 
+namespace \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service}{services.\+mqtt\+\_\+service}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a8d5eecf3881630368de87d9c9b820494}{services.\+mqtt\+\_\+service.\+afficher\+\_\+codes\+\_\+actifs}} ()
+\item 
+str \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a871d96be09a5aa356e9804df0e222ddd}{services.\+mqtt\+\_\+service.\+format\+\_\+hms}} (int secondes)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a3184e75d51d48d0a0935e8af28be981a}{services.\+mqtt\+\_\+service.\+client\+\_\+mqtt\+\_\+disponible}} ()
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_ab3f65678d1d817730cab0c481e6bb65f}{services.\+mqtt\+\_\+service.\+publier\+\_\+json}} (str topic, dict payload, int qos=1, bool attendre\+\_\+ack=False, float timeout\+\_\+s=5.\+0)
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a72f75fe2b4fa07fb7891353dbdc36bd5}{services.\+mqtt\+\_\+service.\+publier\+\_\+annonce}} ()
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_accbdfd8324146a95dcd413b0da667caa}{services.\+mqtt\+\_\+service.\+publier\+\_\+status}} ()
+\item 
+bool \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_af48875f69c4c4d647df2f0d18f27a81e}{services.\+mqtt\+\_\+service.\+publier\+\_\+mesure}} (int co2, int tvoc)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a7d7487e939659e789840423ba4a66871}{services.\+mqtt\+\_\+service.\+traiter\+\_\+configuration}} (dict donnees)
+\item 
+None \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a84b4064953ba3345a27d792869005d58}{services.\+mqtt\+\_\+service.\+traiter\+\_\+commande}} (dict donnees)
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a949893d11d541c2355849d230bbc3317}{services.\+mqtt\+\_\+service.\+on\+\_\+connect}} (client\+\_\+mqtt, userdata, flags, reason\+\_\+code, properties=None)
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_ab31f1722bb0183ff266d5c8bfbf0fe73}{services.\+mqtt\+\_\+service.\+on\+\_\+disconnect}} (client\+\_\+mqtt, userdata, disconnect\+\_\+flags, reason\+\_\+code, properties=None)
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_ae1878ea18e9593aafcf8ab923dd5916a}{services.\+mqtt\+\_\+service.\+on\+\_\+message}} (client\+\_\+mqtt, userdata, msg)
+\item 
+mqtt.\+Client \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a975ca11d0b0e51f104520c4c4228460f}{services.\+mqtt\+\_\+service.\+initialiser\+\_\+mqtt}} (dict contexte, dict config)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_ac540d96abcf3e8d0982e3cf1b81ac0cd}{services.\+mqtt\+\_\+service.\+CLIENT\+\_\+\+MQTT}} = None
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_af5fc18a49e706941941f493b9652a337}{services.\+mqtt\+\_\+service.\+TOPIC\+\_\+\+CONFIG}} = None
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a7dcd85254215060b222c918b9451b7aa}{services.\+mqtt\+\_\+service.\+TOPIC\+\_\+\+COMMANDE}} = None
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_ae1ae7bc2896fb52cd00203d034928ee8}{services.\+mqtt\+\_\+service.\+TOPIC\+\_\+\+STATUS}} = None
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a288e51636f8a10f17d1f5702238cde30}{services.\+mqtt\+\_\+service.\+TOPIC\+\_\+\+MESURES}} = None
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a5dd640f3f1c22f711e66b958c4dcdd65}{services.\+mqtt\+\_\+service.\+CONTEXTE}} = None
+\item 
+\doxymbox{\hyperlink{namespaceservices_1_1mqtt__service_a647e86053b2afea0ba2e011d392910f2}{services.\+mqtt\+\_\+service.\+CONFIG}} = None
+\end{DoxyCompactItemize}

@@ -1,0 +1,320 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage qai\+\_\+common.\+mqtt\+\_\+client}
+\hypertarget{namespaceqai__common_1_1mqtt__client}{}\label{namespaceqai__common_1_1mqtt__client}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a0a16f0fa58d6f1f8be06b6a789074412}{verifier\+\_\+certificat\+\_\+mqtt}} ()
+\item 
+mqtt.\+Client \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a159a38a4edda5708658ad46517cb2581}{creer\+\_\+client\+\_\+mqtt}} (str client\+\_\+id)
+\item 
+None \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_acc4986415895cc8fa05e254edfae698d}{connecter\+\_\+client\+\_\+mqtt}} (mqtt.\+Client client)
+\item 
+bool \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a20613f9ef464e4200be96758628488c2}{publier\+\_\+json}} (mqtt.\+Client client, str topic, dict payload, int\texorpdfstring{$\vert$}{|}None taille\+\_\+max=None, bool attendre\+\_\+ack=True)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a1507252f4b1eb4ef513a2577b797201b}{MQTT\+\_\+\+BROKER}} = lire\+\_\+env("{}MQTT\+\_\+\+BROKER"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a48bd161f7b04062667c59d0406dea399}{MQTT\+\_\+\+PORT}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+PORT"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a219ae4b97c53c61726682683777248d4}{MQTT\+\_\+\+USER}} = lire\+\_\+env("{}MQTT\+\_\+\+USER"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a40a9ab22c98b200d9dd983e93d021e75}{MQTT\+\_\+\+PASSWORD}} = lire\+\_\+env("{}MQTT\+\_\+\+PASSWORD"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ac7464ce6c45b81f9914cff4dfd27d311}{MQTT\+\_\+\+CERT}} = lire\+\_\+env("{}MQTT\+\_\+\+CERT"{})
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ad379294e5c2c65da0a37acfa1c8deafe}{MQTT\+\_\+\+KEEPALIVE}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+KEEPALIVE"{}, 10)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_afc4c3da0c54cb8dcb53efcc0888baf86}{MQTT\+\_\+\+QOS}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+QOS"{}, 0)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a7f31d1bbbc984645c406d968bff14251}{MQTT\+\_\+\+PUBLISH\+\_\+\+TIMEOUT}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+PUBLISH\+\_\+\+TIMEOUT"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ac9417773e414e40ad4fd67626709a080}{MQTT\+\_\+\+RECONNECT\+\_\+\+MIN\+\_\+\+DELAY}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+RECONNECT\+\_\+\+MIN\+\_\+\+DELAY"{}, 1)
+\item 
+\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ad06399cfdfac734bfc43e5985b3dd068}{MQTT\+\_\+\+RECONNECT\+\_\+\+MAX\+\_\+\+DELAY}} = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+RECONNECT\+\_\+\+MAX\+\_\+\+DELAY"{}, \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ac9417773e414e40ad4fd67626709a080}{MQTT\+\_\+\+RECONNECT\+\_\+\+MIN\+\_\+\+DELAY}})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file mqtt_client.py
+@brief Création centralisée des clients MQTT TLS QAI Monitor.
+
+@details
+Ce module prépare un client paho-mqtt avec TLS, authentification, keepalive,
+délais de reconnexion et paramètres communs issus du fichier .env. Il fournit
+aussi une fonction commune pour publier des objets JSON sur MQTT.
+\end{DoxyVerb}
+ 
+
+\label{namespaceqai__common_1_1mqtt__client_doc-func-members}
+\Hypertarget{namespaceqai__common_1_1mqtt__client_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespaceqai__common_1_1mqtt__client_acc4986415895cc8fa05e254edfae698d}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!connecter\_client\_mqtt@{connecter\_client\_mqtt}}
+\index{connecter\_client\_mqtt@{connecter\_client\_mqtt}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{connecter\_client\_mqtt()}{connecter\_client\_mqtt()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_acc4986415895cc8fa05e254edfae698d} 
+ None connecter\+\_\+client\+\_\+mqtt (\begin{DoxyParamCaption}\item[{mqtt.\+Client}]{client}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Connecte un client MQTT au broker configuré.
+
+@param client Client paho-mqtt déjà configuré.
+@throws OSError Si la connexion réseau échoue.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00061}{61}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00061\ \textcolor{keyword}{def\ }connecter\_client\_mqtt(client:\ mqtt.Client)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00063\ \textcolor{stringliteral}{\ \ \ \ @brief\ Connecte\ un\ client\ MQTT\ au\ broker\ configuré.}}
+\DoxyCodeLine{00064\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00065\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ paho-\/mqtt\ déjà\ configuré.}}
+\DoxyCodeLine{00066\ \textcolor{stringliteral}{\ \ \ \ @throws\ OSError\ Si\ la\ connexion\ réseau\ échoue.}}
+\DoxyCodeLine{00067\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ client.connect(MQTT\_BROKER,\ MQTT\_PORT,\ MQTT\_KEEPALIVE)}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1mqtt__client_a159a38a4edda5708658ad46517cb2581}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!creer\_client\_mqtt@{creer\_client\_mqtt}}
+\index{creer\_client\_mqtt@{creer\_client\_mqtt}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{creer\_client\_mqtt()}{creer\_client\_mqtt()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_a159a38a4edda5708658ad46517cb2581} 
+ mqtt.\+Client creer\+\_\+client\+\_\+mqtt (\begin{DoxyParamCaption}\item[{str}]{client\+\_\+id}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Crée un client MQTT TLS configuré pour QAI Monitor.
+
+@param client_id Identifiant MQTT unique du service.
+@return Client paho-mqtt configuré mais non connecté.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00045}{45}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00045\ \textcolor{keyword}{def\ }creer\_client\_mqtt(client\_id:\ str)\ -\/>\ mqtt.Client:}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00047\ \textcolor{stringliteral}{\ \ \ \ @brief\ Crée\ un\ client\ MQTT\ TLS\ configuré\ pour\ QAI\ Monitor.}}
+\DoxyCodeLine{00048\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00049\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_id\ Identifiant\ MQTT\ unique\ du\ service.}}
+\DoxyCodeLine{00050\ \textcolor{stringliteral}{\ \ \ \ @return\ Client\ paho-\/mqtt\ configuré\ mais\ non\ connecté.}}
+\DoxyCodeLine{00051\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ verifier\_certificat\_mqtt()}
+\DoxyCodeLine{00054\ \ \ \ \ client\ =\ mqtt.Client(callback\_api\_version=mqtt.CallbackAPIVersion.VERSION2,\ client\_id=client\_id,\ protocol=mqtt.MQTTv311)}
+\DoxyCodeLine{00055\ \ \ \ \ client.username\_pw\_set(MQTT\_USER,\ MQTT\_PASSWORD)}
+\DoxyCodeLine{00056\ \ \ \ \ client.tls\_set(ca\_certs=MQTT\_CERT)}
+\DoxyCodeLine{00057\ \ \ \ \ client.reconnect\_delay\_set(min\_delay=MQTT\_RECONNECT\_MIN\_DELAY,\ max\_delay=MQTT\_RECONNECT\_MAX\_DELAY)}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordflow}{return}\ client}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1mqtt__client_a20613f9ef464e4200be96758628488c2}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!publier\_json@{publier\_json}}
+\index{publier\_json@{publier\_json}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{publier\_json()}{publier\_json()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_a20613f9ef464e4200be96758628488c2} 
+ bool publier\+\_\+json (\begin{DoxyParamCaption}\item[{mqtt.\+Client}]{client}{, }\item[{str}]{topic}{, }\item[{dict}]{payload}{, }\item[{int \texorpdfstring{$\vert$}{|} None }]{taille\+\_\+max}{ = {\ttfamily None}, }\item[{bool }]{attendre\+\_\+ack}{ = {\ttfamily True}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Publie un dictionnaire Python sous forme JSON sur un topic MQTT.
+
+@param client Client MQTT connecté.
+@param topic Topic MQTT cible.
+@param payload Données à sérialiser en JSON.
+@param taille_max Taille maximale autorisée pour le message sérialisé.
+@param attendre_ack True pour attendre la confirmation de publication.
+@return True si la publication est acceptée et confirmée, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00072}{72}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00072\ \textcolor{keyword}{def\ }publier\_json(client:\ mqtt.Client,\ topic:\ str,\ payload:\ dict,\ taille\_max:\ int\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None},\ attendre\_ack:\ bool\ =\ \textcolor{keyword}{True})\ -\/>\ bool:}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{\ \ \ \ @brief\ Publie\ un\ dictionnaire\ Python\ sous\ forme\ JSON\ sur\ un\ topic\ MQTT.}}
+\DoxyCodeLine{00075\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00076\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ MQTT\ connecté.}}
+\DoxyCodeLine{00077\ \textcolor{stringliteral}{\ \ \ \ @param\ topic\ Topic\ MQTT\ cible.}}
+\DoxyCodeLine{00078\ \textcolor{stringliteral}{\ \ \ \ @param\ payload\ Données\ à\ sérialiser\ en\ JSON.}}
+\DoxyCodeLine{00079\ \textcolor{stringliteral}{\ \ \ \ @param\ taille\_max\ Taille\ maximale\ autorisée\ pour\ le\ message\ sérialisé.}}
+\DoxyCodeLine{00080\ \textcolor{stringliteral}{\ \ \ \ @param\ attendre\_ack\ True\ pour\ attendre\ la\ confirmation\ de\ publication.}}
+\DoxyCodeLine{00081\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ la\ publication\ est\ acceptée\ et\ confirmée,\ False\ sinon.}}
+\DoxyCodeLine{00082\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{if}\ client\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ client.is\_connected():}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ client\ non\ connecté"{}})}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ topic:}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ topic\ vide"{}})}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(payload,\ dict):}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ payload\ JSON\ objet\ attendu"{}})}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ message\ =\ json.dumps(payload,\ ensure\_ascii=\textcolor{keyword}{False})}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError)\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ payload\ non\ sérialisable\ (\{erreur\})"{}})}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordflow}{if}\ taille\_max\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ len(message.encode(\textcolor{stringliteral}{"{}utf-\/8"{}}))\ >\ taille\_max:}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ payload\ trop\ volumineux"{}})}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ info\ =\ client.publish(topic,\ message,\ qos=MQTT\_QOS)}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordflow}{if}\ info.rc\ !=\ mqtt.MQTT\_ERR\_SUCCESS:}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ sur\ \{topic\},\ rc=\{info.rc\}"{}})}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordflow}{if}\ attendre\_ack:}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ info.wait\_for\_publish(timeout=MQTT\_PUBLISH\_TIMEOUT)}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ info.is\_published():}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Publication\ non\ confirmée\ :\ \{topic\}"{}})}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True}}
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1mqtt__client_a0a16f0fa58d6f1f8be06b6a789074412}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!verifier\_certificat\_mqtt@{verifier\_certificat\_mqtt}}
+\index{verifier\_certificat\_mqtt@{verifier\_certificat\_mqtt}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{verifier\_certificat\_mqtt()}{verifier\_certificat\_mqtt()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_a0a16f0fa58d6f1f8be06b6a789074412} 
+ None verifier\+\_\+certificat\+\_\+mqtt (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie l'existence du certificat TLS MQTT.
+
+@throws RuntimeError Si le certificat est introuvable.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00034}{34}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00034\ \textcolor{keyword}{def\ }verifier\_certificat\_mqtt()\ -\/>\ None:}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00036\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ l'existence\ du\ certificat\ TLS\ MQTT.}}
+\DoxyCodeLine{00037\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00038\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ le\ certificat\ est\ introuvable.}}
+\DoxyCodeLine{00039\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ MQTT\_CERT\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ Path(MQTT\_CERT).exists():}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Certificat\ MQTT\ introuvable\ :\ \{MQTT\_CERT\}"{}})}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ }
+
+\end{DoxyCode}
+
+
+\label{namespaceqai__common_1_1mqtt__client_doc-var-members}
+\Hypertarget{namespaceqai__common_1_1mqtt__client_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespaceqai__common_1_1mqtt__client_a1507252f4b1eb4ef513a2577b797201b}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_BROKER@{MQTT\_BROKER}}
+\index{MQTT\_BROKER@{MQTT\_BROKER}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_BROKER}{MQTT\_BROKER}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_a1507252f4b1eb4ef513a2577b797201b} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+BROKER = lire\+\_\+env("{}MQTT\+\_\+\+BROKER"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00022}{22}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1mqtt__client_ac7464ce6c45b81f9914cff4dfd27d311}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_CERT@{MQTT\_CERT}}
+\index{MQTT\_CERT@{MQTT\_CERT}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_CERT}{MQTT\_CERT}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_ac7464ce6c45b81f9914cff4dfd27d311} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+CERT = lire\+\_\+env("{}MQTT\+\_\+\+CERT"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00026}{26}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1mqtt__client_ad379294e5c2c65da0a37acfa1c8deafe}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_KEEPALIVE@{MQTT\_KEEPALIVE}}
+\index{MQTT\_KEEPALIVE@{MQTT\_KEEPALIVE}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_KEEPALIVE}{MQTT\_KEEPALIVE}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_ad379294e5c2c65da0a37acfa1c8deafe} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+KEEPALIVE = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+KEEPALIVE"{}, 10)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00027}{27}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1mqtt__client_a40a9ab22c98b200d9dd983e93d021e75}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_PASSWORD@{MQTT\_PASSWORD}}
+\index{MQTT\_PASSWORD@{MQTT\_PASSWORD}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_PASSWORD}{MQTT\_PASSWORD}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_a40a9ab22c98b200d9dd983e93d021e75} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+PASSWORD = lire\+\_\+env("{}MQTT\+\_\+\+PASSWORD"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00025}{25}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1mqtt__client_a48bd161f7b04062667c59d0406dea399}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_PORT@{MQTT\_PORT}}
+\index{MQTT\_PORT@{MQTT\_PORT}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_PORT}{MQTT\_PORT}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_a48bd161f7b04062667c59d0406dea399} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+PORT = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+PORT"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00023}{23}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1mqtt__client_a7f31d1bbbc984645c406d968bff14251}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_PUBLISH\_TIMEOUT@{MQTT\_PUBLISH\_TIMEOUT}}
+\index{MQTT\_PUBLISH\_TIMEOUT@{MQTT\_PUBLISH\_TIMEOUT}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_PUBLISH\_TIMEOUT}{MQTT\_PUBLISH\_TIMEOUT}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_a7f31d1bbbc984645c406d968bff14251} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+PUBLISH\+\_\+\+TIMEOUT = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+PUBLISH\+\_\+\+TIMEOUT"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00029}{29}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1mqtt__client_afc4c3da0c54cb8dcb53efcc0888baf86}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_QOS@{MQTT\_QOS}}
+\index{MQTT\_QOS@{MQTT\_QOS}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_QOS}{MQTT\_QOS}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_afc4c3da0c54cb8dcb53efcc0888baf86} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+QOS = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+QOS"{}, 0)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00028}{28}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1mqtt__client_ad06399cfdfac734bfc43e5985b3dd068}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_RECONNECT\_MAX\_DELAY@{MQTT\_RECONNECT\_MAX\_DELAY}}
+\index{MQTT\_RECONNECT\_MAX\_DELAY@{MQTT\_RECONNECT\_MAX\_DELAY}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_RECONNECT\_MAX\_DELAY}{MQTT\_RECONNECT\_MAX\_DELAY}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_ad06399cfdfac734bfc43e5985b3dd068} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+RECONNECT\+\_\+\+MAX\+\_\+\+DELAY = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+RECONNECT\+\_\+\+MAX\+\_\+\+DELAY"{}, \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ac9417773e414e40ad4fd67626709a080}{MQTT\+\_\+\+RECONNECT\+\_\+\+MIN\+\_\+\+DELAY}})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00031}{31}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1mqtt__client_ac9417773e414e40ad4fd67626709a080}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_RECONNECT\_MIN\_DELAY@{MQTT\_RECONNECT\_MIN\_DELAY}}
+\index{MQTT\_RECONNECT\_MIN\_DELAY@{MQTT\_RECONNECT\_MIN\_DELAY}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_RECONNECT\_MIN\_DELAY}{MQTT\_RECONNECT\_MIN\_DELAY}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_ac9417773e414e40ad4fd67626709a080} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+RECONNECT\+\_\+\+MIN\+\_\+\+DELAY = lire\+\_\+env\+\_\+int("{}MQTT\+\_\+\+RECONNECT\+\_\+\+MIN\+\_\+\+DELAY"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00030}{30}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1mqtt__client_a219ae4b97c53c61726682683777248d4}\index{qai\_common.mqtt\_client@{qai\_common.mqtt\_client}!MQTT\_USER@{MQTT\_USER}}
+\index{MQTT\_USER@{MQTT\_USER}!qai\_common.mqtt\_client@{qai\_common.mqtt\_client}}
+\doxysubsubsection{\texorpdfstring{MQTT\_USER}{MQTT\_USER}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1mqtt__client_a219ae4b97c53c61726682683777248d4} 
+qai\+\_\+common.\+mqtt\+\_\+client.\+MQTT\+\_\+\+USER = lire\+\_\+env("{}MQTT\+\_\+\+USER"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{mqtt__client_8py_source_l00024}{24}} du fichier \doxymbox{\hyperlink{mqtt__client_8py_source}{mqtt\+\_\+client.\+py}}.
+

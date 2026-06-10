@@ -1,0 +1,871 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage test\+\_\+main\+\_\+integration\+\_\+materiel}
+\hypertarget{namespacetest__main__integration__materiel}{}\label{namespacetest__main__integration__materiel}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\+\_\+titre}} (str titre)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\+\_\+appel}} (str fonction, dict\texorpdfstring{$\vert$}{|}None attributs=None)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\+\_\+etat\+\_\+global}} (str contexte)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_afe8005cf0f27ad3150bd24495fd403b4}{afficher\+\_\+contexte}} (dict contexte, str titre)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a6686f36d6b3ebf41be6f71890c7f663d}{afficher\+\_\+config}} (dict config, str titre)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a3b662a8cb3f4bce7e6cad0f644cdd97d}{afficher\+\_\+mqtt\+\_\+service}} (str titre)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_ade286f82be59cac0f0fbae5f18ad7721}{reinitialiser\+\_\+etat\+\_\+global}} ()
+\item 
+\doxymbox{\hyperlink{namespacetest__main__integration__materiel_a2147194b1fd055c50846b62ac8f96026}{tester\+\_\+initialisation\+\_\+application}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_af3581e3e58b3242bb1a4a127d1601d2e}{tester\+\_\+afficher\+\_\+erreurs\+\_\+actives}} (dict contexte)
+\item 
+dict \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a80546b87a987662f11e02f1cf732a788}{preparer\+\_\+config\+\_\+test}} (dict config)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a5bcf315808f527eb4f22f4cc2d9d440e}{tester\+\_\+cycles\+\_\+manuels}} (dict contexte, dict config)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_ad49d7302c2de319713a9db3de61269ba}{tester\+\_\+sauvegarde\+\_\+baseline\+\_\+periodique}} ()
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_ac5239af37f742e58230b22a82984de97}{arreter\+\_\+mqtt}} (client\+\_\+mqtt)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a8b7d879a87e3eeeccb19db65d433f347}{eteindre\+\_\+leds}} (dict\texorpdfstring{$\vert$}{|}None contexte)
+\item 
+None \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacetest__main__integration__materiel_ad71e56764b97c6ced5e48069089dd565}{REPERTOIRE\+\_\+\+SCRIPT}} = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent
+\item 
+\doxymbox{\hyperlink{namespacetest__main__integration__materiel_a68bdc3bee85276b8a7abeb8ea973c2fd}{REPERTOIRE\+\_\+\+PROJET}} = REPERTOIRE\+\_\+\+SCRIPT.\+parent
+\item 
+str \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a086539e8d86095915bd243b93d16499e}{REPERTOIRE\+\_\+\+SERVICES}} = \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a68bdc3bee85276b8a7abeb8ea973c2fd}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}services"{}
+\item 
+str \doxymbox{\hyperlink{namespacetest__main__integration__materiel_ae449d169513e50b73ded31ffa78ddda5}{REPERTOIRE\+\_\+\+MODULES}} = \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a68bdc3bee85276b8a7abeb8ea973c2fd}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}modules"{}
+\item 
+int \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a14714aa8866b736b75329c7a30c33157}{NB\+\_\+\+CYCLES\+\_\+\+TEST}} = 2
+\item 
+int \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a384861a814912b906b8a779fdec86383}{FREQUENCE\+\_\+\+TEST\+\_\+S}} = 5
+\item 
+int \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a37e6fa06180cf3ffd4952a70f553ed02}{DELAI\+\_\+\+MQTT\+\_\+\+INIT\+\_\+S}} = 2
+\item 
+\doxymbox{\hyperlink{namespacetest__main__integration__materiel_a36b7f7482517ae7e083e043836e01cdb}{CLIENT\+\_\+\+MQTT}} = None
+\item 
+\doxymbox{\hyperlink{namespacetest__main__integration__materiel_a43a26551c623887ea5ae6c07c0ce4983}{CONTEXTE}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file test_main_integration_materiel.py
+@brief Test d'intégration matériel du fichier main.py.
+
+@details
+Ce script teste le point d'entrée principal du boîtier QAI sans lancer la boucle
+infinie. Il vérifie :
+- l'import de main.py ;
+- initialiser_application() ;
+- le contexte matériel créé ;
+- la configuration chargée ;
+- la connexion MQTT ;
+- la publication annonce/status réalisée par l'initialisation MQTT ;
+- afficher_erreurs_actives() ;
+- quelques cycles de mesure exécutés manuellement.
+
+Le test utilise le vrai matériel et publie réellement sur MQTT.
+
+Avant de lancer ce test, arrêter le service principal du boîtier pour éviter les
+conflits GPIO, I2C et MQTT.
+\end{DoxyVerb}
+ 
+
+\label{namespacetest__main__integration__materiel_doc-func-members}
+\Hypertarget{namespacetest__main__integration__materiel_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacetest__main__integration__materiel_a31ff58c67d1eba920702dd5eaf844a7d}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!afficher\_appel@{afficher\_appel}}
+\index{afficher\_appel@{afficher\_appel}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_appel()}{afficher\_appel()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a31ff58c67d1eba920702dd5eaf844a7d} 
+ None afficher\+\_\+appel (\begin{DoxyParamCaption}\item[{str}]{fonction}{, }\item[{dict \texorpdfstring{$\vert$}{|} None }]{attributs}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche une fonction appelée et ses informations.
+
+@param fonction Nom de la fonction appelée.
+@param attributs Paramètres, retours ou attributs à afficher.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00069}{69}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00069\ \textcolor{keyword}{def\ }afficher\_appel(fonction:\ str,\ attributs:\ dict\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00071\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ une\ fonction\ appelée\ et\ ses\ informations. }}
+\DoxyCodeLine{00072\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00073\ \textcolor{stringliteral}{\ \ \ \ @param\ fonction\ Nom\ de\ la\ fonction\ appelée. }}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{\ \ \ \ @param\ attributs\ Paramètres,\ retours\ ou\ attributs\ à\ afficher. }}
+\DoxyCodeLine{00075\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00076\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00077\  }
+\DoxyCodeLine{00078\ \ \ \ \ print() }
+\DoxyCodeLine{00079\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[APPEL]\ \{fonction\}"{}}) }
+\DoxyCodeLine{00080\  }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordflow}{if}\ attributs: }
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ nom,\ valeur\ \textcolor{keywordflow}{in}\ attributs.items(): }
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \{nom\}\ =\ \{valeur\}"{}}) }
+\DoxyCodeLine{00084\  }
+\DoxyCodeLine{00085\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_a6686f36d6b3ebf41be6f71890c7f663d}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!afficher\_config@{afficher\_config}}
+\index{afficher\_config@{afficher\_config}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_config()}{afficher\_config()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a6686f36d6b3ebf41be6f71890c7f663d} 
+ None afficher\+\_\+config (\begin{DoxyParamCaption}\item[{dict}]{config}{, }\item[{str}]{titre}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche la configuration métier utilisée par le test.
+
+@param config Configuration boîtier.
+@param titre Moment de l'affichage.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00147}{147}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00147\ \textcolor{keyword}{def\ }afficher\_config(config:\ dict,\ titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00149\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ la\ configuration\ métier\ utilisée\ par\ le\ test. }}
+\DoxyCodeLine{00150\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00151\ \textcolor{stringliteral}{\ \ \ \ @param\ config\ Configuration\ boîtier. }}
+\DoxyCodeLine{00152\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Moment\ de\ l'affichage. }}
+\DoxyCodeLine{00153\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00154\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00155\  }
+\DoxyCodeLine{00156\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ titre, }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}campagne\_id"{}}:\ config.get(\textcolor{stringliteral}{"{}campagne\_id"{}}), }
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}active"{}}:\ config.get(\textcolor{stringliteral}{"{}active"{}}), }
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}:\ config.get(\textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}), }
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}:\ config.get(\textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}), }
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}:\ config.get(\textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}) }
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00165\ \ \ \ \ ) }
+\DoxyCodeLine{00166\  }
+\DoxyCodeLine{00167\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_afe8005cf0f27ad3150bd24495fd403b4}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!afficher\_contexte@{afficher\_contexte}}
+\index{afficher\_contexte@{afficher\_contexte}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_contexte()}{afficher\_contexte()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_afe8005cf0f27ad3150bd24495fd403b4} 
+ None afficher\+\_\+contexte (\begin{DoxyParamCaption}\item[{dict}]{contexte}{, }\item[{str}]{titre}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche le contexte matériel retourné par main.initialiser_application().
+
+@param contexte Contexte matériel du boîtier.
+@param titre Moment de l'affichage.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00112}{112}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00112\ \textcolor{keyword}{def\ }afficher\_contexte(contexte:\ dict,\ titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00114\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ le\ contexte\ matériel\ retourné\ par\ main.initialiser\_application(). }}
+\DoxyCodeLine{00115\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00116\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel\ du\ boîtier. }}
+\DoxyCodeLine{00117\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Moment\ de\ l'affichage. }}
+\DoxyCodeLine{00118\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00119\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00120\  }
+\DoxyCodeLine{00121\ \ \ \ \ carte\ =\ contexte.get(\textcolor{stringliteral}{"{}carte"{}}) }
+\DoxyCodeLine{00122\ \ \ \ \ capteur\ =\ contexte.get(\textcolor{stringliteral}{"{}capteur"{}}) }
+\DoxyCodeLine{00123\ \ \ \ \ afficheur\ =\ contexte.get(\textcolor{stringliteral}{"{}afficheur"{}}) }
+\DoxyCodeLine{00124\  }
+\DoxyCodeLine{00125\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ titre, }
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cles"{}}:\ list(contexte.keys()), }
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac"{}}:\ contexte.get(\textcolor{stringliteral}{"{}mac"{}}), }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac\_topic"{}}:\ contexte.get(\textcolor{stringliteral}{"{}mac\_topic"{}}), }
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.interface"{}}:\ carte.getInterface()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.interface\_wifi"{}}:\ carte.getInterfaceWifi()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.ip"{}}:\ carte.getIP()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.estWifi"{}}:\ carte.estWifi()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.estConnecte"{}}:\ carte.estConnecte()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.qualiteSignalWifi"{}}:\ carte.qualiteSignalWifi()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.actif"{}}:\ capteur.estActif()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.eco2"{}}:\ capteur.getCO2()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.tvoc"{}}:\ capteur.getTVOC()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_eco2"{}}:\ capteur.getBaselineEco2()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_tvoc"{}}:\ capteur.getBaselineTvoc()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}afficheur.etatCourant"{}}:\ afficheur.etatCourant\ \textcolor{keywordflow}{if}\ afficheur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None} }
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00144\ \ \ \ \ ) }
+\DoxyCodeLine{00145\  }
+\DoxyCodeLine{00146\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!afficher\_etat\_global@{afficher\_etat\_global}}
+\index{afficher\_etat\_global@{afficher\_etat\_global}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_etat\_global()}{afficher\_etat\_global()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_aaa0b7a902bdc9096efe6f66d102dcd69} 
+ None afficher\+\_\+etat\+\_\+global (\begin{DoxyParamCaption}\item[{str}]{contexte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche le snapshot de l'état global.
+
+@param contexte Moment de l'affichage.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00086}{86}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00086\ \textcolor{keyword}{def\ }afficher\_etat\_global(contexte:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00088\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ le\ snapshot\ de\ l'état\ global. }}
+\DoxyCodeLine{00089\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00090\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Moment\ de\ l'affichage. }}
+\DoxyCodeLine{00091\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00092\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00093\  }
+\DoxyCodeLine{00094\ \ \ \ \ snapshot\ =\ etat.snapshot\_etat() }
+\DoxyCodeLine{00095\  }
+\DoxyCodeLine{00096\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ contexte, }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mesure\_active"{}}:\ snapshot[\textcolor{stringliteral}{"{}mesure\_active"{}}], }
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mqtt\_connecte"{}}:\ snapshot[\textcolor{stringliteral}{"{}mqtt\_connecte"{}}], }
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}:\ snapshot[\textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}], }
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etat\_etalonnage\_detail"{}}:\ snapshot[\textcolor{stringliteral}{"{}etat\_etalonnage\_detail"{}}], }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}progression\_etalonnage"{}}:\ snapshot[\textcolor{stringliteral}{"{}progression\_etalonnage"{}}], }
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}temps\_restant\_etalonnage\_s"{}}:\ snapshot[\textcolor{stringliteral}{"{}temps\_restant\_etalonnage\_s"{}}], }
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}status\_mesure"{}}:\ snapshot[\textcolor{stringliteral}{"{}status\_mesure"{}}], }
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}erreurs\_actives"{}}:\ snapshot[\textcolor{stringliteral}{"{}erreurs\_actives"{}}], }
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}codes\_led\_actifs"{}}:\ snapshot[\textcolor{stringliteral}{"{}codes\_led\_actifs"{}}] }
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00109\ \ \ \ \ ) }
+\DoxyCodeLine{00110\  }
+\DoxyCodeLine{00111\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_a3b662a8cb3f4bce7e6cad0f644cdd97d}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!afficher\_mqtt\_service@{afficher\_mqtt\_service}}
+\index{afficher\_mqtt\_service@{afficher\_mqtt\_service}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_mqtt\_service()}{afficher\_mqtt\_service()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a3b662a8cb3f4bce7e6cad0f644cdd97d} 
+ None afficher\+\_\+mqtt\+\_\+service (\begin{DoxyParamCaption}\item[{str}]{titre}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche les variables globales du service MQTT.
+
+@param titre Moment de l'affichage.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00168}{168}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00168\ \textcolor{keyword}{def\ }afficher\_mqtt\_service(titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00170\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ variables\ globales\ du\ service\ MQTT. }}
+\DoxyCodeLine{00171\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00172\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Moment\ de\ l'affichage. }}
+\DoxyCodeLine{00173\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00174\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00175\  }
+\DoxyCodeLine{00176\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ titre, }
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CLIENT\_MQTT"{}}:\ type(mqtt\_service.CLIENT\_MQTT).\_\_name\_\_\ \textcolor{keywordflow}{if}\ mqtt\_service.CLIENT\_MQTT\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CLIENT\_MQTT.is\_connected"{}}:\ mqtt\_service.CLIENT\_MQTT.is\_connected()\ \textcolor{keywordflow}{if}\ mqtt\_service.CLIENT\_MQTT\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}, }
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TOPIC\_CONFIG"{}}:\ mqtt\_service.TOPIC\_CONFIG, }
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TOPIC\_COMMANDE"{}}:\ mqtt\_service.TOPIC\_COMMANDE, }
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TOPIC\_STATUS"{}}:\ mqtt\_service.TOPIC\_STATUS, }
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TOPIC\_MESURES"{}}:\ mqtt\_service.TOPIC\_MESURES }
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00186\ \ \ \ \ ) }
+\DoxyCodeLine{00187\  }
+\DoxyCodeLine{00188\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_a499f25ed9e8922d9b82a1f69afc2782b}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!afficher\_titre@{afficher\_titre}}
+\index{afficher\_titre@{afficher\_titre}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{afficher\_titre()}{afficher\_titre()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a499f25ed9e8922d9b82a1f69afc2782b} 
+ None afficher\+\_\+titre (\begin{DoxyParamCaption}\item[{str}]{titre}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche un titre de section.
+
+@param titre Titre à afficher.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00055}{55}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00055\ \textcolor{keyword}{def\ }afficher\_titre(titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00057\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ titre\ de\ section. }}
+\DoxyCodeLine{00058\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00059\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Titre\ à\ afficher. }}
+\DoxyCodeLine{00060\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00061\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00062\  }
+\DoxyCodeLine{00063\ \ \ \ \ print() }
+\DoxyCodeLine{00064\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00065\ \ \ \ \ print(titre) }
+\DoxyCodeLine{00066\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80) }
+\DoxyCodeLine{00067\  }
+\DoxyCodeLine{00068\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_ac5239af37f742e58230b22a82984de97}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!arreter\_mqtt@{arreter\_mqtt}}
+\index{arreter\_mqtt@{arreter\_mqtt}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{arreter\_mqtt()}{arreter\_mqtt()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_ac5239af37f742e58230b22a82984de97} 
+ None arreter\+\_\+mqtt (\begin{DoxyParamCaption}\item[{}]{client\+\_\+mqtt}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Arrête proprement le client MQTT.
+
+@param client_mqtt Client MQTT.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00359}{359}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00359\ \textcolor{keyword}{def\ }arreter\_mqtt(client\_mqtt)\ -\/>\ None: }
+\DoxyCodeLine{00360\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00361\ \textcolor{stringliteral}{\ \ \ \ @brief\ Arrête\ proprement\ le\ client\ MQTT. }}
+\DoxyCodeLine{00362\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00363\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_mqtt\ Client\ MQTT. }}
+\DoxyCodeLine{00364\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00365\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00366\  }
+\DoxyCodeLine{00367\ \ \ \ \ \textcolor{keywordflow}{if}\ client\_mqtt\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00369\  }
+\DoxyCodeLine{00370\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}client\_mqtt.loop\_stop()"{}}) }
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ client\_mqtt.loop\_stop() }
+\DoxyCodeLine{00373\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[AVERTISSEMENT]\ loop\_stop\ impossible\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00375\  }
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00377\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}client\_mqtt.disconnect()"{}}) }
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ client\_mqtt.disconnect() }
+\DoxyCodeLine{00379\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[AVERTISSEMENT]\ disconnect\ impossible\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00381\  }
+\DoxyCodeLine{00382\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_a8b7d879a87e3eeeccb19db65d433f347}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!eteindre\_leds@{eteindre\_leds}}
+\index{eteindre\_leds@{eteindre\_leds}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{eteindre\_leds()}{eteindre\_leds()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a8b7d879a87e3eeeccb19db65d433f347} 
+ None eteindre\+\_\+leds (\begin{DoxyParamCaption}\item[{dict \texorpdfstring{$\vert$}{|} None}]{contexte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Éteint les LEDs.
+
+@param contexte Contexte matériel.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00383}{383}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00383\ \textcolor{keyword}{def\ }eteindre\_leds(contexte:\ dict\ |\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00385\ \textcolor{stringliteral}{\ \ \ \ @brief\ Éteint\ les\ LEDs. }}
+\DoxyCodeLine{00386\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00387\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel. }}
+\DoxyCodeLine{00388\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00389\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00390\  }
+\DoxyCodeLine{00391\ \ \ \ \ \textcolor{keywordflow}{if}\ contexte\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return} }
+\DoxyCodeLine{00393\  }
+\DoxyCodeLine{00394\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}contexte['afficheur'].eteindre()"{}}) }
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ contexte[\textcolor{stringliteral}{"{}afficheur"{}}].eteindre() }
+\DoxyCodeLine{00397\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[AVERTISSEMENT]\ Extinction\ LEDs\ impossible\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00399\  }
+\DoxyCodeLine{00400\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!main@{main}}
+\index{main@{main}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6} 
+ None \doxymbox{\hyperlink{namespacemain}{main}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lance le test d'intégration de main.py.
+
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00401}{401}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00401\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain}{main}}()\ -\/>\ None: }
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00403\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ le\ test\ d'intégration\ de\ main.py. }}
+\DoxyCodeLine{00404\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00405\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00406\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00407\  }
+\DoxyCodeLine{00408\ \ \ \ \ \textcolor{keyword}{global}\ CLIENT\_MQTT,\ CONTEXTE }
+\DoxyCodeLine{00409\  }
+\DoxyCodeLine{00410\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Démarrage\ test\ intégration\ main.py"{}}) }
+\DoxyCodeLine{00411\  }
+\DoxyCodeLine{00412\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ REPERTOIRE\_PROJET\ =\ \{REPERTOIRE\_PROJET\}"{}}) }
+\DoxyCodeLine{00413\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ REPERTOIRE\_SERVICES\ =\ \{REPERTOIRE\_SERVICES\}"{}}) }
+\DoxyCodeLine{00414\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ REPERTOIRE\_MODULES\ =\ \{REPERTOIRE\_MODULES\}"{}}) }
+\DoxyCodeLine{00415\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ NB\_CYCLES\_TEST\ =\ \{NB\_CYCLES\_TEST\}"{}}) }
+\DoxyCodeLine{00416\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ FREQUENCE\_TEST\_S\ =\ \{FREQUENCE\_TEST\_S\}"{}}) }
+\DoxyCodeLine{00417\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ QAI\_INTERVALLE\_STATUS\ =\ \{parametres.QAI\_INTERVALLE\_STATUS\}"{}}) }
+\DoxyCodeLine{00418\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ QAI\_INTERVALLE\_ATTENTE\ =\ \{parametres.QAI\_INTERVALLE\_ATTENTE\}"{}}) }
+\DoxyCodeLine{00419\  }
+\DoxyCodeLine{00420\ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ reinitialiser\_etat\_global() }
+\DoxyCodeLine{00422\  }
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ CLIENT\_MQTT,\ CONTEXTE,\ config\ =\ tester\_initialisation\_application() }
+\DoxyCodeLine{00424\  }
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ tester\_afficher\_erreurs\_actives(CONTEXTE) }
+\DoxyCodeLine{00426\  }
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ config\_test\ =\ preparer\_config\_test(config) }
+\DoxyCodeLine{00428\  }
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ tester\_sauvegarde\_baseline\_periodique() }
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ tester\_cycles\_manuels(CONTEXTE,\ config\_test) }
+\DoxyCodeLine{00431\  }
+\DoxyCodeLine{00432\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur: }
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ print() }
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Test\ intégration\ main.py\ interrompu\ :\ \{erreur\}"{}}) }
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ sys.exit(1) }
+\DoxyCodeLine{00436\  }
+\DoxyCodeLine{00437\ \ \ \ \ \textcolor{keywordflow}{finally}: }
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Nettoyage\ final"{}}) }
+\DoxyCodeLine{00439\  }
+\DoxyCodeLine{00440\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}: }
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \ \ \ \ mesure\_service.desactiver\_mesure() }
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception: }
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{pass} }
+\DoxyCodeLine{00444\  }
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ eteindre\_leds(CONTEXTE) }
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ arreter\_mqtt(CLIENT\_MQTT) }
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ reinitialiser\_etat\_global() }
+\DoxyCodeLine{00448\  }
+\DoxyCodeLine{00449\ \ \ \ \ print() }
+\DoxyCodeLine{00450\ \ \ \ \ print(\textcolor{stringliteral}{"{}[FIN]\ Test\ intégration\ main.py\ terminé."{}}) }
+\DoxyCodeLine{00451\  }
+\DoxyCodeLine{00452\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_a80546b87a987662f11e02f1cf732a788}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!preparer\_config\_test@{preparer\_config\_test}}
+\index{preparer\_config\_test@{preparer\_config\_test}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{preparer\_config\_test()}{preparer\_config\_test()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a80546b87a987662f11e02f1cf732a788} 
+ dict preparer\+\_\+config\+\_\+test (\begin{DoxyParamCaption}\item[{dict}]{config}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Prépare une configuration courte pour le test.
+
+@details
+Le fichier config_boitier.json n'est pas modifié. Une copie mémoire est
+créée pour éviter d'altérer la configuration réelle du boîtier.
+
+@param config Configuration chargée par main.
+@return Configuration de test.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00271}{271}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00271\ \textcolor{keyword}{def\ }preparer\_config\_test(config:\ dict)\ -\/>\ dict: }
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00273\ \textcolor{stringliteral}{\ \ \ \ @brief\ Prépare\ une\ configuration\ courte\ pour\ le\ test. }}
+\DoxyCodeLine{00274\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00275\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00276\ \textcolor{stringliteral}{\ \ \ \ Le\ fichier\ config\_boitier.json\ n'est\ pas\ modifié.\ Une\ copie\ mémoire\ est }}
+\DoxyCodeLine{00277\ \textcolor{stringliteral}{\ \ \ \ créée\ pour\ éviter\ d'altérer\ la\ configuration\ réelle\ du\ boîtier. }}
+\DoxyCodeLine{00278\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00279\ \textcolor{stringliteral}{\ \ \ \ @param\ config\ Configuration\ chargée\ par\ main. }}
+\DoxyCodeLine{00280\ \textcolor{stringliteral}{\ \ \ \ @return\ Configuration\ de\ test. }}
+\DoxyCodeLine{00281\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00282\  }
+\DoxyCodeLine{00283\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Préparation\ configuration\ de\ test"{}}) }
+\DoxyCodeLine{00284\  }
+\DoxyCodeLine{00285\ \ \ \ \ config\_test\ =\ dict(config) }
+\DoxyCodeLine{00286\ \ \ \ \ config\_test[\textcolor{stringliteral}{"{}active"{}}]\ =\ \textcolor{keyword}{True} }
+\DoxyCodeLine{00287\ \ \ \ \ config\_test[\textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}]\ =\ FREQUENCE\_TEST\_S }
+\DoxyCodeLine{00288\  }
+\DoxyCodeLine{00289\ \ \ \ \ afficher\_config(config\_test,\ \textcolor{stringliteral}{"{}configuration\ utilisée\ pour\ les\ cycles\ de\ test"{}}) }
+\DoxyCodeLine{00290\  }
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{keywordflow}{return}\ config\_test }
+\DoxyCodeLine{00292\  }
+\DoxyCodeLine{00293\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_ade286f82be59cac0f0fbae5f18ad7721}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!reinitialiser\_etat\_global@{reinitialiser\_etat\_global}}
+\index{reinitialiser\_etat\_global@{reinitialiser\_etat\_global}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{reinitialiser\_etat\_global()}{reinitialiser\_etat\_global()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_ade286f82be59cac0f0fbae5f18ad7721} 
+ None reinitialiser\+\_\+etat\+\_\+global (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Réinitialise l'état global avant le test.
+
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00189}{189}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00189\ \textcolor{keyword}{def\ }reinitialiser\_etat\_global()\ -\/>\ None: }
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00191\ \textcolor{stringliteral}{\ \ \ \ @brief\ Réinitialise\ l'état\ global\ avant\ le\ test. }}
+\DoxyCodeLine{00192\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00193\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00194\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00195\  }
+\DoxyCodeLine{00196\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Réinitialisation\ état\ global"{}}) }
+\DoxyCodeLine{00197\  }
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keyword}{with}\ etat.LOCK\_ETAT: }
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ etat.MQTT\_CONNECTE\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{False} }
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}aucun"{}} }
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0 }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0 }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ etat.ERREURS\_ACTIVES.clear() }
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ etat.CODES\_LED\_ACTIFS.clear() }
+\DoxyCodeLine{00207\  }
+\DoxyCodeLine{00208\ \ \ \ \ afficher\_etat\_global(\textcolor{stringliteral}{"{}etat\ après\ réinitialisation"{}}) }
+\DoxyCodeLine{00209\  }
+\DoxyCodeLine{00210\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_af3581e3e58b3242bb1a4a127d1601d2e}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!tester\_afficher\_erreurs\_actives@{tester\_afficher\_erreurs\_actives}}
+\index{tester\_afficher\_erreurs\_actives@{tester\_afficher\_erreurs\_actives}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_afficher\_erreurs\_actives()}{tester\_afficher\_erreurs\_actives()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_af3581e3e58b3242bb1a4a127d1601d2e} 
+ None tester\+\_\+afficher\+\_\+erreurs\+\_\+actives (\begin{DoxyParamCaption}\item[{dict}]{contexte}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste main.afficher_erreurs_actives().
+
+@param contexte Contexte matériel.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00243}{243}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00243\ \textcolor{keyword}{def\ }tester\_afficher\_erreurs\_actives(contexte:\ dict)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00245\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ main.afficher\_erreurs\_actives(). }}
+\DoxyCodeLine{00246\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00247\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel. }}
+\DoxyCodeLine{00248\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00249\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00250\  }
+\DoxyCodeLine{00251\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ main.afficher\_erreurs\_actives()"{}}) }
+\DoxyCodeLine{00252\  }
+\DoxyCodeLine{00253\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}etat.signaler\_erreur('SYSTEM\_ERR',\ ...)"{}}) }
+\DoxyCodeLine{00254\ \ \ \ \ etat.signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Erreur\ factice\ test\ main"{}}) }
+\DoxyCodeLine{00255\  }
+\DoxyCodeLine{00256\ \ \ \ \ afficher\_etat\_global(\textcolor{stringliteral}{"{}etat\ avant\ afficher\_erreurs\_actives()"{}}) }
+\DoxyCodeLine{00257\  }
+\DoxyCodeLine{00258\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}main\_qai.afficher\_erreurs\_actives(contexte)"{}}) }
+\DoxyCodeLine{00259\ \ \ \ \ retour\ =\ main\_qai.afficher\_erreurs\_actives(contexte) }
+\DoxyCodeLine{00260\  }
+\DoxyCodeLine{00261\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ afficher\_erreurs\_actives"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00262\  }
+\DoxyCodeLine{00263\ \ \ \ \ time.sleep(2) }
+\DoxyCodeLine{00264\  }
+\DoxyCodeLine{00265\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}etat.resoudre\_erreur('SYSTEM\_ERR')"{}}) }
+\DoxyCodeLine{00266\ \ \ \ \ etat.resoudre\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}}) }
+\DoxyCodeLine{00267\  }
+\DoxyCodeLine{00268\ \ \ \ \ afficher\_etat\_global(\textcolor{stringliteral}{"{}etat\ après\ afficher\_erreurs\_actives()"{}}) }
+\DoxyCodeLine{00269\  }
+\DoxyCodeLine{00270\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_a5bcf315808f527eb4f22f4cc2d9d440e}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!tester\_cycles\_manuels@{tester\_cycles\_manuels}}
+\index{tester\_cycles\_manuels@{tester\_cycles\_manuels}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_cycles\_manuels()}{tester\_cycles\_manuels()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a5bcf315808f527eb4f22f4cc2d9d440e} 
+ None tester\+\_\+cycles\+\_\+manuels (\begin{DoxyParamCaption}\item[{dict}]{contexte}{, }\item[{dict}]{config}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Exécute quelques cycles de mesure sans lancer la boucle infinie.
+
+@details
+La fonction mesure_service.executer_cycle_mesure() utilise le client MQTT
+global du module mqtt_service. Le test n'a donc pas besoin de lui passer un
+client MQTT en paramètre.
+
+@param contexte Contexte matériel.
+@param config Configuration de test.
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00294}{294}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00294\ \textcolor{keyword}{def\ }tester\_cycles\_manuels(contexte:\ dict,\ config:\ dict)\ -\/>\ \textcolor{keywordtype}{None}: }
+\DoxyCodeLine{00295\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00296\ \textcolor{stringliteral}{\ \ \ \ @brief\ Exécute\ quelques\ cycles\ de\ mesure\ sans\ lancer\ la\ boucle\ infinie. }}
+\DoxyCodeLine{00297\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00298\ \textcolor{stringliteral}{\ \ \ \ @details }}
+\DoxyCodeLine{00299\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ mesure\_service.executer\_cycle\_mesure()\ utilise\ le\ client\ MQTT }}
+\DoxyCodeLine{00300\ \textcolor{stringliteral}{\ \ \ \ global\ du\ module\ mqtt\_service.\ Le\ test\ n'a\ donc\ pas\ besoin\ de\ lui\ passer\ un }}
+\DoxyCodeLine{00301\ \textcolor{stringliteral}{\ \ \ \ client\ MQTT\ en\ paramètre. }}
+\DoxyCodeLine{00302\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00303\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel. }}
+\DoxyCodeLine{00304\ \textcolor{stringliteral}{\ \ \ \ @param\ config\ Configuration\ de\ test. }}
+\DoxyCodeLine{00305\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00306\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00307\  }
+\DoxyCodeLine{00308\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ cycles\ manuels\ executer\_cycle\_mesure()"{}}) }
+\DoxyCodeLine{00309\  }
+\DoxyCodeLine{00310\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}mesure\_service.activer\_mesure()"{}}) }
+\DoxyCodeLine{00311\ \ \ \ \ retour\ =\ mesure\_service.activer\_mesure() }
+\DoxyCodeLine{00312\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ activer\_mesure"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00313\  }
+\DoxyCodeLine{00314\ \ \ \ \ dernier\_status\ =\ 0 }
+\DoxyCodeLine{00315\  }
+\DoxyCodeLine{00316\ \ \ \ \ \textcolor{keywordflow}{for}\ numero\ \textcolor{keywordflow}{in}\ range(1,\ NB\_CYCLES\_TEST\ +\ 1): }
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ afficher\_titre(f\textcolor{stringliteral}{"{}Cycle\ de\ mesure\ manuel\ \{numero\}/\{NB\_CYCLES\_TEST\}"{}}) }
+\DoxyCodeLine{00318\  }
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ afficher\_etat\_global(\textcolor{stringliteral}{"{}etat\ avant\ cycle"{}}) }
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ afficher\_contexte(contexte,\ \textcolor{stringliteral}{"{}contexte\ avant\ cycle"{}}) }
+\DoxyCodeLine{00321\  }
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mesure\_service.executer\_cycle\_mesure(contexte,\ config,\ dernier\_status)"{}}, }
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}dernier\_status"{}}:\ dernier\_status, }
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}config.active"{}}:\ config.get(\textcolor{stringliteral}{"{}active"{}}), }
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}config.frequence\_echantillonnage"{}}:\ config.get(\textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}) }
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ ) }
+\DoxyCodeLine{00330\  }
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ dernier\_status\ =\ mesure\_service.executer\_cycle\_mesure(contexte,\ config,\ dernier\_status) }
+\DoxyCodeLine{00332\  }
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ executer\_cycle\_mesure"{}},\ \{\textcolor{stringliteral}{"{}dernier\_status"{}}:\ dernier\_status\}) }
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ afficher\_contexte(contexte,\ \textcolor{stringliteral}{"{}contexte\ après\ cycle"{}}) }
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ afficher\_etat\_global(\textcolor{stringliteral}{"{}etat\ après\ cycle"{}}) }
+\DoxyCodeLine{00336\  }
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ numero\ <\ NB\_CYCLES\_TEST: }
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(FREQUENCE\_TEST\_S) }
+\DoxyCodeLine{00339\  }
+\DoxyCodeLine{00340\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_a2147194b1fd055c50846b62ac8f96026}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!tester\_initialisation\_application@{tester\_initialisation\_application}}
+\index{tester\_initialisation\_application@{tester\_initialisation\_application}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_initialisation\_application()}{tester\_initialisation\_application()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a2147194b1fd055c50846b62ac8f96026} 
+tester\+\_\+initialisation\+\_\+application (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste main.initialiser_application().
+
+@return Tuple contenant le client MQTT, le contexte matériel et la configuration.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00211}{211}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00211\ \textcolor{keyword}{def\ }tester\_initialisation\_application(): }
+\DoxyCodeLine{00212\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00213\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ main.initialiser\_application(). }}
+\DoxyCodeLine{00214\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00215\ \textcolor{stringliteral}{\ \ \ \ @return\ Tuple\ contenant\ le\ client\ MQTT,\ le\ contexte\ matériel\ et\ la\ configuration. }}
+\DoxyCodeLine{00216\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00217\  }
+\DoxyCodeLine{00218\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ main.initialiser\_application()"{}}) }
+\DoxyCodeLine{00219\  }
+\DoxyCodeLine{00220\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}main\_qai.initialiser\_application()"{}}) }
+\DoxyCodeLine{00221\ \ \ \ \ client\_mqtt,\ contexte,\ config\ =\ main\_qai.initialiser\_application() }
+\DoxyCodeLine{00222\  }
+\DoxyCodeLine{00223\ \ \ \ \ time.sleep(DELAI\_MQTT\_INIT\_S) }
+\DoxyCodeLine{00224\  }
+\DoxyCodeLine{00225\ \ \ \ \ afficher\_appel( }
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ initialiser\_application"{}}, }
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \{ }
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}client\_mqtt"{}}:\ type(client\_mqtt).\_\_name\_\_, }
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}client\_mqtt.is\_connected"{}}:\ client\_mqtt.is\_connected(), }
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}type\_contexte"{}}:\ type(contexte).\_\_name\_\_, }
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}type\_config"{}}:\ type(config).\_\_name\_\_ }
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \} }
+\DoxyCodeLine{00233\ \ \ \ \ ) }
+\DoxyCodeLine{00234\  }
+\DoxyCodeLine{00235\ \ \ \ \ afficher\_contexte(contexte,\ \textcolor{stringliteral}{"{}contexte\ après\ initialiser\_application()"{}}) }
+\DoxyCodeLine{00236\ \ \ \ \ afficher\_config(config,\ \textcolor{stringliteral}{"{}configuration\ après\ initialiser\_application()"{}}) }
+\DoxyCodeLine{00237\ \ \ \ \ afficher\_mqtt\_service(\textcolor{stringliteral}{"{}mqtt\_service\ après\ initialiser\_application()"{}}) }
+\DoxyCodeLine{00238\ \ \ \ \ afficher\_etat\_global(\textcolor{stringliteral}{"{}etat\ après\ initialiser\_application()"{}}) }
+\DoxyCodeLine{00239\  }
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keywordflow}{return}\ client\_mqtt,\ contexte,\ config }
+\DoxyCodeLine{00241\  }
+\DoxyCodeLine{00242\  }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main__integration__materiel_ad49d7302c2de319713a9db3de61269ba}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!tester\_sauvegarde\_baseline\_periodique@{tester\_sauvegarde\_baseline\_periodique}}
+\index{tester\_sauvegarde\_baseline\_periodique@{tester\_sauvegarde\_baseline\_periodique}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{tester\_sauvegarde\_baseline\_periodique()}{tester\_sauvegarde\_baseline\_periodique()}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_ad49d7302c2de319713a9db3de61269ba} 
+ None tester\+\_\+sauvegarde\+\_\+baseline\+\_\+periodique (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Teste la sauvegarde périodique appelée normalement par boucle_principale().
+
+@return Aucun retour.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00341}{341}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00341\ \textcolor{keyword}{def\ }tester\_sauvegarde\_baseline\_periodique()\ -\/>\ None: }
+\DoxyCodeLine{00342\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{} }}
+\DoxyCodeLine{00343\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ sauvegarde\ périodique\ appelée\ normalement\ par\ boucle\_principale(). }}
+\DoxyCodeLine{00344\ \textcolor{stringliteral}{ }}
+\DoxyCodeLine{00345\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour. }}
+\DoxyCodeLine{00346\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}} }
+\DoxyCodeLine{00347\  }
+\DoxyCodeLine{00348\ \ \ \ \ afficher\_titre(\textcolor{stringliteral}{"{}Test\ sauvegarde\_baseline\_periodique()\ appelée\ par\ main"{}}) }
+\DoxyCodeLine{00349\  }
+\DoxyCodeLine{00350\ \ \ \ \ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service}{services.etalonnage\_service}}\ \textcolor{keyword}{import}\ sauvegarder\_baseline\_periodique }
+\DoxyCodeLine{00351\  }
+\DoxyCodeLine{00352\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}sauvegarder\_baseline\_periodique()"{}}) }
+\DoxyCodeLine{00353\ \ \ \ \ retour\ =\ sauvegarder\_baseline\_periodique() }
+\DoxyCodeLine{00354\  }
+\DoxyCodeLine{00355\ \ \ \ \ afficher\_appel(\textcolor{stringliteral}{"{}résultat\ sauvegarder\_baseline\_periodique"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\}) }
+\DoxyCodeLine{00356\ \ \ \ \ afficher\_etat\_global(\textcolor{stringliteral}{"{}etat\ après\ sauvegarde\_baseline\_periodique()"{}}) }
+\DoxyCodeLine{00357\  }
+\DoxyCodeLine{00358\  }
+
+\end{DoxyCode}
+
+
+\label{namespacetest__main__integration__materiel_doc-var-members}
+\Hypertarget{namespacetest__main__integration__materiel_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacetest__main__integration__materiel_a36b7f7482517ae7e083e043836e01cdb}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!CLIENT\_MQTT@{CLIENT\_MQTT}}
+\index{CLIENT\_MQTT@{CLIENT\_MQTT}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{CLIENT\_MQTT}{CLIENT\_MQTT}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a36b7f7482517ae7e083e043836e01cdb} 
+test\+\_\+main\+\_\+integration\+\_\+materiel.\+CLIENT\+\_\+\+MQTT = None}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00051}{51}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__main__integration__materiel_a43a26551c623887ea5ae6c07c0ce4983}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!CONTEXTE@{CONTEXTE}}
+\index{CONTEXTE@{CONTEXTE}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{CONTEXTE}{CONTEXTE}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a43a26551c623887ea5ae6c07c0ce4983} 
+test\+\_\+main\+\_\+integration\+\_\+materiel.\+CONTEXTE = None}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00052}{52}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__main__integration__materiel_a37e6fa06180cf3ffd4952a70f553ed02}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!DELAI\_MQTT\_INIT\_S@{DELAI\_MQTT\_INIT\_S}}
+\index{DELAI\_MQTT\_INIT\_S@{DELAI\_MQTT\_INIT\_S}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{DELAI\_MQTT\_INIT\_S}{DELAI\_MQTT\_INIT\_S}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a37e6fa06180cf3ffd4952a70f553ed02} 
+int test\+\_\+main\+\_\+integration\+\_\+materiel.\+DELAI\+\_\+\+MQTT\+\_\+\+INIT\+\_\+S = 2}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00049}{49}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__main__integration__materiel_a384861a814912b906b8a779fdec86383}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!FREQUENCE\_TEST\_S@{FREQUENCE\_TEST\_S}}
+\index{FREQUENCE\_TEST\_S@{FREQUENCE\_TEST\_S}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{FREQUENCE\_TEST\_S}{FREQUENCE\_TEST\_S}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a384861a814912b906b8a779fdec86383} 
+int test\+\_\+main\+\_\+integration\+\_\+materiel.\+FREQUENCE\+\_\+\+TEST\+\_\+S = 5}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00048}{48}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__main__integration__materiel_a14714aa8866b736b75329c7a30c33157}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!NB\_CYCLES\_TEST@{NB\_CYCLES\_TEST}}
+\index{NB\_CYCLES\_TEST@{NB\_CYCLES\_TEST}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{NB\_CYCLES\_TEST}{NB\_CYCLES\_TEST}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a14714aa8866b736b75329c7a30c33157} 
+int test\+\_\+main\+\_\+integration\+\_\+materiel.\+NB\+\_\+\+CYCLES\+\_\+\+TEST = 2}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00047}{47}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__main__integration__materiel_ae449d169513e50b73ded31ffa78ddda5}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!REPERTOIRE\_MODULES@{REPERTOIRE\_MODULES}}
+\index{REPERTOIRE\_MODULES@{REPERTOIRE\_MODULES}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_MODULES}{REPERTOIRE\_MODULES}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_ae449d169513e50b73ded31ffa78ddda5} 
+str test\+\_\+main\+\_\+integration\+\_\+materiel.\+REPERTOIRE\+\_\+\+MODULES = \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a68bdc3bee85276b8a7abeb8ea973c2fd}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}modules"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00034}{34}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__main__integration__materiel_a68bdc3bee85276b8a7abeb8ea973c2fd}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}}
+\index{REPERTOIRE\_PROJET@{REPERTOIRE\_PROJET}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_PROJET}{REPERTOIRE\_PROJET}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a68bdc3bee85276b8a7abeb8ea973c2fd} 
+test\+\_\+main\+\_\+integration\+\_\+materiel.\+REPERTOIRE\+\_\+\+PROJET = REPERTOIRE\+\_\+\+SCRIPT.\+parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00032}{32}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__main__integration__materiel_ad71e56764b97c6ced5e48069089dd565}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}}
+\index{REPERTOIRE\_SCRIPT@{REPERTOIRE\_SCRIPT}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_SCRIPT}{REPERTOIRE\_SCRIPT}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_ad71e56764b97c6ced5e48069089dd565} 
+test\+\_\+main\+\_\+integration\+\_\+materiel.\+REPERTOIRE\+\_\+\+SCRIPT = Path(\+\_\+\+\_\+file\+\_\+\+\_\+).resolve().parent}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00031}{31}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+
+\Hypertarget{namespacetest__main__integration__materiel_a086539e8d86095915bd243b93d16499e}\index{test\_main\_integration\_materiel@{test\_main\_integration\_materiel}!REPERTOIRE\_SERVICES@{REPERTOIRE\_SERVICES}}
+\index{REPERTOIRE\_SERVICES@{REPERTOIRE\_SERVICES}!test\_main\_integration\_materiel@{test\_main\_integration\_materiel}}
+\doxysubsubsection{\texorpdfstring{REPERTOIRE\_SERVICES}{REPERTOIRE\_SERVICES}}
+{\footnotesize\ttfamily \label{namespacetest__main__integration__materiel_a086539e8d86095915bd243b93d16499e} 
+str test\+\_\+main\+\_\+integration\+\_\+materiel.\+REPERTOIRE\+\_\+\+SERVICES = \doxymbox{\hyperlink{namespacetest__main__integration__materiel_a68bdc3bee85276b8a7abeb8ea973c2fd}{REPERTOIRE\+\_\+\+PROJET}} /\+ "{}services"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{test__main__integration__materiel_8py_source_l00033}{33}} du fichier \doxymbox{\hyperlink{test__main__integration__materiel_8py_source}{test\+\_\+main\+\_\+integration\+\_\+materiel.\+py}}.
+

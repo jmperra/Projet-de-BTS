@@ -1,0 +1,616 @@
+\chapter{Procédure de test d’intégration sécurité }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload}\index{Procédure de test d’intégration sécurité@{Procédure de test d’intégration sécurité}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3365}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3365}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3366}{}\doxysection{\texorpdfstring{T05 — Cohérence MAC topic /\+ payload}{T05 — Cohérence MAC topic /\+ payload}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3366}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3368}{}\doxysection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3368}
+Vérifier le durcissement de sécurité des services QAI Monitor lors de la réception des messages MQTT.
+
+Le test doit confirmer que les services serveur rejettent les messages lorsque l’adresse MAC présente dans le topic MQTT ne correspond pas à l’adresse MAC présente dans le payload JSON.
+
+Ce test valide les règles suivantes :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Un\ boîtier\ ne\ doit\ pas\ pouvoir\ publier\ une\ mesure\ ou\ un\ status\ en\ utilisant\ le\ topic\ d’un\ autre\ boîtier.}
+\DoxyCodeLine{Un\ message\ MQTT\ dont\ le\ topic\ est\ mal\ formé\ doit\ être\ ignoré.}
+\DoxyCodeLine{Une\ adresse\ MAC\ invalide\ doit\ être\ rejetée.}
+
+\end{DoxyCode}
+
+
+Chaîne testée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ →\ MQTT\ TLS\ →\ services\ Python\ QAI\ Monitor\ →\ MariaDB}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3370}{}\doxysection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3370}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3371}{}\doxysubsection{\texorpdfstring{2.\+1 Infrastructure serveur}{2.\+1 Infrastructure serveur}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3371}
+La VM de monitoring doit être démarrée avec les services suivants actifs :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}État attendu  \\
+Maria\+DB  &actif  \\
+Mosquitto  &actif  \\
+qaimonitor-\/status.\+service  &actif  \\
+qaimonitor-\/mesures.\+service  &actif  \\
+\end{DoxyTable}
+
+
+Commandes de vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/status.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Logs utiles pendant le test :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/status.service\ -\/f}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qaimonitor-\/mesures.service\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3373}{}\doxysubsection{\texorpdfstring{2.\+2 Variables MQTT}{2.\+2 Variables MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3373}
+Le fichier {\ttfamily .env} du serveur doit être chargé pour éviter d’écrire les mots de passe dans les commandes.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ /opt/qaimonitor}
+\DoxyCodeLine{set\ -\/a}
+\DoxyCodeLine{source\ /opt/qaimonitor/scripts/config/.env}
+\DoxyCodeLine{set\ +a}
+
+\end{DoxyCode}
+
+
+Si le chargement affiche des erreurs de type {\ttfamily \$\textquotesingle{}\textbackslash{}r\textquotesingle{} :\+ commande introuvable}, convertir le fichier {\ttfamily .env} au format Linux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ sed\ -\/i\ 's/\(\backslash\)r\$//'\ /opt/qaimonitor/scripts/config/.env}
+
+\end{DoxyCode}
+
+
+Puis recharger :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{set\ -\/a}
+\DoxyCodeLine{source\ /opt/qaimonitor/scripts/config/.env}
+\DoxyCodeLine{set\ +a}
+
+\end{DoxyCode}
+
+
+Vérification sans afficher le mot de passe :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{echo\ "{}\$MQTT\_BROKER"{}}
+\DoxyCodeLine{echo\ "{}\$MQTT\_PORT"{}}
+\DoxyCodeLine{echo\ "{}\$MQTT\_USER"{}}
+\DoxyCodeLine{echo\ "{}\$MQTT\_CERT"{}}
+\DoxyCodeLine{test\ -\/n\ "{}\$MQTT\_PASSWORD"{}\ \&\&\ echo\ "{}MQTT\_PASSWORD\ charge"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3375}{}\doxysection{\texorpdfstring{3. Données du test}{3. Données du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3375}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur utilisée  \\
+MAC réelle du boîtier A  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+MAC topic du boîtier A  &{\ttfamily D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+MAC falsifiée B  &{\ttfamily AA:\+\+BB:\+\+CC:\+\+DD:\+\+EE:\+FF}  \\
+MAC topic falsifiée B  &{\ttfamily AA-\/\+BB-\/\+CC-\/\+DD-\/\+EE-\/\+FF}  \\
+Campagne utilisée  &{\ttfamily 7}  \\
+Pièce utilisée  &{\ttfamily 5}  \\
+Topic mesure valide du boîtier A  &{\ttfamily qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+Topic status valide du boîtier A  &{\ttfamily qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+status}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3377}{}\doxysection{\texorpdfstring{4. Principe de validation}{4. Principe de validation}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3377}
+Pour chaque message falsifié, on vérifie deux points :\+
+
+
+\begin{DoxyEnumerate}
+\item le service Python affiche un rejet ou ignore le message ;
+\item Maria\+DB ne reçoit pas de ligne ou de mise à jour incohérente.
+\end{DoxyEnumerate}
+
+Le test est réussi si les messages falsifiés ne modifient pas l’état réel du boîtier et ne créent pas de mesures frauduleuses.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3379}{}\doxysection{\texorpdfstring{5. Procédure de test}{5. Procédure de test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3379}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3381}{}\doxysubsection{\texorpdfstring{Étape 1 — Relever l’état initial Maria\+DB}{Étape 1 — Relever l’état initial Maria\+DB}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3381}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3382}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3382}
+Avant les publications falsifiées, relever l’état du boîtier et le dernier identifiant de mesure.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mysql\ qai\_db}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3383}{}\doxysubsubsection{\texorpdfstring{Commande SQL}{Commande SQL}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3383}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ hostname,}
+\DoxyCodeLine{\ \ \ \ ip,}
+\DoxyCodeLine{\ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact,}
+\DoxyCodeLine{\ \ \ \ date\_derniere\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ COUNT(*)\ \textcolor{keyword}{AS}\ nb\_mesures\_avant\_test,}
+\DoxyCodeLine{\ \ \ \ MAX(m.id\_mesure)\ \textcolor{keyword}{AS}\ dernier\_id\_avant\_test,}
+\DoxyCodeLine{\ \ \ \ MAX(m.timestamp\_mesure)\ \textcolor{keyword}{AS}\ derniere\_mesure\_avant\_test}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure\ m}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ piece\ p\ \textcolor{keyword}{ON}\ p.id\_piece\ =\ m.id\_piece}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3384}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3384}
+Le boîtier existe en base et les valeurs relevées servent de référence pour vérifier que les tests falsifiés ne créent pas de données.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3385}{}\doxysubsubsection{\texorpdfstring{Relevé}{Relevé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3385}
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} mac\+\_\+wifi, -\/\texorpdfstring{$>$}{>} hostname, -\/\texorpdfstring{$>$}{>} ip, -\/\texorpdfstring{$>$}{>} etat\+\_\+connexion, -\/\texorpdfstring{$>$}{>} status\+\_\+mesure, -\/\texorpdfstring{$>$}{>} date\+\_\+dernier\+\_\+contact, -\/\texorpdfstring{$>$}{>} date\+\_\+derniere\+\_\+mesure -\/\texorpdfstring{$>$}{>} FROM boitier\+\_\+qai -\/\texorpdfstring{$>$}{>} WHERE mac\+\_\+wifi = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{}; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} mac\+\_\+wifi \texorpdfstring{$\vert$}{|} hostname \texorpdfstring{$\vert$}{|} ip \texorpdfstring{$\vert$}{|} etat\+\_\+connexion \texorpdfstring{$\vert$}{|} status\+\_\+mesure \texorpdfstring{$\vert$}{|} date\+\_\+dernier\+\_\+contact \texorpdfstring{$\vert$}{|} date\+\_\+derniere\+\_\+mesure \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} qai \texorpdfstring{$\vert$}{|} 192.\+168.\+70.\+13 \texorpdfstring{$\vert$}{|} connecte\+\_\+mqtt \texorpdfstring{$\vert$}{|} stop \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+56:\+07 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+25 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,001 sec)
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} COUNT(\texorpdfstring{$\ast$}{*}) AS nb\+\_\+mesures\+\_\+avant\+\_\+test, -\/\texorpdfstring{$>$}{>} MAX(m.\+id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test, -\/\texorpdfstring{$>$}{>} MAX(m.\+timestamp\+\_\+mesure) AS derniere\+\_\+mesure\+\_\+avant\+\_\+test -\/\texorpdfstring{$>$}{>} FROM mesure m -\/\texorpdfstring{$>$}{>} INNER JOIN piece p ON p.\+id\+\_\+piece = m.\+id\+\_\+piece -\/\texorpdfstring{$>$}{>} WHERE p.\+mac\+\_\+wifi\+\_\+boitier = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{}; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} nb\+\_\+mesures\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} derniere\+\_\+mesure\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 498 \texorpdfstring{$\vert$}{|} 4315 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+25 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,001 sec)
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3387}{}\doxysubsection{\texorpdfstring{Étape 2 — Test mesure falsifiée :\+ topic MAC\+\_\+A avec payload MAC\+\_\+B}{Étape 2 — Test mesure falsifiée :\+ topic MAC\+\_\+A avec payload MAC\+\_\+B}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3387}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3388}{}\doxysubsubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3388}
+Vérifier qu’une mesure publiée sur le topic du boîtier A est rejetée si le payload contient la MAC d’un autre boîtier.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3389}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3389}
+Publier une fausse mesure sur le topic :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44}
+
+\end{DoxyCode}
+
+
+avec un payload contenant :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{"{}mac"{}:\ "{}AA:BB:CC:DD:EE:FF"{}}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3390}{}\doxysubsubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3390}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T17:30:00+00:00"{},"{}mac"{}:"{}AA:BB:CC:DD:EE:FF"{},"{}mac\_topic"{}:"{}AA-\/BB-\/CC-\/DD-\/EE-\/FF"{},"{}campagne\_id"{}:7,"{}co2"{}:9999,"{}tvoc"{}:9999\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3391}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3391}
+Le service {\ttfamily qaimonitor-\/mesures.\+service} doit rejeter ou ignorer le message.
+
+Aucune mesure avec les valeurs falsifiées ne doit être insérée dans Maria\+DB.
+
+Vérification SQL :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ m.id\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.co2,}
+\DoxyCodeLine{\ \ \ \ m.tvoc,}
+\DoxyCodeLine{\ \ \ \ m.qualite\_air,}
+\DoxyCodeLine{\ \ \ \ p.mac\_wifi\_boitier}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure\ m}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ piece\ p\ \textcolor{keyword}{ON}\ p.id\_piece\ =\ m.id\_piece}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'}}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ m.id\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{10};}
+
+\end{DoxyCode}
+
+
+Le test est réussi si aucune ligne avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{co2\ =\ 9999}
+\DoxyCodeLine{tvoc\ =\ 9999}
+
+\end{DoxyCode}
+
+
+n’apparaît.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3392}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3392}
+root@vmmonitoring:\+/\+opt/\+qaimonitor\# mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{} \textbackslash{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T17:\+30:\+00+00:\+00"{},"{}mac"{}:\+"{}\+AA:\+\+BB:\+\+CC:\+\+DD:\+\+EE:\+\+FF"{},"{}mac\+\_\+topic"{}:\+"{}\+AA-\/\+BB-\/\+CC-\/\+DD-\/\+EE-\/\+FF"{},"{}campagne\+\_\+id"{}:\+7,"{}co2"{}:\+9999,"{}tvoc"{}:\+9999\}\textquotesingle{}
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} m.\+id\+\_\+mesure, -\/\texorpdfstring{$>$}{>} m.\+timestamp\+\_\+mesure, -\/\texorpdfstring{$>$}{>} m.\+co2, -\/\texorpdfstring{$>$}{>} m.\+tvoc, -\/\texorpdfstring{$>$}{>} m.\+qualite\+\_\+air,
+
+FROM mesure m INNER JOIN piece p ON p.\+id\+\_\+piece = m.\+id\+\_\+piece WHERE p.\+mac\+\_\+wifi\+\_\+bo -\/\texorpdfstring{$>$}{>} p.\+mac\+\_\+wifi\+\_\+boitier -\/\texorpdfstring{$>$}{>} FROM mesure m -\/\texorpdfstring{$>$}{>} INNER JOIN piece p ON p.\+id\+\_\+piece = m.\+id\+\_\+piece -\/\texorpdfstring{$>$}{>} WHERE p.\+mac\+\_\+wifi\+\_\+boitier = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{} -\/\texorpdfstring{$>$}{>} ORDER BY m.\+id\+\_\+mesure DESC -\/\texorpdfstring{$>$}{>} LIMIT 10; +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} id\+\_\+mesure \texorpdfstring{$\vert$}{|} timestamp\+\_\+mesure \texorpdfstring{$\vert$}{|} co2 \texorpdfstring{$\vert$}{|} tvoc \texorpdfstring{$\vert$}{|} qualite\+\_\+air \texorpdfstring{$\vert$}{|} mac\+\_\+wifi\+\_\+boitier \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4315 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+25 \texorpdfstring{$\vert$}{|} 623 \texorpdfstring{$\vert$}{|} 381 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4314 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+14 \texorpdfstring{$\vert$}{|} 618 \texorpdfstring{$\vert$}{|} 355 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4313 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+04 \texorpdfstring{$\vert$}{|} 618 \texorpdfstring{$\vert$}{|} 343 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4312 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+54 \texorpdfstring{$\vert$}{|} 620 \texorpdfstring{$\vert$}{|} 342 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4311 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+44 \texorpdfstring{$\vert$}{|} 624 \texorpdfstring{$\vert$}{|} 329 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4310 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+33 \texorpdfstring{$\vert$}{|} 616 \texorpdfstring{$\vert$}{|} 325 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4309 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+23 \texorpdfstring{$\vert$}{|} 609 \texorpdfstring{$\vert$}{|} 318 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4308 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+13 \texorpdfstring{$\vert$}{|} 626 \texorpdfstring{$\vert$}{|} 320 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4307 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+03 \texorpdfstring{$\vert$}{|} 609 \texorpdfstring{$\vert$}{|} 316 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4306 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+40:\+52 \texorpdfstring{$\vert$}{|} 617 \texorpdfstring{$\vert$}{|} 312 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+
+
+Pas de nouvelle publication\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3393}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 2}{Conclusion étape 2}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3393}
+Etape 2 OK
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3395}{}\doxysubsection{\texorpdfstring{Étape 3 — Test status falsifié :\+ topic MAC\+\_\+A avec payload MAC\+\_\+B}{Étape 3 — Test status falsifié :\+ topic MAC\+\_\+A avec payload MAC\+\_\+B}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3395}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3396}{}\doxysubsubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3396}
+Vérifier qu’un status publié sur le topic du boîtier A est rejeté si le payload contient une autre MAC.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3397}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3397}
+Publier un faux status sur le topic :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status}
+
+\end{DoxyCode}
+
+
+avec un payload contenant :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{"{}mac"{}:\ "{}AA:BB:CC:DD:EE:FF"{}}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3398}{}\doxysubsubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3398}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T17:31:00+00:00"{},"{}mac"{}:"{}AA:BB:CC:DD:EE:FF"{},"{}mac\_topic"{}:"{}AA-\/BB-\/CC-\/DD-\/EE-\/FF"{},"{}hostname"{}:"{}boitier-\/falsifie"{},"{}ip"{}:"{}10.10.10.10"{},"{}mqtt\_connecte"{}:true,"{}status\_mesure"{}:"{}start"{},"{}campagne\_active"{}:true,"{}mesure\_active"{}:true,"{}campagne\_id"{}:7,"{}erreurs\_actives"{}:\{\},"{}codes\_led\_actifs"{}:["{}MESURE\_OK"{}]\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3399}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3399}
+Le service {\ttfamily qaimonitor-\/status.\+service} doit rejeter ou ignorer le message.
+
+La ligne du boîtier réel ne doit pas être modifiée avec les données falsifiées.
+
+Vérification SQL :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ hostname,}
+\DoxyCodeLine{\ \ \ \ ip,}
+\DoxyCodeLine{\ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+Le test est réussi si les champs suivants ne prennent pas les valeurs falsifiées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{hostname\ =\ boitier-\/falsifie}
+\DoxyCodeLine{ip\ =\ 10.10.10.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3400}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3400}
+mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+status"{} \textbackslash{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T17:\+31:\+00+00:\+00"{},"{}mac"{}:\+"{}\+AA:\+\+BB:\+\+CC:\+\+DD:\+\+EE:\+\+FF"{},"{}mac\+\_\+topic"{}:\+"{}\+AA-\/\+BB-\/\+CC-\/\+DD-\/\+EE-\/\+FF"{},"{}hostname"{}:\+"{}boitier-\/falsifie"{},"{}ip"{}:\+"{}10.\+10.\+10.\+10"{},"{}mqtt\+\_\+connecte"{}:\+true,"{}status\+\_\+mesure"{}:\+"{}start"{},"{}campagne\+\_\+active"{}:\+true,"{}mesure\+\_\+active"{}:\+true,"{}campagne\+\_\+id"{}:\+7,"{}erreurs\+\_\+actives"{}:\+\{\},"{}codes\+\_\+led\+\_\+actifs"{}:\+\+["{}\+MESURE\+\_\+\+OK"{}]\+\}\textquotesingle{}
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} mac\+\_\+wifi, -\/\texorpdfstring{$>$}{>} hostname, -\/\texorpdfstring{$>$}{>} ip, -\/\texorpdfstring{$>$}{>} etat\+\_\+connexion, -\/\texorpdfstring{$>$}{>} status\+\_\+mesure, -\/\texorpdfstring{$>$}{>} date\+\_\+dernier\+\_\+contact -\/\texorpdfstring{$>$}{>} FROM boitier\+\_\+qai -\/\texorpdfstring{$>$}{>} WHERE mac\+\_\+wifi = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{}; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} mac\+\_\+wifi \texorpdfstring{$\vert$}{|} hostname \texorpdfstring{$\vert$}{|} ip \texorpdfstring{$\vert$}{|} etat\+\_\+connexion \texorpdfstring{$\vert$}{|} status\+\_\+mesure \texorpdfstring{$\vert$}{|} date\+\_\+dernier\+\_\+contact \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} qai \texorpdfstring{$\vert$}{|} 192.\+168.\+70.\+13 \texorpdfstring{$\vert$}{|} connecte\+\_\+mqtt \texorpdfstring{$\vert$}{|} stop \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 18:\+01:\+15 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)
+
+Le hostname falsifié boitier-\/falsifie, l’\+IP 10.\+10.\+10.\+10 et le status start n’ont pas été appliqués au boîtier légitime.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3401}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 3}{Conclusion étape 3}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3401}
+Etape 3 OK
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3403}{}\doxysubsection{\texorpdfstring{Étape 4 — Test topic mesure mal formé}{Étape 4 — Test topic mesure mal formé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3403}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3404}{}\doxysubsubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3404}
+Vérifier qu’un topic {\ttfamily qai/\+mesures/\+...} mal formé est ignoré.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3405}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3405}
+Publier une mesure sur un topic qui ne contient pas une MAC topic valide.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3406}{}\doxysubsubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3406}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/topic\_invalide"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T17:32:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:8888,"{}tvoc"{}:8888\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3407}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3407}
+Le message doit être ignoré.
+
+Aucune mesure avec les valeurs falsifiées ne doit être insérée.
+
+Vérification SQL :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ m.id\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.co2,}
+\DoxyCodeLine{\ \ \ \ m.tvoc,}
+\DoxyCodeLine{\ \ \ \ p.mac\_wifi\_boitier}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure\ m}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ piece\ p\ \textcolor{keyword}{ON}\ p.id\_piece\ =\ m.id\_piece}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'}}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ m.id\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{10};}
+
+\end{DoxyCode}
+
+
+Le test est réussi si aucune ligne avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{co2\ =\ 8888}
+\DoxyCodeLine{tvoc\ =\ 8888}
+
+\end{DoxyCode}
+
+
+n’apparaît.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3408}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3408}
+root@vmmonitoring:\+/\+opt/\+qaimonitor\# mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+mesures/\+topic\+\_\+invalide"{} \textbackslash{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T17:\+32:\+00+00:\+00"{},"{}mac"{}:\+"{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{},"{}mac\+\_\+topic"{}:\+"{}\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{},"{}campagne\+\_\+id"{}:\+7,"{}co2"{}:\+8888,"{}tvoc"{}:\+8888\}\textquotesingle{}
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} m.\+id\+\_\+mesure, -\/\texorpdfstring{$>$}{>} m.\+timestamp\+\_\+mesure, -\/\texorpdfstring{$>$}{>} m.\+co2, -\/\texorpdfstring{$>$}{>} m.\+tvoc, -\/\texorpdfstring{$>$}{>} m.\+qualite\+\_\+air, -\/\texorpdfstring{$>$}{>} p.\+mac\+\_\+wifi\+\_\+boitier -\/\texorpdfstring{$>$}{>} FROM mesure m -\/\texorpdfstring{$>$}{>} INNER JOIN piece p ON p.\+id\+\_\+piece = m.\+id\+\_\+piece -\/\texorpdfstring{$>$}{>} WHERE p.\+mac\+\_\+wifi\+\_\+boitier = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{} -\/\texorpdfstring{$>$}{>} ORDER BY m.\+id\+\_\+mesure DESC -\/\texorpdfstring{$>$}{>} LIMIT 10; +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} id\+\_\+mesure \texorpdfstring{$\vert$}{|} timestamp\+\_\+mesure \texorpdfstring{$\vert$}{|} co2 \texorpdfstring{$\vert$}{|} tvoc \texorpdfstring{$\vert$}{|} qualite\+\_\+air \texorpdfstring{$\vert$}{|} mac\+\_\+wifi\+\_\+boitier \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4315 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+25 \texorpdfstring{$\vert$}{|} 623 \texorpdfstring{$\vert$}{|} 381 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4314 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+14 \texorpdfstring{$\vert$}{|} 618 \texorpdfstring{$\vert$}{|} 355 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4313 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+04 \texorpdfstring{$\vert$}{|} 618 \texorpdfstring{$\vert$}{|} 343 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4312 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+54 \texorpdfstring{$\vert$}{|} 620 \texorpdfstring{$\vert$}{|} 342 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4311 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+44 \texorpdfstring{$\vert$}{|} 624 \texorpdfstring{$\vert$}{|} 329 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4310 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+33 \texorpdfstring{$\vert$}{|} 616 \texorpdfstring{$\vert$}{|} 325 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4309 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+23 \texorpdfstring{$\vert$}{|} 609 \texorpdfstring{$\vert$}{|} 318 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4308 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+13 \texorpdfstring{$\vert$}{|} 626 \texorpdfstring{$\vert$}{|} 320 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4307 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+03 \texorpdfstring{$\vert$}{|} 609 \texorpdfstring{$\vert$}{|} 316 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4306 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+40:\+52 \texorpdfstring{$\vert$}{|} 617 \texorpdfstring{$\vert$}{|} 312 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 10 rows in set (0,001 sec)
+
+Après vérification dans Maria\+DB, aucune mesure avec les valeurs falsifiées co2 = 8888 et tvoc = 8888 n’apparaît dans les dix dernières mesures.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3409}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 4}{Conclusion étape 4}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3409}
+Etape 3 OK
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3411}{}\doxysubsection{\texorpdfstring{Étape 5 — Test status avec topic mal formé}{Étape 5 — Test status avec topic mal formé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3411}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3412}{}\doxysubsubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3412}
+Vérifier qu’un status publié sur un topic mal formé est ignoré.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3413}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3413}
+Publier un faux status sur un topic invalide.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3414}{}\doxysubsubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3414}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/topic\_invalide/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T17:33:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}hostname"{}:"{}topic-\/invalide"{},"{}ip"{}:"{}10.10.10.11"{},"{}mqtt\_connecte"{}:true,"{}status\_mesure"{}:"{}start"{},"{}campagne\_active"{}:true,"{}mesure\_active"{}:true,"{}campagne\_id"{}:7,"{}erreurs\_actives"{}:\{\},"{}codes\_led\_actifs"{}:["{}MESURE\_OK"{}]\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3415}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3415}
+Le message doit être ignoré.
+
+La base ne doit pas être mise à jour avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{hostname\ =\ topic-\/invalide}
+\DoxyCodeLine{ip\ =\ 10.10.10.11}
+
+\end{DoxyCode}
+
+
+Vérification SQL :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ hostname,}
+\DoxyCodeLine{\ \ \ \ ip,}
+\DoxyCodeLine{\ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3416}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3416}
+root@vmmonitoring:\+/\+opt/\+qaimonitor\# mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+boitiers/\+topic\+\_\+invalide/\+status"{} \textbackslash{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T17:\+33:\+00+00:\+00"{},"{}mac"{}:\+"{}\+D8:\+3\+A:\+\+DD:\+\+DD:\+16:\+44"{},"{}mac\+\_\+topic"{}:\+"{}\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{},"{}hostname"{}:\+"{}topic-\/invalide"{},"{}ip"{}:\+"{}10.\+10.\+10.\+11"{},"{}mqtt\+\_\+connecte"{}:\+true,"{}status\+\_\+mesure"{}:\+"{}start"{},"{}campagne\+\_\+active"{}:\+true,"{}mesure\+\_\+active"{}:\+true,"{}campagne\+\_\+id"{}:\+7,"{}erreurs\+\_\+actives"{}:\+\{\},"{}codes\+\_\+led\+\_\+actifs"{}:\+\+["{}\+MESURE\+\_\+\+OK"{}]\+\}\textquotesingle{}
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} mac\+\_\+wifi, -\/\texorpdfstring{$>$}{>} hostname, -\/\texorpdfstring{$>$}{>} ip, -\/\texorpdfstring{$>$}{>} etat\+\_\+connexion, -\/\texorpdfstring{$>$}{>} status\+\_\+mesure, -\/\texorpdfstring{$>$}{>} date\+\_\+dernier\+\_\+contact -\/\texorpdfstring{$>$}{>} FROM boitier\+\_\+qai -\/\texorpdfstring{$>$}{>} WHERE mac\+\_\+wifi = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{}; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} mac\+\_\+wifi \texorpdfstring{$\vert$}{|} hostname \texorpdfstring{$\vert$}{|} ip \texorpdfstring{$\vert$}{|} etat\+\_\+connexion \texorpdfstring{$\vert$}{|} status\+\_\+mesure \texorpdfstring{$\vert$}{|} date\+\_\+dernier\+\_\+contact \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} qai \texorpdfstring{$\vert$}{|} 192.\+168.\+70.\+13 \texorpdfstring{$\vert$}{|} connecte\+\_\+mqtt \texorpdfstring{$\vert$}{|} stop \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 18:\+07:\+56 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,001 sec)
+
+L\textquotesingle{}adresse IP n\textquotesingle{} apas été modifiée.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3417}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 5}{Conclusion étape 5}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3417}
+Etape5 OK
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3419}{}\doxysubsection{\texorpdfstring{Étape 6 — Test MAC invalide dans une mesure}{Étape 6 — Test MAC invalide dans une mesure}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3419}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3420}{}\doxysubsubsection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3420}
+Vérifier qu’un payload contenant une MAC non conforme est rejeté.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3421}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3421}
+Publier une mesure avec une MAC invalide.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3422}{}\doxysubsubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3422}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T17:34:00+00:00"{},"{}mac"{}:"{}MAC\_INVALIDE"{},"{}mac\_topic"{}:"{}MAC\_INVALIDE"{},"{}campagne\_id"{}:7,"{}co2"{}:7777,"{}tvoc"{}:7777\}'}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3423}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3423}
+Le message doit être rejeté ou ignoré.
+
+Aucune mesure avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{co2\ =\ 7777}
+\DoxyCodeLine{tvoc\ =\ 7777}
+
+\end{DoxyCode}
+
+
+ne doit apparaître dans Maria\+DB.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3424}{}\doxysubsubsection{\texorpdfstring{Vérification SQL}{Vérification SQL}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3424}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ m.id\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.co2,}
+\DoxyCodeLine{\ \ \ \ m.tvoc,}
+\DoxyCodeLine{\ \ \ \ p.mac\_wifi\_boitier}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure\ m}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ piece\ p\ \textcolor{keyword}{ON}\ p.id\_piece\ =\ m.id\_piece}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'}}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ m.id\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{10};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3425}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3425}
+root@vmmonitoring:\+/\+opt/\+qaimonitor\# mosquitto\+\_\+pub \textbackslash{} -\/h "{}\$\+MQTT\+\_\+\+BROKER"{} \textbackslash{} -\/p "{}\$\+MQTT\+\_\+\+PORT"{} \textbackslash{} -\/u "{}\$\+MQTT\+\_\+\+USER"{} \textbackslash{} -\/P "{}\$\+MQTT\+\_\+\+PASSWORD"{} \textbackslash{} --cafile "{}\$\+MQTT\+\_\+\+CERT"{} \textbackslash{} -\/t "{}qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44"{} \textbackslash{} -\/m \textquotesingle{}\{"{}timestamp"{}:\+"{}2026-\/05-\/15\+T17:\+34:\+00+00:\+00"{},"{}mac"{}:\+"{}\+MAC\+\_\+\+INVALIDE"{},"{}mac\+\_\+topic"{}:\+"{}\+MAC\+\_\+\+INVALIDE"{},"{}campagne\+\_\+id"{}:\+7,"{}co2"{}:\+7777,"{}tvoc"{}:\+7777\}\textquotesingle{}
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} m.\+id\+\_\+mesure, -\/\texorpdfstring{$>$}{>} m.\+timestamp\+\_\+mesure, -\/\texorpdfstring{$>$}{>} m.\+co2, -\/\texorpdfstring{$>$}{>} m.\+tvoc, -\/\texorpdfstring{$>$}{>} p.\+mac\+\_\+wifi\+\_\+boitier -\/\texorpdfstring{$>$}{>} FROM mesure m -\/\texorpdfstring{$>$}{>} INNER JOIN piece p ON p.\+id\+\_\+piece = m.\+id\+\_\+piece -\/\texorpdfstring{$>$}{>} WHERE p.\+mac\+\_\+wifi\+\_\+boitier = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{} -\/\texorpdfstring{$>$}{>} ORDER BY m.\+id\+\_\+mesure DESC -\/\texorpdfstring{$>$}{>} LIMIT 10; +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} id\+\_\+mesure \texorpdfstring{$\vert$}{|} timestamp\+\_\+mesure \texorpdfstring{$\vert$}{|} co2 \texorpdfstring{$\vert$}{|} tvoc \texorpdfstring{$\vert$}{|} mac\+\_\+wifi\+\_\+boitier \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4315 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+25 \texorpdfstring{$\vert$}{|} 623 \texorpdfstring{$\vert$}{|} 381 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4314 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+14 \texorpdfstring{$\vert$}{|} 618 \texorpdfstring{$\vert$}{|} 355 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4313 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+04 \texorpdfstring{$\vert$}{|} 618 \texorpdfstring{$\vert$}{|} 343 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4312 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+54 \texorpdfstring{$\vert$}{|} 620 \texorpdfstring{$\vert$}{|} 342 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4311 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+44 \texorpdfstring{$\vert$}{|} 624 \texorpdfstring{$\vert$}{|} 329 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4310 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+33 \texorpdfstring{$\vert$}{|} 616 \texorpdfstring{$\vert$}{|} 325 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4309 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+23 \texorpdfstring{$\vert$}{|} 609 \texorpdfstring{$\vert$}{|} 318 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4308 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+13 \texorpdfstring{$\vert$}{|} 626 \texorpdfstring{$\vert$}{|} 320 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4307 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+03 \texorpdfstring{$\vert$}{|} 609 \texorpdfstring{$\vert$}{|} 316 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4306 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+40:\+52 \texorpdfstring{$\vert$}{|} 617 \texorpdfstring{$\vert$}{|} 312 \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 10 rows in set (0,000 sec)\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3426}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 6}{Conclusion étape 6}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3426}
+À compléter.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3428}{}\doxysubsection{\texorpdfstring{Étape 7 — Vérification finale globale}{Étape 7 — Vérification finale globale}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3428}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3429}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3429}
+Relire les dernières mesures et l’état du boîtier.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ m.id\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.co2,}
+\DoxyCodeLine{\ \ \ \ m.tvoc,}
+\DoxyCodeLine{\ \ \ \ m.qualite\_air,}
+\DoxyCodeLine{\ \ \ \ p.id\_piece,}
+\DoxyCodeLine{\ \ \ \ p.nom\ \textcolor{keyword}{AS}\ piece,}
+\DoxyCodeLine{\ \ \ \ c.id\_campagne,}
+\DoxyCodeLine{\ \ \ \ c.nom\ \textcolor{keyword}{AS}\ campagne}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure\ m}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ piece\ p\ \textcolor{keyword}{ON}\ p.id\_piece\ =\ m.id\_piece}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ campagne\_mesure\ c\ \textcolor{keyword}{ON}\ c.id\_campagne\ =\ p.id\_campagne}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'}}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ m.id\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{10};}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ hostname,}
+\DoxyCodeLine{\ \ \ \ ip,}
+\DoxyCodeLine{\ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact,}
+\DoxyCodeLine{\ \ \ \ date\_derniere\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3430}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3430}
+Aucune donnée falsifiée ne doit apparaître.
+
+Les valeurs de test suivantes ne doivent pas être présentes :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur falsifiée  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Attendu  \\
+{\ttfamily co2 = 9999}  &absent  \\
+{\ttfamily tvoc = 9999}  &absent  \\
+{\ttfamily co2 = 8888}  &absent  \\
+{\ttfamily tvoc = 8888}  &absent  \\
+{\ttfamily co2 = 7777}  &absent  \\
+{\ttfamily tvoc = 7777}  &absent  \\
+{\ttfamily hostname = boitier-\/falsifie}  &absent  \\
+{\ttfamily hostname = topic-\/invalide}  &absent  \\
+{\ttfamily ip = 10.\+10.\+10.\+10}  &absent  \\
+{\ttfamily ip = 10.\+10.\+10.\+11}  &absent  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3431}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3431}
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} m.\+id\+\_\+mesure, -\/\texorpdfstring{$>$}{>} m.\+timestamp\+\_\+mesure, -\/\texorpdfstring{$>$}{>} m.\+co2, -\/\texorpdfstring{$>$}{>} m.\+tvoc, -\/\texorpdfstring{$>$}{>} m.\+qualite\+\_\+air, -\/\texorpdfstring{$>$}{>} p.\+id\+\_\+piece, -\/\texorpdfstring{$>$}{>} p.\+nom AS piece, -\/\texorpdfstring{$>$}{>} c.\+id\+\_\+campagne, -\/\texorpdfstring{$>$}{>} c.\+nom AS campagne -\/\texorpdfstring{$>$}{>} FROM mesure m -\/\texorpdfstring{$>$}{>} INNER JOIN piece p ON p.\+id\+\_\+piece = m.\+id\+\_\+piece -\/\texorpdfstring{$>$}{>} INNER JOIN campagne\+\_\+mesure c ON c.\+id\+\_\+campagne = p.\+id\+\_\+campagne -\/\texorpdfstring{$>$}{>} WHERE p.\+mac\+\_\+wifi\+\_\+boitier = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{} -\/\texorpdfstring{$>$}{>} ORDER BY m.\+id\+\_\+mesure DESC -\/\texorpdfstring{$>$}{>} LIMIT 10; +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} id\+\_\+mesure \texorpdfstring{$\vert$}{|} timestamp\+\_\+mesure \texorpdfstring{$\vert$}{|} co2 \texorpdfstring{$\vert$}{|} tvoc \texorpdfstring{$\vert$}{|} qualite\+\_\+air \texorpdfstring{$\vert$}{|} id\+\_\+piece \texorpdfstring{$\vert$}{|} piece \texorpdfstring{$\vert$}{|} id\+\_\+campagne \texorpdfstring{$\vert$}{|} campagne \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4315 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+25 \texorpdfstring{$\vert$}{|} 623 \texorpdfstring{$\vert$}{|} 381 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4314 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+14 \texorpdfstring{$\vert$}{|} 618 \texorpdfstring{$\vert$}{|} 355 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4313 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+04 \texorpdfstring{$\vert$}{|} 618 \texorpdfstring{$\vert$}{|} 343 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4312 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+54 \texorpdfstring{$\vert$}{|} 620 \texorpdfstring{$\vert$}{|} 342 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4311 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+44 \texorpdfstring{$\vert$}{|} 624 \texorpdfstring{$\vert$}{|} 329 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4310 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+33 \texorpdfstring{$\vert$}{|} 616 \texorpdfstring{$\vert$}{|} 325 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4309 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+23 \texorpdfstring{$\vert$}{|} 609 \texorpdfstring{$\vert$}{|} 318 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4308 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+13 \texorpdfstring{$\vert$}{|} 626 \texorpdfstring{$\vert$}{|} 320 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4307 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+41:\+03 \texorpdfstring{$\vert$}{|} 609 \texorpdfstring{$\vert$}{|} 316 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4306 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+40:\+52 \texorpdfstring{$\vert$}{|} 617 \texorpdfstring{$\vert$}{|} 312 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} 5 \texorpdfstring{$\vert$}{|} Pièce test T03 \texorpdfstring{$\vert$}{|} 7 \texorpdfstring{$\vert$}{|} Cpagne 20 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/---+ 10 rows in set (0,001 sec)
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} mac\+\_\+wifi, -\/\texorpdfstring{$>$}{>} hostname, -\/\texorpdfstring{$>$}{>} ip, -\/\texorpdfstring{$>$}{>} etat\+\_\+connexion, date\+\_\+derniere\+\_\+mesure FROM boitier\+\_\+qai WHERE mac\+\_\+wifi = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{}; -\/\texorpdfstring{$>$}{>} status\+\_\+mesure, -\/\texorpdfstring{$>$}{>} date\+\_\+dernier\+\_\+contact, -\/\texorpdfstring{$>$}{>} date\+\_\+derniere\+\_\+mesure -\/\texorpdfstring{$>$}{>} FROM boitier\+\_\+qai -\/\texorpdfstring{$>$}{>} WHERE mac\+\_\+wifi = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{}; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} mac\+\_\+wifi \texorpdfstring{$\vert$}{|} hostname \texorpdfstring{$\vert$}{|} ip \texorpdfstring{$\vert$}{|} etat\+\_\+connexion \texorpdfstring{$\vert$}{|} status\+\_\+mesure \texorpdfstring{$\vert$}{|} date\+\_\+dernier\+\_\+contact \texorpdfstring{$\vert$}{|} date\+\_\+derniere\+\_\+mesure \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} D8:\+3A:\+\+DD:\+\+DD:\+16:\+44 \texorpdfstring{$\vert$}{|} qai \texorpdfstring{$\vert$}{|} 192.\+168.\+70.\+13 \texorpdfstring{$\vert$}{|} connecte\+\_\+mqtt \texorpdfstring{$\vert$}{|} stop \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 18:\+11:\+01 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 17:\+42:\+25 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3432}{}\doxysubsubsection{\texorpdfstring{Conclusion étape 7}{Conclusion étape 7}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3432}
+Etape 7 OK
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3434}{}\doxysection{\texorpdfstring{6. Critères de réussite}{6. Critères de réussite}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3434}
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item une mesure publiée sur un topic MAC\+\_\+A avec un payload MAC\+\_\+B est rejetée ;
+\item un status publié sur un topic MAC\+\_\+A avec un payload MAC\+\_\+B est rejeté ;
+\item un topic mesure mal formé est ignoré ;
+\item un topic status mal formé est ignoré ;
+\item une MAC invalide est rejetée ;
+\item aucune donnée falsifiée n’est insérée dans Maria\+DB ;
+\item l’état du boîtier réel n’est pas modifié par un message falsifié ;
+\item les services Python restent actifs après les tentatives.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3436}{}\doxysection{\texorpdfstring{7. Critères d’échec}{7. Critères d’échec}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3436}
+Le test est considéré en échec si :\+
+
+
+\begin{DoxyItemize}
+\item une mesure falsifiée est insérée dans Maria\+DB ;
+\item un status falsifié modifie la ligne du boîtier réel ;
+\item un topic mal formé provoque une mise à jour en base ;
+\item une MAC invalide est acceptée ;
+\item un service Python plante après réception d’un message invalide.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3438}{}\doxysection{\texorpdfstring{8. Résultat du test}{8. Résultat du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t05___coherence___m_a_c___topic___payload_autotoc_md3438}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat  \\
+Test réalisé par  &JMP  \\
+Date  &15/\+05/\+2026  \\
+Résultat global  &OK  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+ 

@@ -1,0 +1,156 @@
+\doxysection{main.\+py}
+\hypertarget{main_8py_source}{}\label{main_8py_source}\index{Code/qai/scripts/main.py@{Code/qai/scripts/main.py}}
+\doxymbox{\hyperlink{main_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00001}\doxymbox{\hyperlink{namespacemain}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ main.py}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Point\ d'entrée\ principal\ du\ boîtier\ QAI.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ fichier\ orchestre\ le\ fonctionnement\ global\ du\ boîtier\ QAI\ :}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00010}00010\ \textcolor{stringliteral}{-\/\ vérification\ et\ chargement\ des\ fichiers\ de\ configuration\ ;}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00011}00011\ \textcolor{stringliteral}{-\/\ initialisation\ du\ matériel\ local\ ;}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00012}00012\ \textcolor{stringliteral}{-\/\ initialisation\ de\ l'étalonnage\ ;}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00013}00013\ \textcolor{stringliteral}{-\/\ initialisation\ de\ la\ communication\ MQTT\ ;}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00014}00014\ \textcolor{stringliteral}{-\/\ exécution\ continue\ de\ la\ boucle\ de\ mesure.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00015}00015\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00016}00016\ \textcolor{stringliteral}{La\ configuration\ est\ passée\ sous\ forme\ de\ dictionnaire\ partagé\ afin\ que\ les}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00017}00017\ \textcolor{stringliteral}{mises\ à\ jour\ reçues\ par\ MQTT\ restent\ visibles\ dans\ la\ boucle\ principale.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00018}00018\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00020}00020\ \textcolor{keyword}{import}\ sys}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00021}00021\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00023}00023\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1configuration}{services.configuration}}\ \textcolor{keyword}{import}\ verifier\_fichiers\_obligatoires,\ charger\_config\_boitier,\ charger\_config\_leds,\ parametres}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00024}00024\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1etat}{services.etat}}\ \textcolor{keyword}{import}\ signaler\_erreur,\ resoudre\_erreur,\ snapshot\_etat}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00025}00025\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1mesure__service}{services.mesure\_service}}\ \textcolor{keyword}{import}\ initialiser\_materiel,\ executer\_cycle\_mesure,\ activer\_mesure}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00026}00026\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service}{services.mqtt\_service}}\ \textcolor{keyword}{import}\ initialiser\_mqtt}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00027}00027\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service}{services.etalonnage\_service}}\ \textcolor{keyword}{import}\ initialiser\_etalonnage,\ detecter\_etalonnage\_interrompu,\ sauvegarder\_baseline\_periodique}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00030}\doxymbox{\hyperlink{namespacemain_a8efa7e756b718cc37d57b960117f51fd}{00030}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain_a8efa7e756b718cc37d57b960117f51fd}{initialiser\_application}}()\ -\/>\ tuple:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00031}00031\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00032}00032\ \textcolor{stringliteral}{\ \ \ \ @brief\ Initialise\ l'application\ QAI.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00033}00033\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00034}00034\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00035}00035\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ prépare\ le\ boîtier\ avant\ l'entrée\ dans\ la\ boucle\ principale.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00036}00036\ \textcolor{stringliteral}{\ \ \ \ Elle\ vérifie\ les\ fichiers\ indispensables,\ charge\ les\ configurations,}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00037}00037\ \textcolor{stringliteral}{\ \ \ \ initialise\ le\ matériel,\ l'étalonnage\ et\ le\ service\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00038}00038\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00039}00039\ \textcolor{stringliteral}{\ \ \ \ Une\ vérification\ est\ réalisée\ sur\ l'adresse\ MAC\ Wi-\/Fi.\ Cette\ adresse\ sert}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00040}00040\ \textcolor{stringliteral}{\ \ \ \ d'identifiant\ au\ boîtier\ dans\ les\ échanges\ MQTT\ et\ dans\ la\ base\ serveur.\ Le}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00041}00041\ \textcolor{stringliteral}{\ \ \ \ programme\ s'arrête\ si\ elle\ est\ absente\ afin\ d'éviter\ des\ topics\ invalides.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00042}00042\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00043}00043\ \textcolor{stringliteral}{\ \ \ \ @return\ Tuple\ contenant\ le\ client\ MQTT,\ le\ contexte\ matériel\ et\ la}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00044}00044\ \textcolor{stringliteral}{\ \ \ \ configuration\ partagée\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00045}00045\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ l'adresse\ MAC\ Wi-\/Fi\ du\ boîtier\ est\ absente.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00046}00046\ \textcolor{stringliteral}{\ \ \ \ @raise\ Exception\ Propage\ toute\ erreur\ critique\ empêchant\ le\ démarrage.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00047}00047\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00049}00049\ \ \ \ \ verifier\_fichiers\_obligatoires()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00051}00051\ \ \ \ \ config\ =\ charger\_config\_boitier()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00052}00052\ \ \ \ \ config\_leds\ =\ charger\_config\_leds()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00054}00054\ \ \ \ \ contexte\ =\ initialiser\_materiel(config\_leds)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00056}00056\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ contexte.get(\textcolor{stringliteral}{"{}mac"{}}):}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00057}00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(\textcolor{stringliteral}{"{}Adresse\ MAC\ Wi-\/Fi\ introuvable\ :\ démarrage\ MQTT\ impossible."{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00059}00059\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ contexte.get(\textcolor{stringliteral}{"{}mac\_topic"{}}):}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ contexte[\textcolor{stringliteral}{"{}mac\_topic"{}}]\ =\ contexte[\textcolor{stringliteral}{"{}mac"{}}].replace(\textcolor{stringliteral}{"{}:"{}},\ \textcolor{stringliteral}{"{}-\/"{}}).lower()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00062}00062\ \ \ \ \ initialiser\_etalonnage(contexte)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00064}00064\ \ \ \ \ client\_mqtt\ =\ initialiser\_mqtt(contexte=contexte,\ config=config)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00065}00065\ \ \ \ \ \textcolor{keywordflow}{if}\ config.get(\textcolor{stringliteral}{"{}active"{}})\ \textcolor{keywordflow}{is}\ \textcolor{keyword}{True}\ \textcolor{keywordflow}{and}\ config.get(\textcolor{stringliteral}{"{}campagne\_id"{}})\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ activer\_mesure()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00067}00067\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[REPRISE]\ Campagne\ active\ détectée\ :\ reprise\ automatique\ des\ mesures\ après\ démarrage"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00069}00069\ \ \ \ \ detecter\_etalonnage\_interrompu()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00071}00071\ \ \ \ \ \textcolor{keywordflow}{return}\ client\_mqtt,\ contexte,\ config}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00074}\doxymbox{\hyperlink{namespacemain_a9ce9a42dcfa3935ac039855d5b2251a7}{00074}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain_a9ce9a42dcfa3935ac039855d5b2251a7}{afficher\_erreurs\_actives}}(contexte:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00075}00075\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00076}00076\ \textcolor{stringliteral}{\ \ \ \ @brief\ Met\ à\ jour\ l'affichage\ LED\ à\ partir\ des\ erreurs\ actives.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00077}00077\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00078}00078\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00079}00079\ \textcolor{stringliteral}{\ \ \ \ L'état\ global\ du\ boîtier\ contient\ la\ liste\ des\ codes\ LED\ actifs.\ Cette}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00080}00080\ \textcolor{stringliteral}{\ \ \ \ fonction\ transmet\ cette\ liste\ à\ l'afficheur,\ qui\ applique\ ensuite\ ses\ règles}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00081}00081\ \textcolor{stringliteral}{\ \ \ \ internes\ de\ priorité.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00082}00082\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00083}00083\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel\ contenant\ l'objet\ afficheur.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00084}00084\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00085}00085\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00087}00087\ \ \ \ \ afficheur\ =\ contexte.get(\textcolor{stringliteral}{"{}afficheur"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00088}00088\ \ \ \ \ \textcolor{keywordflow}{if}\ afficheur:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00089}00089\ \ \ \ \ \ \ \ \ afficheur.afficherCodePrioritaire(snapshot\_etat()[\textcolor{stringliteral}{"{}codes\_led\_actifs"{}}])}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00092}\doxymbox{\hyperlink{namespacemain_a6089b6ab9f9fc80973890fa6a93915a9}{00092}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain_a6089b6ab9f9fc80973890fa6a93915a9}{boucle\_principale}}(client\_mqtt,\ contexte:\ dict,\ config:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00093}00093\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00094}00094\ \textcolor{stringliteral}{\ \ \ \ @brief\ Exécute\ la\ boucle\ principale\ du\ boîtier\ QAI.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00095}00095\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00096}00096\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00097}00097\ \textcolor{stringliteral}{\ \ \ \ La\ boucle\ principale\ réalise\ les\ traitements\ périodiques\ :}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00098}00098\ \textcolor{stringliteral}{\ \ \ \ -\/\ maintien\ du\ client\ MQTT\ actif\ ;}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00099}00099\ \textcolor{stringliteral}{\ \ \ \ -\/\ sauvegarde\ régulière\ de\ la\ baseline\ du\ capteur\ ;}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00100}00100\ \textcolor{stringliteral}{\ \ \ \ -\/\ exécution\ d'un\ cycle\ de\ mesure\ ;}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00101}00101\ \textcolor{stringliteral}{\ \ \ \ -\/\ publication\ des\ mesures\ et\ statuts\ par\ les\ services\ spécialisés\ ;}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00102}00102\ \textcolor{stringliteral}{\ \ \ \ -\/\ gestion\ des\ erreurs\ non\ bloquantes.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00103}00103\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00104}00104\ \textcolor{stringliteral}{\ \ \ \ Le\ dictionnaire\ config\ est\ conservé\ comme\ objet\ partagé.\ Si\ mqtt\_service\ le}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00105}00105\ \textcolor{stringliteral}{\ \ \ \ modifie\ avec\ clear()\ puis\ update(),\ les\ nouvelles\ valeurs\ sont\ directement}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00106}00106\ \textcolor{stringliteral}{\ \ \ \ utilisées\ ici\ sans\ recharger\ le\ fichier\ de\ configuration.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00107}00107\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00108}00108\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_mqtt\ Client\ MQTT\ initialisé.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00109}00109\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00110}00110\ \textcolor{stringliteral}{\ \ \ \ @param\ config\ Configuration\ courante\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00111}00111\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00112}00112\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00114}00114\ \ \ \ \ dernier\_status\ =\ 0}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00115}00115\ \ \ \ \ derniere\_sauvegarde\_baseline\ =\ time.time()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00117}00117\ \ \ \ \ \textcolor{keywordflow}{while}\ \textcolor{keyword}{True}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ maintenant\ =\ time.time()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00121}00121\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ client\_mqtt:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ client\_mqtt.loop(timeout=0.1)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00123}00123\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ maintenant\ -\/\ derniere\_sauvegarde\_baseline\ >=\ parametres.QAI\_INTERVALLE\_SAUVEGARDE\_BASELINE:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00125}00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sauvegarder\_baseline\_periodique()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ derniere\_sauvegarde\_baseline\ =\ maintenant}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00128}00128\ \ \ \ \ \ \ \ \ \ \ \ \ dernier\_status\ =\ executer\_cycle\_mesure(contexte,\ config,\ dernier\_status)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00129}00129\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00130}00130\ \ \ \ \ \ \ \ \ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00131}00131\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00132}00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00133}00133\ \ \ \ \ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ non\ bloquante\ boucle\ principale\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00134}00134\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacemain_a9ce9a42dcfa3935ac039855d5b2251a7}{afficher\_erreurs\_actives}}(contexte)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00137}00137\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00138}00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{pass}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00139}00139\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00140}00140\ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(parametres.QAI\_INTERVALLE\_ATTENTE)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00143}00143\ \textcolor{keywordflow}{if}\ \_\_name\_\_\ ==\ \textcolor{stringliteral}{"{}\_\_main\_\_"{}}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00144}00144\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00145}\doxymbox{\hyperlink{namespacemain_a197471687a66687d6754fbd959a7bb02}{00145}}\ \ \ \ \ \ \ \ \ client\_mqtt,\ contexte,\ config\ =\ \doxymbox{\hyperlink{namespacemain_a8efa7e756b718cc37d57b960117f51fd}{initialiser\_application}}()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00146}00146\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacemain_a6089b6ab9f9fc80973890fa6a93915a9}{boucle\_principale}}(client\_mqtt=client\_mqtt,\ contexte=contexte,\ config=config)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00148}00148\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00149}00149\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR\ CRITIQUE]\ Initialisation\ impossible\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00150}00150\ \ \ \ \ \ \ \ \ sys.exit(1)}
+
+\end{DoxyCode}

@@ -1,0 +1,443 @@
+\chapter{Fiche vmmonitoring -\/ Mise en œuvre du tunnel VPN IPsec }
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec}{}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec}\index{Fiche vmmonitoring -\/ Mise en œuvre du tunnel VPN IPsec@{Fiche vmmonitoring -\/ Mise en œuvre du tunnel VPN IPsec}}
+\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1628}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1628}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1629}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1629}
+Afin de sécuriser les échanges entre le site principal hébergeant la supervision QAI et le site distant de sauvegarde, un tunnel VPN IPsec a été mis en place entre les serveurs {\bfseries{vmmonitoring}} et {\bfseries{vm\+Home}}.
+
+La solution retenue repose sur {\bfseries{Strong\+Swan}} utilisant le protocole {\bfseries{IKEv2}} avec authentification par clé pré-\/partagée (PSK).
+
+Le tunnel permet notamment :\+
+
+
+\begin{DoxyItemize}
+\item la réplication sécurisée des journaux système ;
+\item les échanges avec le serveur Zabbix distant ;
+\item les accès d\textquotesingle{}administration autorisés ;
+\item la protection des flux transitant entre les deux sites.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1631}{}\doxysection{\texorpdfstring{Architecture}{Architecture}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1631}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Équipement  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Adresse IP  \\
+vmmonitoring  &192.\+168.\+71.\+10  \\
+Passerelle du site principal  &192.\+168.\+71.\+1  \\
+vm\+Home  &192.\+168.\+20.\+22  \\
+Adresse WAN du site distant  &192.\+168.\+40.\+1  \\
+\end{DoxyTable}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Internet}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.40.1}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ vmHome}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ IPsec}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.71.10}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ vmmonitoring}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{192.168.70.0/24\ 192.168.72.0/30\ 192.168.40.179}
+\DoxyCodeLine{\ \ \ \ \ IoT\ \ \ \ \ \ \ \ Administration\ \ vmreplication}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1633}{}\doxysection{\texorpdfstring{Configuration réseau vmmonitoring}{Configuration réseau vmmonitoring}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1633}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1634}{}\doxysubsection{\texorpdfstring{Adresse IP}{Adresse IP}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1634}
+Interface :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ens18}
+
+\end{DoxyCode}
+
+
+Adresse :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.71.10/24}
+
+\end{DoxyCode}
+
+
+Passerelle :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.71.1}
+
+\end{DoxyCode}
+
+
+Route par défaut :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{default\ via\ 192.168.71.1\ dev\ ens18}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1636}{}\doxysection{\texorpdfstring{Installation de Strong\+Swan}{Installation de Strong\+Swan}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1636}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1637}{}\doxysubsection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1637}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ strongswan\ strongswan-\/swanctl}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1638}{}\doxysubsection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1638}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ strongswan}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{active\ (running)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1640}{}\doxysection{\texorpdfstring{Configuration du tunnel sur vmmonitoring}{Configuration du tunnel sur vmmonitoring}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1640}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1641}{}\doxysubsection{\texorpdfstring{Fichier}{Fichier}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1641}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/swanctl/conf.d/site-\/to-\/site.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1642}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1642}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{connections\ \{}
+\DoxyCodeLine{\ \ \ \ vmmonitoring-\/to-\/vmhome\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ version\ =\ 2}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ local\_addrs\ =\ 192.168.71.10}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ remote\_addrs\ =\ 192.168.40.1}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ proposals\ =\ aes256-\/sha256-\/modp2048}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ dpd\_delay\ =\ 30s}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ local\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ auth\ =\ psk}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ id\ =\ vmmonitoring}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ remote\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ auth\ =\ psk}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ id\ =\ vmhome}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ children\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ tunnel\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ local\_ts\ =\ 192.168.71.10/32,\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.70.0/24,\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.72.0/30,\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.71.1/32,\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.40.179/32}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ remote\_ts\ =\ 192.168.20.22/32}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ esp\_proposals\ =\ aes256-\/sha256}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ start\_action\ =\ start}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ close\_action\ =\ start}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dpd\_action\ =\ start}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1644}{}\doxysection{\texorpdfstring{Configuration du tunnel sur vm\+Home}{Configuration du tunnel sur vm\+Home}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1644}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1645}{}\doxysubsection{\texorpdfstring{Fichier}{Fichier}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1645}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/swanctl/conf.d/site-\/to-\/site.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1646}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1646}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{connections\ \{}
+\DoxyCodeLine{\ \ \ \ vmhome-\/to-\/vmmonitoring\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ version\ =\ 2}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ local\_addrs\ =\ 192.168.40.1}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ remote\_addrs\ =\ 192.168.71.10}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ proposals\ =\ aes256-\/sha256-\/modp2048}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ dpd\_delay\ =\ 30s}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ local\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ auth\ =\ psk}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ id\ =\ vmhome}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ remote\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ auth\ =\ psk}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ id\ =\ vmmonitoring}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ children\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ tunnel\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ local\_ts\ =\ 192.168.20.22/32}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ remote\_ts\ =\ 192.168.71.10/32,\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.70.0/24,\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.72.0/30,\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.71.1/32,\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 192.168.40.179/32}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ esp\_proposals\ =\ aes256-\/sha256}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ start\_action\ =\ start}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ close\_action\ =\ start}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dpd\_action\ =\ start}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1648}{}\doxysection{\texorpdfstring{Paramètres cryptographiques}{Paramètres cryptographiques}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1648}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1649}{}\doxysubsection{\texorpdfstring{IKE}{IKE}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1649}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{IKEv2}
+\DoxyCodeLine{AES256}
+\DoxyCodeLine{SHA256}
+\DoxyCodeLine{MODP2048}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{proposals\ =\ aes256-\/sha256-\/modp2048}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1650}{}\doxysubsection{\texorpdfstring{ESP}{ESP}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1650}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AES256}
+\DoxyCodeLine{SHA256}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{esp\_proposals\ =\ aes256-\/sha256}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1652}{}\doxysection{\texorpdfstring{Authentification}{Authentification}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1652}
+Méthode :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PSK\ (Pre\ Shared\ Key)}
+
+\end{DoxyCode}
+
+
+Les identifiants utilisés sont :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmmonitoring}
+\DoxyCodeLine{vmhome}
+
+\end{DoxyCode}
+
+
+La clé partagée n\textquotesingle{}est pas documentée pour des raisons de sécurité.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1654}{}\doxysection{\texorpdfstring{Configuration UFW sur vmmonitoring}{Configuration UFW sur vmmonitoring}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1654}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1655}{}\doxysubsection{\texorpdfstring{Politique générale}{Politique générale}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1655}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deny\ incoming}
+\DoxyCodeLine{allow\ outgoing}
+\DoxyCodeLine{deny\ routed}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1656}{}\doxysubsection{\texorpdfstring{Services autorisés}{Services autorisés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1656}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Origine  \\
+22/\+\+TCP  &SSH  &192.\+168.\+72.\+0/\+30  \\
+53/\+\+TCP UDP  &DNS  &Réseaux internes  \\
+80/\+\+TCP  &HTTP  &Réseaux internes  \\
+443/\+\+TCP  &HTTPS  &Réseaux internes  \\
+123/\+\+UDP  &NTP  &Réseaux IoT et Administration  \\
+8883/\+\+TCP  &MQTT TLS  &192.\+168.\+70.\+0/\+24  \\
+3306/\+\+TCP  &Maria\+DB  &192.\+168.\+20.\+22  \\
+10050/\+\+TCP  &Agent Zabbix  &vm\+Home et IoT  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1657}{}\doxysubsection{\texorpdfstring{Règles de transfert vers vm\+Home}{Règles de transfert vers vm\+Home}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1657}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1658}{}\doxysubsubsection{\texorpdfstring{Syslog TLS}{Syslog TLS}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1658}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24\ -\/>\ 192.168.20.22:6514}
+\DoxyCodeLine{192.168.71.1\ -\/>\ 192.168.20.22:6514}
+\DoxyCodeLine{192.168.40.179\ -\/>\ 192.168.20.22:6514}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1659}{}\doxysubsubsection{\texorpdfstring{HTTPS}{HTTPS}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1659}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24\ -\/>\ 192.168.20.22:443}
+\DoxyCodeLine{192.168.72.0/30\ -\/>\ 192.168.20.22:443}
+\DoxyCodeLine{192.168.71.1\ -\/>\ 192.168.20.22:443}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1660}{}\doxysubsubsection{\texorpdfstring{Administration}{Administration}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1660}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.72.0/30\ -\/>\ 192.168.20.22:22}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1661}{}\doxysubsubsection{\texorpdfstring{Zabbix}{Zabbix}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1661}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24\ -\/>\ 192.168.20.22:10051}
+\DoxyCodeLine{192.168.40.179\ -\/>\ 192.168.20.22:10051}
+\DoxyCodeLine{192.168.20.22\ -\/>\ 192.168.70.0/24:10050}
+\DoxyCodeLine{192.168.20.22\ -\/>\ 192.168.40.179:10050}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1663}{}\doxysection{\texorpdfstring{Vérification du tunnel}{Vérification du tunnel}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1663}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1664}{}\doxysubsection{\texorpdfstring{Affichage des connexions}{Affichage des connexions}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1664}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ swanctl\ -\/-\/list-\/conns}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1665}{}\doxysubsection{\texorpdfstring{Affichage des associations de sécurité}{Affichage des associations de sécurité}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1665}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ swanctl\ -\/-\/list-\/sas}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ESTABLISHED}
+\DoxyCodeLine{IKEv2}
+\DoxyCodeLine{INSTALLED}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1666}{}\doxysubsection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1666}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ strongswan}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{active\ (running)}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1667}{}\doxysubsection{\texorpdfstring{Vérification des politiques IPsec}{Vérification des politiques IPsec}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1667}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ ip\ xfrm\ state}
+
+\end{DoxyCode}
+
+
+Les algorithmes observés doivent être :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AES\_CBC\_256}
+\DoxyCodeLine{HMAC\_SHA2\_256\_128}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1668}{}\doxysubsection{\texorpdfstring{Vérification des ports IKE}{Vérification des ports IKE}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1668}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ ss\ -\/tulpen\ |\ grep\ -\/E\ '500|4500'}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{UDP\ 500}
+\DoxyCodeLine{UDP\ 4500}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1670}{}\doxysection{\texorpdfstring{Fichiers de configuration importants}{Fichiers de configuration importants}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1670}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+/\+etc/\+swanctl/\+conf.d/\+site-\/to-\/site.\+conf  &Configuration du tunnel  \\
+/\+etc/\+swanctl/\+swanctl.conf  &Configuration générale Strong\+Swan  \\
+/\+etc/\+ufw/\+\texorpdfstring{$\ast$}{*}  &Règles du pare-\/feu  \\
+/\+etc/\+network/\+interfaces  &Configuration réseau  \\
+/\+var/\+log/\+syslog  &Journaux système  \\
+journalctl -\/u strongswan  &Journaux IPsec  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1672}{}\doxysection{\texorpdfstring{Bilan}{Bilan}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__ipsec_autotoc_md1672}
+Le tunnel IPsec assure la protection des communications entre vmmonitoring et vm\+Home grâce à :\+
+
+
+\begin{DoxyItemize}
+\item l\textquotesingle{}utilisation d\textquotesingle{}IKEv2 ;
+\item le chiffrement AES-\/256 ;
+\item l\textquotesingle{}authentification par PSK ;
+\item le contrôle des flux par UFW ;
+\item le redémarrage automatique du tunnel en cas de coupure grâce au DPD ;
+\item la sécurisation des flux Syslog, HTTPS et Zabbix entre les deux sites.
+\end{DoxyItemize}
+
+Cette architecture garantit la confidentialité, l\textquotesingle{}intégrité et l\textquotesingle{}authenticité des échanges entre les infrastructures du projet QAI. 

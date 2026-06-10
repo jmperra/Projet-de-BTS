@@ -1,0 +1,450 @@
+\doxysection{etalonnage\+\_\+service.\+py}
+\hypertarget{etalonnage__service_8py_source}{}\label{etalonnage__service_8py_source}\index{Code/qai/scripts/services/etalonnage\_service.py@{Code/qai/scripts/services/etalonnage\_service.py}}
+\doxymbox{\hyperlink{etalonnage__service_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00001}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ etalonnage\_service.py}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Gestion\ de\ l'étalonnage\ et\ des\ baselines\ SGP30.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ module\ centralise\ l'état\ persistant\ d'étalonnage,\ la\ détection\ des}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00010}00010\ \textcolor{stringliteral}{étalonnages\ interrompus,\ le\ lancement\ de\ l'étalonnage\ dans\ un\ thread\ séparé,\ la}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00011}00011\ \textcolor{stringliteral}{progression\ de\ l'étalonnage,\ la\ sauvegarde\ périodique\ de\ la\ baseline\ SGP30\ et}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00012}00012\ \textcolor{stringliteral}{le\ reset\ de\ la\ baseline.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00013}00013\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00014}00014\ \textcolor{stringliteral}{Les\ erreurs\ actives\ sont\ signalées\ à\ etat.py.\ Elles\ sont\ ensuite\ utilisées\ pour}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00015}00015\ \textcolor{stringliteral}{le\ status\ MQTT\ et\ l'affichage\ LED\ prioritaire.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00016}00016\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00018}00018\ \textcolor{keyword}{import}\ json}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00019}00019\ \textcolor{keyword}{import}\ threading}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00020}00020\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1temps}{qai\_common.temps}}\ \textcolor{keyword}{import}\ horodatage\_utc\_iso}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00022}00022\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1configuration}{services.configuration}}\ \textcolor{keyword}{import}\ FICHIER\_BASELINE,\ FICHIER\_ETAT\_ETALONNAGE,\ parametres}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00023}00023\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1etat}{services.etat}}\ \textcolor{keyword}{import}\ LOCK\_ETAT,\ ajouter\_code\_led,\ retirer\_code\_led,\ signaler\_erreur,\ resoudre\_erreur}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00024}00024\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1mqtt__service}{services.mqtt\_service}}\ \textcolor{keyword}{import}\ publier\_status}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00027}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_ac924a5e6228871d5367bfce22b38ff83}{00027}}\ CONTEXTE\ =\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00030}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a73ab77dbec375e5e6f3275ad947959a7}{00030}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a73ab77dbec375e5e6f3275ad947959a7}{initialiser\_etalonnage}}(contexte:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00031}00031\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00032}00032\ \textcolor{stringliteral}{\ \ \ \ @brief\ Initialise\ le\ contexte\ matériel\ utilisé\ par\ le\ service.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00033}00033\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00034}00034\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00035}00035\ \textcolor{stringliteral}{\ \ \ \ Le\ contexte\ contient\ les\ objets\ partagés\ du\ boîtier,\ notamment\ le\ capteur}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00036}00036\ \textcolor{stringliteral}{\ \ \ \ SGP30\ et\ l'afficheur\ LED.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00037}00037\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00038}00038\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel\ fourni\ par\ mesure\_service.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00039}00039\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00040}00040\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00042}00042\ \ \ \ \ \textcolor{keyword}{global}\ CONTEXTE}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00043}00043\ \ \ \ \ CONTEXTE\ =\ contexte}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00046}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{00046}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{afficher\_codes\_actifs}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00047}00047\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00048}00048\ \textcolor{stringliteral}{\ \ \ \ @brief\ Met\ à\ jour\ l'affichage\ LED\ à\ partir\ de\ l'état\ global.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00049}00049\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00050}00050\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00051}00051\ \textcolor{stringliteral}{\ \ \ \ La\ méthode\ lit\ les\ codes\ LED\ actifs\ depuis\ snapshot\_etat()\ puis\ délègue}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00052}00052\ \textcolor{stringliteral}{\ \ \ \ l'affichage\ prioritaire\ à\ AfficheurLED.\ Une\ erreur\ d'affichage\ ne\ bloque\ pas}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00053}00053\ \textcolor{stringliteral}{\ \ \ \ le\ service\ d'étalonnage.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00054}00054\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00055}00055\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00056}00056\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00058}00058\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00061}00061\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1etat}{services.etat}}\ \textcolor{keyword}{import}\ snapshot\_etat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ CONTEXTE[\textcolor{stringliteral}{"{}afficheur"{}}].afficherCodePrioritaire(snapshot\_etat()[\textcolor{stringliteral}{"{}codes\_led\_actifs"{}}])}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00064}00064\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ affichage\ LED\ étalonnage\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00068}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a152a3da674ec7229a18a39f025cbd923}{00068}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a152a3da674ec7229a18a39f025cbd923}{get\_etat\_etalonnage\_defaut}}(resultat:\ str\ =\ \textcolor{stringliteral}{"{}aucun"{}})\ -\/>\ dict:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00069}00069\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00070}00070\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ un\ état\ d'étalonnage\ par\ défaut.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00071}00071\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00072}00072\ \textcolor{stringliteral}{\ \ \ \ @param\ resultat\ Résultat\ initial\ placé\ dans\ l'état\ persistant.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00073}00073\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ représentant\ un\ état\ d'étalonnage\ propre.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00074}00074\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00076}00076\ \ \ \ \ \textcolor{keywordflow}{return}\ \{}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}en\_cours"{}}:\ \textcolor{keyword}{False},}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_debut"{}}:\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_fin"{}}:\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00080}00080\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}duree\_s"{}}:\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}resultat"{}}:\ resultat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00082}00082\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00085}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a08c7160d89572006d3956daf4e7d5c61}{00085}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a08c7160d89572006d3956daf4e7d5c61}{valider\_etat\_etalonnage}}(etat:\ dict)\ -\/>\ bool:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00086}00086\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00087}00087\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ le\ format\ d'un\ état\ d'étalonnage.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00088}00088\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00089}00089\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00090}00090\ \textcolor{stringliteral}{\ \ \ \ La\ validation\ évite\ qu'un\ ancien\ fichier,\ un\ JSON\ incomplet\ ou\ une\ baseline}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00091}00091\ \textcolor{stringliteral}{\ \ \ \ soit\ interprété\ comme\ un\ état\ d'étalonnage\ valide.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00092}00092\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00093}00093\ \textcolor{stringliteral}{\ \ \ \ @param\ etat\ Dictionnaire\ à\ vérifier.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00094}00094\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ le\ format\ est\ valide,\ False\ sinon.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00095}00095\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00097}00097\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(etat,\ dict):}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00100}00100\ \ \ \ \ cles\ =\ [\textcolor{stringliteral}{"{}en\_cours"{}},\ \textcolor{stringliteral}{"{}date\_debut"{}},\ \textcolor{stringliteral}{"{}date\_fin"{}},\ \textcolor{stringliteral}{"{}duree\_s"{}},\ \textcolor{stringliteral}{"{}resultat"{}}]}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00101}00101\ \ \ \ \ resultats\ =\ [\textcolor{stringliteral}{"{}aucun"{}},\ \textcolor{stringliteral}{"{}en\_cours"{}},\ \textcolor{stringliteral}{"{}succes"{}},\ \textcolor{stringliteral}{"{}erreur"{}},\ \textcolor{stringliteral}{"{}interrompu"{}},\ \textcolor{stringliteral}{"{}erreur\_lecture"{}},\ \textcolor{stringliteral}{"{}reinitialise"{}}]}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00102}00102\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00103}00103\ \ \ \ \ \textcolor{keywordflow}{for}\ cle\ \textcolor{keywordflow}{in}\ cles:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ cle\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ etat:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00107}00107\ \ \ \ \ \textcolor{keywordflow}{return}\ isinstance(etat[\textcolor{stringliteral}{"{}en\_cours"{}}],\ bool)\ \textcolor{keywordflow}{and}\ etat[\textcolor{stringliteral}{"{}resultat"{}}]\ \textcolor{keywordflow}{in}\ resultats}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00110}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb}{00110}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb}{sauvegarder\_etat\_etalonnage}}(etat:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00111}00111\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00112}00112\ \textcolor{stringliteral}{\ \ \ \ @brief\ Sauvegarde\ l'état\ persistant\ d'étalonnage.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00113}00113\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00114}00114\ \textcolor{stringliteral}{\ \ \ \ @param\ etat\ État\ à\ écrire\ dans\ etat\_etalonnage.json.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00115}00115\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00116}00116\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00118}00118\ \ \ \ \ FICHIER\_ETAT\_ETALONNAGE.parent.mkdir(parents=\textcolor{keyword}{True},\ exist\_ok=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00120}00120\ \ \ \ \ \textcolor{keyword}{with}\ open(FICHIER\_ETAT\_ETALONNAGE,\ \textcolor{stringliteral}{"{}w"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00121}00121\ \ \ \ \ \ \ \ \ json.dump(etat,\ fichier,\ indent=4,\ ensure\_ascii=\textcolor{keyword}{False})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00122}00122\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00123}00123\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00124}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_adc852e04aa3d39475f541cc360176757}{00124}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_adc852e04aa3d39475f541cc360176757}{charger\_etat\_etalonnage}}()\ -\/>\ dict:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00125}00125\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00126}00126\ \textcolor{stringliteral}{\ \ \ \ @brief\ Charge\ l'état\ persistant\ d'étalonnage.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00127}00127\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00128}00128\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00129}00129\ \textcolor{stringliteral}{\ \ \ \ Si\ le\ fichier\ est\ absent,\ illisible\ ou\ invalide,\ un\ état\ propre\ est\ recréé.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00130}00130\ \textcolor{stringliteral}{\ \ \ \ Cette\ réparation\ est\ locale\ :\ elle\ n'est\ pas\ publiée\ comme\ erreur\ active\ car}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00131}00131\ \textcolor{stringliteral}{\ \ \ \ le\ défaut\ est\ corrigé\ immédiatement\ par\ le\ service.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00132}00132\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00133}00133\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ d'état\ d'étalonnage\ valide.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00134}00134\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00135}00135\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00136}00136\ \ \ \ \ etat\_defaut\ =\ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a152a3da674ec7229a18a39f025cbd923}{get\_etat\_etalonnage\_defaut}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00138}00138\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ FICHIER\_ETAT\_ETALONNAGE.exists():}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb}{sauvegarder\_etat\_etalonnage}}(etat\_defaut)}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00140}00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ etat\_defaut}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00142}00142\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00143}00143\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(FICHIER\_ETAT\_ETALONNAGE,\ \textcolor{stringliteral}{"{}r"{}},\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})\ \textcolor{keyword}{as}\ fichier:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ etat\ =\ json.load(fichier)}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00145}00145\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00146}00146\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ETALONNAGE]\ Etat\ illisible,\ réinitialisation\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00147}00147\ \ \ \ \ \ \ \ \ etat\_reinitialise\ =\ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a152a3da674ec7229a18a39f025cbd923}{get\_etat\_etalonnage\_defaut}}(\textcolor{stringliteral}{"{}erreur\_lecture"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00148}00148\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb}{sauvegarder\_etat\_etalonnage}}(etat\_reinitialise)}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00149}00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ etat\_reinitialise}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00150}00150\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00151}00151\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a08c7160d89572006d3956daf4e7d5c61}{valider\_etat\_etalonnage}}(etat):}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00152}00152\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ETALONNAGE]\ Etat\ invalide,\ réinitialisation"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00153}00153\ \ \ \ \ \ \ \ \ etat\_reinitialise\ =\ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a152a3da674ec7229a18a39f025cbd923}{get\_etat\_etalonnage\_defaut}}(\textcolor{stringliteral}{"{}reinitialise"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00154}00154\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb}{sauvegarder\_etat\_etalonnage}}(etat\_reinitialise)}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00155}00155\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ etat\_reinitialise}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00156}00156\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00157}00157\ \ \ \ \ \textcolor{keywordflow}{return}\ etat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00158}00158\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00159}00159\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00160}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_aa53a298b28002a0f248a9c8886e66b75}{00160}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_aa53a298b28002a0f248a9c8886e66b75}{marquer\_etalonnage\_demarre}}(duree\_s:\ int)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00161}00161\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00162}00162\ \textcolor{stringliteral}{\ \ \ \ @brief\ Marque\ un\ étalonnage\ comme\ démarré\ dans\ le\ fichier\ persistant.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00163}00163\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00164}00164\ \textcolor{stringliteral}{\ \ \ \ @param\ duree\_s\ Durée\ prévue\ de\ l'étalonnage\ en\ secondes.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00165}00165\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00166}00166\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00167}00167\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00168}00168\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb}{sauvegarder\_etat\_etalonnage}}(\{}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00169}00169\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}en\_cours"{}}:\ \textcolor{keyword}{True},}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00170}00170\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_debut"{}}:\ horodatage\_utc\_iso(),}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00171}00171\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_fin"{}}:\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00172}00172\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}duree\_s"{}}:\ duree\_s,}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00173}00173\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}resultat"{}}:\ \textcolor{stringliteral}{"{}en\_cours"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00174}00174\ \ \ \ \ \})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00175}00175\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00176}00176\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00177}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_aeb0181c6f84537a08cb4c14c6a94328b}{00177}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_aeb0181c6f84537a08cb4c14c6a94328b}{marquer\_etalonnage\_termine}}(resultat:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00178}00178\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00179}00179\ \textcolor{stringliteral}{\ \ \ \ @brief\ Marque\ un\ étalonnage\ comme\ terminé\ dans\ le\ fichier\ persistant.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00180}00180\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00181}00181\ \textcolor{stringliteral}{\ \ \ \ @param\ resultat\ Résultat\ final\ :\ succes,\ erreur\ ou\ interrompu.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00182}00182\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00183}00183\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00184}00184\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00185}00185\ \ \ \ \ etat\ =\ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_adc852e04aa3d39475f541cc360176757}{charger\_etat\_etalonnage}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00187}00187\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8c6db56db87a766a200c8f46fa8deffb}{sauvegarder\_etat\_etalonnage}}(\{}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00188}00188\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}en\_cours"{}}:\ \textcolor{keyword}{False},}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00189}00189\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_debut"{}}:\ etat.get(\textcolor{stringliteral}{"{}date\_debut"{}}),}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00190}00190\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}date\_fin"{}}:\ horodatage\_utc\_iso(),}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00191}00191\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}duree\_s"{}}:\ etat.get(\textcolor{stringliteral}{"{}duree\_s"{}}),}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00192}00192\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}resultat"{}}:\ resultat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00193}00193\ \ \ \ \ \})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00195}00195\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00196}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a0b6171a6a07e30b6cd906a518c2cebfc}{00196}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a0b6171a6a07e30b6cd906a518c2cebfc}{detecter\_etalonnage\_interrompu}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00197}00197\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00198}00198\ \textcolor{stringliteral}{\ \ \ \ @brief\ Détecte\ un\ étalonnage\ interrompu\ au\ démarrage.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00199}00199\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00200}00200\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00201}00201\ \textcolor{stringliteral}{\ \ \ \ Si\ un\ étalonnage\ était\ marqué\ en\ cours\ avant\ un\ arrêt\ du\ boîtier,\ il\ est}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00202}00202\ \textcolor{stringliteral}{\ \ \ \ clôturé\ avec\ le\ résultat\ interrompu\ et\ une\ erreur\ active\ ETALONNAGE\_ERR\ est}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00203}00203\ \textcolor{stringliteral}{\ \ \ \ signalée.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00204}00204\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00205}00205\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00206}00206\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00207}00207\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00208}00208\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00209}00209\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00210}00210\ \ \ \ \ etat\_persistant\ =\ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_adc852e04aa3d39475f541cc360176757}{charger\_etat\_etalonnage}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00211}00211\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00212}00212\ \ \ \ \ \textcolor{keywordflow}{if}\ etat\_persistant.get(\textcolor{stringliteral}{"{}en\_cours"{}})\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keyword}{True}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00213}00213\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00214}00214\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00215}00215\ \ \ \ \ print(\textcolor{stringliteral}{"{}[ETALONNAGE]\ Interruption\ détectée"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00216}00216\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00217}00217\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00218}00218\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}etalonnage\_interrompu"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00219}00219\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00220}00220\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00221}00221\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00222}00222\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_aeb0181c6f84537a08cb4c14c6a94328b}{marquer\_etalonnage\_termine}}(\textcolor{stringliteral}{"{}interrompu"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00223}00223\ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ \textcolor{stringliteral}{"{}Etalonnage\ interrompu"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00224}00224\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{afficher\_codes\_actifs}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00225}00225\ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00226}00226\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00227}00227\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00228}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a43be7b3a5afc587111b083e891c774a6}{00228}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a43be7b3a5afc587111b083e891c774a6}{sauvegarder\_baseline\_periodique}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00229}00229\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00230}00230\ \textcolor{stringliteral}{\ \ \ \ @brief\ Sauvegarde\ périodiquement\ la\ baseline\ SGP30.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00231}00231\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00232}00232\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00233}00233\ \textcolor{stringliteral}{\ \ \ \ La\ baseline\ n'est\ pas\ sauvegardée\ pendant\ un\ étalonnage\ afin\ d'éviter\ de}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00234}00234\ \textcolor{stringliteral}{\ \ \ \ conserver\ une\ valeur\ intermédiaire\ non\ stabilisée.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00235}00235\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00236}00236\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00237}00237\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00238}00238\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00239}00239\ \ \ \ \ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1etat}{services.etat}}\ \textcolor{keyword}{import}\ snapshot\_etat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00240}00240\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00241}00241\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00242}00242\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Contexte\ étalonnage\ non\ initialisé"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00243}00243\ \ \ \ \ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00244}00244\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00245}00245\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00246}00246\ \ \ \ \ \textcolor{keywordflow}{if}\ snapshot\_etat()[\textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}]:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00247}00247\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00248}00248\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00249}00249\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00250}00250\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE[\textcolor{stringliteral}{"{}capteur"{}}].sauvegarder\_baseline():}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00251}00251\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[BASELINE]\ Baseline\ sauvegardée"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00252}00252\ \ \ \ \ \ \ \ \ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00253}00253\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00254}00254\ \ \ \ \ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Sauvegarde\ baseline\ impossible"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00255}00255\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00256}00256\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ baseline\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00257}00257\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00258}00258\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{afficher\_codes\_actifs}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00259}00259\ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00260}00260\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00261}00261\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00262}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_ab46787dc2c4b568120df931fb2e73383}{00262}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_ab46787dc2c4b568120df931fb2e73383}{reset\_baseline}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00263}00263\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00264}00264\ \textcolor{stringliteral}{\ \ \ \ @brief\ Supprime\ la\ baseline\ locale\ du\ capteur\ SGP30.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00265}00265\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00266}00266\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00267}00267\ \textcolor{stringliteral}{\ \ \ \ La\ mesure\ est\ arrêtée,\ le\ fichier\ local\ de\ baseline\ est\ supprimé,\ puis\ le}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00268}00268\ \textcolor{stringliteral}{\ \ \ \ capteur\ recharge\ son\ état\ baseline.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00269}00269\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00270}00270\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00271}00271\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00272}00272\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00273}00273\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00274}00274\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00275}00275\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00276}00276\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Contexte\ étalonnage\ non\ initialisé"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00277}00277\ \ \ \ \ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00278}00278\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00279}00279\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00280}00280\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00281}00281\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00282}00282\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}baseline\_reset"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00283}00283\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00284}00284\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00285}00285\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00286}00286\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00287}00287\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ FICHIER\_BASELINE.exists():}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00288}00288\ \ \ \ \ \ \ \ \ \ \ \ \ FICHIER\_BASELINE.unlink()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00289}00289\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00290}00290\ \ \ \ \ \ \ \ \ CONTEXTE[\textcolor{stringliteral}{"{}capteur"{}}].charger\_baseline()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00291}00291\ \ \ \ \ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00292}00292\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[BASELINE]\ Reset\ baseline"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00293}00293\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00294}00294\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ reset\ baseline\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00295}00295\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00296}00296\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00297}00297\ \ \ \ \ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}erreur\_reset\_baseline"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00298}00298\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00299}00299\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{afficher\_codes\_actifs}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00300}00300\ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00301}00301\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00302}00302\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00303}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a128b92cfc88e3b8a4149aaad6a645a87}{00303}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a128b92cfc88e3b8a4149aaad6a645a87}{maj\_progression\_etalonnage}}(}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00304}00304\ \ \ \ \ progression:\ int,}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00305}00305\ \ \ \ \ temps\_restant:\ int,}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00306}00306\ \ \ \ \ eco2:\ int,}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00307}00307\ \ \ \ \ tvoc:\ int,}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00308}00308\ \ \ \ \ baseline\_eco2,}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00309}00309\ \ \ \ \ baseline\_tvoc}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00310}00310\ )\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00311}00311\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00312}00312\ \textcolor{stringliteral}{\ \ \ \ @brief\ Met\ à\ jour\ la\ progression\ de\ l'étalonnage.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00313}00313\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00314}00314\ \textcolor{stringliteral}{\ \ \ \ @param\ progression\ Pourcentage\ de\ progression.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00315}00315\ \textcolor{stringliteral}{\ \ \ \ @param\ temps\_restant\ Temps\ restant\ estimé\ en\ secondes.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00316}00316\ \textcolor{stringliteral}{\ \ \ \ @param\ eco2\ Dernière\ valeur\ eCO2\ lue.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00317}00317\ \textcolor{stringliteral}{\ \ \ \ @param\ tvoc\ Dernière\ valeur\ TVOC\ lue.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00318}00318\ \textcolor{stringliteral}{\ \ \ \ @param\ baseline\_eco2\ Baseline\ eCO2\ courante.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00319}00319\ \textcolor{stringliteral}{\ \ \ \ @param\ baseline\_tvoc\ Baseline\ TVOC\ courante.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00320}00320\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00321}00321\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00322}00322\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00323}00323\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00324}00324\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00325}00325\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00326}00326\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ int(progression)}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00327}00327\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ int(temps\_restant)}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00328}00328\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00329}00329\ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00330}00330\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00331}00331\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00332}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a4969b134b040feb78ebe569c3d677eca}{00332}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a4969b134b040feb78ebe569c3d677eca}{thread\_etalonnage}}(duree\_s:\ int)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00333}00333\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00334}00334\ \textcolor{stringliteral}{\ \ \ \ @brief\ Exécute\ l'étalonnage\ dans\ un\ thread\ séparé.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00335}00335\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00336}00336\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00337}00337\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ arrête\ temporairement\ les\ mesures,\ lance\ l'étalonnage\ du\ capteur}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00338}00338\ \textcolor{stringliteral}{\ \ \ \ SGP30,\ met\ à\ jour\ l'état\ global\ et\ publie\ le\ status\ final.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00339}00339\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00340}00340\ \textcolor{stringliteral}{\ \ \ \ @param\ duree\_s\ Durée\ de\ l'étalonnage\ en\ secondes.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00341}00341\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00342}00342\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00343}00343\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00344}00344\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00345}00345\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00346}00346\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00347}00347\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Contexte\ étalonnage\ non\ initialisé"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00348}00348\ \ \ \ \ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00349}00349\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00350}00350\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00351}00351\ \ \ \ \ ajouter\_code\_led(\textcolor{stringliteral}{"{}ETALONNAGE"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00352}00352\ \ \ \ \ retirer\_code\_led(\textcolor{stringliteral}{"{}CAMPAGNE\_INACTIVE"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00353}00353\ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00354}00354\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{afficher\_codes\_actifs}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00355}00355\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00356}00356\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00357}00357\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00358}00358\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00359}00359\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00360}00360\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00361}00361\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ duree\_s}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00362}00362\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00363}00363\ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00364}00364\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ETALONNAGE]\ Début\ \{duree\_s\}\ seconde(s)"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00365}00365\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00366}00366\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00367}00367\ \ \ \ \ \ \ \ \ resultat\ =\ CONTEXTE[\textcolor{stringliteral}{"{}capteur"{}}].etalonner(}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00368}00368\ \ \ \ \ \ \ \ \ \ \ \ \ duree\_heures=duree\_s\ /\ 3600,}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00369}00369\ \ \ \ \ \ \ \ \ \ \ \ \ intervalle\_lecture=parametres.QAI\_ETALONNAGE\_INTERVALLE\_LECTURE,}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00370}00370\ \ \ \ \ \ \ \ \ \ \ \ \ intervalle\_sauvegarde=parametres.QAI\_ETALONNAGE\_INTERVALLE\_SAUVEGARDE,}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00371}00371\ \ \ \ \ \ \ \ \ \ \ \ \ callback\_progression=maj\_progression\_etalonnage}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00372}00372\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00373}00373\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00374}00374\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ f\textcolor{stringliteral}{"{}Erreur\ étalonnage\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00375}00375\ \ \ \ \ \ \ \ \ resultat\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00376}00376\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00377}00377\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00378}00378\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00379}00379\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00380}00380\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00381}00381\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ resultat:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00382}00382\ \ \ \ \ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}etalonnage\_termine"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00383}00383\ \ \ \ \ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 100}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00384}00384\ \ \ \ \ \ \ \ \ \ \ \ \ resultat\_persistant\ =\ \textcolor{stringliteral}{"{}succes"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00385}00385\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00386}00386\ \ \ \ \ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}etalonnage\_erreur"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00387}00387\ \ \ \ \ \ \ \ \ \ \ \ \ resultat\_persistant\ =\ \textcolor{stringliteral}{"{}erreur"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00388}00388\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00389}00389\ \ \ \ \ retirer\_code\_led(\textcolor{stringliteral}{"{}ETALONNAGE"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00390}00390\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00391}00391\ \ \ \ \ \textcolor{keywordflow}{if}\ resultat:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00392}00392\ \ \ \ \ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00393}00393\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00394}00394\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ \textcolor{stringliteral}{"{}Etalonnage\ échoué"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00395}00395\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00396}00396\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_aeb0181c6f84537a08cb4c14c6a94328b}{marquer\_etalonnage\_termine}}(resultat\_persistant)}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00397}00397\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{afficher\_codes\_actifs}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00398}00398\ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00399}00399\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00400}00400\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00401}\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a22bab7204e6383f6fccbc62f6dc400c4}{00401}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a22bab7204e6383f6fccbc62f6dc400c4}{lancer\_etalonnage}}(duree\_s:\ int)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00402}00402\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00403}00403\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ un\ étalonnage\ dans\ un\ thread\ séparé.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00404}00404\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00405}00405\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00406}00406\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ vérifie\ la\ durée\ demandée,\ refuse\ un\ lancement\ si\ un\ étalonnage}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00407}00407\ \textcolor{stringliteral}{\ \ \ \ est\ déjà\ en\ cours,\ marque\ l'état\ comme\ démarré\ puis\ crée\ le\ thread.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00408}00408\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00409}00409\ \textcolor{stringliteral}{\ \ \ \ @param\ duree\_s\ Durée\ de\ l'étalonnage\ en\ secondes.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00410}00410\ \textcolor{stringliteral}{\ \ \ \ @return\ Aucun\ retour.}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00411}00411\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00412}00412\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00413}00413\ \ \ \ \ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00414}00414\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00415}00415\ \ \ \ \ \textcolor{keywordflow}{if}\ duree\_s\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00416}00416\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}},\ \textcolor{stringliteral}{"{}Durée\ étalonnage\ invalide"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00417}00417\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{afficher\_codes\_actifs}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00418}00418\ \ \ \ \ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00419}00419\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00420}00420\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00421}00421\ \ \ \ \ \textcolor{keywordflow}{if}\ CONTEXTE\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00422}00422\ \ \ \ \ \ \ \ \ signaler\_erreur(\textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},\ \textcolor{stringliteral}{"{}Contexte\ étalonnage\ non\ initialisé"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00423}00423\ \ \ \ \ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00424}00424\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00425}00425\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00426}00426\ \ \ \ \ \textcolor{keyword}{with}\ LOCK\_ETAT:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00427}00427\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ etat.ETALONNAGE\_EN\_COURS:}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00428}00428\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ETALONNAGE]\ Déjà\ en\ cours"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00429}00429\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00430}00430\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00431}00431\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00432}00432\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00433}00433\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}demande"{}}}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00434}00434\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00435}00435\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ duree\_s}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00436}00436\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00437}00437\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_aa53a298b28002a0f248a9c8886e66b75}{marquer\_etalonnage\_demarre}}(duree\_s)}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00438}00438\ \ \ \ \ ajouter\_code\_led(\textcolor{stringliteral}{"{}ETALONNAGE"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00439}00439\ \ \ \ \ resoudre\_erreur(\textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00440}00440\ \ \ \ \ \doxymbox{\hyperlink{namespaceservices_1_1etalonnage__service_a8d5eecf3881630368de87d9c9b820494}{afficher\_codes\_actifs}}()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00441}00441\ \ \ \ \ publier\_status()}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00442}00442\ }
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00443}00443\ \ \ \ \ thread\ =\ threading.Thread(target=thread\_etalonnage,\ args=(duree\_s,),\ daemon=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{etalonnage__service_8py_source_l00444}00444\ \ \ \ \ thread.start()}
+
+\end{DoxyCode}

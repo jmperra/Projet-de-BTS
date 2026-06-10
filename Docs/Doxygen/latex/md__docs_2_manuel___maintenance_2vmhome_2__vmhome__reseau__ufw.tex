@@ -1,0 +1,440 @@
+\chapter{Fiche configuration réseau et pare-\/feu -\/ vm\+Home }
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw}{}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw}\index{Fiche configuration réseau et pare-\/feu -\/ vmHome@{Fiche configuration réseau et pare-\/feu -\/ vmHome}}
+\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1673}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1673}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1674}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1674}
+La machine {\bfseries{vm\+Home}} constitue le serveur central de l\textquotesingle{}infrastructure d\textquotesingle{}administration et de supervision du projet.
+
+Elle héberge plusieurs services critiques :\+
+
+
+\begin{DoxyItemize}
+\item serveur GLPI ;
+\item serveur Zabbix ;
+\item serveur VPN IPsec ;
+\item collecteur Syslog TLS ;
+\item serveur Web Apache ;
+\item conteneurs Docker associés aux applications.
+\end{DoxyItemize}
+
+L\textquotesingle{}objectif de cette configuration est de fournir une connectivité réseau fiable tout en limitant l\textquotesingle{}exposition des services au strict nécessaire.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1676}{}\doxysection{\texorpdfstring{2. Informations générales}{2. Informations générales}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1676}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Nom de la machine  &vm\+Home  \\
+Système  &Debian GNU/\+\+Linux 13 (Trixie)  \\
+Architecture  &x86\+\_\+64  \\
+Virtualisation  &KVM  \\
+Interface principale  &ens18  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1678}{}\doxysection{\texorpdfstring{3. Configuration réseau statique}{3. Configuration réseau statique}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1678}
+La machine utilise une adresse IPv4 fixe afin de garantir l\textquotesingle{}accessibilité permanente des services.\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1679}{}\doxysubsection{\texorpdfstring{Fichier de configuration}{Fichier de configuration}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1679}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/network/interfaces}
+
+\end{DoxyCode}
+
+
+Configuration appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{allow-\/hotplug\ ens18}
+\DoxyCodeLine{iface\ ens18\ inet\ static}
+\DoxyCodeLine{\ \ \ \ address\ 192.168.20.22/24}
+\DoxyCodeLine{\ \ \ \ gateway\ 192.168.20.1}
+\DoxyCodeLine{\ \ \ \ dns-\/nameservers\ 1.1.1.1\ 8.8.8.8}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1680}{}\doxysubsection{\texorpdfstring{Paramètres réseau}{Paramètres réseau}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1680}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Adresse IP  &192.\+168.\+20.\+22  \\
+Masque  &/\+24  \\
+Réseau  &192.\+168.\+20.\+0/\+24  \\
+Passerelle  &192.\+168.\+20.\+1  \\
+DNS primaire  &1.\+1.\+1.\+1  \\
+DNS secondaire  &8.\+8.\+8.\+8  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1682}{}\doxysection{\texorpdfstring{4. Vérification de la configuration IP}{4. Vérification de la configuration IP}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1682}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1683}{}\doxysubsection{\texorpdfstring{Afficher les interfaces}{Afficher les interfaces}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1683}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ addr}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1684}{}\doxysubsection{\texorpdfstring{Vérifier l\textquotesingle{}adresse IP}{Vérifier l\textquotesingle{}adresse IP}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1684}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ addr\ show\ ens18}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1685}{}\doxysubsection{\texorpdfstring{Vérifier la passerelle}{Vérifier la passerelle}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1685}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ route}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{default\ via\ 192.168.20.1\ dev\ ens18}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1687}{}\doxysection{\texorpdfstring{5. Services réseau hébergés}{5. Services réseau hébergés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1687}
+La machine héberge plusieurs services accessibles depuis le réseau.\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1688}{}\doxysubsection{\texorpdfstring{Services système}{Services système}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1688}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port  \\
+SSH  &22/\+\+TCP  \\
+Apache HTTP  &80/\+\+TCP  \\
+Apache HTTPS  &443/\+\+TCP  \\
+Syslog TLS  &6514/\+\+TCP  \\
+Agent Zabbix  &10050/\+\+TCP  \\
+VPN IPsec IKE  &500/\+\+UDP  \\
+VPN IPsec NAT-\/T  &4500/\+\+UDP  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1689}{}\doxysubsection{\texorpdfstring{Services Docker}{Services Docker}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1689}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port exposé  \\
+GLPI  &8080/\+\+TCP  \\
+Zabbix Web  &8081/\+\+TCP  \\
+Zabbix HTTPS  &8443/\+\+TCP  \\
+Zabbix Server  &10051/\+\+TCP  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1691}{}\doxysection{\texorpdfstring{6. Architecture Docker}{6. Architecture Docker}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1691}
+La machine utilise plusieurs réseaux Docker isolés.\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1692}{}\doxysubsection{\texorpdfstring{Réseaux observés}{Réseaux observés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1692}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau Docker  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Adresse  \\
+docker0  &172.\+17.\+0.\+0/\+16  \\
+Réseau Zabbix  &172.\+16.\+238.\+0/\+24  \\
+Réseau Docker  &172.\+16.\+239.\+0/\+24  \\
+Réseau Docker  &172.\+16.\+240.\+0/\+24  \\
+Réseau GLPI  &172.\+20.\+0.\+0/\+16  \\
+Réseau interne  &172.\+24.\+0.\+0/\+16  \\
+\end{DoxyTable}
+
+
+Ces réseaux permettent d\textquotesingle{}isoler les conteneurs tout en limitant les communications directes.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1694}{}\doxysection{\texorpdfstring{7. Conteneurs déployés}{7. Conteneurs déployés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1694}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1695}{}\doxysubsection{\texorpdfstring{GLPI}{GLPI}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1695}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpi-\/glpi-\/1}
+
+\end{DoxyCode}
+
+
+Port publié :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{8080\ -\/>\ 80}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1696}{}\doxysubsection{\texorpdfstring{Base de données GLPI}{Base de données GLPI}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1696}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpi-\/db-\/1}
+
+\end{DoxyCode}
+
+
+Base My\+SQL interne uniquement.\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1697}{}\doxysubsection{\texorpdfstring{Zabbix Server}{Zabbix Server}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1697}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix-\/zabbix-\/server-\/1}
+
+\end{DoxyCode}
+
+
+Port publié :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{10051}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1698}{}\doxysubsection{\texorpdfstring{Interface Web Zabbix}{Interface Web Zabbix}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1698}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix-\/zabbix-\/web-\/nginx-\/mysql-\/1}
+
+\end{DoxyCode}
+
+
+Ports publiés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{8081\ -\/>\ 8080}
+\DoxyCodeLine{8443\ -\/>\ 8443}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1699}{}\doxysubsection{\texorpdfstring{Base de données Zabbix}{Base de données Zabbix}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1699}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix-\/mysql-\/server-\/1}
+
+\end{DoxyCode}
+
+
+Base My\+SQL interne uniquement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1701}{}\doxysection{\texorpdfstring{8. Configuration du pare-\/feu UFW}{8. Configuration du pare-\/feu UFW}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1701}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1702}{}\doxysubsection{\texorpdfstring{État du pare-\/feu}{État du pare-\/feu}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1702}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+
+
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status:\ active}
+\DoxyCodeLine{Default:\ deny\ (incoming),\ allow\ (outgoing),\ deny\ (routed)}
+
+\end{DoxyCode}
+
+
+Cette politique applique le principe du moindre privilège.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1704}{}\doxysection{\texorpdfstring{9. Règles UFW configurées}{9. Règles UFW configurées}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1704}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1705}{}\doxysubsection{\texorpdfstring{Administration}{Administration}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1705}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/TCP}
+
+\end{DoxyCode}
+
+
+Accès SSH.\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1706}{}\doxysubsection{\texorpdfstring{VPN IPsec}{VPN IPsec}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1706}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{500/UDP}
+\DoxyCodeLine{4500/UDP}
+
+\end{DoxyCode}
+
+
+Utilisés par Strong\+Swan.\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1707}{}\doxysubsection{\texorpdfstring{Syslog TLS}{Syslog TLS}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1707}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{6514/TCP}
+
+\end{DoxyCode}
+
+
+Autorisé uniquement depuis :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24}
+\DoxyCodeLine{192.168.71.1}
+\DoxyCodeLine{192.168.71.10}
+\DoxyCodeLine{192.168.40.179}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1708}{}\doxysubsection{\texorpdfstring{Services Web}{Services Web}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1708}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{80/TCP}
+\DoxyCodeLine{443/TCP}
+\DoxyCodeLine{8081/TCP}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1709}{}\doxysubsection{\texorpdfstring{Supervision}{Supervision}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1709}
+Agent Zabbix :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{10050/TCP}
+
+\end{DoxyCode}
+
+
+Autorisé depuis :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{172.16.238.0/24}
+\DoxyCodeLine{172.16.239.0/24}
+
+\end{DoxyCode}
+
+
+Serveur Zabbix :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{10051/TCP}
+
+\end{DoxyCode}
+
+
+Autorisé depuis :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.70.0/24}
+\DoxyCodeLine{192.168.71.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1711}{}\doxysection{\texorpdfstring{10. Vérification des services à l\textquotesingle{}écoute}{10. Vérification des services à l\textquotesingle{}écoute}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1711}
+Afficher les ports ouverts :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tulpn}
+
+\end{DoxyCode}
+
+
+Cette commande permet de vérifier :\+
+
+
+\begin{DoxyItemize}
+\item les services actifs ;
+\item les ports exposés ;
+\item les processus associés.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1713}{}\doxysection{\texorpdfstring{11. Vérification du pare-\/feu}{11. Vérification du pare-\/feu}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1713}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1714}{}\doxysubsection{\texorpdfstring{Afficher les règles UFW}{Afficher les règles UFW}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1714}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1715}{}\doxysubsection{\texorpdfstring{Afficher les règles créées}{Afficher les règles créées}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1715}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ show\ added}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1716}{}\doxysubsection{\texorpdfstring{Afficher les règles nftables}{Afficher les règles nftables}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1716}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ ruleset}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1718}{}\doxysection{\texorpdfstring{12. Vérification de la connectivité}{12. Vérification de la connectivité}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1718}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1719}{}\doxysubsection{\texorpdfstring{Test de la passerelle}{Test de la passerelle}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1719}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ -\/c\ 4\ 192.168.20.1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1720}{}\doxysubsection{\texorpdfstring{Test DNS}{Test DNS}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1720}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ -\/c\ 4\ google.fr}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1721}{}\doxysubsection{\texorpdfstring{Test Internet}{Test Internet}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1721}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ -\/c\ 4\ 8.8.8.8}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1723}{}\doxysection{\texorpdfstring{13. Analyse de sécurité}{13. Analyse de sécurité}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1723}
+Plusieurs mesures renforcent la sécurité de la machine :\+
+
+
+\begin{DoxyItemize}
+\item adressage IP statique ;
+\item filtrage réseau UFW ;
+\item politique restrictive par défaut ;
+\item segmentation des réseaux Docker ;
+\item limitation des accès Syslog ;
+\item limitation des accès Zabbix ;
+\item séparation des bases de données dans des conteneurs dédiés ;
+\item utilisation d\textquotesingle{}HTTPS pour les interfaces Web ;
+\item utilisation d\textquotesingle{}IPsec pour les tunnels VPN.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1725}{}\doxysection{\texorpdfstring{14. Points d\textquotesingle{}amélioration}{14. Points d\textquotesingle{}amélioration}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1725}
+Une ancienne règle Fail2\+Ban relative à Node-\/\+RED est encore présente dans nftables :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{table\ inet\ f2b-\/table}
+\DoxyCodeLine{set\ addr-\/set-\/nodered}
+
+\end{DoxyCode}
+
+
+Or aucun service Node-\/\+RED n\textquotesingle{}est installé sur vm\+Home.
+
+Il est recommandé de :\+
+
+
+\begin{DoxyItemize}
+\item supprimer la jail Node-\/\+RED ;
+\item recharger Fail2\+Ban ;
+\item vérifier la suppression des règles nftables inutilisées.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1727}{}\doxysection{\texorpdfstring{15. Fichiers importants}{15. Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1727}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+network/\+interfaces}  &Configuration réseau  \\
+{\ttfamily /\+etc/\+ufw/\+user.rules}  &Règles UFW IPv4  \\
+{\ttfamily /\+etc/\+ufw/\+user6.rules}  &Règles UFW IPv6  \\
+{\ttfamily /\+etc/\+default/\+ufw}  &Paramètres UFW  \\
+{\ttfamily /\+etc/\+docker/\+daemon.json}  &Configuration Docker  \\
+{\ttfamily /\+etc/\+ipsec.conf}  &Configuration VPN IPsec  \\
+{\ttfamily /\+etc/\+ipsec.secrets}  &Secrets VPN  \\
+{\ttfamily /\+etc/\+apache2/\+sites-\/enabled/\+}  &Sites Web Apache  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1729}{}\doxysection{\texorpdfstring{16. Synthèse}{16. Synthèse}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reseau__ufw_autotoc_md1729}
+La machine {\bfseries{vm\+Home}} constitue le point central des services d\textquotesingle{}administration du projet. Elle dispose d\textquotesingle{}une configuration réseau statique, d\textquotesingle{}un filtrage UFW restrictif et d\textquotesingle{}une segmentation réseau via Docker.
+
+Les services exposés sont limités aux besoins fonctionnels du projet :\+ administration SSH, supervision Zabbix, gestion de parc GLPI, collecte Syslog et accès VPN sécurisé.
+
+L\textquotesingle{}ensemble de ces mesures contribue à renforcer la disponibilité, la sécurité et la maintenabilité de l\textquotesingle{}infrastructure. 

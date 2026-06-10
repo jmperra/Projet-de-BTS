@@ -1,0 +1,629 @@
+\chapter{Fiche – Mise en œuvre d\textquotesingle{}un tunnel SSH inverse pour la réplication Maria\+DB }
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h}{}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h}\index{Fiche – Mise en œuvre d\textquotesingle{}un tunnel SSH inverse pour la réplication MariaDB@{Fiche – Mise en œuvre d\textquotesingle{}un tunnel SSH inverse pour la réplication MariaDB}}
+\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2905}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2905}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2906}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2906}
+Le projet QAI utilise un serveur principal nommé {\bfseries{vmmonitoring}} hébergeant la base de données Maria\+DB de production.
+
+Afin d\textquotesingle{}assurer la continuité de service et de disposer d\textquotesingle{}une copie des données sur un second serveur, une réplication Maria\+DB a été mise en place vers le serveur {\bfseries{vmreplication}}.
+
+Le réseau ne permettant pas au serveur de réplication de joindre directement le serveur maître sur le port Maria\+DB, un tunnel SSH inverse a été déployé.
+
+La solution repose sur :\+
+
+
+\begin{DoxyItemize}
+\item un tunnel SSH inverse établi depuis vmmonitoring ;
+\item un service systemd utilisant autossh ;
+\item une authentification par clé publique ED25519 ;
+\item une réplication Maria\+DB sécurisée par TLS ;
+\item une reconnexion automatique en cas de coupure réseau.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2908}{}\doxysection{\texorpdfstring{Objectifs}{Objectifs}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2908}
+Cette architecture permet :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}éviter l\textquotesingle{}exposition du port Maria\+DB sur le réseau ;
+\item de sécuriser les échanges via SSH ;
+\item de maintenir une réplication Maria\+DB permanente ;
+\item d\textquotesingle{}assurer une reconnexion automatique ;
+\item de réduire la surface d\textquotesingle{}attaque ;
+\item de simplifier l\textquotesingle{}administration de la réplication.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2910}{}\doxysection{\texorpdfstring{Architecture}{Architecture}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2910}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2911}{}\doxysubsection{\texorpdfstring{Schéma de fonctionnement}{Schéma de fonctionnement}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2911}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ vmmonitoring}
+\DoxyCodeLine{\ \ \ \ 192.168.71.10}
+\DoxyCodeLine{\ \ \ MariaDB\ Master}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ |\ Tunnel\ SSH\ inverse}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ |\ autossh}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ v}
+\DoxyCodeLine{\ \ \ vmreplication}
+\DoxyCodeLine{\ \ 192.168.40.179}
+\DoxyCodeLine{}
+\DoxyCodeLine{127.0.0.1:13306}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ v}
+\DoxyCodeLine{\ \ MariaDB\ Replica}
+
+\end{DoxyCode}
+
+
+Le tunnel SSH inverse publie localement sur vmreplication le port Maria\+DB du serveur maître.
+
+Ainsi, Maria\+DB du serveur de réplication se connecte à :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1:13306}
+
+\end{DoxyCode}
+
+
+sans jamais accéder directement au serveur maître.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2913}{}\doxysection{\texorpdfstring{Informations système}{Informations système}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2913}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2914}{}\doxysubsection{\texorpdfstring{Serveur maître}{Serveur maître}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2914}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Serveur  &vmmonitoring  \\
+FQDN  &vmmonitoring.\+eryann.\+lan  \\
+Adresse IP  &192.\+168.\+71.\+10  \\
+Système  &Debian 13  \\
+Maria\+DB  &11.\+8.\+6  \\
+Service tunnel  &autossh  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2916}{}\doxysubsection{\texorpdfstring{Serveur de réplication}{Serveur de réplication}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2916}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Serveur  &vmreplication  \\
+FQDN  &vmreplication.\+eryann.\+lan  \\
+Adresse IP  &192.\+168.\+40.\+179  \\
+Système  &Debian 13  \\
+Maria\+DB  &11.\+8.\+6  \\
+server\+\_\+id  &2  \\
+read\+\_\+only  &ON  \\
+\end{DoxyTable}
+
+
+Configuration Maria\+DB :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{server-\/id\ =\ 2}
+\DoxyCodeLine{read\_only\ =\ ON}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2918}{}\doxysection{\texorpdfstring{Clé SSH utilisée}{Clé SSH utilisée}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2918}
+Fichiers :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/root/.ssh/replication\_tunnel}
+\DoxyCodeLine{/root/.ssh/replication\_tunnel.pub}
+
+\end{DoxyCode}
+
+
+Type :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ED25519}
+
+\end{DoxyCode}
+
+
+Empreinte :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHA256:LIcSNHY1lAMLvSpsi36LvtfEzbTUp4r8NHmKTd1LtB0}
+
+\end{DoxyCode}
+
+
+Contrôle :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/l\ /root/.ssh/replication\_tunnel*}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/rw-\/-\/-\/-\/-\/-\/-\/\ /root/.ssh/replication\_tunnel}
+\DoxyCodeLine{-\/rw-\/r-\/-\/-\/-\/-\/\ /root/.ssh/replication\_tunnel.pub}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2920}{}\doxysection{\texorpdfstring{Service systemd}{Service systemd}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2920}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/mariadb-\/replication-\/tunnel.service}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[Unit]}
+\DoxyCodeLine{Description=Tunnel\ SSH\ inverse\ MariaDB\ replication}
+\DoxyCodeLine{After=network-\/online.target}
+\DoxyCodeLine{Wants=network-\/online.target}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Service]}
+\DoxyCodeLine{Type=simple}
+\DoxyCodeLine{User=root}
+\DoxyCodeLine{}
+\DoxyCodeLine{ExecStart=/usr/bin/autossh\ \(\backslash\)}
+\DoxyCodeLine{-\/M\ 0\ \(\backslash\)}
+\DoxyCodeLine{-\/N\ \(\backslash\)}
+\DoxyCodeLine{-\/o\ "{}ServerAliveInterval=30"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/o\ "{}ServerAliveCountMax=3"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/o\ "{}ExitOnForwardFailure=yes"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/i\ /root/.ssh/replication\_tunnel\ \(\backslash\)}
+\DoxyCodeLine{-\/R\ 13306:127.0.0.1:3306\ \(\backslash\)}
+\DoxyCodeLine{replicationtunnel@192.168.40.179}
+\DoxyCodeLine{}
+\DoxyCodeLine{Restart=always}
+\DoxyCodeLine{RestartSec=10}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Install]}
+\DoxyCodeLine{WantedBy=multi-\/user.target}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2922}{}\doxysection{\texorpdfstring{Explication du tunnel}{Explication du tunnel}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2922}
+Option utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/R\ 13306:127.0.0.1:3306}
+
+\end{DoxyCode}
+
+
+Signification :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Signification  \\
+13306  &Port ouvert sur vmreplication  \\
+127.\+0.\+0.\+1  &Adresse du serveur maître  \\
+3306  &Port Maria\+DB du maître  \\
+\end{DoxyTable}
+
+
+Fonctionnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmreplication:127.0.0.1:13306}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{Tunnel\ SSH\ inverse}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{vmmonitoring:127.0.0.1:3306}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2924}{}\doxysection{\texorpdfstring{Sécurisation SSH}{Sécurisation SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2924}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2925}{}\doxysubsection{\texorpdfstring{Compte dédié}{Compte dédié}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2925}
+Le tunnel utilise un compte spécifique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{replicationtunnel}
+
+\end{DoxyCode}
+
+
+Compte système :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{replicationtunnel:x:103:105::/home/replicationtunnel:/bin/bash}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2927}{}\doxysubsection{\texorpdfstring{Clé autorisée}{Clé autorisée}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2927}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/home/replicationtunnel/.ssh/authorized\_keys}
+
+\end{DoxyCode}
+
+
+Contenu observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{command="{}/bin/false"{},no-\/agent-\/forwarding,no-\/X11-\/forwarding,no-\/pty\ ssh-\/ed25519\ AAAAC3NzaC1lZDI1NTE5AAAAIBL8A3WhChCkD3gapiiTfhtu6kKivZkCvzzVOGt192xf\ root@vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+
+
+Restrictions appliquées :\+
+
+
+\begin{DoxyItemize}
+\item interdiction du shell interactif ;
+\item interdiction d\textquotesingle{}un terminal ;
+\item interdiction du transfert X11 ;
+\item interdiction de l\textquotesingle{}agent SSH.
+\end{DoxyItemize}
+
+Le port forwarding reste autorisé.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2929}{}\doxysection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2929}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mariadb-\/replication-\/tunnel}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+\DoxyCodeLine{Main\ PID:\ 781\ (autossh)}
+
+\end{DoxyCode}
+
+
+Processus observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ps\ -\/ef\ |\ grep\ autossh}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/lib/autossh/autossh\ -\/M\ 0\ -\/N\ \(\backslash\)}
+\DoxyCodeLine{-\/o\ ServerAliveInterval=30\ \(\backslash\)}
+\DoxyCodeLine{-\/o\ ServerAliveCountMax=3\ \(\backslash\)}
+\DoxyCodeLine{-\/o\ ExitOnForwardFailure=yes\ \(\backslash\)}
+\DoxyCodeLine{-\/i\ /root/.ssh/replication\_tunnel\ \(\backslash\)}
+\DoxyCodeLine{-\/R\ 13306:127.0.0.1:3306\ \(\backslash\)}
+\DoxyCodeLine{replicationtunnel@192.168.40.179}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2931}{}\doxysection{\texorpdfstring{Vérification SSH}{Vérification SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2931}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssh\ -\/i\ /root/.ssh/replication\_tunnel\ replicationtunnel@192.168.40.179}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PTY\ allocation\ request\ failed\ on\ channel\ 0}
+\DoxyCodeLine{Connection\ to\ 192.168.40.179\ closed.}
+
+\end{DoxyCode}
+
+
+Ce comportement est normal et confirme que :\+
+
+
+\begin{DoxyItemize}
+\item la clé publique est acceptée ;
+\item le compte est limité au tunnel ;
+\item aucun shell interactif n\textquotesingle{}est autorisé.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2933}{}\doxysection{\texorpdfstring{Vérification de la configuration SSH}{Vérification de la configuration SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2933}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ sshd\ -\/T\ |\ grep\ forwarding}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{x11forwarding\ no}
+\DoxyCodeLine{allowtcpforwarding\ yes}
+\DoxyCodeLine{allowagentforwarding\ no}
+\DoxyCodeLine{disableforwarding\ no}
+\DoxyCodeLine{allowstreamlocalforwarding\ yes}
+
+\end{DoxyCode}
+
+
+La configuration SSH autorise donc le tunnel TCP inverse.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2935}{}\doxysection{\texorpdfstring{Vérification du tunnel}{Vérification du tunnel}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2935}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tlnp\ |\ grep\ 13306}
+
+\end{DoxyCode}
+
+
+Résultat observé sur vmreplication :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LISTEN\ 0\ \ \ \ \ \ 128\ \ \ \ \ \ \ \ 127.0.0.1:13306\ \ \ \ \ \ 0.0.0.0:*\ \ \ \ users:(("{}sshd-\/session"{},pid=1255,fd=11))}
+\DoxyCodeLine{LISTEN\ 0\ \ \ \ \ \ 128\ \ \ \ \ \ \ \ \ \ \ \ [::1]:13306\ \ \ \ \ \ \ \ \ [::]:*\ \ \ \ users:(("{}sshd-\/session"{},pid=1255,fd=10))}
+
+\end{DoxyCode}
+
+
+Le port est ouvert par une session SSH.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2937}{}\doxysubsection{\texorpdfstring{Test de connectivité}{Test de connectivité}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2937}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nc\ -\/vz\ 127.0.0.1\ 13306}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{localhost\ [127.0.0.1]\ 13306\ (?)\ open}
+
+\end{DoxyCode}
+
+
+Le tunnel SSH est donc pleinement opérationnel.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2939}{}\doxysection{\texorpdfstring{Réplication Maria\+DB}{Réplication Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2939}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ REPLICA\ STATUS\(\backslash\)G}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Master\_Host:\ 127.0.0.1}
+\DoxyCodeLine{Master\_User:\ replication}
+\DoxyCodeLine{Master\_Port:\ 13306}
+\DoxyCodeLine{}
+\DoxyCodeLine{Slave\_IO\_State:\ Waiting\ for\ master\ to\ send\ event}
+\DoxyCodeLine{}
+\DoxyCodeLine{Slave\_IO\_Running:\ Yes}
+\DoxyCodeLine{Slave\_SQL\_Running:\ Yes}
+\DoxyCodeLine{}
+\DoxyCodeLine{Slave\_SQL\_Running\_State:}
+\DoxyCodeLine{Slave\ has\ read\ all\ relay\ log;\ waiting\ for\ more\ updates}
+\DoxyCodeLine{}
+\DoxyCodeLine{Master\_SSL\_Allowed:\ Yes}
+\DoxyCodeLine{}
+\DoxyCodeLine{Seconds\_Behind\_Master:\ 0}
+\DoxyCodeLine{}
+\DoxyCodeLine{Last\_IO\_Errno:\ 0}
+\DoxyCodeLine{Last\_SQL\_Errno:\ 0}
+
+\end{DoxyCode}
+
+
+Ces informations confirment que :\+
+
+
+\begin{DoxyItemize}
+\item Maria\+DB utilise le tunnel SSH ;
+\item la connexion est établie ;
+\item les threads IO et SQL sont actifs ;
+\item aucun retard de réplication n\textquotesingle{}est constaté ;
+\item la connexion Maria\+DB est chiffrée par TLS.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2941}{}\doxysection{\texorpdfstring{Validation finale}{Validation finale}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2941}
+Les vérifications réalisées après la mise en service confirment :\+
+
+
+\begin{DoxyItemize}
+\item service autossh actif ;
+\item tunnel SSH inverse opérationnel ;
+\item port 13306 ouvert sur vmreplication ;
+\item authentification SSH par clé publique fonctionnelle ;
+\item réplication Maria\+DB active ;
+\item chiffrement TLS actif ;
+\item aucun retard de réplication ;
+\item aucun message d\textquotesingle{}erreur Maria\+DB.
+\end{DoxyItemize}
+
+Résultats constatés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Slave\_IO\_Running:\ Yes}
+\DoxyCodeLine{Slave\_SQL\_Running:\ Yes}
+\DoxyCodeLine{Seconds\_Behind\_Master:\ 0}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}installation est pleinement opérationnelle.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2943}{}\doxysection{\texorpdfstring{Commandes de contrôle récapitulatives}{Commandes de contrôle récapitulatives}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2943}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2944}{}\doxysubsection{\texorpdfstring{Contrôle du tunnel}{Contrôle du tunnel}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2944}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2945}{}\doxysubsubsection{\texorpdfstring{Sur vmmonitoring}{Sur vmmonitoring}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2945}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mariadb-\/replication-\/tunnel}
+\DoxyCodeLine{journalctl\ -\/u\ mariadb-\/replication-\/tunnel\ -\/n\ 50}
+\DoxyCodeLine{ps\ -\/ef\ |\ grep\ autossh}
+\DoxyCodeLine{systemctl\ cat\ mariadb-\/replication-\/tunnel}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2946}{}\doxysubsubsection{\texorpdfstring{Sur vmreplication}{Sur vmreplication}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2946}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tlnp\ |\ grep\ 13306}
+\DoxyCodeLine{nc\ -\/vz\ 127.0.0.1\ 13306}
+\DoxyCodeLine{sudo\ sshd\ -\/T\ |\ grep\ forwarding}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2948}{}\doxysubsection{\texorpdfstring{Contrôle de la réplication}{Contrôle de la réplication}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2948}
+Connexion Maria\+DB :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb}
+
+\end{DoxyCode}
+
+
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ REPLICA\ STATUS\(\backslash\)G}
+
+\end{DoxyCode}
+
+
+Points à vérifier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Slave\_IO\_Running:\ Yes}
+\DoxyCodeLine{Slave\_SQL\_Running:\ Yes}
+\DoxyCodeLine{Seconds\_Behind\_Master:\ 0}
+\DoxyCodeLine{Master\_Host:\ 127.0.0.1}
+\DoxyCodeLine{Master\_Port:\ 13306}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2950}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2950}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+mariadb-\/replication-\/tunnel.service}  &Service autossh  \\
+{\ttfamily /\+root/\+.ssh/\+replication\+\_\+tunnel}  &Clé privée  \\
+{\ttfamily /\+root/\+.ssh/\+replication\+\_\+tunnel.\+pub}  &Clé publique  \\
+{\ttfamily /\+home/\+replicationtunnel/\+.ssh/\+authorized\+\_\+keys}  &Clés autorisées  \\
+{\ttfamily /\+etc/\+ssh/\+sshd\+\_\+config}  &Configuration SSH  \\
+{\ttfamily /\+etc/\+mysql/\+mariadb.conf.\+d/\+50-\/server.cnf}  &Configuration Maria\+DB  \\
+{\ttfamily /\+var/\+log/\+auth.log}  &Journaux SSH  \\
+{\ttfamily /\+var/\+log/\+syslog}  &Journaux système  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2952}{}\doxysection{\texorpdfstring{Synthèse}{Synthèse}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h_autotoc_md2952}
+Le serveur vmmonitoring établit automatiquement un tunnel SSH inverse vers vmreplication à l\textquotesingle{}aide d\textquotesingle{}autossh.
+
+Ce tunnel publie localement le port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1:13306}
+
+\end{DoxyCode}
+
+
+sur vmreplication et redirige les connexions vers :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1:3306}
+
+\end{DoxyCode}
+
+
+sur vmmonitoring.
+
+Maria\+DB utilise ensuite ce tunnel pour assurer la réplication de manière sécurisée sans exposer le port 3306 sur le réseau.
+
+Les contrôles effectués montrent :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Tunnel\ SSH\ :\ OK}
+\DoxyCodeLine{Port\ 13306\ :\ OK}
+\DoxyCodeLine{Connexion\ TLS\ :\ OK}
+\DoxyCodeLine{Réplication\ MariaDB\ :\ OK}
+\DoxyCodeLine{Retard\ :\ 0\ seconde}
+
+\end{DoxyCode}
+ 

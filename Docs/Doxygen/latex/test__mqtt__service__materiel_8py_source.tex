@@ -1,0 +1,598 @@
+\doxysection{test\+\_\+mqtt\+\_\+service\+\_\+materiel.\+py}
+\hypertarget{test__mqtt__service__materiel_8py_source}{}\label{test__mqtt__service__materiel_8py_source}\index{Code/qai/scripts/testsunitaires/test\_mqtt\_service\_materiel.py@{Code/qai/scripts/testsunitaires/test\_mqtt\_service\_materiel.py}}
+\doxymbox{\hyperlink{test__mqtt__service__materiel_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00001}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ test\_mqtt\_service\_materiel.py}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Test\ matériel\ réel\ du\ service\ mqtt\_service.py.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ script\ teste\ mqtt\_service.py\ avec\ :}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00010}00010\ \textcolor{stringliteral}{-\/\ vraie\ connexion\ MQTT\ TLS\ ;}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00011}00011\ \textcolor{stringliteral}{-\/\ vraie\ carte\ réseau\ ;}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00012}00012\ \textcolor{stringliteral}{-\/\ vrai\ capteur\ SGP30\ ;}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00013}00013\ \textcolor{stringliteral}{-\/\ vraies\ LEDs\ ;}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00014}00014\ \textcolor{stringliteral}{-\/\ publication\ annonce\ ;}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00015}00015\ \textcolor{stringliteral}{-\/\ publication\ status\ ;}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00016}00016\ \textcolor{stringliteral}{-\/\ publication\ mesure\ ;}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00017}00017\ \textcolor{stringliteral}{-\/\ réception\ d'une\ commande\ STOP\ puis\ START\ ;}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00018}00018\ \textcolor{stringliteral}{-\/\ réception\ d'une\ configuration\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00019}00019\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00020}00020\ \textcolor{stringliteral}{Le\ test\ publie\ réellement\ sur\ le\ broker\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00021}00021\ \textcolor{stringliteral}{Avant\ de\ lancer\ ce\ test,\ arrêter\ le\ service\ principal\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00022}00022\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00024}00024\ \textcolor{keyword}{import}\ json}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00025}00025\ \textcolor{keyword}{import}\ shutil}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00026}00026\ \textcolor{keyword}{import}\ sys}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00027}00027\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00028}00028\ \textcolor{keyword}{from}\ pathlib\ \textcolor{keyword}{import}\ Path}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00031}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a11dbc25d4eda2ee33090ded21481a7d1}{00031}}\ REPERTOIRE\_SCRIPT\ =\ Path(\_\_file\_\_).resolve().parent}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00032}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ace4cedb4af583b6fa6726e277bd1977c}{00032}}\ REPERTOIRE\_PROJET\ =\ REPERTOIRE\_SCRIPT.parent}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00033}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ab847b727069514e7ce0f46b4616b3746}{00033}}\ REPERTOIRE\_MODULES\ =\ REPERTOIRE\_PROJET\ /\ \textcolor{stringliteral}{"{}modules"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00034}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a24da14b4a40cd21d5a4d9c0d4a7091c0}{00034}}\ REPERTOIRE\_SERVICES\ =\ REPERTOIRE\_PROJET\ /\ \textcolor{stringliteral}{"{}services"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00036}00036\ \textcolor{keywordflow}{for}\ chemin\ \textcolor{keywordflow}{in}\ [REPERTOIRE\_PROJET,\ REPERTOIRE\_MODULES,\ REPERTOIRE\_SERVICES]:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00037}00037\ \ \ \ \ \textcolor{keywordflow}{if}\ str(chemin)\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ sys.path:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00038}00038\ \ \ \ \ \ \ \ \ sys.path.insert(0,\ str(chemin))}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00040}00040\ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ etat}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00041}00041\ \textcolor{keyword}{from}\ services\ \textcolor{keyword}{import}\ mqtt\_service}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00042}00042\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1configuration}{services.configuration}}\ \textcolor{keyword}{import}\ (}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00043}00043\ \ \ \ \ FICHIER\_CONFIG,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00044}00044\ \ \ \ \ charger\_config\_boitier,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00045}00045\ \ \ \ \ charger\_config\_leds}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00046}00046\ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00047}00047\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceservices_1_1mesure__service}{services.mesure\_service}}\ \textcolor{keyword}{import}\ initialiser\_materiel}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00050}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a4ee02067a8d2f3c767f41b2713ef4bbd}{00050}}\ CLIENT\_MQTT\ =\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00051}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a86db55c3e01af77c01210964b728ade9}{00051}}\ DELAI\_RECEPTION\_MQTT\ =\ 3}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00054}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{00054}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00055}00055\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00056}00056\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ titre\ de\ section.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00057}00057\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00058}00058\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Titre\ à\ afficher.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00059}00059\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00061}00061\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00062}00062\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00063}00063\ \ \ \ \ print(titre)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00064}00064\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00067}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{00067}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(fonction:\ str,\ attributs:\ dict\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00068}00068\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00069}00069\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ une\ fonction\ appelée\ et\ ses\ informations.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00070}00070\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00071}00071\ \textcolor{stringliteral}{\ \ \ \ @param\ fonction\ Nom\ de\ la\ fonction\ appelée.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00072}00072\ \textcolor{stringliteral}{\ \ \ \ @param\ attributs\ Paramètres,\ retours\ ou\ attributs.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00073}00073\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00075}00075\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00076}00076\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[APPEL]\ \{fonction\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00078}00078\ \ \ \ \ \textcolor{keywordflow}{if}\ attributs:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ nom,\ valeur\ \textcolor{keywordflow}{in}\ attributs.items():}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \{nom\}\ =\ \{valeur\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00083}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{00083}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(contexte:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00084}00084\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00085}00085\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ le\ snapshot\ de\ services.etat.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00086}00086\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00087}00087\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Moment\ de\ l'affichage.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00088}00088\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00090}00090\ \ \ \ \ snapshot\ =\ etat.snapshot\_etat()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00092}00092\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ contexte,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mesure\_active"{}}:\ snapshot[\textcolor{stringliteral}{"{}mesure\_active"{}}],}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mqtt\_connecte"{}}:\ snapshot[\textcolor{stringliteral}{"{}mqtt\_connecte"{}}],}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}:\ snapshot[\textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}],}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etat\_etalonnage\_detail"{}}:\ snapshot[\textcolor{stringliteral}{"{}etat\_etalonnage\_detail"{}}],}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}progression\_etalonnage"{}}:\ snapshot[\textcolor{stringliteral}{"{}progression\_etalonnage"{}}],}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00100}00100\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}temps\_restant\_etalonnage\_s"{}}:\ snapshot[\textcolor{stringliteral}{"{}temps\_restant\_etalonnage\_s"{}}],}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}status\_mesure"{}}:\ snapshot[\textcolor{stringliteral}{"{}status\_mesure"{}}],}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00102}00102\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}erreurs\_actives"{}}:\ snapshot[\textcolor{stringliteral}{"{}erreurs\_actives"{}}],}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}codes\_led\_actifs"{}}:\ snapshot[\textcolor{stringliteral}{"{}codes\_led\_actifs"{}}]}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00105}00105\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00108}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a98646a6be701dcdfd8ba79be819f4487}{00108}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a98646a6be701dcdfd8ba79be819f4487}{afficher\_mqtt\_service}}(contexte:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00109}00109\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00110}00110\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ variables\ globales\ de\ mqtt\_service.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00111}00111\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00112}00112\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Moment\ de\ l'affichage.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00113}00113\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00115}00115\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00116}00116\ \ \ \ \ \ \ \ \ contexte,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CLIENT\_MQTT"{}}:\ type(mqtt\_service.CLIENT\_MQTT).\_\_name\_\_\ \textcolor{keywordflow}{if}\ mqtt\_service.CLIENT\_MQTT\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CLIENT\_MQTT.is\_connected"{}}:\ mqtt\_service.CLIENT\_MQTT.is\_connected()\ \textcolor{keywordflow}{if}\ mqtt\_service.CLIENT\_MQTT\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00120}00120\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TOPIC\_CONFIG"{}}:\ mqtt\_service.TOPIC\_CONFIG,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00121}00121\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TOPIC\_COMMANDE"{}}:\ mqtt\_service.TOPIC\_COMMANDE,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TOPIC\_STATUS"{}}:\ mqtt\_service.TOPIC\_STATUS,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00123}00123\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TOPIC\_MESURES"{}}:\ mqtt\_service.TOPIC\_MESURES,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CONTEXTE.mac"{}}:\ mqtt\_service.CONTEXTE.get(\textcolor{stringliteral}{"{}mac"{}})\ \textcolor{keywordflow}{if}\ mqtt\_service.CONTEXTE\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00125}00125\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CONTEXTE.mac\_topic"{}}:\ mqtt\_service.CONTEXTE.get(\textcolor{stringliteral}{"{}mac\_topic"{}})\ \textcolor{keywordflow}{if}\ mqtt\_service.CONTEXTE\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CONFIG"{}}:\ mqtt\_service.CONFIG}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00127}00127\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00128}00128\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00129}00129\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00130}00130\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00131}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ade286f82be59cac0f0fbae5f18ad7721}{00131}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ade286f82be59cac0f0fbae5f18ad7721}{reinitialiser\_etat\_global}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00132}00132\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00133}00133\ \textcolor{stringliteral}{\ \ \ \ @brief\ Réinitialise\ l'état\ global\ avant\ le\ test.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00134}00134\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00135}00135\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00136}00136\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Réinitialisation\ état\ global"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00138}00138\ \ \ \ \ \textcolor{keyword}{with}\ etat.LOCK\_ETAT:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ etat.MESURE\_ACTIVE\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00140}00140\ \ \ \ \ \ \ \ \ etat.MQTT\_CONNECTE\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00141}00141\ \ \ \ \ \ \ \ \ etat.ETALONNAGE\_EN\_COURS\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00142}00142\ \ \ \ \ \ \ \ \ etat.ETAT\_ETALONNAGE\_DETAIL\ =\ \textcolor{stringliteral}{"{}aucun"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00143}00143\ \ \ \ \ \ \ \ \ etat.PROGRESSION\_ETALONNAGE\ =\ 0}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ etat.TEMPS\_RESTANT\_ETALONNAGE\_S\ =\ 0}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ etat.ERREURS\_ACTIVES.clear()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00146}00146\ \ \ \ \ \ \ \ \ etat.CODES\_LED\_ACTIFS.clear()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00148}00148\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(\textcolor{stringliteral}{"{}etat\ après\ réinitialisation"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00149}00149\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00150}00150\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00151}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a3345a2639292f91f2659d68f7fe43978}{00151}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a3345a2639292f91f2659d68f7fe43978}{sauvegarder\_config}}()\ -\/>\ Path\ |\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00152}00152\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00153}00153\ \textcolor{stringliteral}{\ \ \ \ @brief\ Sauvegarde\ config\_boitier.json\ avant\ test.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00154}00154\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00155}00155\ \textcolor{stringliteral}{\ \ \ \ @return\ Chemin\ de\ sauvegarde\ ou\ None.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00156}00156\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00157}00157\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00158}00158\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ FICHIER\_CONFIG.exists():}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00159}00159\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00160}00160\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00161}00161\ \ \ \ \ sauvegarde\ =\ FICHIER\_CONFIG.with\_suffix(FICHIER\_CONFIG.suffix\ +\ \textcolor{stringliteral}{"{}.testbak"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00162}00162\ \ \ \ \ shutil.copy2(FICHIER\_CONFIG,\ sauvegarde)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00163}00163\ \ \ \ \ \textcolor{keywordflow}{return}\ sauvegarde}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00164}00164\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00165}00165\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00166}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a24eeb3cd3050afc8220dafca21311735}{00166}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a24eeb3cd3050afc8220dafca21311735}{restaurer\_config}}(sauvegarde:\ Path\ |\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00167}00167\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00168}00168\ \textcolor{stringliteral}{\ \ \ \ @brief\ Restaure\ config\_boitier.json\ après\ test.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00169}00169\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00170}00170\ \textcolor{stringliteral}{\ \ \ \ @param\ sauvegarde\ Chemin\ de\ sauvegarde.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00171}00171\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00172}00172\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00173}00173\ \ \ \ \ \textcolor{keywordflow}{if}\ sauvegarde\ \textcolor{keywordflow}{and}\ sauvegarde.exists():}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00174}00174\ \ \ \ \ \ \ \ \ shutil.copy2(sauvegarde,\ FICHIER\_CONFIG)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00175}00175\ \ \ \ \ \ \ \ \ sauvegarde.unlink()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00176}00176\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00177}00177\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00178}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_afe8005cf0f27ad3150bd24495fd403b4}{00178}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_afe8005cf0f27ad3150bd24495fd403b4}{afficher\_contexte}}(contexte:\ dict,\ titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00179}00179\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00180}00180\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ le\ contexte\ matériel.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00181}00181\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00182}00182\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00183}00183\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Moment\ de\ l'affichage.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00184}00184\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00185}00185\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00186}00186\ \ \ \ \ carte\ =\ contexte.get(\textcolor{stringliteral}{"{}carte"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00187}00187\ \ \ \ \ capteur\ =\ contexte.get(\textcolor{stringliteral}{"{}capteur"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00188}00188\ \ \ \ \ afficheur\ =\ contexte.get(\textcolor{stringliteral}{"{}afficheur"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00189}00189\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00190}00190\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00191}00191\ \ \ \ \ \ \ \ \ titre,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00192}00192\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00193}00193\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cles"{}}:\ list(contexte.keys()),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00194}00194\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac"{}}:\ contexte.get(\textcolor{stringliteral}{"{}mac"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00195}00195\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac\_topic"{}}:\ contexte.get(\textcolor{stringliteral}{"{}mac\_topic"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00196}00196\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.ip"{}}:\ carte.getIP()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00197}00197\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.interface"{}}:\ carte.getInterface()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.interface\_wifi"{}}:\ carte.getInterfaceWifi()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.qualiteSignalWifi"{}}:\ carte.qualiteSignalWifi()\ \textcolor{keywordflow}{if}\ carte\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00200}00200\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.actif"{}}:\ capteur.estActif()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00201}00201\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.co2"{}}:\ capteur.getCO2()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.tvoc"{}}:\ capteur.getTVOC()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00203}00203\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_eco2"{}}:\ capteur.getBaselineEco2()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00204}00204\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}capteur.baseline\_tvoc"{}}:\ capteur.getBaselineTvoc()\ \textcolor{keywordflow}{if}\ capteur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}afficheur.etatCourant"{}}:\ afficheur.etatCourant\ \textcolor{keywordflow}{if}\ afficheur\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00206}00206\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00207}00207\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00208}00208\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00209}00209\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00210}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a6b51dd1db0c433fb231e75f5e671eb02}{00210}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a6b51dd1db0c433fb231e75f5e671eb02}{initialiser\_materiel\_test}}()\ -\/>\ dict:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00211}00211\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00212}00212\ \textcolor{stringliteral}{\ \ \ \ @brief\ Initialise\ le\ vrai\ matériel\ via\ mesure\_service.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00213}00213\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00214}00214\ \textcolor{stringliteral}{\ \ \ \ @return\ Contexte\ matériel.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00215}00215\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00216}00216\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00217}00217\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Initialisation\ matériel\ réel"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00218}00218\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00219}00219\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}charger\_config\_leds()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00220}00220\ \ \ \ \ config\_leds\ =\ charger\_config\_leds()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00221}00221\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00222}00222\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00223}00223\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ charger\_config\_leds()"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00224}00224\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00225}00225\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pinLedVerte"{}}:\ config\_leds.get(\textcolor{stringliteral}{"{}pinLedVerte"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00226}00226\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pinLedOrange"{}}:\ config\_leds.get(\textcolor{stringliteral}{"{}pinLedOrange"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00227}00227\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}pinLedRouge"{}}:\ config\_leds.get(\textcolor{stringliteral}{"{}pinLedRouge"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00228}00228\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00229}00229\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00230}00230\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00231}00231\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}initialiser\_materiel(config\_leds)"{}},\ \{\textcolor{stringliteral}{"{}config\_leds"{}}:\ config\_leds\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00232}00232\ \ \ \ \ contexte\ =\ initialiser\_materiel(config\_leds)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00233}00233\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00234}00234\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_afe8005cf0f27ad3150bd24495fd403b4}{afficher\_contexte}}(contexte,\ \textcolor{stringliteral}{"{}contexte\ après\ initialiser\_materiel()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00235}00235\ \ \ \ \ \textcolor{keywordflow}{return}\ contexte}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00236}00236\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00237}00237\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00238}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a6e47cbf93874db9e17a75fefd0a89cc3}{00238}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a6e47cbf93874db9e17a75fefd0a89cc3}{initialiser\_mqtt\_test}}(contexte:\ dict,\ config:\ dict):}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00239}00239\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00240}00240\ \textcolor{stringliteral}{\ \ \ \ @brief\ Initialise\ le\ vrai\ client\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00241}00241\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00242}00242\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00243}00243\ \textcolor{stringliteral}{\ \ \ \ @param\ config\ Configuration\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00244}00244\ \textcolor{stringliteral}{\ \ \ \ @return\ Client\ MQTT\ connecté.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00245}00245\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00246}00246\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00247}00247\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Initialisation\ MQTT\ réelle"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00248}00248\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00249}00249\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00250}00250\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mqtt\_service.initialiser\_mqtt(contexte,\ config)"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00251}00251\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00252}00252\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac"{}}:\ contexte.get(\textcolor{stringliteral}{"{}mac"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00253}00253\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac\_topic"{}}:\ contexte.get(\textcolor{stringliteral}{"{}mac\_topic"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00254}00254\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}campagne\_id"{}}:\ config.get(\textcolor{stringliteral}{"{}campagne\_id"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00255}00255\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}active"{}}:\ config.get(\textcolor{stringliteral}{"{}active"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00256}00256\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00257}00257\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00258}00258\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00259}00259\ \ \ \ \ client\ =\ mqtt\_service.initialiser\_mqtt(contexte=contexte,\ config=config)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00260}00260\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00261}00261\ \ \ \ \ time.sleep(DELAI\_RECEPTION\_MQTT)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00262}00262\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00263}00263\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00264}00264\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ initialiser\_mqtt"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00265}00265\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00266}00266\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}client"{}}:\ type(client).\_\_name\_\_,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00267}00267\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}connecte"{}}:\ client.is\_connected()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00268}00268\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00269}00269\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00270}00270\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00271}00271\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a98646a6be701dcdfd8ba79be819f4487}{afficher\_mqtt\_service}}(\textcolor{stringliteral}{"{}variables\ mqtt\_service\ après\ initialisation"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00272}00272\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(\textcolor{stringliteral}{"{}etat\ après\ initialisation\ MQTT"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00273}00273\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00274}00274\ \ \ \ \ \textcolor{keywordflow}{return}\ client}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00275}00275\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00276}00276\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00277}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ae363edbeb941bfef8e20f918e1008c18}{00277}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ae363edbeb941bfef8e20f918e1008c18}{tester\_format\_hms}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00278}00278\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00279}00279\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ format\_hms().}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00280}00280\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00281}00281\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00282}00282\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Test\ format\_hms()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00283}00283\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00284}00284\ \ \ \ \ \textcolor{keywordflow}{for}\ secondes\ \textcolor{keywordflow}{in}\ [0,\ 59,\ 60,\ 3600,\ 3661,\ -\/5]:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00285}00285\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}mqtt\_service.format\_hms(secondes)"{}},\ \{\textcolor{stringliteral}{"{}secondes"{}}:\ secondes\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00286}00286\ \ \ \ \ \ \ \ \ retour\ =\ mqtt\_service.format\_hms(secondes)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00287}00287\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ format\_hms"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00288}00288\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00289}00289\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00290}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a0658b0650fae47dd7d9372f8d1191517}{00290}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a0658b0650fae47dd7d9372f8d1191517}{tester\_client\_disponible}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00291}00291\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00292}00292\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ client\_mqtt\_disponible().}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00293}00293\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00294}00294\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00295}00295\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Test\ client\_mqtt\_disponible()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00296}00296\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00297}00297\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}mqtt\_service.client\_mqtt\_disponible()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00298}00298\ \ \ \ \ retour\ =\ mqtt\_service.client\_mqtt\_disponible()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00299}00299\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ client\_mqtt\_disponible"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00300}00300\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00301}00301\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00302}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a95d1872f1430ff0891ca2b0ca366171c}{00302}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a95d1872f1430ff0891ca2b0ca366171c}{tester\_publications\_directes}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00303}00303\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00304}00304\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ publier\_annonce(),\ publier\_status(),\ publier\_mesure()\ et\ publier\_json().}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00305}00305\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00306}00306\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00307}00307\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Tests\ publications\ MQTT"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00308}00308\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00309}00309\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}mqtt\_service.publier\_annonce()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00310}00310\ \ \ \ \ retour\ =\ mqtt\_service.publier\_annonce()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00311}00311\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ publier\_annonce"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00312}00312\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00313}00313\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}mqtt\_service.publier\_status()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00314}00314\ \ \ \ \ retour\ =\ mqtt\_service.publier\_status()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00315}00315\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ publier\_status"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00316}00316\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00317}00317\ \ \ \ \ capteur\ =\ mqtt\_service.CONTEXTE[\textcolor{stringliteral}{"{}capteur"{}}]}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00318}00318\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00319}00319\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}capteur.lire\_mesure()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00320}00320\ \ \ \ \ lecture\_ok\ =\ capteur.lire\_mesure()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00321}00321\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00322}00322\ \ \ \ \ co2\ =\ capteur.getCO2()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00323}00323\ \ \ \ \ tvoc\ =\ capteur.getTVOC()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00324}00324\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00325}00325\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00326}00326\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ capteur.lire\_mesure()"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00327}00327\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00328}00328\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}lecture\_ok"{}}:\ lecture\_ok,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00329}00329\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}co2"{}}:\ co2,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00330}00330\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}tvoc"{}}:\ tvoc}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00331}00331\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00332}00332\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00333}00333\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00334}00334\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}mqtt\_service.publier\_mesure(co2,\ tvoc)"{}},\ \{\textcolor{stringliteral}{"{}co2"{}}:\ co2,\ \textcolor{stringliteral}{"{}tvoc"{}}:\ tvoc\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00335}00335\ \ \ \ \ retour\ =\ mqtt\_service.publier\_mesure(co2,\ tvoc)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00336}00336\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ publier\_mesure"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00337}00337\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00338}00338\ \ \ \ \ payload\_test\ =\ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00339}00339\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}type"{}}:\ \textcolor{stringliteral}{"{}test\_mqtt\_service"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00340}00340\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac"{}}:\ mqtt\_service.CONTEXTE[\textcolor{stringliteral}{"{}mac"{}}],}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00341}00341\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}timestamp"{}}:\ int(time.time())}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00342}00342\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00343}00343\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00344}00344\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00345}00345\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mqtt\_service.publier\_json(TOPIC\_STATUS,\ payload\_test,\ attendre\_ack=True)"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00346}00346\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00347}00347\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}topic"{}}:\ mqtt\_service.TOPIC\_STATUS,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00348}00348\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}payload"{}}:\ payload\_test}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00349}00349\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00350}00350\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00351}00351\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00352}00352\ \ \ \ \ retour\ =\ mqtt\_service.publier\_json(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00353}00353\ \ \ \ \ \ \ \ \ mqtt\_service.TOPIC\_STATUS,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00354}00354\ \ \ \ \ \ \ \ \ payload\_test,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00355}00355\ \ \ \ \ \ \ \ \ qos=1,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00356}00356\ \ \ \ \ \ \ \ \ attendre\_ack=\textcolor{keyword}{True},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00357}00357\ \ \ \ \ \ \ \ \ timeout\_s=5.0}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00358}00358\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00359}00359\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00360}00360\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ publier\_json"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00361}00361\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(\textcolor{stringliteral}{"{}etat\ après\ publications"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00362}00362\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00363}00363\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00364}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_af9371e413389c32a585ee37762f1b244}{00364}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_af9371e413389c32a585ee37762f1b244}{publier\_message\_recu}}(topic:\ str,\ payload:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00365}00365\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00366}00366\ \textcolor{stringliteral}{\ \ \ \ @brief\ Publie\ un\ message\ sur\ un\ topic\ auquel\ le\ client\ est\ abonné.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00367}00367\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00368}00368\ \textcolor{stringliteral}{\ \ \ \ @param\ topic\ Topic\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00369}00369\ \textcolor{stringliteral}{\ \ \ \ @param\ payload\ Payload\ JSON.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00370}00370\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00371}00371\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00372}00372\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00373}00373\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CLIENT\_MQTT.publish(topic,\ payload)"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00374}00374\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00375}00375\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}topic"{}}:\ topic,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00376}00376\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}payload"{}}:\ payload}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00377}00377\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00378}00378\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00379}00379\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00380}00380\ \ \ \ \ info\ =\ mqtt\_service.CLIENT\_MQTT.publish(topic,\ json.dumps(payload),\ qos=1)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00381}00381\ \ \ \ \ info.wait\_for\_publish(timeout=5)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00382}00382\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00383}00383\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00384}00384\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}résultat\ publish\ local"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00385}00385\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00386}00386\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}rc"{}}:\ info.rc,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00387}00387\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}is\_published"{}}:\ info.is\_published()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00388}00388\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00389}00389\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00390}00390\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00391}00391\ \ \ \ \ time.sleep(DELAI\_RECEPTION\_MQTT)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00392}00392\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00393}00393\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00394}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a8c123c5cd07b86bc4ae533f1414f5410}{00394}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a8c123c5cd07b86bc4ae533f1414f5410}{tester\_reception\_commandes}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00395}00395\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00396}00396\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ réception\ des\ commandes\ STOP\ et\ START\ via\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00397}00397\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00398}00398\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00399}00399\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Test\ réception\ commandes\ MQTT"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00400}00400\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00401}00401\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(\textcolor{stringliteral}{"{}etat\ avant\ commandes"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00402}00402\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00403}00403\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_af9371e413389c32a585ee37762f1b244}{publier\_message\_recu}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00404}00404\ \ \ \ \ \ \ \ \ mqtt\_service.TOPIC\_COMMANDE,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00405}00405\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00406}00406\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}commande"{}}:\ \textcolor{stringliteral}{"{}STOP"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00407}00407\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}origine"{}}:\ \textcolor{stringliteral}{"{}test\_mqtt\_service"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00408}00408\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00409}00409\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00410}00410\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00411}00411\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(\textcolor{stringliteral}{"{}etat\ après\ commande\ STOP"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00412}00412\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00413}00413\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_af9371e413389c32a585ee37762f1b244}{publier\_message\_recu}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00414}00414\ \ \ \ \ \ \ \ \ mqtt\_service.TOPIC\_COMMANDE,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00415}00415\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00416}00416\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}commande"{}}:\ \textcolor{stringliteral}{"{}START"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00417}00417\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}origine"{}}:\ \textcolor{stringliteral}{"{}test\_mqtt\_service"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00418}00418\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00419}00419\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00420}00420\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00421}00421\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(\textcolor{stringliteral}{"{}etat\ après\ commande\ START"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00422}00422\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00423}00423\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00424}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_af7cbcf8f7625dbd3ecbeffed6e625057}{00424}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_af7cbcf8f7625dbd3ecbeffed6e625057}{tester\_reception\_configuration}}(config:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00425}00425\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00426}00426\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ réception\ d'une\ configuration\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00427}00427\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00428}00428\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00429}00429\ \textcolor{stringliteral}{\ \ \ \ La\ configuration\ envoyée\ est\ basée\ sur\ la\ configuration\ actuelle,\ donc\ elle}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00430}00430\ \textcolor{stringliteral}{\ \ \ \ reste\ valide.\ Le\ fichier\ config\_boitier.json\ est\ restauré\ en\ fin\ de\ script.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00431}00431\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00432}00432\ \textcolor{stringliteral}{\ \ \ \ @param\ config\ Configuration\ actuelle.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00433}00433\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00434}00434\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00435}00435\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Test\ réception\ configuration\ MQTT"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00436}00436\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00437}00437\ \ \ \ \ nouvelle\_config\ =\ dict(config)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00438}00438\ \ \ \ \ nouvelle\_config[\textcolor{stringliteral}{"{}active"{}}]\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00439}00439\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00440}00440\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00441}00441\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}publication\ configuration\ sur\ TOPIC\_CONFIG"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00442}00442\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00443}00443\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}topic"{}}:\ mqtt\_service.TOPIC\_CONFIG,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00444}00444\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}configuration"{}}:\ nouvelle\_config}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00445}00445\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00446}00446\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00447}00447\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00448}00448\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_af9371e413389c32a585ee37762f1b244}{publier\_message\_recu}}(mqtt\_service.TOPIC\_CONFIG,\ nouvelle\_config)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00449}00449\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00450}00450\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00451}00451\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CONFIG\ après\ réception"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00452}00452\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00453}00453\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CONFIG"{}}:\ mqtt\_service.CONFIG}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00454}00454\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00455}00455\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00456}00456\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00457}00457\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(\textcolor{stringliteral}{"{}etat\ après\ configuration\ MQTT"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00458}00458\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00459}00459\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00460}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a9c9cb2637733c8595b73bb53b11e4b24}{00460}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a9c9cb2637733c8595b73bb53b11e4b24}{tester\_message\_json\_invalide}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00461}00461\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00462}00462\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ réception\ d'un\ message\ JSON\ invalide.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00463}00463\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00464}00464\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00465}00465\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Test\ réception\ JSON\ invalide"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00466}00466\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00467}00467\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00468}00468\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CLIENT\_MQTT.publish(TOPIC\_COMMANDE,\ payload\ invalide)"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00469}00469\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00470}00470\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}topic"{}}:\ mqtt\_service.TOPIC\_COMMANDE,}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00471}00471\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}payload"{}}:\ \textcolor{stringliteral}{"{}\{json\_invalide"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00472}00472\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00473}00473\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00474}00474\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00475}00475\ \ \ \ \ info\ =\ mqtt\_service.CLIENT\_MQTT.publish(mqtt\_service.TOPIC\_COMMANDE,\ \textcolor{stringliteral}{"{}\{json\_invalide"{}},\ qos=1)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00476}00476\ \ \ \ \ info.wait\_for\_publish(timeout=5)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00477}00477\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00478}00478\ \ \ \ \ time.sleep(DELAI\_RECEPTION\_MQTT)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00479}00479\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00480}00480\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(\textcolor{stringliteral}{"{}etat\ après\ JSON\ invalide"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00481}00481\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00482}00482\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00483}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a00cd11720c3d910c0bbb689f89d2b525}{00483}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a00cd11720c3d910c0bbb689f89d2b525}{tester\_topic\_vide}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00484}00484\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00485}00485\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ publier\_json()\ avec\ un\ topic\ vide.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00486}00486\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00487}00487\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00488}00488\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Test\ publier\_json\ topic\ vide"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00489}00489\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00490}00490\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}mqtt\_service.publier\_json('',\ \{'test':\ True\})"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00491}00491\ \ \ \ \ retour\ =\ mqtt\_service.publier\_json(\textcolor{stringliteral}{"{}"{}},\ \{\textcolor{stringliteral}{"{}test"{}}:\ \textcolor{keyword}{True}\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00492}00492\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ topic\ vide"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00493}00493\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_aaa0b7a902bdc9096efe6f66d102dcd69}{afficher\_etat\_global}}(\textcolor{stringliteral}{"{}etat\ après\ topic\ vide"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00494}00494\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00495}00495\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00496}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ac5239af37f742e58230b22a82984de97}{00496}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ac5239af37f742e58230b22a82984de97}{arreter\_mqtt}}(client\_mqtt)\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00497}00497\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00498}00498\ \textcolor{stringliteral}{\ \ \ \ @brief\ Arrête\ proprement\ le\ client\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00499}00499\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00500}00500\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_mqtt\ Client\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00501}00501\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00502}00502\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00503}00503\ \ \ \ \ \textcolor{keywordflow}{if}\ client\_mqtt\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00504}00504\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00505}00505\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00506}00506\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00507}00507\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}client\_mqtt.loop\_stop()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00508}00508\ \ \ \ \ \ \ \ \ client\_mqtt.loop\_stop()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00509}00509\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00510}00510\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[AVERTISSEMENT]\ loop\_stop\ impossible\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00511}00511\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00512}00512\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00513}00513\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}client\_mqtt.disconnect()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00514}00514\ \ \ \ \ \ \ \ \ client\_mqtt.disconnect()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00515}00515\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00516}00516\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[AVERTISSEMENT]\ disconnect\ impossible\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00517}00517\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00518}00518\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00519}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a8b7d879a87e3eeeccb19db65d433f347}{00519}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a8b7d879a87e3eeeccb19db65d433f347}{eteindre\_leds}}(contexte:\ dict\ |\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00520}00520\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00521}00521\ \textcolor{stringliteral}{\ \ \ \ @brief\ Éteint\ les\ LEDs.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00522}00522\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00523}00523\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Contexte\ matériel.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00524}00524\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00525}00525\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00526}00526\ \ \ \ \ \textcolor{keywordflow}{if}\ contexte\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00527}00527\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00528}00528\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00529}00529\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00530}00530\ \ \ \ \ \ \ \ \ contexte[\textcolor{stringliteral}{"{}afficheur"{}}].eteindre()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00531}00531\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00532}00532\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{pass}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00533}00533\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00534}00534\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00535}\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{00535}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00536}00536\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00537}00537\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ tous\ les\ tests\ de\ mqtt\_service.py.}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00538}00538\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00539}00539\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00540}00540\ \ \ \ \ \textcolor{keyword}{global}\ CLIENT\_MQTT}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00541}00541\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00542}00542\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Démarrage\ test\ mqtt\_service.py"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00543}00543\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00544}00544\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ REPERTOIRE\_PROJET\ =\ \{REPERTOIRE\_PROJET\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00545}00545\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ REPERTOIRE\_MODULES\ =\ \{REPERTOIRE\_MODULES\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00546}00546\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ REPERTOIRE\_SERVICES\ =\ \{REPERTOIRE\_SERVICES\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00547}00547\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00548}00548\ \ \ \ \ sauvegarde\_config\ =\ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a3345a2639292f91f2659d68f7fe43978}{sauvegarder\_config}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00549}00549\ \ \ \ \ contexte\ =\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00550}00550\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00551}00551\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00552}00552\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ade286f82be59cac0f0fbae5f18ad7721}{reinitialiser\_etat\_global}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00553}00553\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00554}00554\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(\textcolor{stringliteral}{"{}charger\_config\_boitier()"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00555}00555\ \ \ \ \ \ \ \ \ config\ =\ charger\_config\_boitier()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00556}00556\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00557}00557\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a31ff58c67d1eba920702dd5eaf844a7d}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00558}00558\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}configuration\ chargée"{}},}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00559}00559\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00560}00560\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}campagne\_id"{}}:\ config.get(\textcolor{stringliteral}{"{}campagne\_id"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00561}00561\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}active"{}}:\ config.get(\textcolor{stringliteral}{"{}active"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00562}00562\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}:\ config.get(\textcolor{stringliteral}{"{}frequence\_echantillonnage"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00563}00563\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}:\ config.get(\textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}),}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00564}00564\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}:\ config.get(\textcolor{stringliteral}{"{}seuil\_haut\_co2"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00565}00565\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00566}00566\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00567}00567\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00568}00568\ \ \ \ \ \ \ \ \ contexte\ =\ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a6b51dd1db0c433fb231e75f5e671eb02}{initialiser\_materiel\_test}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00569}00569\ \ \ \ \ \ \ \ \ CLIENT\_MQTT\ =\ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a6e47cbf93874db9e17a75fefd0a89cc3}{initialiser\_mqtt\_test}}(contexte,\ config)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00570}00570\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00571}00571\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ae363edbeb941bfef8e20f918e1008c18}{tester\_format\_hms}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00572}00572\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a0658b0650fae47dd7d9372f8d1191517}{tester\_client\_disponible}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00573}00573\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a95d1872f1430ff0891ca2b0ca366171c}{tester\_publications\_directes}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00574}00574\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a8c123c5cd07b86bc4ae533f1414f5410}{tester\_reception\_commandes}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00575}00575\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_af7cbcf8f7625dbd3ecbeffed6e625057}{tester\_reception\_configuration}}(config)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00576}00576\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a9c9cb2637733c8595b73bb53b11e4b24}{tester\_message\_json\_invalide}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00577}00577\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a00cd11720c3d910c0bbb689f89d2b525}{tester\_topic\_vide}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00578}00578\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00579}00579\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00580}00580\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Nettoyage\ final"{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00581}00581\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00582}00582\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ac5239af37f742e58230b22a82984de97}{arreter\_mqtt}}(CLIENT\_MQTT)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00583}00583\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a8b7d879a87e3eeeccb19db65d433f347}{eteindre\_leds}}(contexte)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00584}00584\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_a24eeb3cd3050afc8220dafca21311735}{restaurer\_config}}(sauvegarde\_config)}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00585}00585\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__mqtt__service__materiel_ade286f82be59cac0f0fbae5f18ad7721}{reinitialiser\_etat\_global}}()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00586}00586\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00587}00587\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00588}00588\ \ \ \ \ print(\textcolor{stringliteral}{"{}[FIN]\ Test\ mqtt\_service.py\ terminé."{}})}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00589}00589\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00590}00590\ }
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00591}00591\ \textcolor{keywordflow}{if}\ \_\_name\_\_\ ==\ \textcolor{stringliteral}{"{}\_\_main\_\_"{}}:}
+\DoxyCodeLine{\Hypertarget{test__mqtt__service__materiel_8py_source_l00592}00592\ \ \ \ \ \doxymbox{\hyperlink{namespacemain}{main}}()}
+
+\end{DoxyCode}

@@ -1,0 +1,361 @@
+\chapter{Fiche configuration du pare-\/feu UFW }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw}\index{Fiche configuration du pare-\/feu UFW@{Fiche configuration du pare-\/feu UFW}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1465}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1465}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1466}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1466}
+UFW ({\itshape Uncomplicated Firewall}) est le pare-\/feu utilisé sur le boîtier QAI pour contrôler les connexions réseau entrantes et sortantes.
+
+Il s\textquotesingle{}appuie sur le moteur de filtrage du noyau Linux ({\itshape nftables/\+iptables}) et permet de définir simplement les flux autorisés.
+
+Dans le projet QAI, son rôle est de :\+
+
+
+\begin{DoxyItemize}
+\item limiter la surface d\textquotesingle{}attaque du Raspberry Pi ;
+\item autoriser uniquement les services nécessaires ;
+\item protéger l\textquotesingle{}accès SSH ;
+\item restreindre les communications de supervision ;
+\item renforcer la sécurité globale du boîtier.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1468}{}\doxysection{\texorpdfstring{2. Service utilisé}{2. Service utilisé}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1468}
+Le pare-\/feu est géré par le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw.service}
+
+\end{DoxyCode}
+
+
+Activation au démarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ ufw}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1470}{}\doxysection{\texorpdfstring{3. Politique de sécurité}{3. Politique de sécurité}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1470}
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Default:\ deny\ (incoming),\ allow\ (outgoing)}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1471}{}\doxysubsection{\texorpdfstring{Interprétation}{Interprétation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1471}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1472}{}\doxysubsubsection{\texorpdfstring{Flux entrants}{Flux entrants}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1472}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deny}
+
+\end{DoxyCode}
+
+
+Toutes les connexions entrantes sont bloquées par défaut.
+
+Seuls les ports explicitement autorisés peuvent être utilisés.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1473}{}\doxysubsubsection{\texorpdfstring{Flux sortants}{Flux sortants}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1473}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{allow}
+
+\end{DoxyCode}
+
+
+Le boîtier peut librement initier des connexions vers l\textquotesingle{}extérieur.
+
+Cette politique est adaptée au projet QAI car :\+
+
+
+\begin{DoxyItemize}
+\item le boîtier doit envoyer des mesures MQTT ;
+\item le boîtier doit communiquer avec les serveurs de supervision ;
+\item aucun service inutile n\textquotesingle{}est exposé.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1475}{}\doxysection{\texorpdfstring{4. Règles configurées}{4. Règles configurées}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1475}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1476}{}\doxysubsection{\texorpdfstring{Accès SSH}{Accès SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1476}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/tcp\ ALLOW\ IN\ 192.168.72.0/30}
+
+\end{DoxyCode}
+
+
+Cette règle autorise :\+
+
+
+\begin{DoxyItemize}
+\item l\textquotesingle{}administration distante ;
+\item la maintenance du système ;
+\item les mises à jour et diagnostics.
+\item A partir du réseau administration uniquement
+\end{DoxyItemize}\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1477}{}\doxysubsection{\texorpdfstring{Supervision Zabbix}{Supervision Zabbix}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1477}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{10050/tcp\ ALLOW\ IN\ 192.168.20.22}
+
+\end{DoxyCode}
+
+
+Cette règle autorise uniquement le serveur Zabbix à interroger l\textquotesingle{}agent installé sur le boîtier.
+
+L\textquotesingle{}accès est limité à l\textquotesingle{}adresse IP :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22}
+
+\end{DoxyCode}
+
+
+Cela évite qu\textquotesingle{}un autre équipement du réseau puisse accéder au service de supervision.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1479}{}\doxysection{\texorpdfstring{5. Vérification de la configuration}{5. Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1479}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1480}{}\doxysubsection{\texorpdfstring{État général}{État général}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1480}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status:\ active}
+\DoxyCodeLine{Logging:\ on\ (low)}
+\DoxyCodeLine{Default:\ deny\ (incoming),\ allow\ (outgoing)}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1481}{}\doxysubsection{\texorpdfstring{Liste des règles}{Liste des règles}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1481}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/tcp}
+\DoxyCodeLine{10050/tcp}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1482}{}\doxysubsection{\texorpdfstring{Vérifier le service}{Vérifier le service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1482}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ufw}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1483}{}\doxysubsection{\texorpdfstring{Vérifier les ports ouverts}{Vérifier les ports ouverts}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1483}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tuln}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1485}{}\doxysection{\texorpdfstring{6. Administration du pare-\/feu}{6. Administration du pare-\/feu}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1485}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1486}{}\doxysubsection{\texorpdfstring{Activer UFW}{Activer UFW}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1486}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ enable}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1487}{}\doxysubsection{\texorpdfstring{Désactiver UFW}{Désactiver UFW}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1487}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ disable}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1488}{}\doxysubsection{\texorpdfstring{Recharger la configuration}{Recharger la configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1488}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ reload}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1489}{}\doxysubsection{\texorpdfstring{Afficher les règles}{Afficher les règles}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1489}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1490}{}\doxysubsection{\texorpdfstring{Supprimer une règle}{Supprimer une règle}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1490}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ numbered}
+\DoxyCodeLine{ufw\ delete\ NUMERO}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ delete\ 2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1492}{}\doxysection{\texorpdfstring{7. Ajouter une nouvelle règle}{7. Ajouter une nouvelle règle}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1492}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1493}{}\doxysubsection{\texorpdfstring{Autoriser un port TCP}{Autoriser un port TCP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1493}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ allow\ 1883/tcp}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1494}{}\doxysubsection{\texorpdfstring{Autoriser un port UDP}{Autoriser un port UDP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1494}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ allow\ 161/udp}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1495}{}\doxysubsection{\texorpdfstring{Autoriser une adresse IP spécifique}{Autoriser une adresse IP spécifique}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1495}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ allow\ from\ 192.168.20.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1496}{}\doxysubsection{\texorpdfstring{Autoriser une adresse IP vers un port précis}{Autoriser une adresse IP vers un port précis}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1496}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ allow\ from\ 192.168.20.22\ to\ any\ port\ 10050\ proto\ tcp}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1498}{}\doxysection{\texorpdfstring{8. Journalisation}{8. Journalisation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1498}
+La journalisation est activée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Logging:\ on\ (low)}
+
+\end{DoxyCode}
+
+
+Consultation des journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ufw}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ UFW\ /var/log/syslog}
+
+\end{DoxyCode}
+
+
+Les événements enregistrés permettent :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}identifier les connexions bloquées ;
+\item de détecter des tentatives d\textquotesingle{}accès non autorisées ;
+\item d\textquotesingle{}analyser un incident de sécurité.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1500}{}\doxysection{\texorpdfstring{9. Intégration avec la sécurité du projet}{9. Intégration avec la sécurité du projet}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1500}
+UFW fonctionne conjointement avec :\+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1501}{}\doxysubsection{\texorpdfstring{SSH}{SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1501}
+Protection des accès distants.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1502}{}\doxysubsection{\texorpdfstring{Fail2\+Ban}{Fail2\+Ban}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1502}
+Blocage automatique des adresses IP effectuant plusieurs tentatives de connexion SSH échouées.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1503}{}\doxysubsection{\texorpdfstring{Auditd}{Auditd}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1503}
+Traçabilité des modifications de configuration système.
+
+Cette combinaison fournit plusieurs niveaux de protection :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Filtrage\ réseau\ \ →\ UFW}
+\DoxyCodeLine{Protection\ SSH\ \ \ →\ Fail2Ban}
+\DoxyCodeLine{Traçabilité\ \ \ \ \ \ →\ Auditd}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1505}{}\doxysection{\texorpdfstring{10. Procédure de contrôle}{10. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1505}
+Lors d\textquotesingle{}une opération de maintenance :\+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1506}{}\doxysubsection{\texorpdfstring{Vérifier que le pare-\/feu est actif}{Vérifier que le pare-\/feu est actif}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1506}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status:\ active}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1507}{}\doxysubsection{\texorpdfstring{Vérifier les règles}{Vérifier les règles}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1507}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ numbered}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1508}{}\doxysubsection{\texorpdfstring{Vérifier le service}{Vérifier le service}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1508}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ufw}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1509}{}\doxysubsection{\texorpdfstring{Vérifier le port SSH}{Vérifier le port SSH}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1509}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tln\ |\ grep\ :22}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1510}{}\doxysubsection{\texorpdfstring{Vérifier le port Zabbix}{Vérifier le port Zabbix}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1510}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tln\ |\ grep\ :10050}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1512}{}\doxysection{\texorpdfstring{11. Intérêt dans le projet QAI}{11. Intérêt dans le projet QAI}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__ufw_autotoc_md1512}
+L\textquotesingle{}utilisation d\textquotesingle{}UFW permet :\+
+
+
+\begin{DoxyItemize}
+\item de limiter les services accessibles depuis le réseau ;
+\item de réduire les risques d\textquotesingle{}intrusion ;
+\item de contrôler précisément les flux autorisés ;
+\item de protéger les accès d\textquotesingle{}administration ;
+\item de sécuriser les communications de supervision.
+\end{DoxyItemize}
+
+Le pare-\/feu constitue ainsi une mesure de durcissement essentielle du boîtier QAI. 

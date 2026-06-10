@@ -1,0 +1,894 @@
+\doxysection{Référence de la classe afficheur\+LED.\+Afficheur\+LED}
+\hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d}{}\label{classafficheur_l_e_d_1_1_afficheur_l_e_d}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection*{Fonctions membres publiques}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a378589723d2dc06aa31ccc1a1cd91844}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, int pin\+\_\+led\+\_\+verte, int pin\+\_\+led\+\_\+orange, int pin\+\_\+led\+\_\+rouge)
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a138b44b254e1055ecb60e8ac28af34e6}{afficher\+Etat\+CO2}} (self, int valeur\+CO2, int seuil\+Bas\+CO2, int seuil\+Haut\+CO2)
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a62828e01d7918df193d5ae25579eba05}{afficher\+Code\+Prioritaire}} (self, list codes\+Actifs)
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a74be8e1aa0dd04d4821f83a844058b56}{afficher\+Code}} (self, str code)
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a4f20a8f039a58be11287764104dcbfd0}{eteindre}} (self)
+\item 
+\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a1c0d64a3726d02ab09324e5b328f2944}{\+\_\+\+\_\+del\+\_\+\+\_\+}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributs publics}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a49b1a38975c1954838d40c2da40ba137}{pin\+Led\+Verte}} = pin\+\_\+led\+\_\+verte
+\item 
+\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_aa6ce23400cca443831dfa55e90ee2330}{pin\+Led\+Orange}} = pin\+\_\+led\+\_\+orange
+\item 
+\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a81cc77774d93a44ae0bcd00a2ad3cff2}{pin\+Led\+Rouge}} = pin\+\_\+led\+\_\+rouge
+\item 
+\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_abc6176f51d71de6688e820cda754eb3e}{led\+Verte}} = LED(self.\+pin\+Led\+Verte)
+\item 
+\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_ac20b8950177e64e1b8b9ac763e4e1ee8}{led\+Orange}} = LED(self.\+pin\+Led\+Orange)
+\item 
+\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a8bf6d8a84caf45d9f764874e35cde76e}{led\+Rouge}} = LED(self.\+pin\+Led\+Rouge)
+\item 
+str \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_ae7c2e8d72821411ad11894bbdbd514c0}{etat\+Courant}} = "{}ETEINT"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributs publics statiques}
+\begin{DoxyCompactItemize}
+\item 
+dict \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a5ea33a2ea495f77eb3f59851f55e6020}{PRIORITES\+\_\+\+CODES}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions membres privées}
+\begin{DoxyCompactItemize}
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_adcd68e678931c435ec2b9b175367265b}{\+\_\+\+\_\+normaliser\+Code}} (self, str code)
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a84c6f7deac82a3e9a52b1fa21dc95aaa}{\+\_\+\+\_\+afficher\+Vert}} (self, str etat="{}VERT"{})
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a837214e345bb55581935d34d45c8e825}{\+\_\+\+\_\+afficher\+Orange}} (self, str etat="{}ORANGE"{})
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a56e63955e0a6c1adc7ef6bd00656e1b2}{\+\_\+\+\_\+afficher\+Rouge}} (self, str etat="{}ROUGE"{})
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_ac136d6b335ae2338c7cba732ed7dbaea}{\+\_\+\+\_\+clignoter}} (self, LED led, int frequence, int duty\+Cycle)
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a47a97171fcc1f8916e05d173c3f20bed}{\+\_\+\+\_\+alterner}} (self, LED led1, LED led2, int frequence)
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_af2028c36a029974d77bb0892fd540a7a}{\+\_\+\+\_\+erreur\+Systeme}} (self)
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a12f4aae2562bf40e9908938277aef2ac}{\+\_\+\+\_\+eteindre\+Leds}} (self)
+\item 
+None \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_aa4e8a52c98c84d605971a6ee083b9df5}{\+\_\+\+\_\+arreter\+Animations}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributs privés}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_aa39e400654e7772c1a484a0dfffdb22f}{\+\_\+\+\_\+thread\+Animation}} = None
+\item 
+bool \doxymbox{\hyperlink{classafficheur_l_e_d_1_1_afficheur_l_e_d_a91700b4e16123f0c62e50c84c2c40e79}{\+\_\+\+\_\+animation\+Active}} = False
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@class AfficheurLED
+@brief Pilote les LEDs verte, orange et rouge du boîtier QAI.
+
+@details
+La classe fournit :
+- afficherCode() pour afficher directement un code métier ;
+- afficherEtatCO2() pour conserver l'ancien appel basé sur les seuils CO2 ;
+- afficherCodePrioritaire() pour choisir le code actif le plus important.
+
+Le code APPAIRAGE est conservé comme alias de NON_APPAIRE pour garder la
+compatibilité avec les anciens scripts.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00022}{22}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+
+\label{classafficheur_l_e_d_1_1_afficheur_l_e_d_doc-constructors}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_doc-constructors}
+\doxysubsection{Documentation des constructeurs et destructeur}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a378589723d2dc06aa31ccc1a1cd91844}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a378589723d2dc06aa31ccc1a1cd91844} 
+afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{int}]{pin\+\_\+led\+\_\+verte}{, }\item[{int}]{pin\+\_\+led\+\_\+orange}{, }\item[{int}]{pin\+\_\+led\+\_\+rouge}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialise l'afficheur LED.
+
+@param pin_led_verte Broche GPIO de la LED verte.
+@param pin_led_orange Broche GPIO de la LED orange.
+@param pin_led_rouge Broche GPIO de la LED rouge.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00054}{54}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self,\ pin\_led\_verte:\ int,\ pin\_led\_orange:\ int,\ pin\_led\_rouge:\ int):}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00056\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Initialise\ l'afficheur\ LED.}}
+\DoxyCodeLine{00057\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00058\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ pin\_led\_verte\ Broche\ GPIO\ de\ la\ LED\ verte.}}
+\DoxyCodeLine{00059\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ pin\_led\_orange\ Broche\ GPIO\ de\ la\ LED\ orange.}}
+\DoxyCodeLine{00060\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ pin\_led\_rouge\ Broche\ GPIO\ de\ la\ LED\ rouge.}}
+\DoxyCodeLine{00061\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ self.pinLedVerte\ =\ pin\_led\_verte}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ self.pinLedOrange\ =\ pin\_led\_orange}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ self.pinLedRouge\ =\ pin\_led\_rouge}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ self.ledVerte\ =\ LED(self.pinLedVerte)}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ self.ledOrange\ =\ LED(self.pinLedOrange)}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ self.ledRouge\ =\ LED(self.pinLedRouge)}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ self.etatCourant\ =\ \textcolor{stringliteral}{"{}ETEINT"{}}}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ self.\_\_threadAnimation\ =\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ self.\_\_animationActive\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ self.eteindre()}
+\DoxyCodeLine{00076\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a1c0d64a3726d02ab09324e5b328f2944}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_del\_\_@{\_\_del\_\_}}
+\index{\_\_del\_\_@{\_\_del\_\_}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_del\_\_()}{\_\_del\_\_()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a1c0d64a3726d02ab09324e5b328f2944} 
+afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+del\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Destructeur.
+
+@details
+Le destructeur tente d'éteindre les LEDs lors de la destruction de
+l'objet. Les exceptions sont ignorées car gpiozero peut déjà être en
+cours de fermeture.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00381}{381}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00381\ \ \ \ \ \textcolor{keyword}{def\ }\_\_del\_\_(self):}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00383\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Destructeur.}}
+\DoxyCodeLine{00384\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00385\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00386\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Le\ destructeur\ tente\ d'éteindre\ les\ LEDs\ lors\ de\ la\ destruction\ de}}
+\DoxyCodeLine{00387\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ l'objet.\ Les\ exceptions\ sont\ ignorées\ car\ gpiozero\ peut\ déjà\ être\ en}}
+\DoxyCodeLine{00388\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ cours\ de\ fermeture.}}
+\DoxyCodeLine{00389\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \ \ \ \ self.eteindre()}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception:}
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{pass}}
+
+\end{DoxyCode}
+
+
+\label{classafficheur_l_e_d_1_1_afficheur_l_e_d_doc-func-members}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_doc-func-members}
+\doxysubsection{Documentation des fonctions membres}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a837214e345bb55581935d34d45c8e825}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_afficherOrange@{\_\_afficherOrange}}
+\index{\_\_afficherOrange@{\_\_afficherOrange}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_afficherOrange()}{\_\_afficherOrange()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a837214e345bb55581935d34d45c8e825} 
+ None afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+afficher\+Orange (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{str }]{etat}{ = {\ttfamily "{}ORANGE"{}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Allume uniquement la LED orange.
+
+@param etat Nom de l'état courant à mémoriser.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00237}{237}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{keyword}{def\ }\_\_afficherOrange(self,\ etat:\ str\ =\ \textcolor{stringliteral}{"{}ORANGE"{}})\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00239\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Allume\ uniquement\ la\ LED\ orange.}}
+\DoxyCodeLine{00240\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00241\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ etat\ Nom\ de\ l'état\ courant\ à\ mémoriser.}}
+\DoxyCodeLine{00242\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ self.ledVerte.off()}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ self.ledOrange.on()}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ self.ledRouge.off()}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ self.etatCourant\ =\ etat}
+\DoxyCodeLine{00248\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a56e63955e0a6c1adc7ef6bd00656e1b2}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_afficherRouge@{\_\_afficherRouge}}
+\index{\_\_afficherRouge@{\_\_afficherRouge}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_afficherRouge()}{\_\_afficherRouge()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a56e63955e0a6c1adc7ef6bd00656e1b2} 
+ None afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+afficher\+Rouge (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{str }]{etat}{ = {\ttfamily "{}ROUGE"{}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Allume uniquement la LED rouge.
+
+@param etat Nom de l'état courant à mémoriser.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00249}{249}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{keyword}{def\ }\_\_afficherRouge(self,\ etat:\ str\ =\ \textcolor{stringliteral}{"{}ROUGE"{}})\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00251\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Allume\ uniquement\ la\ LED\ rouge.}}
+\DoxyCodeLine{00252\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00253\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ etat\ Nom\ de\ l'état\ courant\ à\ mémoriser.}}
+\DoxyCodeLine{00254\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ self.ledVerte.off()}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ self.ledOrange.off()}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ self.ledRouge.on()}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ self.etatCourant\ =\ etat}
+\DoxyCodeLine{00260\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a84c6f7deac82a3e9a52b1fa21dc95aaa}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_afficherVert@{\_\_afficherVert}}
+\index{\_\_afficherVert@{\_\_afficherVert}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_afficherVert()}{\_\_afficherVert()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a84c6f7deac82a3e9a52b1fa21dc95aaa} 
+ None afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+afficher\+Vert (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{str }]{etat}{ = {\ttfamily "{}VERT"{}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Allume uniquement la LED verte.
+
+@param etat Nom de l'état courant à mémoriser.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00225}{225}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keyword}{def\ }\_\_afficherVert(self,\ etat:\ str\ =\ \textcolor{stringliteral}{"{}VERT"{}})\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00227\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Allume\ uniquement\ la\ LED\ verte.}}
+\DoxyCodeLine{00228\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00229\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ etat\ Nom\ de\ l'état\ courant\ à\ mémoriser.}}
+\DoxyCodeLine{00230\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ self.ledVerte.on()}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ self.ledOrange.off()}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ self.ledRouge.off()}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ self.etatCourant\ =\ etat}
+\DoxyCodeLine{00236\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a47a97171fcc1f8916e05d173c3f20bed}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_alterner@{\_\_alterner}}
+\index{\_\_alterner@{\_\_alterner}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_alterner()}{\_\_alterner()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a47a97171fcc1f8916e05d173c3f20bed} 
+ None afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+alterner (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{LED}]{led1}{, }\item[{LED}]{led2}{, }\item[{int}]{frequence}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Alterne deux LEDs de façon continue.
+
+@details
+L'alternance est gérée dans un thread dédié. Ce choix permet de garder
+un affichage continu sans bloquer les autres services.
+
+@param led1 Première LED à alterner.
+@param led2 Deuxième LED à alterner.
+@param frequence Fréquence d'alternance en Hz.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00284}{284}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00284\ \ \ \ \ \textcolor{keyword}{def\ }\_\_alterner(self,\ led1:\ LED,\ led2:\ LED,\ frequence:\ int)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00286\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Alterne\ deux\ LEDs\ de\ façon\ continue.}}
+\DoxyCodeLine{00287\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00288\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00289\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ L'alternance\ est\ gérée\ dans\ un\ thread\ dédié.\ Ce\ choix\ permet\ de\ garder}}
+\DoxyCodeLine{00290\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ un\ affichage\ continu\ sans\ bloquer\ les\ autres\ services.}}
+\DoxyCodeLine{00291\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00292\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ led1\ Première\ LED\ à\ alterner.}}
+\DoxyCodeLine{00293\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ led2\ Deuxième\ LED\ à\ alterner.}}
+\DoxyCodeLine{00294\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ frequence\ Fréquence\ d'alternance\ en\ Hz.}}
+\DoxyCodeLine{00295\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ self.\_\_animationActive\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \textcolor{keyword}{def\ }boucle\_alternance():}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ demi\_periode\ =\ 1\ /\ frequence\ /\ 2}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ self.\_\_animationActive:}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_eteindreLeds()}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ led1.on()}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(demi\_periode)}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\_\_animationActive:}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ led1.off()}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ led2.on()}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(demi\_periode)}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_eteindreLeds()}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ self.\_\_threadAnimation\ =\ threading.Thread(target=boucle\_alternance,\ daemon=\textcolor{keyword}{True})}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ self.\_\_threadAnimation.start()}
+\DoxyCodeLine{00318\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_aa4e8a52c98c84d605971a6ee083b9df5}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_arreterAnimations@{\_\_arreterAnimations}}
+\index{\_\_arreterAnimations@{\_\_arreterAnimations}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_arreterAnimations()}{\_\_arreterAnimations()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_aa4e8a52c98c84d605971a6ee083b9df5} 
+ None afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+arreter\+Animations (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Arrête toutes les animations LED en cours.
+
+@details
+La méthode stoppe les clignotements gpiozero et les animations gérées
+par thread avant de changer d'état LED.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00362}{362}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00362\ \ \ \ \ \textcolor{keyword}{def\ }\_\_arreterAnimations(self)\ -\/>\ None:}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00364\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Arrête\ toutes\ les\ animations\ LED\ en\ cours.}}
+\DoxyCodeLine{00365\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00366\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00367\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ La\ méthode\ stoppe\ les\ clignotements\ gpiozero\ et\ les\ animations\ gérées}}
+\DoxyCodeLine{00368\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ par\ thread\ avant\ de\ changer\ d'état\ LED.}}
+\DoxyCodeLine{00369\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ self.\_\_animationActive\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ self.ledVerte.off()}
+\DoxyCodeLine{00373\ \ \ \ \ \ \ \ \ self.ledOrange.off()}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ self.ledRouge.off()}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\_\_threadAnimation\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ self.\_\_threadAnimation.is\_alive():}
+\DoxyCodeLine{00377\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_threadAnimation.join(timeout=0.3)}
+\DoxyCodeLine{00378\ }
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ self.\_\_threadAnimation\ =\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00380\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_ac136d6b335ae2338c7cba732ed7dbaea}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_clignoter@{\_\_clignoter}}
+\index{\_\_clignoter@{\_\_clignoter}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_clignoter()}{\_\_clignoter()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_ac136d6b335ae2338c7cba732ed7dbaea} 
+ None afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+clignoter (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{LED}]{led}{, }\item[{int}]{frequence}{, }\item[{int}]{duty\+Cycle}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Fait clignoter une LED de façon continue.
+
+@details
+Le clignotement est lancé en arrière-plan avec gpiozero.blink(), ce qui
+évite de bloquer la boucle principale du programme.
+
+@param led LED gpiozero à faire clignoter.
+@param frequence Fréquence de clignotement en Hz.
+@param dutyCycle Rapport cyclique en pourcentage.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00261}{261}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keyword}{def\ }\_\_clignoter(self,\ led:\ LED,\ frequence:\ int,\ dutyCycle:\ int)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00263\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Fait\ clignoter\ une\ LED\ de\ façon\ continue.}}
+\DoxyCodeLine{00264\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00265\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00266\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Le\ clignotement\ est\ lancé\ en\ arrière-\/plan\ avec\ gpiozero.blink(),\ ce\ qui}}
+\DoxyCodeLine{00267\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ évite\ de\ bloquer\ la\ boucle\ principale\ du\ programme.}}
+\DoxyCodeLine{00268\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00269\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ led\ LED\ gpiozero\ à\ faire\ clignoter.}}
+\DoxyCodeLine{00270\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ frequence\ Fréquence\ de\ clignotement\ en\ Hz.}}
+\DoxyCodeLine{00271\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ dutyCycle\ Rapport\ cyclique\ en\ pourcentage.}}
+\DoxyCodeLine{00272\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ self.ledVerte.off()}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ self.ledOrange.off()}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ self.ledRouge.off()}
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ periode\ =\ 1\ /\ frequence}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ temps\_on\ =\ periode\ *\ dutyCycle\ /\ 100}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ temps\_off\ =\ periode\ -\/\ temps\_on}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ led.blink(on\_time=temps\_on,\ off\_time=temps\_off,\ background=\textcolor{keyword}{True})}
+\DoxyCodeLine{00283\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_af2028c36a029974d77bb0892fd540a7a}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_erreurSysteme@{\_\_erreurSysteme}}
+\index{\_\_erreurSysteme@{\_\_erreurSysteme}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_erreurSysteme()}{\_\_erreurSysteme()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_af2028c36a029974d77bb0892fd540a7a} 
+ None afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+erreur\+Systeme (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Affiche une erreur système non classée.
+
+@details
+L'affichage utilise une LED rouge presque fixe avec une extinction courte
+répétée. Cela permet de distinguer SYSTEM_ERR d'un simple état
+AIR_DEGRADE.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00319}{319}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{keyword}{def\ }\_\_erreurSysteme(self)\ -\/>\ None:}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00321\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Affiche\ une\ erreur\ système\ non\ classée.}}
+\DoxyCodeLine{00322\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00323\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00324\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ L'affichage\ utilise\ une\ LED\ rouge\ presque\ fixe\ avec\ une\ extinction\ courte}}
+\DoxyCodeLine{00325\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ répétée.\ Cela\ permet\ de\ distinguer\ SYSTEM\_ERR\ d'un\ simple\ état}}
+\DoxyCodeLine{00326\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ AIR\_DEGRADE.}}
+\DoxyCodeLine{00327\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ self.\_\_animationActive\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \textcolor{keyword}{def\ }boucle\_erreur\_systeme():}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ self.\_\_animationActive:}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.ledVerte.off()}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.ledOrange.off()}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.ledRouge.on()}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(1.8)}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\_\_animationActive:}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.ledRouge.off()}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(0.2)}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ self.ledRouge.off()}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ self.\_\_threadAnimation\ =\ threading.Thread(target=boucle\_erreur\_systeme,\ daemon=\textcolor{keyword}{True})}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ self.\_\_threadAnimation.start()}
+\DoxyCodeLine{00348\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a12f4aae2562bf40e9908938277aef2ac}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_eteindreLeds@{\_\_eteindreLeds}}
+\index{\_\_eteindreLeds@{\_\_eteindreLeds}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_eteindreLeds()}{\_\_eteindreLeds()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a12f4aae2562bf40e9908938277aef2ac} 
+ None afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+eteindre\+Leds (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Éteint les trois LEDs sans modifier l'état courant.
+
+@details
+Cette méthode interne évite de répéter les trois appels off() dans les
+animations.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00349}{349}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00349\ \ \ \ \ \textcolor{keyword}{def\ }\_\_eteindreLeds(self)\ -\/>\ None:}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00351\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Éteint\ les\ trois\ LEDs\ sans\ modifier\ l'état\ courant.}}
+\DoxyCodeLine{00352\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00353\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00354\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Cette\ méthode\ interne\ évite\ de\ répéter\ les\ trois\ appels\ off()\ dans\ les}}
+\DoxyCodeLine{00355\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ animations.}}
+\DoxyCodeLine{00356\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ self.ledVerte.off()}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ self.ledOrange.off()}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ self.ledRouge.off()}
+\DoxyCodeLine{00361\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_adcd68e678931c435ec2b9b175367265b}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_normaliserCode@{\_\_normaliserCode}}
+\index{\_\_normaliserCode@{\_\_normaliserCode}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_normaliserCode()}{\_\_normaliserCode()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_adcd68e678931c435ec2b9b175367265b} 
+ str \texorpdfstring{$\vert$}{|} None afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+normaliser\+Code (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{str}]{code}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyVerb}@brief Normalise un code LED.
+
+@details
+La normalisation évite les erreurs liées à la casse ou aux valeurs None.
+
+@param code Code à normaliser.
+@return Code en majuscules ou None si aucun code valide n'est fourni.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00208}{208}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{keyword}{def\ }\_\_normaliserCode(self,\ code:\ str)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00210\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Normalise\ un\ code\ LED.}}
+\DoxyCodeLine{00211\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00212\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00213\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ La\ normalisation\ évite\ les\ erreurs\ liées\ à\ la\ casse\ ou\ aux\ valeurs\ None.}}
+\DoxyCodeLine{00214\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00215\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ code\ Code\ à\ normaliser.}}
+\DoxyCodeLine{00216\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Code\ en\ majuscules\ ou\ None\ si\ aucun\ code\ valide\ n'est\ fourni.}}
+\DoxyCodeLine{00217\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ code\ =\ str(code).strip().upper()}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ code\ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{else}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00224\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a74be8e1aa0dd04d4821f83a844058b56}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!afficherCode@{afficherCode}}
+\index{afficherCode@{afficherCode}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{afficherCode()}{afficherCode()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a74be8e1aa0dd04d4821f83a844058b56} 
+ None afficheur\+LED.\+Afficheur\+LED.\+afficher\+Code (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{str}]{code}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche un code système ou métier avec les LEDs.
+
+@details
+Codes pris en charge :
+- INIT : vert clignotant moyen ;
+- MESURE_OK : vert fixe ;
+- AIR_MOYEN : orange fixe ;
+- AIR_DEGRADE : rouge fixe ;
+- NON_APPAIRE / APPAIRAGE : orange clignotant lent ;
+- CAMPAGNE_INACTIVE : orange clignotant moyen ;
+- ETALONNAGE : vert et orange alternés lentement ;
+- ETALONNAGE_ERR : rouge et orange alternés rapidement ;
+- WIFI_ERR : orange clignotant rapide ;
+- MQTT_ERR : rouge clignotant lent ;
+- TLS_ERR / CONFIG_ERR : rouge clignotant moyen ;
+- CAPTEUR_ERR : rouge clignotant rapide ;
+- SYSTEM_ERR : rouge fixe avec extinction courte répétée.
+
+@param code Code métier ou système à afficher.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00126}{126}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keyword}{def\ }afficherCode(self,\ code:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00128\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Affiche\ un\ code\ système\ ou\ métier\ avec\ les\ LEDs.}}
+\DoxyCodeLine{00129\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00130\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00131\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Codes\ pris\ en\ charge\ :}}
+\DoxyCodeLine{00132\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ INIT\ :\ vert\ clignotant\ moyen\ ;}}
+\DoxyCodeLine{00133\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ MESURE\_OK\ :\ vert\ fixe\ ;}}
+\DoxyCodeLine{00134\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ AIR\_MOYEN\ :\ orange\ fixe\ ;}}
+\DoxyCodeLine{00135\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ AIR\_DEGRADE\ :\ rouge\ fixe\ ;}}
+\DoxyCodeLine{00136\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ NON\_APPAIRE\ /\ APPAIRAGE\ :\ orange\ clignotant\ lent\ ;}}
+\DoxyCodeLine{00137\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ CAMPAGNE\_INACTIVE\ :\ orange\ clignotant\ moyen\ ;}}
+\DoxyCodeLine{00138\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ ETALONNAGE\ :\ vert\ et\ orange\ alternés\ lentement\ ;}}
+\DoxyCodeLine{00139\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ ETALONNAGE\_ERR\ :\ rouge\ et\ orange\ alternés\ rapidement\ ;}}
+\DoxyCodeLine{00140\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ WIFI\_ERR\ :\ orange\ clignotant\ rapide\ ;}}
+\DoxyCodeLine{00141\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ MQTT\_ERR\ :\ rouge\ clignotant\ lent\ ;}}
+\DoxyCodeLine{00142\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ TLS\_ERR\ /\ CONFIG\_ERR\ :\ rouge\ clignotant\ moyen\ ;}}
+\DoxyCodeLine{00143\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ CAPTEUR\_ERR\ :\ rouge\ clignotant\ rapide\ ;}}
+\DoxyCodeLine{00144\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ -\/\ SYSTEM\_ERR\ :\ rouge\ fixe\ avec\ extinction\ courte\ répétée.}}
+\DoxyCodeLine{00145\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00146\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ code\ Code\ métier\ ou\ système\ à\ afficher.}}
+\DoxyCodeLine{00147\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ code\ =\ self.\_\_normaliserCode(code)}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ self.eteindre()}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ ==\ \textcolor{stringliteral}{"{}APPAIRAGE"{}}:}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ code\ =\ \textcolor{stringliteral}{"{}NON\_APPAIRE"{}}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ ==\ self.etatCourant:}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ self.\_\_arreterAnimations()}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ self.etatCourant\ =\ code}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ ==\ \textcolor{stringliteral}{"{}INIT"{}}:}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_clignoter(self.ledVerte,\ 2,\ 50)}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}MESURE\_OK"{}}:}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_afficherVert(\textcolor{stringliteral}{"{}MESURE\_OK"{}})}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}AIR\_MOYEN"{}}:}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_afficherOrange(\textcolor{stringliteral}{"{}AIR\_MOYEN"{}})}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}AIR\_DEGRADE"{}}:}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_afficherRouge(\textcolor{stringliteral}{"{}AIR\_DEGRADE"{}})}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}NON\_APPAIRE"{}}:}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_clignoter(self.ledOrange,\ 1,\ 50)}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}CAMPAGNE\_INACTIVE"{}}:}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_clignoter(self.ledOrange,\ 2,\ 50)}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}ETALONNAGE"{}}:}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_alterner(self.ledVerte,\ self.ledOrange,\ 1)}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}}:}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_alterner(self.ledRouge,\ self.ledOrange,\ 4)}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}WIFI\_ERR"{}}:}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_clignoter(self.ledOrange,\ 4,\ 50)}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}MQTT\_ERR"{}}:}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_clignoter(self.ledRouge,\ 1,\ 50)}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ \textcolor{keywordflow}{in}\ [\textcolor{stringliteral}{"{}TLS\_ERR"{}},\ \textcolor{stringliteral}{"{}CONFIG\_ERR"{}}]:}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_clignoter(self.ledRouge,\ 2,\ 50)}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}CAPTEUR\_ERR"{}}:}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_clignoter(self.ledRouge,\ 4,\ 50)}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ code\ ==\ \textcolor{stringliteral}{"{}SYSTEM\_ERR"{}}:}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ self.\_\_erreurSysteme()}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ self.eteindre()}
+\DoxyCodeLine{00192\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a62828e01d7918df193d5ae25579eba05}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!afficherCodePrioritaire@{afficherCodePrioritaire}}
+\index{afficherCodePrioritaire@{afficherCodePrioritaire}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{afficherCodePrioritaire()}{afficherCodePrioritaire()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a62828e01d7918df193d5ae25579eba05} 
+ None afficheur\+LED.\+Afficheur\+LED.\+afficher\+Code\+Prioritaire (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{list}]{codes\+Actifs}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche le code actif le plus prioritaire.
+
+@details
+Les services transmettent la liste des codes actifs. La méthode filtre
+les codes inconnus, applique la table de priorité, puis affiche le code
+le plus important. Une priorité faible correspond à un état plus grave.
+
+@param codesActifs Liste des codes métier actifs.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00097}{97}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keyword}{def\ }afficherCodePrioritaire(self,\ codesActifs:\ list)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00099\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Affiche\ le\ code\ actif\ le\ plus\ prioritaire.}}
+\DoxyCodeLine{00100\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00101\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00102\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Les\ services\ transmettent\ la\ liste\ des\ codes\ actifs.\ La\ méthode\ filtre}}
+\DoxyCodeLine{00103\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ les\ codes\ inconnus,\ applique\ la\ table\ de\ priorité,\ puis\ affiche\ le\ code}}
+\DoxyCodeLine{00104\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ le\ plus\ important.\ Une\ priorité\ faible\ correspond\ à\ un\ état\ plus\ grave.}}
+\DoxyCodeLine{00105\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00106\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ codesActifs\ Liste\ des\ codes\ métier\ actifs.}}
+\DoxyCodeLine{00107\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ codesActifs:}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ self.eteindre()}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ codes\_valides\ =\ []}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ code\ \textcolor{keywordflow}{in}\ codesActifs:}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ code\ =\ self.\_\_normaliserCode(code)}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\ \textcolor{keywordflow}{in}\ self.PRIORITES\_CODES:}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ codes\_valides.append(code)}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ codes\_valides:}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ self.eteindre()}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ code\_prioritaire\ =\ min(codes\_valides,\ key=\textcolor{keyword}{lambda}\ code:\ self.PRIORITES\_CODES[code])}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ self.afficherCode(code\_prioritaire)}
+\DoxyCodeLine{00125\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a138b44b254e1055ecb60e8ac28af34e6}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!afficherEtatCO2@{afficherEtatCO2}}
+\index{afficherEtatCO2@{afficherEtatCO2}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{afficherEtatCO2()}{afficherEtatCO2()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a138b44b254e1055ecb60e8ac28af34e6} 
+ None afficheur\+LED.\+Afficheur\+LED.\+afficher\+Etat\+CO2 (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{int}]{valeur\+CO2}{, }\item[{int}]{seuil\+Bas\+CO2}{, }\item[{int}]{seuil\+Haut\+CO2}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Affiche l'état de qualité d'air à partir du CO2.
+
+@details
+Cette méthode conserve l'interface historique. Elle convertit la mesure
+CO2 en code métier puis délègue l'affichage à afficherCode().
+
+@param valeurCO2 Valeur CO2 mesurée en ppm.
+@param seuilBasCO2 Seuil bas CO2 de la campagne.
+@param seuilHautCO2 Seuil haut CO2 de la campagne.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00077}{77}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{def\ }afficherEtatCO2(self,\ valeurCO2:\ int,\ seuilBasCO2:\ int,\ seuilHautCO2:\ int)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00079\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Affiche\ l'état\ de\ qualité\ d'air\ à\ partir\ du\ CO2.}}
+\DoxyCodeLine{00080\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00081\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00082\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ Cette\ méthode\ conserve\ l'interface\ historique.\ Elle\ convertit\ la\ mesure}}
+\DoxyCodeLine{00083\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ CO2\ en\ code\ métier\ puis\ délègue\ l'affichage\ à\ afficherCode().}}
+\DoxyCodeLine{00084\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00085\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ valeurCO2\ Valeur\ CO2\ mesurée\ en\ ppm.}}
+\DoxyCodeLine{00086\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ seuilBasCO2\ Seuil\ bas\ CO2\ de\ la\ campagne.}}
+\DoxyCodeLine{00087\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ seuilHautCO2\ Seuil\ haut\ CO2\ de\ la\ campagne.}}
+\DoxyCodeLine{00088\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ valeurCO2\ <\ seuilBasCO2:}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ self.afficherCode(\textcolor{stringliteral}{"{}MESURE\_OK"{}})}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ valeurCO2\ <\ seuilHautCO2:}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ self.afficherCode(\textcolor{stringliteral}{"{}AIR\_MOYEN"{}})}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ self.afficherCode(\textcolor{stringliteral}{"{}AIR\_DEGRADE"{}})}
+\DoxyCodeLine{00096\ }
+
+\end{DoxyCode}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a4f20a8f039a58be11287764104dcbfd0}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!eteindre@{eteindre}}
+\index{eteindre@{eteindre}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{eteindre()}{eteindre()}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a4f20a8f039a58be11287764104dcbfd0} 
+ None afficheur\+LED.\+Afficheur\+LED.\+eteindre (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Éteint toutes les LEDs.
+
+@details
+La méthode arrête les animations en cours, coupe les trois LEDs et
+place l'état courant à ETEINT.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00193}{193}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keyword}{def\ }eteindre(self)\ -\/>\ None:}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00195\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Éteint\ toutes\ les\ LEDs.}}
+\DoxyCodeLine{00196\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00197\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details}}
+\DoxyCodeLine{00198\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ La\ méthode\ arrête\ les\ animations\ en\ cours,\ coupe\ les\ trois\ LEDs\ et}}
+\DoxyCodeLine{00199\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ place\ l'état\ courant\ à\ ETEINT.}}
+\DoxyCodeLine{00200\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ self.\_\_arreterAnimations()}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ self.ledVerte.off()}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ self.ledOrange.off()}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ self.ledRouge.off()}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ self.etatCourant\ =\ \textcolor{stringliteral}{"{}ETEINT"{}}}
+\DoxyCodeLine{00207\ }
+
+\end{DoxyCode}
+
+
+\label{classafficheur_l_e_d_1_1_afficheur_l_e_d_doc-variable-members}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_doc-variable-members}
+\doxysubsection{Documentation des données membres}
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a91700b4e16123f0c62e50c84c2c40e79}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_animationActive@{\_\_animationActive}}
+\index{\_\_animationActive@{\_\_animationActive}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_animationActive}{\_\_animationActive}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a91700b4e16123f0c62e50c84c2c40e79} 
+bool afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+animation\+Active = False\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00073}{73}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_aa39e400654e7772c1a484a0dfffdb22f}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!\_\_threadAnimation@{\_\_threadAnimation}}
+\index{\_\_threadAnimation@{\_\_threadAnimation}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{\_\_threadAnimation}{\_\_threadAnimation}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_aa39e400654e7772c1a484a0dfffdb22f} 
+afficheur\+LED.\+Afficheur\+LED.\+\_\+\+\_\+thread\+Animation = None\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00072}{72}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_ae7c2e8d72821411ad11894bbdbd514c0}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!etatCourant@{etatCourant}}
+\index{etatCourant@{etatCourant}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{etatCourant}{etatCourant}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_ae7c2e8d72821411ad11894bbdbd514c0} 
+str afficheur\+LED.\+Afficheur\+LED.\+etat\+Courant = "{}ETEINT"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00071}{71}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_ac20b8950177e64e1b8b9ac763e4e1ee8}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!ledOrange@{ledOrange}}
+\index{ledOrange@{ledOrange}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{ledOrange}{ledOrange}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_ac20b8950177e64e1b8b9ac763e4e1ee8} 
+afficheur\+LED.\+Afficheur\+LED.\+led\+Orange = LED(self.\+pin\+Led\+Orange)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00068}{68}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a8bf6d8a84caf45d9f764874e35cde76e}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!ledRouge@{ledRouge}}
+\index{ledRouge@{ledRouge}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{ledRouge}{ledRouge}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a8bf6d8a84caf45d9f764874e35cde76e} 
+afficheur\+LED.\+Afficheur\+LED.\+led\+Rouge = LED(self.\+pin\+Led\+Rouge)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00069}{69}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_abc6176f51d71de6688e820cda754eb3e}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!ledVerte@{ledVerte}}
+\index{ledVerte@{ledVerte}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{ledVerte}{ledVerte}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_abc6176f51d71de6688e820cda754eb3e} 
+afficheur\+LED.\+Afficheur\+LED.\+led\+Verte = LED(self.\+pin\+Led\+Verte)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00067}{67}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_aa6ce23400cca443831dfa55e90ee2330}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!pinLedOrange@{pinLedOrange}}
+\index{pinLedOrange@{pinLedOrange}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{pinLedOrange}{pinLedOrange}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_aa6ce23400cca443831dfa55e90ee2330} 
+afficheur\+LED.\+Afficheur\+LED.\+pin\+Led\+Orange = pin\+\_\+led\+\_\+orange}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00064}{64}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a81cc77774d93a44ae0bcd00a2ad3cff2}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!pinLedRouge@{pinLedRouge}}
+\index{pinLedRouge@{pinLedRouge}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{pinLedRouge}{pinLedRouge}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a81cc77774d93a44ae0bcd00a2ad3cff2} 
+afficheur\+LED.\+Afficheur\+LED.\+pin\+Led\+Rouge = pin\+\_\+led\+\_\+rouge}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00065}{65}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a49b1a38975c1954838d40c2da40ba137}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!pinLedVerte@{pinLedVerte}}
+\index{pinLedVerte@{pinLedVerte}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{pinLedVerte}{pinLedVerte}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a49b1a38975c1954838d40c2da40ba137} 
+afficheur\+LED.\+Afficheur\+LED.\+pin\+Led\+Verte = pin\+\_\+led\+\_\+verte}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00063}{63}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+\Hypertarget{classafficheur_l_e_d_1_1_afficheur_l_e_d_a5ea33a2ea495f77eb3f59851f55e6020}\index{afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}!PRIORITES\_CODES@{PRIORITES\_CODES}}
+\index{PRIORITES\_CODES@{PRIORITES\_CODES}!afficheurLED.AfficheurLED@{afficheurLED.AfficheurLED}}
+\doxysubsubsection{\texorpdfstring{PRIORITES\_CODES}{PRIORITES\_CODES}}
+{\footnotesize\ttfamily \label{classafficheur_l_e_d_1_1_afficheur_l_e_d_a5ea33a2ea495f77eb3f59851f55e6020} 
+dict afficheur\+LED.\+Afficheur\+LED.\+PRIORITES\+\_\+\+CODES\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Valeur initiale :\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CAPTEUR\_ERR"{}}:\ 1,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CONFIG\_ERR"{}}:\ 1,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TLS\_ERR"{}}:\ 1,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}SYSTEM\_ERR"{}}:\ 1,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}WIFI\_ERR"{}}:\ 2,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MQTT\_ERR"{}}:\ 2,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ETALONNAGE"{}}:\ 3,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}}:\ 3,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}NON\_APPAIRE"{}}:\ 4,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}APPAIRAGE"{}}:\ 4,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CAMPAGNE\_INACTIVE"{}}:\ 4,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}MESURE\_OK"{}}:\ 5,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}AIR\_MOYEN"{}}:\ 5,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}AIR\_DEGRADE"{}}:\ 5}
+\DoxyCodeLine{\ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Définition à la ligne \doxymbox{\hyperlink{afficheur_l_e_d_8py_source_l00037}{37}} du fichier \doxymbox{\hyperlink{afficheur_l_e_d_8py_source}{afficheur\+LED.\+py}}.
+
+
+
+La documentation de cette classe a été générée à partir du fichier suivant :\+\begin{DoxyCompactItemize}
+\item 
+Code/\+qai/\+scripts/\+modules/\+\doxymbox{\hyperlink{afficheur_l_e_d_8py}{afficheur\+LED.\+py}}\end{DoxyCompactItemize}

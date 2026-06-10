@@ -1,0 +1,278 @@
+\doxysection{test\+\_\+carte\+Reseau\+\_\+materiel.\+py}
+\hypertarget{test__carte_reseau__materiel_8py_source}{}\label{test__carte_reseau__materiel_8py_source}\index{Code/qai/scripts/testsunitaires/test\_carteReseau\_materiel.py@{Code/qai/scripts/testsunitaires/test\_carteReseau\_materiel.py}}
+\doxymbox{\hyperlink{test__carte_reseau__materiel_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00001}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ test\_carteReseau\_materiel.py}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Test\ matériel\ réel\ de\ la\ bibliothèque\ carteReseau.py.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ script\ teste\ la\ classe\ CarteReseau\ sur\ le\ Raspberry\ Pi\ réel.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00010}00010\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00011}00011\ \textcolor{stringliteral}{Il\ affiche\ :}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00012}00012\ \textcolor{stringliteral}{-\/\ les\ méthodes\ appelées\ ;}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00013}00013\ \textcolor{stringliteral}{-\/\ les\ valeurs\ de\ retour\ ;}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00014}00014\ \textcolor{stringliteral}{-\/\ les\ attributs\ internes\ de\ CarteReseau\ ;}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00015}00015\ \textcolor{stringliteral}{-\/\ les\ interfaces\ réseau\ détectées\ ;}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00016}00016\ \textcolor{stringliteral}{-\/\ l'adresse\ MAC\ Wi-\/Fi\ ;}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00017}00017\ \textcolor{stringliteral}{-\/\ l'adresse\ IP\ active\ ;}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00018}00018\ \textcolor{stringliteral}{-\/\ la\ qualité\ du\ signal\ Wi-\/Fi\ ;}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00019}00019\ \textcolor{stringliteral}{-\/\ les\ sorties\ des\ commandes\ système\ utilisées.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00020}00020\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00021}00021\ \textcolor{stringliteral}{Le\ test\ doit\ être\ exécuté\ sur\ le\ Raspberry\ Pi\ du\ boîtier\ QAI.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00022}00022\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00024}00024\ \textcolor{keyword}{import}\ subprocess}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00025}00025\ \textcolor{keyword}{import}\ sys}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00026}00026\ \textcolor{keyword}{from}\ pathlib\ \textcolor{keyword}{import}\ Path}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00029}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a17da37c576e0a0079ffb0d5f9ce1ae52}{00029}}\ REPERTOIRE\_SCRIPT\ =\ Path(\_\_file\_\_).resolve().parent}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00030}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ad6efe1b1500e2ca96c7c42ccda8e7c1c}{00030}}\ REPERTOIRE\_PROJET\ =\ REPERTOIRE\_SCRIPT.parent}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00031}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a069c3865be0fefc1a4f7460c2416aec4}{00031}}\ REPERTOIRE\_MODULES\ =\ REPERTOIRE\_PROJET\ /\ \textcolor{stringliteral}{"{}modules"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00033}00033\ \textcolor{keywordflow}{for}\ chemin\ \textcolor{keywordflow}{in}\ (REPERTOIRE\_PROJET,\ REPERTOIRE\_MODULES):}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00034}00034\ \ \ \ \ \textcolor{keywordflow}{if}\ str(chemin)\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ sys.path:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00035}00035\ \ \ \ \ \ \ \ \ sys.path.insert(0,\ str(chemin))}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00037}00037\ \textcolor{keyword}{from}\ carteReseau\ \textcolor{keyword}{import}\ CarteReseau}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00039}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{00039}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(titre:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00040}00040\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00041}00041\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ titre\ de\ section.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00042}00042\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00043}00043\ \textcolor{stringliteral}{\ \ \ \ @param\ titre\ Titre\ à\ afficher.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00044}00044\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00046}00046\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00047}00047\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00048}00048\ \ \ \ \ print(titre)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00049}00049\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00052}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{00052}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(methode:\ str,\ attributs:\ dict\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00053}00053\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00054}00054\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ une\ méthode\ appelée\ et\ les\ attributs\ associés.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00055}00055\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00056}00056\ \textcolor{stringliteral}{\ \ \ \ @param\ methode\ Nom\ de\ la\ méthode\ appelée.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00057}00057\ \textcolor{stringliteral}{\ \ \ \ @param\ attributs\ Dictionnaire\ des\ paramètres,\ retours\ ou\ attributs.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00058}00058\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00060}00060\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00061}00061\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[APPEL]\ \{methode\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00063}00063\ \ \ \ \ \textcolor{keywordflow}{if}\ attributs:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ nom,\ valeur\ \textcolor{keywordflow}{in}\ attributs.items():}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \{nom\}\ =\ \{valeur\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00068}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_acf33c2e438957d53bbcedbd65d7a6bc1}{00068}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_acf33c2e438957d53bbcedbd65d7a6bc1}{executer\_commande\_test}}(commande:\ list[str])\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00069}00069\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00070}00070\ \textcolor{stringliteral}{\ \ \ \ @brief\ Exécute\ une\ commande\ système\ pour\ le\ diagnostic\ du\ test.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00071}00071\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00072}00072\ \textcolor{stringliteral}{\ \ \ \ @param\ commande\ Commande\ à\ exécuter\ sous\ forme\ de\ liste.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00073}00073\ \textcolor{stringliteral}{\ \ \ \ @return\ Sortie\ standard\ ou\ message\ d'erreur.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00074}00074\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00076}00076\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}subprocess.run(...)"{}},\ \{\textcolor{stringliteral}{"{}commande"{}}:\ \textcolor{stringliteral}{"{}\ "{}}.join(commande)\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00078}00078\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ resultat\ =\ subprocess.run(commande,\ capture\_output=\textcolor{keyword}{True},\ text=\textcolor{keyword}{True},\ check=\textcolor{keyword}{False})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00080}00080\ \ \ \ \ \ \ \ \ sortie\ =\ resultat.stdout.strip()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ erreur\ =\ resultat.stderr.strip()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[COMMANDE]\ code\_retour\ =\ \{resultat.returncode\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ sortie:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00086}00086\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[STDOUT]"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00087}00087\ \ \ \ \ \ \ \ \ \ \ \ \ print(sortie)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00088}00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[STDOUT]\ <vide>"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00091}00091\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ erreur:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[STDERR]"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ \ \ \ \ print(erreur)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ sortie}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00097}00097\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Commande\ impossible\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00102}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ac0a694ac2be984566f9ae9a3c8514d2b}{00102}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ac0a694ac2be984566f9ae9a3c8514d2b}{afficher\_diagnostic\_systeme}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00103}00103\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00104}00104\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ informations\ réseau\ obtenues\ directement\ par\ commandes.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00105}00105\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00106}00106\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00107}00107\ \textcolor{stringliteral}{\ \ \ \ Ces\ commandes\ permettent\ de\ comparer\ les\ résultats\ de\ CarteReseau\ avec\ l'état}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00108}00108\ \textcolor{stringliteral}{\ \ \ \ réel\ du\ système\ Linux.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00109}00109\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00111}00111\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Diagnostic\ système\ réseau"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00112}00112\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_acf33c2e438957d53bbcedbd65d7a6bc1}{executer\_commande\_test}}([\textcolor{stringliteral}{"{}iw"{}},\ \textcolor{stringliteral}{"{}dev"{}}])}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00113}00113\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_acf33c2e438957d53bbcedbd65d7a6bc1}{executer\_commande\_test}}([\textcolor{stringliteral}{"{}ip"{}},\ \textcolor{stringliteral}{"{}-\/o"{}},\ \textcolor{stringliteral}{"{}-\/4"{}},\ \textcolor{stringliteral}{"{}addr"{}},\ \textcolor{stringliteral}{"{}show"{}}])}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00114}00114\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_acf33c2e438957d53bbcedbd65d7a6bc1}{executer\_commande\_test}}([\textcolor{stringliteral}{"{}ip"{}},\ \textcolor{stringliteral}{"{}link"{}},\ \textcolor{stringliteral}{"{}show"{}}])}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00117}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_afb9610f8960f28ba24c6a578cb1e14b6}{00117}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_afb9610f8960f28ba24c6a578cb1e14b6}{afficher\_attributs\_carte}}(carte:\ CarteReseau,\ contexte:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00118}00118\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00119}00119\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ les\ attributs\ internes\ importants\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00120}00120\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00121}00121\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00122}00122\ \textcolor{stringliteral}{\ \ \ \ @param\ contexte\ Texte\ décrivant\ le\ moment\ de\ l'affichage.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00123}00123\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00125}00125\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ contexte,}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00127}00127\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00128}00128\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.interface"{}}:\ carte.interface,}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.interface\_wifi"{}}:\ carte.interface\_wifi,}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00130}00130\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.ip"{}}:\ carte.ip,}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00131}00131\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.mac"{}}:\ carte.mac,}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00132}00132\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.qaiID"{}}:\ carte.qaiID,}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00133}00133\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.wifi"{}}:\ carte.wifi,}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00134}00134\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.qualiteSignal"{}}:\ carte.qualiteSignal}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00136}00136\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00138}00138\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00139}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_addaad1b26eec5721af3b586249c32998}{00139}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_addaad1b26eec5721af3b586249c32998}{tester\_initialisation}}()\ -\/>\ CarteReseau:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00140}00140\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00141}00141\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ l'instanciation\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00142}00142\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00143}00143\ \textcolor{stringliteral}{\ \ \ \ @return\ Instance\ initialisée\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00144}00144\ \textcolor{stringliteral}{\ \ \ \ @raise\ RuntimeError\ Si\ CarteReseau\ lève\ une\ erreur\ critique.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00145}00145\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00146}00146\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00147}00147\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Initialisation\ CarteReseau"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00148}00148\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00149}00149\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}CarteReseau()"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00150}00150\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00151}00151\ \ \ \ \ carte\ =\ \doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{CarteReseau}}()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00152}00152\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00153}00153\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_afb9610f8960f28ba24c6a578cb1e14b6}{afficher\_attributs\_carte}}(carte,\ \textcolor{stringliteral}{"{}attributs\ après\ CarteReseau()"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00154}00154\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00155}00155\ \ \ \ \ print(\textcolor{stringliteral}{"{}[OK]\ CarteReseau\ initialisée"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00156}00156\ \ \ \ \ \textcolor{keywordflow}{return}\ carte}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00157}00157\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00158}00158\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00159}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a9f37fa899a9b0f21fd1496162b10df63}{00159}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a9f37fa899a9b0f21fd1496162b10df63}{tester\_getters}}(carte:\ CarteReseau)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00160}00160\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00161}00161\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ les\ méthodes\ publiques\ de\ lecture\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00162}00162\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00163}00163\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00164}00164\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00165}00165\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00166}00166\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Tests\ des\ getters\ CarteReseau"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00167}00167\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00168}00168\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}carte.getMac()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.getMac()\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00169}00169\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}carte.getIP()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.getIP()\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00170}00170\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}carte.getInterface()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.getInterface()\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00171}00171\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}carte.getInterfaceWifi()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.getInterfaceWifi()\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00172}00172\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}carte.estConnecte()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.estConnecte()\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00173}00173\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}carte.estWifi()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.estWifi()\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00174}00174\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}carte.qualiteSignalWifi()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ carte.qualiteSignalWifi()\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00175}00175\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00176}00176\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00177}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a648fd0b434d9e0d7bc7c10bd168a3a37}{00177}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a648fd0b434d9e0d7bc7c10bd168a3a37}{tester\_rafraichir}}(carte:\ CarteReseau)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00178}00178\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00179}00179\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ mise\ à\ jour\ des\ informations\ réseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00180}00180\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00181}00181\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00182}00182\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00183}00183\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00184}00184\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Test\ rafraichir()"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00185}00185\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00186}00186\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_afb9610f8960f28ba24c6a578cb1e14b6}{afficher\_attributs\_carte}}(carte,\ \textcolor{stringliteral}{"{}attributs\ avant\ carte.rafraichir()"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00187}00187\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}carte.rafraichir()"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00188}00188\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00189}00189\ \ \ \ \ retour\ =\ carte.rafraichir()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00190}00190\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00191}00191\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ carte.rafraichir()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00192}00192\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_afb9610f8960f28ba24c6a578cb1e14b6}{afficher\_attributs\_carte}}(carte,\ \textcolor{stringliteral}{"{}attributs\ après\ carte.rafraichir()"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00193}00193\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00195}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a1e2a5541cdeb525143a07b71b463124f}{00195}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a1e2a5541cdeb525143a07b71b463124f}{tester\_wifi\_obligatoire}}(carte:\ CarteReseau)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00196}00196\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00197}00197\ \textcolor{stringliteral}{\ \ \ \ @brief\ Teste\ la\ méthode\ verifier\_wifi\_obligatoire().}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00198}00198\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00199}00199\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00200}00200\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00201}00201\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00202}00202\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Test\ verifier\_wifi\_obligatoire()"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00203}00203\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00204}00204\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00205}00205\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}carte.verifier\_wifi\_obligatoire()"{}},}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00206}00206\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}interface\_wifi"{}}:\ carte.interface\_wifi,}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00208}00208\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}mac"{}}:\ carte.mac}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00209}00209\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00210}00210\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00211}00211\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00212}00212\ \ \ \ \ retour\ =\ carte.verifier\_wifi\_obligatoire()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00213}00213\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00214}00214\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7309ccef40e15efd4fd0d30a1d5cf078}{afficher\_appel}}(\textcolor{stringliteral}{"{}résultat\ carte.verifier\_wifi\_obligatoire()"{}},\ \{\textcolor{stringliteral}{"{}retour"{}}:\ retour\})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00215}00215\ \ \ \ \ print(\textcolor{stringliteral}{"{}[OK]\ Interface\ Wi-\/Fi\ obligatoire\ présente"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00216}00216\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00217}00217\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00218}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ac8f05ba6722bf3171a220a6579a44bd4}{00218}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ac8f05ba6722bf3171a220a6579a44bd4}{afficher\_resume}}(carte:\ CarteReseau)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00219}00219\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00220}00220\ \textcolor{stringliteral}{\ \ \ \ @brief\ Affiche\ un\ résumé\ lisible\ du\ résultat\ du\ test.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00221}00221\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00222}00222\ \textcolor{stringliteral}{\ \ \ \ @param\ carte\ Instance\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00223}00223\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00224}00224\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00225}00225\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Résumé\ du\ test\ CarteReseau"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00226}00226\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00227}00227\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Interface\ active\ \ \ \ \ \ :\ \{carte.getInterface()\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00228}00228\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Interface\ Wi-\/Fi\ \ \ \ \ \ \ :\ \{carte.getInterfaceWifi()\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00229}00229\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Adresse\ IP\ active\ \ \ \ \ :\ \{carte.getIP()\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00230}00230\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Adresse\ MAC\ Wi-\/Fi\ \ \ \ \ :\ \{carte.getMac()\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00231}00231\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Wi-\/Fi\ détecté\ \ \ \ \ \ \ \ \ :\ \{carte.estWifi()\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00232}00232\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Connectivité\ IP\ \ \ \ \ \ \ :\ \{carte.estConnecte()\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00233}00233\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Qualité\ signal\ Wi-\/Fi\ \ :\ \{carte.qualiteSignalWifi()\}\ /\ 100"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00234}00234\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00235}00235\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00236}\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{00236}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00237}00237\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00238}00238\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ tous\ les\ tests\ matériels\ de\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00239}00239\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00240}00240\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00241}00241\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a499f25ed9e8922d9b82a1f69afc2782b}{afficher\_titre}}(\textcolor{stringliteral}{"{}Démarrage\ test\ matériel\ CarteReseau"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00242}00242\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00243}00243\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Répertoire\ projet\ :\ \{REPERTOIRE\_PROJET\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00244}00244\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Répertoire\ modules\ :\ \{REPERTOIRE\_MODULES\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00245}00245\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00246}00246\ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ac0a694ac2be984566f9ae9a3c8514d2b}{afficher\_diagnostic\_systeme}}()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00247}00247\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00248}00248\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00249}00249\ \ \ \ \ \ \ \ \ carte\ =\ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_addaad1b26eec5721af3b586249c32998}{tester\_initialisation}}()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00250}00250\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a9f37fa899a9b0f21fd1496162b10df63}{tester\_getters}}(carte)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00251}00251\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a648fd0b434d9e0d7bc7c10bd168a3a37}{tester\_rafraichir}}(carte)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00252}00252\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a9f37fa899a9b0f21fd1496162b10df63}{tester\_getters}}(carte)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00253}00253\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_a1e2a5541cdeb525143a07b71b463124f}{tester\_wifi\_obligatoire}}(carte)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00254}00254\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacetest__carte_reseau__materiel_ac8f05ba6722bf3171a220a6579a44bd4}{afficher\_resume}}(carte)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00255}00255\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00256}00256\ \ \ \ \ \textcolor{keywordflow}{except}\ RuntimeError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00257}00257\ \ \ \ \ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00258}00258\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR\ CRITIQUE]\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00259}00259\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Le\ projet\ QAI\ nécessite\ une\ interface\ Wi-\/Fi\ avec\ une\ adresse\ MAC\ valide."{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00260}00260\ \ \ \ \ \ \ \ \ sys.exit(1)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00261}00261\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00262}00262\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00263}00263\ \ \ \ \ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00264}00264\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Test\ interrompu\ :\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00265}00265\ \ \ \ \ \ \ \ \ sys.exit(1)}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00266}00266\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00267}00267\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00268}00268\ \ \ \ \ print(\textcolor{stringliteral}{"{}[FIN]\ Test\ matériel\ CarteReseau\ terminé."{}})}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00269}00269\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00270}00270\ }
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00271}00271\ \textcolor{keywordflow}{if}\ \_\_name\_\_\ ==\ \textcolor{stringliteral}{"{}\_\_main\_\_"{}}:}
+\DoxyCodeLine{\Hypertarget{test__carte_reseau__materiel_8py_source_l00272}00272\ \ \ \ \ \doxymbox{\hyperlink{namespacemain}{main}}()}
+
+\end{DoxyCode}

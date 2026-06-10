@@ -1,0 +1,33 @@
+\doxysection{Référence du fichier Code/\+qaimonitor/\+scripts/\+reception\+\_\+annonce\+\_\+boitier.py}
+\hypertarget{reception__annonce__boitier_8py}{}\label{reception__annonce__boitier_8py}\index{Code/qaimonitor/scripts/reception\_annonce\_boitier.py@{Code/qaimonitor/scripts/reception\_annonce\_boitier.py}}
+\doxysubsubsection*{Espaces de nommage}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacereception__annonce__boitier}{reception\+\_\+annonce\+\_\+boitier}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+int\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__annonce__boitier_a6b3f796d5c503d545dd17a1e09334db0}{reception\+\_\+annonce\+\_\+boitier.\+convertir\+\_\+qualite\+\_\+signal\+\_\+wifi}} (valeur)
+\item 
+None \doxymbox{\hyperlink{namespacereception__annonce__boitier_ab06f6b3a90da58adc11b62f93ce55687}{reception\+\_\+annonce\+\_\+boitier.\+enregistrer\+\_\+ou\+\_\+mettre\+\_\+a\+\_\+jour\+\_\+boitier}} (dict donnees)
+\item 
+None \doxymbox{\hyperlink{namespacereception__annonce__boitier_ac147cd9d49f19989e4bb3af8974c2493}{reception\+\_\+annonce\+\_\+boitier.\+on\+\_\+connect}} (client, userdata, flags, reason\+\_\+code, properties=None)
+\item 
+None \doxymbox{\hyperlink{namespacereception__annonce__boitier_ab264f37ccb291efb9c7d60f24d7e1892}{reception\+\_\+annonce\+\_\+boitier.\+on\+\_\+message}} (client, userdata, msg)
+\item 
+None \doxymbox{\hyperlink{namespacereception__annonce__boitier_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{reception\+\_\+annonce\+\_\+boitier.\+main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacereception__annonce__boitier_aaa8e3a77299d992d03a40163c15e8c4f}{reception\+\_\+annonce\+\_\+boitier.\+MQTT\+\_\+\+TOPIC\+\_\+\+ANNONCE}} = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+ANNONCE"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__annonce__boitier_ad6c704f9be79f330b355dc9e87848a9d}{reception\+\_\+annonce\+\_\+boitier.\+MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+ANNONCE}} = lire\+\_\+env("{}MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+ANNONCE"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__annonce__boitier_a351e537b6645f564e0efb0f8ceee0850}{reception\+\_\+annonce\+\_\+boitier.\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+ANNONCE"{}, 1)
+\item 
+list \doxymbox{\hyperlink{namespacereception__annonce__boitier_aa147ba71b0a04852012ec09d20e63fbe}{reception\+\_\+annonce\+\_\+boitier.\+ETATS\+\_\+\+CONNEXION\+\_\+\+AUTORISES}} = \+["{}connecte\+\_\+mqtt"{}, "{}deconnecte"{}, "{}inconnu"{}]\+
+\item 
+list \doxymbox{\hyperlink{namespacereception__annonce__boitier_a2666cf74b10a75dbcd43487c12d5f583}{reception\+\_\+annonce\+\_\+boitier.\+ETATS\+\_\+\+ETALONNAGE\+\_\+\+AUTORISES}} = \+["{}non\+\_\+verifie"{}, "{}aucun"{}, "{}demande"{}, "{}etalonnage\+\_\+en\+\_\+cours"{}, "{}etalonnage\+\_\+termine"{}, "{}etalonnage\+\_\+erreur"{}]\+
+\end{DoxyCompactItemize}

@@ -1,0 +1,419 @@
+\chapter{T12 — Redémarrage VM monitoring }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring}\index{T12 — Redémarrage VM monitoring@{T12 — Redémarrage VM monitoring}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3765}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3765}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3766}{}\doxysection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3766}
+Vérifier qu’un redémarrage complet de la VM de monitoring permet :\+
+
+
+\begin{DoxyItemize}
+\item la reprise automatique des services ;
+\item la reconnexion des boîtiers QAI ;
+\item la reprise des publications MQTT ;
+\item la reprise des insertions Maria\+DB ;
+\item la cohérence des données après redémarrage.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3768}{}\doxysection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3768}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3769}{}\doxysection{\texorpdfstring{2.\+1 Campagne active}{2.\+1 Campagne active}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3769}
+Vérifier qu’une campagne active existe :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ id\_campagne,}
+\DoxyCodeLine{\ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ active}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ campagne\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ active\ =\ \textcolor{stringliteral}{1};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3771}{}\doxysection{\texorpdfstring{2.\+2 Mesures en cours}{2.\+2 Mesures en cours}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3771}
+Vérifier que les mesures arrivent avant redémarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/\#"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3773}{}\doxysection{\texorpdfstring{3. Procédure de test}{3. Procédure de test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3773}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3775}{}\doxysubsection{\texorpdfstring{Étape 1 — Vérifier les mesures avant redémarrage}{Étape 1 — Vérifier les mesures avant redémarrage}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3775}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3776}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3776}
+Contrôler les mesures MQTT et la base Maria\+DB avant reboot.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ COUNT(*)\ \textcolor{keyword}{AS}\ nb\_mesures,}
+\DoxyCodeLine{\ \ \ \ MAX(timestamp\_mesure)\ \textcolor{keyword}{AS}\ derniere\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure;}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3778}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3778}
+Des mesures récentes doivent être présentes.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3780}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3780}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#\ mosquitto\_sub\ -\/h\ "{}\$MQTT\_BROKER"{}\ -\/p\ "{}\$MQTT\_PORT"{}\ -\/u\ "{}\$MQTT\_USER"{}\ -\/P\ "{}}
+\DoxyCodeLine{\$MQTT\_PASSWORD"{}\ -\/-\/cafile\ "{}\$MQTT\_CERT"{}\ -\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status"{}\ -\/v}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T21:24:09.437294+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 100,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}AIR\_DEGRADE"{}]\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ COUNT(*)\ AS\ nb\_mesures,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ MAX(timestamp\_mesure)\ AS\ derniere\_mesure}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ mesure;}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ nb\_mesures\ |\ derniere\_mesure\ \ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ \ \ \ \ \ 4540\ |\ 2026-\/05-\/15\ 21:24:30\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{1\ row\ in\ set\ (0,002\ sec)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3782}{}\doxysubsection{\texorpdfstring{Conclusion étape 1}{Conclusion étape 1}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3782}
+
+\begin{DoxyCode}{0}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3784}{}\doxysubsection{\texorpdfstring{Étape 2 — Redémarrer la VM}{Étape 2 — Redémarrer la VM}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3784}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3785}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3785}
+Sur la VM monitoring :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ reboot}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3787}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3787}
+La VM redémarre correctement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3789}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3789}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Sur\ la\ VM\ }
+\DoxyCodeLine{sudo\ reboot}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{Le\ boitier\ avec\ led\ rouge\ cligotante\ rapide}
+\DoxyCodeLine{}
+\DoxyCodeLine{apres\ quelques\ secondes,\ reprises\ du\ rouge\ fixe}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ COUNT(*)\ AS\ nb\_mesures,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ MAX(timestamp\_mesure)\ AS\ derniere\_mesure}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ mesure;}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ nb\_mesures\ |\ derniere\_mesure\ \ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ \ \ \ \ \ 4553\ |\ 2026-\/05-\/15\ 21:27:13\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{1\ row\ in\ set\ (0,001\ sec)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3791}{}\doxysubsection{\texorpdfstring{Conclusion étape 2}{Conclusion étape 2}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3791}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{La\ transmission\ des\ mesure\ a\ repris\ normalement\ apres\ redémmarage\ de\ la\ VM}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3793}{}\doxysubsection{\texorpdfstring{Étape 3 — Vérifier les services serveur}{Étape 3 — Vérifier les services serveur}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3793}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3794}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3794}
+Après redémarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ nodered}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/status.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/surveillance-\/mesures.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3796}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3796}
+Tous les services doivent être actifs.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3798}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3798}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#\ systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ nodered}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/status.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/surveillance-\/mesures.service}
+\DoxyCodeLine{●\ mariadb.service\ -\/\ MariaDB\ 11.8.6\ database\ server}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded\ (/usr/lib/systemd/system/mariadb.service;\ enabled;\ preset:\ enabled)}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)\ since\ Fri\ 2026-\/05-\/15\ 23:25:27\ CEST;\ 3min\ 7s\ ago}
+\DoxyCodeLine{\ Invocation:\ 615ec0e9c37d404495395cec00b4592f}
+\DoxyCodeLine{\ \ \ \ \ \ \ Docs:\ man:mariadbd(8)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ https://mariadb.com/kb/en/library/systemd/}
+\DoxyCodeLine{\ \ \ \ Process:\ 774\ ExecStartPre=/bin/sh\ -\/c\ [\ !\ -\/e\ /usr/bin/galera\_recovery\ ]\ \&\&\ VAR=\ ||\ \ \ VAR=`/usr/bin/gal>}
+\DoxyCodeLine{\ \ \ \ Process:\ 1273\ ExecStartPost=/bin/rm\ -\/f\ /run/mysqld/wsrep-\/start-\/position\ /run/mysqld/wsrep-\/new-\/cluster>}
+\DoxyCodeLine{\ \ \ \ Process:\ 1281\ ExecStartPost=/etc/mysql/debian-\/start\ (code=exited,\ status=0/SUCCESS)}
+\DoxyCodeLine{\ \ \ Main\ PID:\ 1015\ (mariadbd)}
+\DoxyCodeLine{\ \ \ \ \ Status:\ "{}Taking\ your\ SQL\ requests\ now..."{}}
+\DoxyCodeLine{\ \ \ \ \ \ Tasks:\ 22\ (limit:\ 61737)}
+\DoxyCodeLine{\ \ \ \ \ Memory:\ 161.3M\ (peak:\ 164M)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ CPU:\ 2.049s}
+\DoxyCodeLine{\ \ \ \ \ CGroup:\ /system.slice/mariadb.service}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ └─1015\ /usr/sbin/mariadbd}
+\DoxyCodeLine{}
+\DoxyCodeLine{mai\ 15\ 23:25:26\ vmmonitoring.eryann.lan\ mariadbd[1015]:\ 2026-\/05-\/15\ 23:25:26\ 0\ [Note]\ InnoDB:\ Loading\ buff>}
+\DoxyCodeLine{mai\ 15\ 23:25:26\ vmmonitoring.eryann.lan\ mariadbd[1015]:\ 2026-\/05-\/15\ 23:25:26\ 0\ [Note]\ Plugin\ 'FEEDBACK'\ is>}
+\DoxyCodeLine{mai\ 15\ 23:25:26\ vmmonitoring.eryann.lan\ mariadbd[1015]:\ 2026-\/05-\/15\ 23:25:26\ 0\ [Note]\ Plugin\ 'wsrep-\/provid>}
+\DoxyCodeLine{mai\ 15\ 23:25:26\ vmmonitoring.eryann.lan\ mariadbd[1015]:\ 2026-\/05-\/15\ 23:25:26\ 0\ [Note]\ InnoDB:\ Buffer\ pool(>}
+\DoxyCodeLine{mai\ 15\ 23:25:27\ vmmonitoring.eryann.lan\ mariadbd[1015]:\ 2026-\/05-\/15\ 23:25:27\ 0\ [Note]\ Server\ socket\ create>}
+\DoxyCodeLine{mai\ 15\ 23:25:27\ vmmonitoring.eryann.lan\ mariadbd[1015]:\ 2026-\/05-\/15\ 23:25:27\ 0\ [Note]\ mariadbd:\ Event\ Sche>}
+\DoxyCodeLine{mai\ 15\ 23:25:27\ vmmonitoring.eryann.lan\ mariadbd[1015]:\ 2026-\/05-\/15\ 23:25:27\ 0\ [Note]\ /usr/sbin/mariadbd:\ >}
+\DoxyCodeLine{mai\ 15\ 23:25:27\ vmmonitoring.eryann.lan\ mariadbd[1015]:\ Version:\ '11.8.6-\/MariaDB-\/0+deb13u1\ from\ Debian-\/lo>}
+\DoxyCodeLine{mai\ 15\ 23:25:27\ vmmonitoring.eryann.lan\ systemd[1]:\ Started\ mariadb.service\ -\/\ MariaDB\ 11.8.6\ database\ ser>}
+\DoxyCodeLine{mai\ 15\ 23:26:09\ vmmonitoring.eryann.lan\ mariadbd[1015]:\ 2026-\/05-\/15\ 23:26:09\ 48\ [Note]\ Start\ binlog\_dump\ t>}
+\DoxyCodeLine{●\ mosquitto.service\ -\/\ Mosquitto\ MQTT\ Broker}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded\ (/usr/lib/systemd/system/mosquitto.service;\ enabled;\ preset:\ enabled)}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)\ since\ Fri\ 2026-\/05-\/15\ 23:25:26\ CEST;\ 3min\ 9s\ ago}
+\DoxyCodeLine{\ Invocation:\ a25257bcce05489fa2f09bc63b90d94f}
+\DoxyCodeLine{\ \ \ \ \ \ \ Docs:\ man:mosquitto.conf(5)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ man:mosquitto(8)}
+\DoxyCodeLine{\ \ \ \ Process:\ 777\ ExecStartPre=/bin/mkdir\ -\/m\ 740\ -\/p\ /var/log/mosquitto\ (code=exited,\ status=0/SUCCESS)}
+\DoxyCodeLine{\ \ \ \ Process:\ 800\ ExecStartPre=/bin/chown\ mosquitto:mosquitto\ /var/log/mosquitto\ (code=exited,\ status=0/SU>}
+\DoxyCodeLine{\ \ \ \ Process:\ 811\ ExecStartPre=/bin/mkdir\ -\/m\ 740\ -\/p\ /run/mosquitto\ (code=exited,\ status=0/SUCCESS)}
+\DoxyCodeLine{\ \ \ \ Process:\ 815\ ExecStartPre=/bin/chown\ mosquitto:mosquitto\ /run/mosquitto\ (code=exited,\ status=0/SUCCES>}
+\DoxyCodeLine{\ \ \ Main\ PID:\ 827\ (mosquitto)}
+\DoxyCodeLine{\ \ \ \ \ \ Tasks:\ 1\ (limit:\ 9354)}
+\DoxyCodeLine{\ \ \ \ \ Memory:\ 3.6M\ (peak:\ 4.1M)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ CPU:\ 159ms}
+\DoxyCodeLine{\ \ \ \ \ CGroup:\ /system.slice/mosquitto.service}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ └─827\ /usr/sbin/mosquitto\ -\/c\ /etc/mosquitto/mosquitto.conf}
+\DoxyCodeLine{}
+\DoxyCodeLine{mai\ 15\ 23:25:26\ vmmonitoring.eryann.lan\ systemd[1]:\ Starting\ mosquitto.service\ -\/\ Mosquitto\ MQTT\ Broker...}
+\DoxyCodeLine{mai\ 15\ 23:25:26\ vmmonitoring.eryann.lan\ mosquitto[827]:\ 1778880326:\ Loading\ config\ file\ /etc/mosquitto/co>}
+\DoxyCodeLine{mai\ 15\ 23:25:26\ vmmonitoring.eryann.lan\ systemd[1]:\ Started\ mosquitto.service\ -\/\ Mosquitto\ MQTT\ Broker.}
+\DoxyCodeLine{●\ nodered.service\ -\/\ Node-\/RED}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded\ (/etc/systemd/system/nodered.service;\ enabled;\ preset:\ enabled)}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)\ since\ Fri\ 2026-\/05-\/15\ 23:25:26\ CEST;\ 3min\ 10s\ ago}
+\DoxyCodeLine{\ Invocation:\ 82760536bb4b4ccfbe80efb647f9326e}
+\DoxyCodeLine{\ \ \ Main\ PID:\ 779\ (node-\/red)}
+\DoxyCodeLine{\ \ \ \ \ \ Tasks:\ 11\ (limit:\ 9354)}
+\DoxyCodeLine{\ \ \ \ \ Memory:\ 157M\ (peak:\ 183.3M)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ CPU:\ 2.289s}
+\DoxyCodeLine{\ \ \ \ \ CGroup:\ /system.slice/nodered.service}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ └─779\ node-\/red}
+\DoxyCodeLine{}
+\DoxyCodeLine{mai\ 15\ 23:26:14\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:26:14\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{mai\ 15\ 23:26:29\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:26:29\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{mai\ 15\ 23:26:44\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:26:44\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{mai\ 15\ 23:26:59\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:26:59\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{mai\ 15\ 23:27:14\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:27:14\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{mai\ 15\ 23:27:29\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:27:29\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{mai\ 15\ 23:27:44\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:27:44\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{mai\ 15\ 23:27:59\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:27:59\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{mai\ 15\ 23:28:14\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:28:14\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{mai\ 15\ 23:28:29\ vmmonitoring.eryann.lan\ node-\/red[779]:\ 15\ May\ 23:28:29\ -\/\ [info]\ [mqtt-\/broker:MQTT\ QAI\ TLS>}
+\DoxyCodeLine{●\ qaimonitor-\/status.service\ -\/\ Service\ réception\ status\ boîtiers\ QAI}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded\ (/etc/systemd/system/qaimonitor-\/status.service;\ enabled;\ preset:\ enabled)}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)\ since\ Fri\ 2026-\/05-\/15\ 23:25:27\ CEST;\ 3min\ 10s\ ago}
+\DoxyCodeLine{\ Invocation:\ f72d0b0e315544149d92b309a85a1078}
+\DoxyCodeLine{\ \ \ Main\ PID:\ 1290\ (python)}
+\DoxyCodeLine{\ \ \ \ \ \ Tasks:\ 1\ (limit:\ 9354)}
+\DoxyCodeLine{\ \ \ \ \ Memory:\ 28.6M\ (peak:\ 30.6M)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ CPU:\ 840ms}
+\DoxyCodeLine{\ \ \ \ \ CGroup:\ /system.slice/qaimonitor-\/status.service}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ └─1290\ /opt/qaimonitor/venv/bin/python\ -\/u\ /opt/qaimonitor/scripts/reception\_status\_boitier.py}
+\DoxyCodeLine{}
+\DoxyCodeLine{mai\ 15\ 23:27:13\ vmmonitoring.eryann.lan\ python[1290]:\ [ERREUR]\ status\_mesure\ invalide\ ignoré\ :\ start}
+\DoxyCodeLine{mai\ 15\ 23:27:13\ vmmonitoring.eryann.lan\ python[1290]:\ [STATUS]\ D8:3A:DD:DD:16:44\ |\ hostname=qai\ |\ ip=192.>}
+\DoxyCodeLine{mai\ 15\ 23:27:44\ vmmonitoring.eryann.lan\ python[1290]:\ [MQTT]\ Status\ reçu\ sur\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/>}
+\DoxyCodeLine{mai\ 15\ 23:27:44\ vmmonitoring.eryann.lan\ python[1290]:\ [MQTT]\ Payload\ status\ reçu\ pour\ mac=D8:3A:DD:DD:16:>}
+\DoxyCodeLine{mai\ 15\ 23:27:44\ vmmonitoring.eryann.lan\ python[1290]:\ [ERREUR]\ status\_mesure\ invalide\ ignoré\ :\ start}
+\DoxyCodeLine{mai\ 15\ 23:27:44\ vmmonitoring.eryann.lan\ python[1290]:\ [STATUS]\ D8:3A:DD:DD:16:44\ |\ hostname=qai\ |\ ip=192.>}
+\DoxyCodeLine{mai\ 15\ 23:28:15\ vmmonitoring.eryann.lan\ python[1290]:\ [MQTT]\ Status\ reçu\ sur\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/>}
+\DoxyCodeLine{mai\ 15\ 23:28:15\ vmmonitoring.eryann.lan\ python[1290]:\ [MQTT]\ Payload\ status\ reçu\ pour\ mac=D8:3A:DD:DD:16:>}
+\DoxyCodeLine{mai\ 15\ 23:28:15\ vmmonitoring.eryann.lan\ python[1290]:\ [ERREUR]\ status\_mesure\ invalide\ ignoré\ :\ start}
+\DoxyCodeLine{mai\ 15\ 23:28:15\ vmmonitoring.eryann.lan\ python[1290]:\ [STATUS]\ D8:3A:DD:DD:16:44\ |\ hostname=qai\ |\ ip=192.>}
+\DoxyCodeLine{●\ qaimonitor-\/mesures.service\ -\/\ Service\ reception\ mesures\ QAI}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded\ (/etc/systemd/system/qaimonitor-\/mesures.service;\ enabled;\ preset:\ enabled)}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)\ since\ Fri\ 2026-\/05-\/15\ 23:25:27\ CEST;\ 3min\ 10s\ ago}
+\DoxyCodeLine{\ Invocation:\ 7a227f27d9f245c4b00f49973129f776}
+\DoxyCodeLine{\ \ \ Main\ PID:\ 1289\ (python)}
+\DoxyCodeLine{\ \ \ \ \ \ Tasks:\ 1\ (limit:\ 9354)}
+\DoxyCodeLine{\ \ \ \ \ Memory:\ 25.3M\ (peak:\ 27.3M)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ CPU:\ 1.488s}
+\DoxyCodeLine{\ \ \ \ \ CGroup:\ /system.slice/qaimonitor-\/mesures.service}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ └─1289\ /opt/qaimonitor/venv/bin/python\ -\/u\ /opt/qaimonitor/scripts/reception\_mesures.py}
+\DoxyCodeLine{}
+\DoxyCodeLine{mai\ 15\ 23:28:05\ vmmonitoring.eryann.lan\ python[1289]:\ [MESURE]\ mac=D8:3A:DD:DD:16:44\ |\ campagne\_id=7\ |\ id>}
+\DoxyCodeLine{mai\ 15\ 23:28:15\ vmmonitoring.eryann.lan\ python[1289]:\ [MQTT]\ Message\ reçu\ sur\ qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/>}
+\DoxyCodeLine{mai\ 15\ 23:28:15\ vmmonitoring.eryann.lan\ python[1289]:\ [MQTT]\ Payload\ mesure\ reçu\ pour\ mac=D8:3A:DD:DD:16:>}
+\DoxyCodeLine{mai\ 15\ 23:28:15\ vmmonitoring.eryann.lan\ python[1289]:\ [MESURE]\ mac=D8:3A:DD:DD:16:44\ |\ campagne\_id=7\ |\ id>}
+\DoxyCodeLine{mai\ 15\ 23:28:25\ vmmonitoring.eryann.lan\ python[1289]:\ [MQTT]\ Message\ reçu\ sur\ qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/>}
+\DoxyCodeLine{mai\ 15\ 23:28:25\ vmmonitoring.eryann.lan\ python[1289]:\ [MQTT]\ Payload\ mesure\ reçu\ pour\ mac=D8:3A:DD:DD:16:>}
+\DoxyCodeLine{mai\ 15\ 23:28:25\ vmmonitoring.eryann.lan\ python[1289]:\ [MESURE]\ mac=D8:3A:DD:DD:16:44\ |\ campagne\_id=7\ |\ id>}
+\DoxyCodeLine{mai\ 15\ 23:28:35\ vmmonitoring.eryann.lan\ python[1289]:\ [MQTT]\ Message\ reçu\ sur\ qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/>}
+\DoxyCodeLine{mai\ 15\ 23:28:35\ vmmonitoring.eryann.lan\ python[1289]:\ [MQTT]\ Payload\ mesure\ reçu\ pour\ mac=D8:3A:DD:DD:16:>}
+\DoxyCodeLine{mai\ 15\ 23:28:35\ vmmonitoring.eryann.lan\ python[1289]:\ [MESURE]\ mac=D8:3A:DD:DD:16:44\ |\ campagne\_id=7\ |\ id>}
+\DoxyCodeLine{●\ qaimonitor-\/surveillance-\/mesures.service\ -\/\ QAI\ -\/\ Surveillance\ automatique\ des\ mesures}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded\ (/etc/systemd/system/qaimonitor-\/surveillance-\/mesures.service;\ enabled;\ preset:\ enable>}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)\ since\ Fri\ 2026-\/05-\/15\ 23:25:27\ CEST;\ 3min\ 11s\ ago}
+\DoxyCodeLine{\ Invocation:\ be3c11f724c64afba401e8e46c776b1e}
+\DoxyCodeLine{\ \ \ Main\ PID:\ 1293\ (python)}
+\DoxyCodeLine{\ \ \ \ \ \ Tasks:\ 2\ (limit:\ 9354)}
+\DoxyCodeLine{\ \ \ \ \ Memory:\ 28.3M\ (peak:\ 30.3M)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ CPU:\ 834ms}
+\DoxyCodeLine{\ \ \ \ \ CGroup:\ /system.slice/qaimonitor-\/surveillance-\/mesures.service}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ └─1293\ /opt/qaimonitor/venv/bin/python\ /opt/qaimonitor/scripts/surveillance\_mesures.py}
+\DoxyCodeLine{}
+\DoxyCodeLine{mai\ 15\ 23:25:27\ vmmonitoring.eryann.lan\ systemd[1]:\ Started\ qaimonitor-\/surveillance-\/mesures.service\ -\/\ QAI>}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3800}{}\doxysubsection{\texorpdfstring{Conclusion étape 3}{Conclusion étape 3}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3800}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 3\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3802}{}\doxysubsection{\texorpdfstring{Étape 4 — Vérifier la cohérence base}{Étape 4 — Vérifier la cohérence base}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3802}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3803}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3803}
+Contrôler l’état du boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact,}
+\DoxyCodeLine{\ \ \ \ date\_derniere\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai;}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3805}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3805}
+Le boîtier doit apparaître :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+{\ttfamily etat\+\_\+connexion}  &{\ttfamily connecte\+\_\+mqtt}  \\
+{\ttfamily status\+\_\+mesure}  &{\ttfamily start} ou état cohérent  \\
+{\ttfamily date\+\_\+dernier\+\_\+contact}  &date récente  \\
+{\ttfamily date\+\_\+derniere\+\_\+mesure}  &date récente  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3807}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3807}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ mac\_wifi\ \ \ \ \ \ \ \ \ \ |\ etat\_connexion\ |\ status\_mesure\ |\ date\_dernier\_contact\ |\ date\_derniere\_mesure\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ B8:27:EB:12:34:56\ |\ connecte\_mqtt\ \ |\ stop\ \ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/10\ 14:47:17\ \ |\ NULL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ D8:3A:DD:DD:16:44\ |\ connecte\_mqtt\ \ |\ stop\ \ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/15\ 21:29:47\ \ |\ 2026-\/05-\/15\ 21:29:57\ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{2\ rows\ in\ set\ (0,000\ sec)}
+\DoxyCodeLine{}
+\DoxyCodeLine{Date\ de\ dernière\ mesure\ OK}
+\DoxyCodeLine{Mais\ status\_mesure\ à\ stop.\ A\ regarder.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3809}{}\doxysubsection{\texorpdfstring{Conclusion étape 6}{Conclusion étape 6}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3809}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 4\ OK\ pouce\ la\ reprise\ des\ mesure\ mais\ status\_mesure\ à\ stop\ à\ regarder.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3811}{}\doxysection{\texorpdfstring{4. Validation finale}{4. Validation finale}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3811}
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item la VM redémarre correctement ;
+\item Maria\+DB, Mosquitto, Node-\/\+RED et les services Python redémarrent ;
+\item le boîtier se reconnecte automatiquement ;
+\item les mesures reprennent ;
+\item la base reste cohérente ;
+\item aucune corruption n’est observée.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3813}{}\doxysection{\texorpdfstring{5. Critères d’échec}{5. Critères d’échec}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3813}
+Le test est en échec si :\+
+
+
+\begin{DoxyItemize}
+\item un service ne redémarre pas ;
+\item MQTT reste inaccessible ;
+\item le boîtier ne se reconnecte pas ;
+\item les mesures ne reprennent pas ;
+\item Maria\+DB devient incohérente ;
+\item des erreurs critiques persistent.
+\end{DoxyItemize}\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3814}{}\doxysection{\texorpdfstring{6. Résultat du test}{6. Résultat du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t12___redemarrage___v_m___monitoring_autotoc_md3814}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Test réalisé par  &JM  \\
+Date  &26/\+05/\+2025  \\
+Résultat global  &OK  \\
+Observations  &status\+\_\+mesure à stop à la reprise -\/ à regarder.  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+ 

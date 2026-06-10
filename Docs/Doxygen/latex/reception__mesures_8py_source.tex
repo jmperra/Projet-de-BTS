@@ -1,0 +1,385 @@
+\doxysection{reception\+\_\+mesures.\+py}
+\hypertarget{reception__mesures_8py_source}{}\label{reception__mesures_8py_source}\index{Code/qaimonitor/scripts/reception\_mesures.py@{Code/qaimonitor/scripts/reception\_mesures.py}}
+\doxymbox{\hyperlink{reception__mesures_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00001}\doxymbox{\hyperlink{namespacereception__mesures}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ reception\_mesures.py}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Réception\ MQTT\ des\ mesures\ QAI\ et\ insertion\ dans\ MariaDB.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ service\ écoute\ les\ mesures\ publiées\ par\ les\ boîtiers\ QAI.\ Il\ contrôle\ le}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00010}00010\ \textcolor{stringliteral}{payload\ JSON\ reçu,\ vérifie\ la\ cohérence\ entre\ la\ MAC\ présente\ dans\ le\ topic\ MQTT}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00011}00011\ \textcolor{stringliteral}{et\ la\ MAC\ présente\ dans\ le\ JSON,\ valide\ les\ valeurs\ CO2/TVOC,\ récupère\ le}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00012}00012\ \textcolor{stringliteral}{contexte\ de\ campagne,\ calcule\ la\ qualité\ de\ l'air,\ insère\ la\ mesure\ en\ base\ et}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00013}00013\ \textcolor{stringliteral}{met\ à\ jour\ la\ date\ de\ dernière\ mesure\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00014}00014\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00015}00015\ \textcolor{stringliteral}{La\ configuration,\ la\ connexion\ MariaDB,\ le\ client\ MQTT\ TLS,\ la\ validation\ MAC\ et}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00016}00016\ \textcolor{stringliteral}{le\ décodage\ JSON\ MQTT\ sont\ factorisés\ dans\ le\ module\ commun\ qai\_common.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00017}00017\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00019}00019\ \textcolor{keyword}{import}\ mysql.connector}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00021}00021\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1bdd}{qai\_common.bdd}}\ \textcolor{keyword}{import}\ MYSQL\_DATABASE,\ connecter\_bdd}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00022}00022\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1config}{qai\_common.config}}\ \textcolor{keyword}{import}\ FICHIER\_ENV,\ lire\_env,\ lire\_env\_int}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00023}00023\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1json__mqtt}{qai\_common.json\_mqtt}}\ \textcolor{keyword}{import}\ decoder\_payload\_json}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00024}00024\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client}{qai\_common.mqtt\_client}}\ \textcolor{keyword}{import}\ MQTT\_BROKER,\ MQTT\_PORT,\ MQTT\_QOS,\ connecter\_client\_mqtt,\ creer\_client\_mqtt}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00025}00025\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation}{qai\_common.validation}}\ \textcolor{keyword}{import}\ convertir\_entier\_ou\_none,\ mac\_valide,\ normaliser\_mac}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00026}00026\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1temps}{qai\_common.temps}}\ \textcolor{keyword}{import}\ convertir\_timestamp\_mqtt\_mariadb}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00029}\doxymbox{\hyperlink{namespacereception__mesures_a899f667a2e477d923e1439c6b73c685f}{00029}}\ MQTT\_TOPIC\_MESURES\ =\ lire\_env(\textcolor{stringliteral}{"{}MQTT\_TOPIC\_MESURES"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00030}\doxymbox{\hyperlink{namespacereception__mesures_ab3ccd09b1e0def460e97024ec3a42f1b}{00030}}\ MQTT\_CLIENT\_ID\_MESURES\ =\ lire\_env(\textcolor{stringliteral}{"{}MQTT\_CLIENT\_ID\_MESURES"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00032}\doxymbox{\hyperlink{namespacereception__mesures_ab9b157ab89306f27fba25125624e6773}{00032}}\ TAILLE\_MAX\_PAYLOAD\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}QAI\_TAILLE\_MAX\_PAYLOAD\_MESURE"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00033}\doxymbox{\hyperlink{namespacereception__mesures_a65664b769c5329e293a22f0371a4a210}{00033}}\ CO2\_MIN\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}QAI\_CO2\_MIN"{}},\ 0)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00034}\doxymbox{\hyperlink{namespacereception__mesures_a094655d132a29b4db2765bf4c9ee968b}{00034}}\ CO2\_MAX\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}QAI\_CO2\_MAX"{}},\ CO2\_MIN)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00035}\doxymbox{\hyperlink{namespacereception__mesures_aa2afbb642c73bf374d326dbe2b8e3e80}{00035}}\ TVOC\_MIN\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}QAI\_TVOC\_MIN"{}},\ 0)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00036}\doxymbox{\hyperlink{namespacereception__mesures_a2cf3ffe7b7ed4198b0bcaf98c3af2d06}{00036}}\ TVOC\_MAX\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}QAI\_TVOC\_MAX"{}},\ TVOC\_MIN)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00039}\doxymbox{\hyperlink{namespacereception__mesures_ac6a1ba632641632d1e01f11985f89df8}{00039}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_ac6a1ba632641632d1e01f11985f89df8}{extraire\_mac\_topic\_mesure}}(topic:\ str)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00040}00040\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00041}00041\ \textcolor{stringliteral}{\ \ \ \ @brief\ Extrait\ la\ MAC\ présente\ dans\ un\ topic\ MQTT\ de\ mesure.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00042}00042\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00043}00043\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00044}00044\ \textcolor{stringliteral}{\ \ \ \ Le\ format\ attendu\ est\ :\ qai/mesures/AA-\/BB-\/CC-\/DD-\/EE-\/FF.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00045}00045\ \textcolor{stringliteral}{\ \ \ \ La\ MAC\ extraite\ est\ normalisée\ au\ format\ AA:BB:CC:DD:EE:FF.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00046}00046\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00047}00047\ \textcolor{stringliteral}{\ \ \ \ @param\ topic\ Topic\ MQTT\ reçu.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00048}00048\ \textcolor{stringliteral}{\ \ \ \ @return\ MAC\ normalisée,\ ou\ None\ si\ le\ topic\ est\ invalide.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00049}00049\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00051}00051\ \ \ \ \ morceaux\ =\ str(topic).split(\textcolor{stringliteral}{"{}/"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00053}00053\ \ \ \ \ \textcolor{keywordflow}{if}\ len(morceaux)\ !=\ 3\ \textcolor{keywordflow}{or}\ morceaux[0]\ !=\ \textcolor{stringliteral}{"{}qai"{}}\ \textcolor{keywordflow}{or}\ morceaux[1]\ !=\ \textcolor{stringliteral}{"{}mesures"{}}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Topic\ mesure\ invalide\ :\ \{topic\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00057}00057\ \ \ \ \ mac\_topic\ =\ normaliser\_mac(morceaux[2])}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00059}00059\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac\_valide(mac\_topic):}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ MAC\ invalide\ dans\ le\ topic\ mesure\ :\ \{morceaux[2]\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00061}00061\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00063}00063\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_topic}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00066}\doxymbox{\hyperlink{namespacereception__mesures_ae676a540cba31dfafa2d787c0c2eff1c}{00066}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_ae676a540cba31dfafa2d787c0c2eff1c}{verifier\_coherence\_topic\_payload}}(topic:\ str,\ donnees:\ dict)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00067}00067\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00068}00068\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ que\ la\ MAC\ du\ topic\ MQTT\ correspond\ à\ la\ MAC\ du\ payload\ JSON.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00069}00069\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00070}00070\ \textcolor{stringliteral}{\ \ \ \ @param\ topic\ Topic\ MQTT\ reçu.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00071}00071\ \textcolor{stringliteral}{\ \ \ \ @param\ donnees\ Payload\ JSON\ décodé.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00072}00072\ \textcolor{stringliteral}{\ \ \ \ @return\ MAC\ validée\ et\ normalisée,\ ou\ None\ si\ la\ cohérence\ est\ invalide.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00073}00073\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00075}00075\ \ \ \ \ mac\_topic\ =\ \doxymbox{\hyperlink{namespacereception__mesures_ac6a1ba632641632d1e01f11985f89df8}{extraire\_mac\_topic\_mesure}}(topic)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00076}00076\ \ \ \ \ mac\_payload\ =\ donnees.get(\textcolor{stringliteral}{"{}mac"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00078}00078\ \ \ \ \ \textcolor{keywordflow}{if}\ mac\_topic\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00081}00081\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac\_payload:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Mesure\ sans\ adresse\ MAC\ dans\ le\ payload"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00085}00085\ \ \ \ \ mac\_payload\ =\ normaliser\_mac(mac\_payload)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00087}00087\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac\_valide(mac\_payload):}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00088}00088\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Adresse\ MAC\ invalide\ dans\ le\ payload\ :\ \{mac\_payload\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00089}00089\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00091}00091\ \ \ \ \ \textcolor{keywordflow}{if}\ mac\_topic\ !=\ mac\_payload:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Incohérence\ MAC\ topic/payload\ :\ topic=\{mac\_topic\},\ payload=\{mac\_payload\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00095}00095\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_payload}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00097}00097\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00098}\doxymbox{\hyperlink{namespacereception__mesures_a47a93dc84cc1400348e973212791892d}{00098}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_a47a93dc84cc1400348e973212791892d}{recuperer\_piece\_et\_seuils}}(mac\_wifi:\ str,\ campagne\_id:\ int)\ -\/>\ dict\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00099}00099\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00100}00100\ \textcolor{stringliteral}{\ \ \ \ @brief\ Récupère\ la\ pièce\ et\ les\ seuils\ CO2\ associés\ à\ un\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00101}00101\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00102}00102\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\_wifi\ Adresse\ MAC\ Wi-\/Fi\ normalisée\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00103}00103\ \textcolor{stringliteral}{\ \ \ \ @param\ campagne\_id\ Identifiant\ de\ campagne\ envoyé\ par\ le\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00104}00104\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ contenant\ id\_piece,\ seuil\_bas\_co2\ et\ seuil\_haut\_co2,}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00105}00105\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ ou\ None\ si\ aucun\ appairage\ actif\ n'est\ trouvé.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00106}00106\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00108}00108\ \ \ \ \ requete\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00109}00109\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ SELECT}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00110}00110\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ p.id\_piece,}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00111}00111\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ c.seuil\_bas\_co2,}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00112}00112\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ c.seuil\_haut\_co2}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00113}00113\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ FROM\ piece\ p}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00114}00114\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ INNER\ JOIN\ campagne\_mesure\ c\ ON\ p.id\_campagne\ =\ c.id\_campagne}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00115}00115\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ WHERE\ p.mac\_wifi\_boitier\ =\ \%s}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00116}00116\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ AND\ c.id\_campagne\ =\ \%s}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00117}00117\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ AND\ c.active\ =\ 1}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00118}00118\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ LIMIT\ 1}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00119}00119\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00121}00121\ \ \ \ \ connexion\ =\ connecter\_bdd()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00122}00122\ \ \ \ \ curseur\ =\ connexion.cursor(dictionary=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00123}00123\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00124}00124\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00125}00125\ \ \ \ \ \ \ \ \ curseur.execute(requete,\ (mac\_wifi,\ campagne\_id))}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ curseur.fetchone()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00127}00127\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00128}00128\ \ \ \ \ \ \ \ \ curseur.close()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ connexion.close()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00130}00130\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00131}00131\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00132}\doxymbox{\hyperlink{namespacereception__mesures_a544661319453d14c25dc7882dc8e3182}{00132}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_a544661319453d14c25dc7882dc8e3182}{calculer\_qualite\_air}}(co2:\ int,\ seuil\_bas:\ int,\ seuil\_haut:\ int)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00133}00133\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00134}00134\ \textcolor{stringliteral}{\ \ \ \ @brief\ Calcule\ la\ qualité\ de\ l'air\ à\ partir\ de\ la\ valeur\ CO2.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00135}00135\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00136}00136\ \textcolor{stringliteral}{\ \ \ \ @param\ co2\ Valeur\ CO2\ mesurée\ en\ ppm.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00137}00137\ \textcolor{stringliteral}{\ \ \ \ @param\ seuil\_bas\ Seuil\ bas\ CO2\ de\ la\ campagne.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00138}00138\ \textcolor{stringliteral}{\ \ \ \ @param\ seuil\_haut\ Seuil\ haut\ CO2\ de\ la\ campagne.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00139}00139\ \textcolor{stringliteral}{\ \ \ \ @return\ Qualité\ calculée\ :\ VERT,\ ORANGE\ ou\ ROUGE.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00140}00140\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00142}00142\ \ \ \ \ \textcolor{keywordflow}{if}\ co2\ <\ seuil\_bas:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00143}00143\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}VERT"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00144}00144\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00145}00145\ \ \ \ \ \textcolor{keywordflow}{if}\ co2\ <\ seuil\_haut:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00146}00146\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}ORANGE"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00148}00148\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}ROUGE"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00149}00149\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00150}00150\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00151}\doxymbox{\hyperlink{namespacereception__mesures_a52b52e1d34a626a751773fbcea99bd87}{00151}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_a52b52e1d34a626a751773fbcea99bd87}{convertir\_entier\_mesure}}(valeur,\ nom\_champ:\ str)\ -\/>\ int\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00152}00152\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00153}00153\ \textcolor{stringliteral}{\ \ \ \ @brief\ Convertit\ une\ valeur\ de\ mesure\ en\ entier.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00154}00154\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00155}00155\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00156}00156\ \textcolor{stringliteral}{\ \ \ \ La\ conversion\ réelle\ est\ déléguée\ au\ module\ commun\ de\ validation.\ Cette}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00157}00157\ \textcolor{stringliteral}{\ \ \ \ fonction\ conserve\ seulement\ le\ message\ d'erreur\ spécifique\ au\ service\ de}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00158}00158\ \textcolor{stringliteral}{\ \ \ \ réception\ des\ mesures.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00159}00159\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00160}00160\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ reçue\ dans\ le\ payload\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00161}00161\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\_champ\ Nom\ du\ champ\ contrôlé.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00162}00162\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ entière,\ ou\ None\ si\ la\ conversion\ échoue.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00163}00163\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00164}00164\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00165}00165\ \ \ \ \ entier\ =\ convertir\_entier\_ou\_none(valeur)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00166}00166\ \ \ \ \ \textcolor{keywordflow}{if}\ entier\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00167}00167\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Valeur\ numérique\ invalide\ pour\ \{nom\_champ\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00168}00168\ \ \ \ \ \textcolor{keywordflow}{return}\ entier}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00169}00169\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00170}00170\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00171}\doxymbox{\hyperlink{namespacereception__mesures_af990221a45e7cfcaa9a32e753858e598}{00171}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_af990221a45e7cfcaa9a32e753858e598}{valeur\_dans\_plage}}(valeur:\ int,\ minimum:\ int,\ maximum:\ int,\ nom\_champ:\ str)\ -\/>\ bool:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00172}00172\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00173}00173\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ qu'une\ valeur\ numérique\ respecte\ une\ plage\ autorisée.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00174}00174\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00175}00175\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ à\ contrôler.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00176}00176\ \textcolor{stringliteral}{\ \ \ \ @param\ minimum\ Valeur\ minimale\ autorisée.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00177}00177\ \textcolor{stringliteral}{\ \ \ \ @param\ maximum\ Valeur\ maximale\ autorisée.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00178}00178\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\_champ\ Nom\ du\ champ\ contrôlé\ pour\ le\ message\ d'erreur.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00179}00179\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ la\ valeur\ est\ dans\ la\ plage,\ False\ sinon.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00180}00180\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00181}00181\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00182}00182\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ <\ minimum\ \textcolor{keywordflow}{or}\ valeur\ >\ maximum:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00183}00183\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Valeur\ \{nom\_champ\}\ hors\ plage\ ignorée\ :\ \{valeur\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00184}00184\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00185}00185\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00186}00186\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00187}00187\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00188}00188\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00189}\doxymbox{\hyperlink{namespacereception__mesures_a8dc46eed2271f40cdfb45f84e56cce76}{00189}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_a8dc46eed2271f40cdfb45f84e56cce76}{mettre\_a\_jour\_date\_derniere\_mesure}}(curseur,\ mac\_wifi:\ str,\ timestamp\_mesure:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00190}00190\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00191}00191\ \textcolor{stringliteral}{\ \ \ \ @brief\ Met\ à\ jour\ la\ date\ de\ dernière\ mesure\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00192}00192\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00193}00193\ \textcolor{stringliteral}{\ \ \ \ @param\ curseur\ Curseur\ MariaDB\ déjà\ ouvert.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00194}00194\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\_wifi\ Adresse\ MAC\ Wi-\/Fi\ normalisée\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00195}00195\ \textcolor{stringliteral}{\ \ \ \ @param\ timestamp\_mesure\ Date\ et\ heure\ de\ la\ mesure\ insérée.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00196}00196\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00197}00197\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00198}00198\ \ \ \ \ requete\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00199}00199\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ UPDATE\ boitier\_qai}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00200}00200\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ SET}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00201}00201\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ date\_derniere\_mesure\ =\ \%s,}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00202}00202\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ etat\_connexion\ =\ 'connecte\_mqtt'}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00203}00203\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ WHERE\ mac\_wifi\ =\ \%s}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00204}00204\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00205}00205\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00206}00206\ \ \ \ \ curseur.execute(requete,\ (timestamp\_mesure,\ mac\_wifi))}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00207}00207\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00208}00208\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00209}\doxymbox{\hyperlink{namespacereception__mesures_a810404e1ba728c1b4498afd0836d5361}{00209}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_a810404e1ba728c1b4498afd0836d5361}{inserer\_mesure}}(donnees:\ dict,\ topic:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00210}00210\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00211}00211\ \textcolor{stringliteral}{\ \ \ \ @brief\ Insère\ une\ mesure\ reçue\ par\ MQTT\ dans\ MariaDB.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00212}00212\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00213}00213\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00214}00214\ \textcolor{stringliteral}{\ \ \ \ La\ MAC\ utilisée\ est\ validée\ par\ comparaison\ entre\ le\ topic\ MQTT\ et\ le\ payload}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00215}00215\ \textcolor{stringliteral}{\ \ \ \ JSON.\ Cela\ évite\ qu'un\ client\ publie\ sur\ le\ topic\ d'un\ boîtier\ tout\ en}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00216}00216\ \textcolor{stringliteral}{\ \ \ \ déclarant\ une\ autre\ MAC\ dans\ le\ JSON.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00217}00217\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00218}00218\ \textcolor{stringliteral}{\ \ \ \ @param\ donnees\ Dictionnaire\ issu\ du\ payload\ JSON\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00219}00219\ \textcolor{stringliteral}{\ \ \ \ @param\ topic\ Topic\ MQTT\ sur\ lequel\ le\ message\ a\ été\ reçu.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00220}00220\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00221}00221\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00222}00222\ \ \ \ \ mac\ =\ \doxymbox{\hyperlink{namespacereception__mesures_ae676a540cba31dfafa2d787c0c2eff1c}{verifier\_coherence\_topic\_payload}}(topic,\ donnees)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00223}00223\ \ \ \ \ campagne\_id\ =\ donnees.get(\textcolor{stringliteral}{"{}campagne\_id"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00224}00224\ \ \ \ \ co2\ =\ donnees.get(\textcolor{stringliteral}{"{}co2"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00225}00225\ \ \ \ \ tvoc\ =\ donnees.get(\textcolor{stringliteral}{"{}tvoc"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00226}00226\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00227}00227\ \ \ \ \ \textcolor{keywordflow}{if}\ mac\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00228}00228\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00229}00229\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00230}00230\ \ \ \ \ \textcolor{keywordflow}{if}\ co2\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ tvoc\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00231}00231\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[INFO]\ Message\ sans\ mesure\ ignoré\ par\ reception\_mesures"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00232}00232\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00233}00233\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00234}00234\ \ \ \ \ \textcolor{keywordflow}{if}\ campagne\_id\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00235}00235\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[INFO]\ Message\ avec\ mesure\ sans\ campagne\_id\ ignoré"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00236}00236\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00237}00237\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00238}00238\ \ \ \ \ campagne\_id\ =\ \doxymbox{\hyperlink{namespacereception__mesures_a52b52e1d34a626a751773fbcea99bd87}{convertir\_entier\_mesure}}(campagne\_id,\ \textcolor{stringliteral}{"{}campagne\_id"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00239}00239\ \ \ \ \ co2\ =\ \doxymbox{\hyperlink{namespacereception__mesures_a52b52e1d34a626a751773fbcea99bd87}{convertir\_entier\_mesure}}(co2,\ \textcolor{stringliteral}{"{}co2"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00240}00240\ \ \ \ \ tvoc\ =\ \doxymbox{\hyperlink{namespacereception__mesures_a52b52e1d34a626a751773fbcea99bd87}{convertir\_entier\_mesure}}(tvoc,\ \textcolor{stringliteral}{"{}tvoc"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00241}00241\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00242}00242\ \ \ \ \ \textcolor{keywordflow}{if}\ campagne\_id\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ co2\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ tvoc\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00243}00243\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00244}00244\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00245}00245\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ \doxymbox{\hyperlink{namespacereception__mesures_af990221a45e7cfcaa9a32e753858e598}{valeur\_dans\_plage}}(co2,\ CO2\_MIN,\ CO2\_MAX,\ \textcolor{stringliteral}{"{}CO2"{}}):}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00246}00246\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00247}00247\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00248}00248\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ \doxymbox{\hyperlink{namespacereception__mesures_af990221a45e7cfcaa9a32e753858e598}{valeur\_dans\_plage}}(tvoc,\ TVOC\_MIN,\ TVOC\_MAX,\ \textcolor{stringliteral}{"{}TVOC"{}}):}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00249}00249\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00250}00250\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00251}00251\ \ \ \ \ contexte\ =\ \doxymbox{\hyperlink{namespacereception__mesures_a47a93dc84cc1400348e973212791892d}{recuperer\_piece\_et\_seuils}}(mac,\ campagne\_id)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00252}00252\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00253}00253\ \ \ \ \ \textcolor{keywordflow}{if}\ contexte\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00254}00254\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Aucun\ appairage\ actif\ trouvé\ pour\ mac=\{mac\},\ campagne\_id=\{campagne\_id\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00255}00255\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00256}00256\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00257}00257\ \ \ \ \ id\_piece\ =\ contexte[\textcolor{stringliteral}{"{}id\_piece"{}}]}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00258}00258\ \ \ \ \ seuil\_bas\ =\ int(contexte[\textcolor{stringliteral}{"{}seuil\_bas\_co2"{}}])}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00259}00259\ \ \ \ \ seuil\_haut\ =\ int(contexte[\textcolor{stringliteral}{"{}seuil\_haut\_co2"{}}])}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00260}00260\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00261}00261\ \ \ \ \ \textcolor{keywordflow}{if}\ seuil\_bas\ >=\ seuil\_haut:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00262}00262\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Classification\ QAI\ impossible\ :\ seuils\ métier\ incohérents\ pour\ la\ campagne\ \{campagne\_id\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00263}00263\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00264}00264\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00265}00265\ \ \ \ \ qualite\_air\ =\ \doxymbox{\hyperlink{namespacereception__mesures_a544661319453d14c25dc7882dc8e3182}{calculer\_qualite\_air}}(co2,\ seuil\_bas,\ seuil\_haut)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00266}00266\ \ \ \ \ timestamp\_mesure\ =\ convertir\_timestamp\_mqtt\_mariadb(donnees.get(\textcolor{stringliteral}{"{}timestamp"{}}))}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00267}00267\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00268}00268\ \ \ \ \ requete\_insert\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00269}00269\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ INSERT\ INTO\ mesure}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00270}00270\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ (}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00271}00271\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ id\_piece,}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00272}00272\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ timestamp\_mesure,}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00273}00273\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ co2,}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00274}00274\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ tvoc,}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00275}00275\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ qualite\_air}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00276}00276\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ )}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00277}00277\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ VALUES\ (\%s,\ \%s,\ \%s,\ \%s,\ \%s)}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00278}00278\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00279}00279\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00280}00280\ \ \ \ \ connexion\ =\ connecter\_bdd()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00281}00281\ \ \ \ \ curseur\ =\ connexion.cursor()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00282}00282\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00283}00283\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00284}00284\ \ \ \ \ \ \ \ \ curseur.execute(requete\_insert,\ (id\_piece,\ timestamp\_mesure,\ co2,\ tvoc,\ qualite\_air))}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00285}00285\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacereception__mesures_a8dc46eed2271f40cdfb45f84e56cce76}{mettre\_a\_jour\_date\_derniere\_mesure}}(curseur,\ mac,\ timestamp\_mesure)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00286}00286\ \ \ \ \ \ \ \ \ connexion.commit()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00287}00287\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00288}00288\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00289}00289\ \ \ \ \ \ \ \ \ connexion.rollback()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00290}00290\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00291}00291\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00292}00292\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00293}00293\ \ \ \ \ \ \ \ \ curseur.close()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00294}00294\ \ \ \ \ \ \ \ \ connexion.close()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00295}00295\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00296}00296\ \ \ \ \ print(}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00297}00297\ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}[MESURE]\ mac=\{mac\}\ |\ "{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00298}00298\ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}campagne\_id=\{campagne\_id\}\ |\ "{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00299}00299\ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}id\_piece=\{id\_piece\}\ |\ "{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00300}00300\ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}CO2=\{co2\}\ ppm\ |\ "{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00301}00301\ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}TVOC=\{tvoc\}\ ppb\ |\ "{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00302}00302\ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}qualite=\{qualite\_air\}\ |\ "{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00303}00303\ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}date\_derniere\_mesure=\{timestamp\_mesure\}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00304}00304\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00305}00305\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00306}00306\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00307}\doxymbox{\hyperlink{namespacereception__mesures_ac147cd9d49f19989e4bb3af8974c2493}{00307}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_ac147cd9d49f19989e4bb3af8974c2493}{on\_connect}}(client,\ userdata,\ flags,\ reason\_code,\ properties=None)\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00308}00308\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00309}00309\ \textcolor{stringliteral}{\ \ \ \ @brief\ Callback\ appelée\ lors\ de\ la\ connexion\ au\ broker\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00310}00310\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00311}00311\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00312}00312\ \textcolor{stringliteral}{\ \ \ \ @param\ userdata\ Données\ utilisateur\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00313}00313\ \textcolor{stringliteral}{\ \ \ \ @param\ flags\ Drapeaux\ de\ connexion\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00314}00314\ \textcolor{stringliteral}{\ \ \ \ @param\ reason\_code\ Code\ de\ retour\ de\ connexion.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00315}00315\ \textcolor{stringliteral}{\ \ \ \ @param\ properties\ Propriétés\ MQTT\ optionnelles.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00316}00316\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00317}00317\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00318}00318\ \ \ \ \ \textcolor{keywordflow}{if}\ reason\_code\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00319}00319\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Connexion\ réussie"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00320}00320\ \ \ \ \ \ \ \ \ client.subscribe(MQTT\_TOPIC\_MESURES,\ qos=MQTT\_QOS)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00321}00321\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Abonnement\ au\ topic\ :\ \{MQTT\_TOPIC\_MESURES\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00322}00322\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00323}00323\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Erreur\ de\ connexion\ :\ \{reason\_code\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00324}00324\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00325}00325\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00326}\doxymbox{\hyperlink{namespacereception__mesures_ab264f37ccb291efb9c7d60f24d7e1892}{00326}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_ab264f37ccb291efb9c7d60f24d7e1892}{on\_message}}(client,\ userdata,\ msg)\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00327}00327\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00328}00328\ \textcolor{stringliteral}{\ \ \ \ @brief\ Callback\ appelée\ à\ la\ réception\ d'une\ mesure\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00329}00329\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00330}00330\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00331}00331\ \textcolor{stringliteral}{\ \ \ \ @param\ userdata\ Données\ utilisateur\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00332}00332\ \textcolor{stringliteral}{\ \ \ \ @param\ msg\ Message\ MQTT\ reçu.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00333}00333\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00334}00334\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00335}00335\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00336}00336\ \ \ \ \ \ \ \ \ donnees\ =\ decoder\_payload\_json(msg.payload,\ TAILLE\_MAX\_PAYLOAD)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00337}00337\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00338}00338\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ donnees\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00339}00339\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00340}00340\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00341}00341\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Message\ reçu\ sur\ \{msg.topic\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00342}00342\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Payload\ mesure\ reçu\ pour\ mac=\{donnees.get('mac')\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00343}00343\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00344}00344\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacereception__mesures_a810404e1ba728c1b4498afd0836d5361}{inserer\_mesure}}(donnees,\ msg.topic)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00345}00345\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00346}00346\ \ \ \ \ \textcolor{keywordflow}{except}\ mysql.connector.Error\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00347}00347\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR\ BDD]\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00348}00348\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00349}00349\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00350}00350\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ \{erreur\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00351}00351\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00352}00352\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00353}\doxymbox{\hyperlink{namespacereception__mesures_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{00353}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacereception__mesures_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00354}00354\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00355}00355\ \textcolor{stringliteral}{\ \ \ \ @brief\ Point\ d'entrée\ principal\ du\ service.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00356}00356\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00357}00357\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00358}00358\ \textcolor{stringliteral}{\ \ \ \ Crée\ le\ client\ MQTT\ TLS\ avec\ la\ configuration\ commune,\ associe\ les\ callbacks,}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00359}00359\ \textcolor{stringliteral}{\ \ \ \ se\ connecte\ au\ broker\ puis\ démarre\ l'écoute\ permanente\ des\ messages\ de}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00360}00360\ \textcolor{stringliteral}{\ \ \ \ mesures\ QAI.}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00361}00361\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00362}00362\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00363}00363\ \ \ \ \ client\ =\ creer\_client\_mqtt(MQTT\_CLIENT\_ID\_MESURES)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00364}00364\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00365}00365\ \ \ \ \ client.on\_connect\ =\ on\_connect}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00366}00366\ \ \ \ \ client.on\_message\ =\ on\_message}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00367}00367\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00368}00368\ \ \ \ \ print(\textcolor{stringliteral}{"{}[DEMARRAGE]\ Réception\ des\ mesures\ QAI"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00369}00369\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Fichier\ .env\ :\ \{FICHIER\_ENV\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00370}00370\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Broker\ MQTT\ :\ \{MQTT\_BROKER\}:\{MQTT\_PORT\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00371}00371\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Topic\ écouté\ :\ \{MQTT\_TOPIC\_MESURES\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00372}00372\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Base\ MariaDB\ :\ \{MYSQL\_DATABASE\}"{}})}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00373}00373\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00374}00374\ \ \ \ \ connecter\_client\_mqtt(client)}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00375}00375\ \ \ \ \ client.loop\_forever()}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00376}00376\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00377}00377\ }
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00378}00378\ \textcolor{keywordflow}{if}\ \_\_name\_\_\ ==\ \textcolor{stringliteral}{"{}\_\_main\_\_"{}}:}
+\DoxyCodeLine{\Hypertarget{reception__mesures_8py_source_l00379}00379\ \ \ \ \ \doxymbox{\hyperlink{namespacemain}{main}}()}
+
+\end{DoxyCode}

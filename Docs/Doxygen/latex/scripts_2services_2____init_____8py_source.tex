@@ -1,0 +1,33 @@
+\doxysection{\+\_\+\+\_\+init\+\_\+\+\_\+.\+py}
+\hypertarget{scripts_2services_2____init_____8py_source}{}\label{scripts_2services_2____init_____8py_source}\index{Code/qai/scripts/services/\_\_init\_\_.py@{Code/qai/scripts/services/\_\_init\_\_.py}}
+\doxymbox{\hyperlink{scripts_2services_2____init_____8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00001}\doxymbox{\hyperlink{namespaceservices}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}@package\ services}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00002}00002\ \textcolor{stringliteral}{@brief\ Regroupe\ les\ services\ applicatifs\ du\ boitier\ QAI.}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00003}00003\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00004}00004\ \textcolor{stringliteral}{Ce\ paquet\ contient\ les\ modules\ de\ haut\ niveau\ utilises\ par\ le\ programme}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00005}00005\ \textcolor{stringliteral}{principal\ du\ boitier\ QAI.\ Les\ services\ font\ le\ lien\ entre\ les\ composants}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00006}00006\ \textcolor{stringliteral}{materiels,\ les\ parametres\ de\ configuration,\ la\ communication\ MQTT\ et\ la}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00007}00007\ \textcolor{stringliteral}{logique\ metier\ du\ projet.}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00008}00008\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00009}00009\ \textcolor{stringliteral}{Modules\ principaux\ :}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00010}00010\ \textcolor{stringliteral}{\ \ \ \ -\/\ configuration\ :\ lecture\ des\ parametres\ du\ boitier\ depuis\ le\ fichier\ .env\ ;}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00011}00011\ \textcolor{stringliteral}{\ \ \ \ -\/\ etat\ :\ gestion\ centralisee\ de\ l'etat\ courant\ du\ boitier\ et\ des\ erreurs\ ;}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00012}00012\ \textcolor{stringliteral}{\ \ \ \ -\/\ mqtt\_service\ :\ connexion\ MQTT,\ publication\ et\ reception\ des\ messages\ ;}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00013}00013\ \textcolor{stringliteral}{\ \ \ \ -\/\ mesure\_service\ :\ lecture\ du\ capteur,\ qualification\ et\ publication\ des\ mesures\ ;}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00014}00014\ \textcolor{stringliteral}{\ \ \ \ -\/\ etalonnage\_service\ :\ gestion\ de\ l'etalonnage\ du\ capteur\ SGP30.}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00015}00015\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00016}00016\ \textcolor{stringliteral}{Le\ fichier\ \_\_init\_\_.py\ permet\ a\ Python\ de\ reconnaitre\ le\ dossier\ services}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00017}00017\ \textcolor{stringliteral}{comme\ un\ paquet\ importable.\ Il\ ne\ contient\ volontairement\ pas\ d'import\ global}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00018}00018\ \textcolor{stringliteral}{afin\ d'eviter\ les\ effets\ de\ bord\ au\ demarrage,\ notamment\ l'initialisation\ trop}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00019}00019\ \textcolor{stringliteral}{tot\ du\ MQTT,\ du\ capteur\ ou\ des\ parametres\ d'environnement.}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00020}00020\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00021}00021\ \textcolor{stringliteral}{Exemple\ :}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00022}00022\ \textcolor{stringliteral}{\ \ \ \ from\ services.configuration\ import\ Parametres}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00023}00023\ \textcolor{stringliteral}{\ \ \ \ from\ services.mqtt\_service\ import\ demarrer\_mqtt}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00024}00024\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00025}00025\ \textcolor{stringliteral}{@note\ Les\ imports\ doivent\ rester\ faits\ directement\ depuis\ les\ modules\ concernes.}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00026}00026\ \textcolor{stringliteral}{@warning\ Ne\ pas\ initialiser\ ici\ les\ services\ materiels\ ou\ reseau.}}
+\DoxyCodeLine{\Hypertarget{scripts_2services_2____init_____8py_source_l00027}00027\ \textcolor{stringliteral}{"{}"{}"{}}}
+
+\end{DoxyCode}

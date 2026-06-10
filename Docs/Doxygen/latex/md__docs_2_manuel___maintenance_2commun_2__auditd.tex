@@ -1,0 +1,598 @@
+\chapter{Fiche configuration et explication du service auditd }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd}{}\label{md__docs_2_manuel___maintenance_2commun_2__auditd}\index{Fiche configuration et explication du service auditd@{Fiche configuration et explication du service auditd}}
+\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md363}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md363}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md364}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md364}
+Le service {\bfseries{auditd}} permet de mettre en place une journalisation de sécurité avancée sur un système Linux. Il sert à surveiller certaines actions sensibles, comme la modification des comptes utilisateurs, des fichiers de configuration SSH, des règles de pare-\/feu ou des services système.
+
+Dans le cadre du projet QAI, {\ttfamily auditd} permet d\textquotesingle{}améliorer la traçabilité des actions d\textquotesingle{}administration et de faciliter l\textquotesingle{}analyse en cas d\textquotesingle{}incident de sécurité.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md366}{}\doxysection{\texorpdfstring{1. Installation du service auditd}{1. Installation du service auditd}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md366}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md367}{}\doxysubsection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md367}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ auditd\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md368}{}\doxysubsection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md368}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ auditd}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{●\ auditd.service\ -\/\ Security\ Audit\ Logging\ Service}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+Le service {\ttfamily auditd} est actif et démarré automatiquement avec le système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md370}{}\doxysection{\texorpdfstring{2. Vérification de l\textquotesingle{}état d\textquotesingle{}audit}{2. Vérification de l\textquotesingle{}état d\textquotesingle{}audit}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md370}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md371}{}\doxysubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md371}
+
+\begin{DoxyCode}{0}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md372}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md372}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled\ 1}
+\DoxyCodeLine{failure\ 1}
+\DoxyCodeLine{pid\ 49091}
+\DoxyCodeLine{rate\_limit\ 0}
+\DoxyCodeLine{backlog\_limit\ 8192}
+\DoxyCodeLine{lost\ 0}
+\DoxyCodeLine{backlog\ 0}
+\DoxyCodeLine{backlog\_wait\_time\ 60000}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md373}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md373}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+enabled 1  &Le système d\textquotesingle{}audit est activé  \\
+failure 1  &En cas d\textquotesingle{}erreur, un message est envoyé dans les journaux système  \\
+pid  &Identifiant du processus auditd  \\
+backlog\+\_\+limit 8192  &Taille de la file d\textquotesingle{}attente des événements  \\
+lost 0  &Aucun événement d\textquotesingle{}audit n\textquotesingle{}a été perdu  \\
+backlog 0  &Aucun événement n\textquotesingle{}est en attente de traitement  \\
+\end{DoxyTable}
+
+
+La valeur importante est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{lost\ 0}
+
+\end{DoxyCode}
+
+
+Elle indique qu\textquotesingle{}aucun événement d\textquotesingle{}audit n\textquotesingle{}a été perdu.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md375}{}\doxysection{\texorpdfstring{3. Configuration principale du service}{3. Configuration principale du service}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md375}
+Le fichier principal de configuration est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/audit/auditd.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md376}{}\doxysubsection{\texorpdfstring{Paramètres importants observés}{Paramètres importants observés}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md376}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{write\_logs\ =\ yes}
+\DoxyCodeLine{log\_file\ =\ /var/log/audit/audit.log}
+\DoxyCodeLine{log\_format\ =\ ENRICHED}
+\DoxyCodeLine{max\_log\_file\ =\ 8}
+\DoxyCodeLine{num\_logs\ =\ 5}
+\DoxyCodeLine{max\_log\_file\_action\ =\ ROTATE}
+\DoxyCodeLine{space\_left\_action\ =\ SYSLOG}
+\DoxyCodeLine{admin\_space\_left\_action\ =\ SUSPEND}
+\DoxyCodeLine{disk\_full\_action\ =\ SUSPEND}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md377}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md377}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Explication  \\
+write\+\_\+logs = yes  &Les événements sont écrits dans un fichier de log  \\
+log\+\_\+file  &Emplacement du journal principal  \\
+log\+\_\+format = ENRICHED  &Les logs contiennent des informations enrichies  \\
+max\+\_\+log\+\_\+file = 8  &Taille maximale d\textquotesingle{}un fichier de log  \\
+num\+\_\+logs = 5  &Nombre de fichiers conservés lors de la rotation  \\
+max\+\_\+log\+\_\+file\+\_\+action = ROTATE  &Les anciens logs sont conservés par rotation  \\
+space\+\_\+left\+\_\+action = SYSLOG  &Alerte système si l\textquotesingle{}espace disque devient faible  \\
+disk\+\_\+full\+\_\+action = SUSPEND  &Suspension de l\textquotesingle{}audit si le disque est plein  \\
+\end{DoxyTable}
+
+
+Cette configuration permet de conserver les événements d\textquotesingle{}audit tout en évitant que les fichiers de log remplissent complètement le disque.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md379}{}\doxysection{\texorpdfstring{4. Fichier de règles du projet QAI}{4. Fichier de règles du projet QAI}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md379}
+Les règles spécifiques au projet sont stockées dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/audit/rules.d/e6-\/hardening.rules}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md380}{}\doxysubsection{\texorpdfstring{Contenu du fichier}{Contenu du fichier}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md380}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/w\ /etc/passwd\ -\/p\ wa\ -\/k\ identity}
+\DoxyCodeLine{-\/w\ /etc/shadow\ -\/p\ wa\ -\/k\ identity}
+\DoxyCodeLine{-\/w\ /etc/group\ -\/p\ wa\ -\/k\ identity}
+\DoxyCodeLine{}
+\DoxyCodeLine{-\/w\ /etc/sudoers\ -\/p\ wa\ -\/k\ sudoers}
+\DoxyCodeLine{}
+\DoxyCodeLine{-\/w\ /etc/ssh/sshd\_config\ -\/p\ wa\ -\/k\ sshd}
+\DoxyCodeLine{-\/w\ /etc/ssh/sshd\_config.d/\ -\/p\ wa\ -\/k\ sshd}
+\DoxyCodeLine{}
+\DoxyCodeLine{-\/w\ /etc/ufw/\ -\/p\ wa\ -\/k\ firewall}
+\DoxyCodeLine{}
+\DoxyCodeLine{-\/w\ /etc/fail2ban/\ -\/p\ wa\ -\/k\ fail2ban}
+\DoxyCodeLine{}
+\DoxyCodeLine{-\/w\ /etc/systemd/system/\ -\/p\ wa\ -\/k\ services}
+\DoxyCodeLine{}
+\DoxyCodeLine{-\/w\ /var/log/auth.log\ -\/p\ wa\ -\/k\ authlog}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md382}{}\doxysection{\texorpdfstring{5. Explication des règles d\textquotesingle{}audit}{5. Explication des règles d\textquotesingle{}audit}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md382}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md383}{}\doxysubsection{\texorpdfstring{Surveillance des comptes utilisateurs}{Surveillance des comptes utilisateurs}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md383}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/w\ /etc/passwd\ -\/p\ wa\ -\/k\ identity}
+\DoxyCodeLine{-\/w\ /etc/shadow\ -\/p\ wa\ -\/k\ identity}
+\DoxyCodeLine{-\/w\ /etc/group\ -\/p\ wa\ -\/k\ identity}
+
+\end{DoxyCode}
+
+
+Ces règles surveillent les fichiers liés aux utilisateurs et aux groupes.
+
+Elles permettent de détecter :\+
+
+
+\begin{DoxyItemize}
+\item la création d\textquotesingle{}un utilisateur ;
+\item la suppression d\textquotesingle{}un utilisateur ;
+\item la modification d\textquotesingle{}un mot de passe ;
+\item la modification d\textquotesingle{}un groupe.
+\end{DoxyItemize}
+
+Le mot-\/clé utilisé pour rechercher ces événements est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{identity}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md385}{}\doxysubsection{\texorpdfstring{Surveillance des droits sudo}{Surveillance des droits sudo}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md385}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/w\ /etc/sudoers\ -\/p\ wa\ -\/k\ sudoers}
+
+\end{DoxyCode}
+
+
+Cette règle surveille le fichier principal de configuration {\ttfamily sudo}.
+
+Elle permet de détecter une modification des droits d\textquotesingle{}administration.
+
+Le mot-\/clé de recherche est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudoers}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md387}{}\doxysubsection{\texorpdfstring{Surveillance de la configuration SSH}{Surveillance de la configuration SSH}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md387}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/w\ /etc/ssh/sshd\_config\ -\/p\ wa\ -\/k\ sshd}
+\DoxyCodeLine{-\/w\ /etc/ssh/sshd\_config.d/\ -\/p\ wa\ -\/k\ sshd}
+
+\end{DoxyCode}
+
+
+Ces règles surveillent la configuration du serveur SSH.
+
+Elles permettent de détecter une modification :\+
+
+
+\begin{DoxyItemize}
+\item du fichier principal {\ttfamily /\+etc/\+ssh/\+sshd\+\_\+config} ;
+\item des fichiers complémentaires dans {\ttfamily /\+etc/\+ssh/\+sshd\+\_\+config.d/\+}.
+\end{DoxyItemize}
+
+Le mot-\/clé de recherche est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd}
+
+\end{DoxyCode}
+
+
+Cette surveillance est importante car SSH est le service utilisé pour l\textquotesingle{}administration distante du serveur QAI.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md389}{}\doxysubsection{\texorpdfstring{Surveillance du pare-\/feu UFW}{Surveillance du pare-\/feu UFW}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md389}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/w\ /etc/ufw/\ -\/p\ wa\ -\/k\ firewall}
+
+\end{DoxyCode}
+
+
+Cette règle surveille les fichiers de configuration du pare-\/feu UFW.
+
+Elle permet de tracer les modifications des règles réseau, par exemple l\textquotesingle{}ouverture ou la suppression d\textquotesingle{}un port.
+
+Le mot-\/clé de recherche est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{firewall}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md391}{}\doxysubsection{\texorpdfstring{Surveillance de Fail2ban}{Surveillance de Fail2ban}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md391}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/w\ /etc/fail2ban/\ -\/p\ wa\ -\/k\ fail2ban}
+
+\end{DoxyCode}
+
+
+Cette règle surveille la configuration de Fail2ban.
+
+Elle permet de détecter une modification des règles de bannissement ou des paramètres de protection contre les attaques par force brute.
+
+Le mot-\/clé de recherche est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md393}{}\doxysubsection{\texorpdfstring{Surveillance des services systemd}{Surveillance des services systemd}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md393}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/w\ /etc/systemd/system/\ -\/p\ wa\ -\/k\ services}
+
+\end{DoxyCode}
+
+
+Cette règle surveille les services personnalisés du système.
+
+Elle permet de détecter une modification, une création ou une suppression de service.
+
+Le mot-\/clé de recherche est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{services}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md395}{}\doxysubsection{\texorpdfstring{Surveillance des journaux d\textquotesingle{}authentification}{Surveillance des journaux d\textquotesingle{}authentification}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md395}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/w\ /var/log/auth.log\ -\/p\ wa\ -\/k\ authlog}
+
+\end{DoxyCode}
+
+
+Cette règle surveille le journal des authentifications.
+
+Elle permet de tracer les modifications du fichier contenant les événements liés à SSH, sudo et aux ouvertures de session.
+
+Le mot-\/clé de recherche est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{authlog}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md397}{}\doxysection{\texorpdfstring{6. Chargement des règles}{6. Chargement des règles}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md397}
+Après modification des fichiers dans {\ttfamily /\+etc/\+audit/\+rules.d/\+}, les règles doivent être rechargées.\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md398}{}\doxysubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md398}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{augenrules\ -\/-\/load}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md399}{}\doxysubsection{\texorpdfstring{Redémarrage du service}{Redémarrage du service}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md399}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ auditd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md400}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md400}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled\ 1}
+\DoxyCodeLine{failure\ 1}
+\DoxyCodeLine{backlog\_limit\ 8192}
+\DoxyCodeLine{lost\ 0}
+
+\end{DoxyCode}
+
+
+Les règles sont chargées et le service continue de fonctionner normalement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md402}{}\doxysection{\texorpdfstring{7. Vérification des règles actives}{7. Vérification des règles actives}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md402}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md403}{}\doxysubsection{\texorpdfstring{Commande}{Commande}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md403}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{auditctl\ -\/l}
+
+\end{DoxyCode}
+
+
+Cette commande permet d\textquotesingle{}afficher les règles actuellement chargées par le noyau.
+
+Exemple de règles attendues :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/w\ /etc/passwd\ -\/p\ wa\ -\/k\ identity}
+\DoxyCodeLine{-\/w\ /etc/shadow\ -\/p\ wa\ -\/k\ identity}
+\DoxyCodeLine{-\/w\ /etc/group\ -\/p\ wa\ -\/k\ identity}
+\DoxyCodeLine{-\/w\ /etc/sudoers\ -\/p\ wa\ -\/k\ sudoers}
+\DoxyCodeLine{-\/w\ /etc/ssh/sshd\_config\ -\/p\ wa\ -\/k\ sshd}
+\DoxyCodeLine{-\/w\ /etc/ssh/sshd\_config.d/\ -\/p\ wa\ -\/k\ sshd}
+\DoxyCodeLine{-\/w\ /etc/ufw/\ -\/p\ wa\ -\/k\ firewall}
+\DoxyCodeLine{-\/w\ /etc/fail2ban/\ -\/p\ wa\ -\/k\ fail2ban}
+\DoxyCodeLine{-\/w\ /etc/systemd/system/\ -\/p\ wa\ -\/k\ services}
+\DoxyCodeLine{-\/w\ /var/log/auth.log\ -\/p\ wa\ -\/k\ authlog}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md405}{}\doxysection{\texorpdfstring{8. Recherche dans les événements d\textquotesingle{}audit}{8. Recherche dans les événements d\textquotesingle{}audit}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md405}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md406}{}\doxysubsection{\texorpdfstring{Rechercher les événements liés à SSH}{Rechercher les événements liés à SSH}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md406}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ausearch\ -\/k\ sshd}
+
+\end{DoxyCode}
+
+
+Cette commande affiche les événements correspondant aux modifications ou chargements de règles liés à SSH.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md408}{}\doxysubsection{\texorpdfstring{Rechercher les événements liés au pare-\/feu}{Rechercher les événements liés au pare-\/feu}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md408}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ausearch\ -\/k\ firewall}
+
+\end{DoxyCode}
+
+
+Cette commande affiche les événements liés aux règles UFW.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md410}{}\doxysubsection{\texorpdfstring{Rechercher les événements liés aux comptes utilisateurs}{Rechercher les événements liés aux comptes utilisateurs}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md410}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ausearch\ -\/k\ identity}
+
+\end{DoxyCode}
+
+
+Cette commande permet d\textquotesingle{}identifier les modifications liées aux utilisateurs, aux groupes et aux mots de passe.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md412}{}\doxysubsection{\texorpdfstring{Rechercher les événements liés aux droits sudo}{Rechercher les événements liés aux droits sudo}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md412}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ausearch\ -\/k\ sudoers}
+
+\end{DoxyCode}
+
+
+Cette commande permet de retrouver les modifications du fichier {\ttfamily /\+etc/\+sudoers}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md414}{}\doxysection{\texorpdfstring{9. Analyse des résultats observés}{9. Analyse des résultats observés}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md414}
+Des recherches ont été effectuées avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ausearch\ -\/k\ sshd}
+
+\end{DoxyCode}
+
+
+et :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ausearch\ -\/k\ firewall}
+
+\end{DoxyCode}
+
+
+Les résultats montrent des événements de type :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CONFIG\_CHANGE}
+
+\end{DoxyCode}
+
+
+Cela indique que des règles d\textquotesingle{}audit ont bien été ajoutées ou retirées lors du rechargement de la configuration.
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{op=add\_rule\ key="{}sshd"{}}
+\DoxyCodeLine{op=add\_rule\ key="{}firewall"{}}
+
+\end{DoxyCode}
+
+
+Ces événements confirment que {\ttfamily auditd} trace correctement les changements de configuration liés aux règles surveillées.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md416}{}\doxysection{\texorpdfstring{10. Intérêt pour la sécurité}{10. Intérêt pour la sécurité}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md416}
+La mise en place d\textquotesingle{}{\ttfamily auditd} permet :\+
+
+
+\begin{DoxyItemize}
+\item de tracer les modifications sensibles ;
+\item d\textquotesingle{}identifier les changements sur les fichiers critiques ;
+\item de surveiller les comptes utilisateurs ;
+\item de contrôler les modifications SSH ;
+\item de détecter les modifications du pare-\/feu ;
+\item de conserver des preuves en cas d\textquotesingle{}incident ;
+\item d\textquotesingle{}améliorer la traçabilité des actions d\textquotesingle{}administration.
+\end{DoxyItemize}
+
+Dans le projet QAI, {\ttfamily auditd} complète les autres mesures de sécurité comme :\+
+
+
+\begin{DoxyItemize}
+\item SSH durci ;
+\item UFW ;
+\item Fail2ban ;
+\item mises à jour automatiques ;
+\item journalisation système.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md418}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md418}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md419}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md419}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/audit/auditd.conf}
+\DoxyCodeLine{/etc/audit/rules.d/audit.rules}
+\DoxyCodeLine{/etc/audit/rules.d/e6-\/hardening.rules}
+\DoxyCodeLine{/var/log/audit/audit.log}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md420}{}\doxysubsection{\texorpdfstring{Commandes utiles}{Commandes utiles}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md420}
+Vérifier le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ auditd}
+
+\end{DoxyCode}
+
+
+Vérifier l\textquotesingle{}état de l\textquotesingle{}audit :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{auditctl\ -\/s}
+
+\end{DoxyCode}
+
+
+Afficher les règles actives :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{auditctl\ -\/l}
+
+\end{DoxyCode}
+
+
+Recharger les règles :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{augenrules\ -\/-\/load}
+
+\end{DoxyCode}
+
+
+Redémarrer le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ auditd}
+
+\end{DoxyCode}
+
+
+Rechercher les événements SSH :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ausearch\ -\/k\ sshd}
+
+\end{DoxyCode}
+
+
+Rechercher les événements pare-\/feu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ausearch\ -\/k\ firewall}
+
+\end{DoxyCode}
+
+
+Rechercher les événements utilisateurs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ausearch\ -\/k\ identity}
+
+\end{DoxyCode}
+
+
+Afficher un rapport général :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{aureport}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md422}{}\doxysection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2commun_2__auditd_autotoc_md422}
+Le service {\ttfamily auditd} est actif sur le serveur QAI et permet de surveiller plusieurs éléments sensibles du système. Les règles mises en place assurent la traçabilité des modifications liées aux comptes utilisateurs, à SSH, au pare-\/feu, à Fail2ban, aux services systemd et aux journaux d\textquotesingle{}authentification.
+
+Cette configuration améliore la capacité d\textquotesingle{}audit du serveur et permet de disposer d\textquotesingle{}éléments exploitables en cas d\textquotesingle{}incident de sécurité. 

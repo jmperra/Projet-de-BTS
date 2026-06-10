@@ -1,0 +1,1309 @@
+\chapter{Procédure de test d’intégration global }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t}\index{Procédure de test d’intégration global@{Procédure de test d’intégration global}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3142}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3142}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3143}{}\doxysection{\texorpdfstring{T03 — Lancement d’une campagne de mesure par test bas niveau Maria\+DB /\+ MQTT}{T03 — Lancement d’une campagne de mesure par test bas niveau Maria\+DB /\+ MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3143}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3145}{}\doxysection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3145}
+Vérifier le parcours complet de lancement d’une campagne de mesure QAI, sans utiliser directement l’interface Node-\/\+RED.
+
+Ce test reproduit en bas niveau les actions normalement réalisées par l’interface de supervision :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB\ →\ MQTT\ →\ Boîtier\ QAI\ →\ Mesures\ MQTT\ →\ Services\ Python\ →\ MariaDB}
+
+\end{DoxyCode}
+
+
+Le test doit confirmer que :\+
+
+
+\begin{DoxyItemize}
+\item une campagne active existe en base ;
+\item une pièce est associée à cette campagne ;
+\item le boîtier est associé à cette pièce ;
+\item la configuration MQTT est envoyée au boîtier ;
+\item la commande {\ttfamily START} est envoyée au boîtier ;
+\item le boîtier passe en mesure active ;
+\item le boîtier publie des mesures ;
+\item les mesures sont reçues et enregistrées dans Maria\+DB.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3147}{}\doxysection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3147}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3148}{}\doxysubsection{\texorpdfstring{2.\+1 Infrastructure serveur}{2.\+1 Infrastructure serveur}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3148}
+La VM de monitoring doit être démarrée avec :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}État attendu  \\
+Maria\+DB  &actif  \\
+Mosquitto  &actif  \\
+qaimonitor-\/annonces.\+service  &actif  \\
+qaimonitor-\/status.\+service  &actif  \\
+qaimonitor-\/mesures.\+service  &actif  \\
+\end{DoxyTable}
+
+
+Commandes de vérification possibles :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/annonces.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/status.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3150}{}\doxysubsection{\texorpdfstring{2.\+2 Boîtier QAI}{2.\+2 Boîtier QAI}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3150}
+Le boîtier doit :\+
+
+
+\begin{DoxyItemize}
+\item être démarré ;
+\item être connecté au réseau ;
+\item être connecté au broker MQTT TLS ;
+\item publier son annonce ;
+\item publier son status ;
+\item être présent dans la table {\ttfamily boitier\+\_\+qai} ;
+\item disposer d’un capteur SGP30 fonctionnel ;
+\item être associé à une pièce ou prêt à l’être.
+\end{DoxyItemize}
+
+Commande de vérification côté boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3152}{}\doxysection{\texorpdfstring{3. Matériel nécessaire}{3. Matériel nécessaire}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3152}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Matériel  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Quantité  \\
+Raspberry Pi QAI  &1  \\
+Capteur Grove SGP30  &1  \\
+VM Debian monitoring  &1  \\
+Broker Mosquitto TLS  &1  \\
+Base Maria\+DB {\ttfamily qai\+\_\+db}  &1  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3154}{}\doxysection{\texorpdfstring{4. Données du test}{4. Données du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3154}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur utilisée  \\
+MAC Wi-\/\+Fi du boîtier  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+MAC topic MQTT  &{\ttfamily D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+Hostname  &{\ttfamily qai}  \\
+IP observée  &{\ttfamily 192.\+168.\+70.\+13}  \\
+Base de données  &{\ttfamily qai\+\_\+db}  \\
+Topic configuration  &{\ttfamily qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+config}  \\
+Topic commande  &{\ttfamily qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+cmd}  \\
+Topic status  &{\ttfamily qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+status}  \\
+Topic mesures  &{\ttfamily qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3156}{}\doxysection{\texorpdfstring{5. Procédure de test}{5. Procédure de test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3156}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3158}{}\doxysubsection{\texorpdfstring{Étape 1 — Vérification ou création d’une campagne active}{Étape 1 — Vérification ou création d’une campagne active}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3158}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3159}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3159}
+Se connecter à Maria\+DB sur la VM de monitoring.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mysql\ qai\_db}
+
+\end{DoxyCode}
+
+
+Lister les campagnes existantes :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ id\_campagne,}
+\DoxyCodeLine{\ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ ville,}
+\DoxyCodeLine{\ \ \ \ date\_debut,}
+\DoxyCodeLine{\ \ \ \ date\_fin,}
+\DoxyCodeLine{\ \ \ \ frequence\_echantillonnage,}
+\DoxyCodeLine{\ \ \ \ seuil\_bas\_co2,}
+\DoxyCodeLine{\ \ \ \ seuil\_haut\_co2,}
+\DoxyCodeLine{\ \ \ \ active}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ campagne\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ id\_campagne\ DESC;}
+
+\end{DoxyCode}
+
+
+Si aucune campagne adaptée n’est active, activer une campagne existante :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{UPDATE}\ campagne\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{SET}\ active\ =\ \textcolor{stringliteral}{1}}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ id\_campagne\ =\ <ID\_CAMPAGNE>;}
+
+\end{DoxyCode}
+
+
+Ou création d\textquotesingle{}une campagne de test :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{INSERT}\ \textcolor{keyword}{INTO}\ campagne\_mesure}
+\DoxyCodeLine{(}
+\DoxyCodeLine{\ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ adresse,}
+\DoxyCodeLine{\ \ \ \ code\_postal,}
+\DoxyCodeLine{\ \ \ \ ville,}
+\DoxyCodeLine{\ \ \ \ date\_debut,}
+\DoxyCodeLine{\ \ \ \ date\_fin,}
+\DoxyCodeLine{\ \ \ \ frequence\_echantillonnage,}
+\DoxyCodeLine{\ \ \ \ seuil\_bas\_co2,}
+\DoxyCodeLine{\ \ \ \ seuil\_haut\_co2,}
+\DoxyCodeLine{\ \ \ \ active}
+\DoxyCodeLine{)}
+\DoxyCodeLine{\textcolor{keyword}{VALUES}}
+\DoxyCodeLine{(}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{'Campagne\ test\ intégration\ T03'},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{'Adresse\ de\ test'},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{'00000'},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{'Ville\ test'},}
+\DoxyCodeLine{\ \ \ \ NOW(),}
+\DoxyCodeLine{\ \ \ \ DATE\_ADD(NOW(),\ \textcolor{keyword}{INTERVAL}\ \textcolor{stringliteral}{1}\ \textcolor{keyword}{DAY}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{10},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{600},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{800},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{1}}
+\DoxyCodeLine{);}
+
+\end{DoxyCode}
+
+
+Récupérer l’identifiant de campagne à utiliser :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ id\_campagne,}
+\DoxyCodeLine{\ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ frequence\_echantillonnage,}
+\DoxyCodeLine{\ \ \ \ seuil\_bas\_co2,}
+\DoxyCodeLine{\ \ \ \ seuil\_haut\_co2,}
+\DoxyCodeLine{\ \ \ \ active}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ campagne\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ active\ =\ \textcolor{stringliteral}{1}}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ id\_campagne\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{1};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3161}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3161}
+Une campagne active existe dans {\ttfamily campagne\+\_\+mesure}.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+{\ttfamily id\+\_\+campagne}  &valeur non nulle  \\
+{\ttfamily active}  &{\ttfamily 1}  \\
+{\ttfamily frequence\+\_\+echantillonnage}  &valeur positive  \\
+{\ttfamily seuil\+\_\+bas\+\_\+co2}  &valeur positive  \\
+{\ttfamily seuil\+\_\+haut\+\_\+co2}  &supérieur au seuil bas  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3163}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3163}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ id\_campagne,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ ville,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ date\_debut,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ date\_fin,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ frequence\_echantillonnage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ seuil\_bas\_co2,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ seuil\_haut\_co2,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ active}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ campagne\_mesure}
+\DoxyCodeLine{\ \ \ \ -\/>\ ORDER\ BY\ id\_campagne\ DESC;}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ id\_campagne\ |\ nom\ \ \ \ \ \ \ \ \ \ \ |\ ville\ \ \ \ \ \ \ \ \ \ |\ date\_debut\ \ \ \ \ \ \ \ \ \ |\ date\_fin\ \ \ \ \ \ \ \ \ \ \ \ |\ frequence\_echantillonnage\ |\ seuil\_bas\_co2\ |\ seuil\_haut\_co2\ |\ active\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ \ \ \ \ |\ Vinght\ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/15\ 00:00:00\ |\ 2026-\/05-\/15\ 00:00:00\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 10\ |\ \ \ \ \ \ \ \ \ \ \ 600\ |\ \ \ \ \ \ \ \ \ \ \ \ 800\ |\ \ \ \ \ \ 0\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ 6\ |\ campagnbe\ 10\ \ |\ qsdfg\ \ \ \ \ \ \ \ \ \ |\ 2026-\/04-\/30\ 00:00:00\ |\ 2026-\/05-\/15\ 00:00:00\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 10\ |\ \ \ \ \ \ \ \ \ \ \ 600\ |\ \ \ \ \ \ \ \ \ \ \ \ 800\ |\ \ \ \ \ \ 1\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ 5\ |\ Campagne\ test\ |\ Ville\ test\ \ \ \ \ |\ 2026-\/05-\/10\ 14:47:25\ |\ NULL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 10\ |\ \ \ \ \ \ \ \ \ \ 1000\ |\ \ \ \ \ \ \ \ \ \ \ 1700\ |\ \ \ \ \ \ 1\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ 4\ |\ campagne\ 4\ \ \ \ |\ Lyon\ \ \ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/08\ 00:00:00\ |\ 2026-\/05-\/24\ 00:00:00\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 30\ |\ \ \ \ \ \ \ \ \ \ \ 600\ |\ \ \ \ \ \ \ \ \ \ \ \ 800\ |\ \ \ \ \ \ 0\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ 3\ |\ campagne\ 3\ \ \ \ |\ Chazay\ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/21\ 00:00:00\ |\ 2026-\/05-\/07\ 00:00:00\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 30\ |\ \ \ \ \ \ \ \ \ \ \ 600\ |\ \ \ \ \ \ \ \ \ \ \ \ 800\ |\ \ \ \ \ \ 0\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ 2\ |\ campagne\ 2\ \ \ \ |\ surzur\ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/10\ 00:00:00\ |\ 2026-\/05-\/10\ 00:00:00\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 30\ |\ \ \ \ \ \ \ \ \ \ \ 600\ |\ \ \ \ \ \ \ \ \ \ \ \ 800\ |\ \ \ \ \ \ 0\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ 1\ |\ Campagne\ 1\ \ \ \ |\ Le\ Port\ en\ Mer\ |\ 2026-\/05-\/12\ 00:00:00\ |\ 2026-\/05-\/22\ 00:00:00\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 30\ |\ \ \ \ \ \ \ \ \ \ \ 600\ |\ \ \ \ \ \ \ \ \ \ \ \ 800\ |\ \ \ \ \ \ 1\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{7\ rows\ in\ set\ (0,001\ sec)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3165}{}\doxysubsection{\texorpdfstring{Conclusion étape 1}{Conclusion étape 1}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3165}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Des\ campagnes\ sont\ disponibles.,\ sélactionons\ la\ n°7}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3167}{}\doxysubsection{\texorpdfstring{Étape 2 — Association d’une pièce au boîtier}{Étape 2 — Association d’une pièce au boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3167}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3168}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3168}
+Lister les pièces de la campagne retenue :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ id\_piece,}
+\DoxyCodeLine{\ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ batiment,}
+\DoxyCodeLine{\ \ \ \ etage,}
+\DoxyCodeLine{\ \ \ \ mac\_wifi\_boitier}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ piece}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ id\_campagne\ =\ <ID\_CAMPAGNE>}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ id\_piece;}
+
+\end{DoxyCode}
+
+
+Si aucune pièce n’existe, créer une pièce de test :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{INSERT}\ \textcolor{keyword}{INTO}\ piece}
+\DoxyCodeLine{(}
+\DoxyCodeLine{\ \ \ \ id\_campagne,}
+\DoxyCodeLine{\ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ batiment,}
+\DoxyCodeLine{\ \ \ \ etage,}
+\DoxyCodeLine{\ \ \ \ description}
+\DoxyCodeLine{)}
+\DoxyCodeLine{\textcolor{keyword}{VALUES}}
+\DoxyCodeLine{(}
+\DoxyCodeLine{\ \ \ \ <ID\_CAMPAGNE>,}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{'Pièce\ test\ T03'},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{'Bâtiment\ test'},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{'RDC'},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{'Pièce\ utilisée\ pour\ le\ test\ T03'}}
+\DoxyCodeLine{);}
+
+\end{DoxyCode}
+
+
+Récupérer l’identifiant de pièce :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ id\_piece,}
+\DoxyCodeLine{\ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ mac\_wifi\_boitier}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ piece}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ id\_campagne\ =\ <ID\_CAMPAGNE>}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ id\_piece\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{1};}
+
+\end{DoxyCode}
+
+
+Désappairer d’abord le boîtier d’une éventuelle ancienne pièce :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{UPDATE}\ piece}
+\DoxyCodeLine{\textcolor{keyword}{SET}\ mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{NULL}}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+Associer ensuite le boîtier à la pièce choisie :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{UPDATE}\ piece}
+\DoxyCodeLine{\textcolor{keyword}{SET}\ mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'}}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ id\_piece\ =\ <ID\_PIECE>;}
+
+\end{DoxyCode}
+
+
+Vérifier l’association :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ p.id\_piece,}
+\DoxyCodeLine{\ \ \ \ p.nom\ \textcolor{keyword}{AS}\ piece,}
+\DoxyCodeLine{\ \ \ \ p.mac\_wifi\_boitier,}
+\DoxyCodeLine{\ \ \ \ b.hostname,}
+\DoxyCodeLine{\ \ \ \ b.ip,}
+\DoxyCodeLine{\ \ \ \ b.etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ b.status\_mesure,}
+\DoxyCodeLine{\ \ \ \ c.id\_campagne,}
+\DoxyCodeLine{\ \ \ \ c.nom\ \textcolor{keyword}{AS}\ campagne,}
+\DoxyCodeLine{\ \ \ \ c.active}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ piece\ p}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ boitier\_qai\ b\ \textcolor{keyword}{ON}\ b.mac\_wifi\ =\ p.mac\_wifi\_boitier}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ campagne\_mesure\ c\ \textcolor{keyword}{ON}\ c.id\_campagne\ =\ p.id\_campagne}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3170}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3170}
+Le boîtier est associé à une pièce appartenant à une campagne active.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+{\ttfamily p.\+mac\+\_\+wifi\+\_\+boitier}  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+{\ttfamily c.\+active}  &{\ttfamily 1}  \\
+{\ttfamily b.\+etat\+\_\+connexion}  &{\ttfamily connecte\+\_\+mqtt}  \\
+{\ttfamily b.\+status\+\_\+mesure}  &{\ttfamily stop} ou état courant cohérent  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3172}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3172}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ id\_piece,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ batiment,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ etage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ mac\_wifi\_boitier}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ piece}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ id\_campagne\ =\ <ID\_CAMPAGNE>}
+\DoxyCodeLine{\ \ \ \ -\/>\ ORDER\ BY\ id\_piece;}
+\DoxyCodeLine{ERROR\ 1064\ (42000):\ You\ have\ an\ error\ in\ your\ SQL\ syntax;\ check\ the\ manual\ that\ corresponds\ to\ your\ MariaDB\ server\ version\ for\ the\ right\ syntax\ to\ use\ near\ '<ID\_CAMPAGNE>}
+\DoxyCodeLine{ORDER\ BY\ id\_piece'\ at\ line\ 8}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ id\_piece,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ batiment,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ etage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ mac\_wifi\_boitier}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ piece}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ id\_campagne\ =7}
+\DoxyCodeLine{\ \ \ \ -\/>\ ORDER\ BY\ id\_piece;}
+\DoxyCodeLine{Empty\ set\ (0,001\ sec)}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{création\ d'une\ pièce}
+\DoxyCodeLine{}
+\DoxyCodeLine{INSERT\ INTO\ piece}
+\DoxyCodeLine{(}
+\DoxyCodeLine{\ \ \ \ id\_campagne,}
+\DoxyCodeLine{\ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ batiment,}
+\DoxyCodeLine{\ \ \ \ etage,}
+\DoxyCodeLine{\ \ \ \ description}
+\DoxyCodeLine{)}
+\DoxyCodeLine{VALUES}
+\DoxyCodeLine{(}
+\DoxyCodeLine{\ \ \ \ 7,}
+\DoxyCodeLine{\ \ \ \ 'Pièce\ test\ T03',}
+\DoxyCodeLine{\ \ \ \ 'Bâtiment\ test',}
+\DoxyCodeLine{\ \ \ \ 'RDC',}
+\DoxyCodeLine{\ \ \ \ 'Pièce\ utilisée\ pour\ le\ test\ T03'}
+\DoxyCodeLine{);}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ id\_piece,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ mac\_wifi\_boitier}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ piece}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ id\_campagne\ =\ 7}
+\DoxyCodeLine{\ \ \ \ -\/>\ ORDER\ BY\ id\_piece\ DESC}
+\DoxyCodeLine{\ \ \ \ -\/>\ LIMIT\ 1;}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ id\_piece\ |\ nom\ \ \ \ \ \ \ \ \ \ \ \ \ |\ mac\_wifi\_boitier\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ NULL\ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{1\ row\ in\ set\ (0,001\ sec)}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ UPDATE\ piece}
+\DoxyCodeLine{\ \ \ \ -\/>\ SET\ mac\_wifi\_boitier\ =\ NULL}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ mac\_wifi\_boitier\ =\ 'D8:3A:DD:DD:16:44';}
+\DoxyCodeLine{Query\ OK,\ 1\ row\ affected\ (0,010\ sec)}
+\DoxyCodeLine{Rows\ matched:\ 1\ \ Changed:\ 1\ \ Warnings:\ 0}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ UPDATE\ piece}
+\DoxyCodeLine{\ \ \ \ -\/>\ SET\ mac\_wifi\_boitier\ =\ 'D8:3A:DD:DD:16:44'}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ id\_piece\ =\ 5;}
+\DoxyCodeLine{Query\ OK,\ 1\ row\ affected\ (0,012\ sec)}
+\DoxyCodeLine{Rows\ matched:\ 1\ \ Changed:\ 1\ \ Warnings:\ 0}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ p.id\_piece,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ p.nom\ AS\ piece,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ p.mac\_wifi\_boitier,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ b.hostname,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ b.ip,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ b.etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ b.status\_mesure,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ c.id\_campagne,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ c.nom\ AS\ campagne,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ c.active}
+\DoxyCodeLine{R\ JOIN\ boitier\_qai\ b\ ON\ b.mac\_wifi\ =\ p.mac\_wifi\_boitier}
+\DoxyCodeLine{INNER\ JOIN\ campagne\_mesu\ \ \ \ -\/>\ FROM\ piece\ p}
+\DoxyCodeLine{\ \ \ \ -\/>\ INNER\ JOIN\ boitier\_qai\ b\ ON\ b.mac\_wifi\ =\ p.mac\_wifi\_boitier}
+\DoxyCodeLine{\ \ \ \ -\/>\ INNER\ JOIN\ campagne\_mesure\ c\ ON\ c.id\_campagne\ =\ p.id\_campagne}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ p.mac\_wifi\_boitier\ =\ 'D8:3A:DD:DD:16:44';}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ id\_piece\ |\ piece\ \ \ \ \ \ \ \ \ \ \ |\ mac\_wifi\_boitier\ \ |\ hostname\ |\ ip\ \ \ \ \ \ \ \ \ \ \ \ |\ etat\_connexion\ |\ status\_mesure\ |\ id\_campagne\ |\ campagne\ \ |\ active\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ qai\ \ \ \ \ \ |\ 192.168.70.13\ |\ connecte\_mqtt\ \ |\ stop\ \ \ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |\ \ \ \ \ \ 0\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{1\ row\ in\ set\ (0,001\ sec)}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{La\ campagne\ n'est\ pas\ activé,\ je\ l'active\ manuellement}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ UPDATE\ campagne\_mesure}
+\DoxyCodeLine{\ \ \ \ -\/>\ SET\ active\ =\ 1}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ id\_campagne\ =\ 7;}
+\DoxyCodeLine{Query\ OK,\ 1\ row\ affected\ (0,012\ sec)}
+\DoxyCodeLine{Rows\ matched:\ 1\ \ Changed:\ 1\ \ Warnings:\ 0}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT\ id\_campagne,\ nom,\ frequence\_echantillonnage,\ seuil\_bas\_co2,\ seuil\_haut\_co2,\ active}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ campagne\_mesure}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ id\_campagne\ =\ 7;}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ id\_campagne\ |\ nom\ \ \ \ \ \ \ |\ frequence\_echantillonnage\ |\ seuil\_bas\_co2\ |\ seuil\_haut\_co2\ |\ active\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 10\ |\ \ \ \ \ \ \ \ \ \ \ 600\ |\ \ \ \ \ \ \ \ \ \ \ \ 800\ |\ \ \ \ \ \ 1\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{1\ row\ in\ set\ (0,001\ sec)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3174}{}\doxysubsection{\texorpdfstring{Conclusion étape 2}{Conclusion étape 2}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3174}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Résultat\ étape\ 2\ :\ OK;\ campagne\ active\ avec\ une\ piece\ et\ un\ boitié\ appairé}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3176}{}\doxysubsection{\texorpdfstring{Étape 3 — Écoute du topic de configuration MQTT}{Étape 3 — Écoute du topic de configuration MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3176}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3177}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3177}
+Sur la VM de monitoring, ouvrir un terminal pour observer la configuration envoyée au boîtier.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+Garder ce terminal ouvert.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3179}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3179}
+Le terminal doit recevoir un message sur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config}
+
+\end{DoxyCode}
+
+
+avec un payload JSON contenant au minimum :\+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily campagne\+\_\+id} ;
+\item {\ttfamily active} ;
+\item {\ttfamily frequence\+\_\+echantillonnage} ;
+\item {\ttfamily seuil\+\_\+bas\+\_\+co2} ;
+\item {\ttfamily seuil\+\_\+haut\+\_\+co2}.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3181}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3181}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#\ mosquitto\_sub\ -\/h\ vmmonitoring.eryann.lan\ -\/p\ 8883\ -\/u\ serveur\_qai\ -\/P\ 'JuwLJ\%;\_4\%UDr'\ -\/-\/cafile\ /etc/mosquitto/certs/server.crt\ -\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status"{}\ -\/v}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:00:51.701689+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}AIR\_MOYEN"{}]\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3183}{}\doxysubsection{\texorpdfstring{Conclusion étape 3}{Conclusion étape 3}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3183}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Le\ boîtier\ est\ en\ mesure\ active\ sur\ la\ campagne\ 7.}
+\DoxyCodeLine{La\ LED\ orange\ fixe\ est\ cohérente\ avec\ AIR\_MOYEN.}
+\DoxyCodeLine{}
+\DoxyCodeLine{Etape\ 3\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3185}{}\doxysubsection{\texorpdfstring{Étape 4 — Envoi de la configuration MQTT au boîtier}{Étape 4 — Envoi de la configuration MQTT au boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3185}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3186}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3186}
+Dans un autre terminal sur la VM, publier la configuration MQTT.
+
+Adapter {\ttfamily \texorpdfstring{$<$}{<}ID\+\_\+\+CAMPAGNE\texorpdfstring{$>$}{>}}, {\ttfamily \texorpdfstring{$<$}{<}FREQUENCE\texorpdfstring{$>$}{>}}, {\ttfamily \texorpdfstring{$<$}{<}SEUIL\+\_\+\+BAS\texorpdfstring{$>$}{>}} et {\ttfamily \texorpdfstring{$<$}{<}SEUIL\+\_\+\+HAUT\texorpdfstring{$>$}{>}} avec les valeurs de la campagne retenue.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}campagne\_id"{}:<ID\_CAMPAGNE>,"{}active"{}:true,"{}frequence\_echantillonnage"{}:<FREQUENCE>,"{}seuil\_bas\_co2"{}:<SEUIL\_BAS>,"{}seuil\_haut\_co2"{}:<SEUIL\_HAUT>\}'}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}campagne\_id"{}:6,"{}active"{}:true,"{}frequence\_echantillonnage"{}:10,"{}seuil\_bas\_co2"{}:600,"{}seuil\_haut\_co2"{}:800\}'}
+
+\end{DoxyCode}
+
+
+Observer les logs du boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3188}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3188}
+Côté MQTT, le message est visible sur le topic de configuration.
+
+Côté boîtier, les logs affichent :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config}
+\DoxyCodeLine{[CONFIG]\ Configuration\ appliquée}
+
+\end{DoxyCode}
+
+
+Le status suivant doit indiquer :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{"{}campagne\_active"{}:\ true,}
+\DoxyCodeLine{"{}campagne\_id"{}:\ <ID\_CAMPAGNE>}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3190}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3190}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasse'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}campagne\_id"{}:7,"{}active"{}:true,"{}frequence\_echantillonnage"{}:10,"{}seuil\_bas\_co2"{}:600,"{}seuil\_haut\_co2"{}:800\}'}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasee'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}commande"{}:"{}START"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:5,"{}id\_campagne"{}:7\}'}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 18:13:26\ qai\ python[8227]:\ [MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config}
+\DoxyCodeLine{May\ 15\ 18:13:26\ qai\ python[8227]:\ [CONFIG]\ Configuration\ appliquée}
+\DoxyCodeLine{May\ 15\ 18:13:26\ qai\ python[8227]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:13:26.960424+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{May\ 15\ 18:13:35\ qai\ python[8227]:\ [MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd}
+\DoxyCodeLine{May\ 15\ 18:13:35\ qai\ python[8227]:\ [MESURE]\ Mesures\ activées}
+\DoxyCodeLine{May\ 15\ 18:13:35\ qai\ python[8227]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:13:35.151992+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ []\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3192}{}\doxysubsection{\texorpdfstring{Conclusion étape 4}{Conclusion étape 4}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3192}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{La\ commande\ START\ est\ reçue\ et\ le\ boîtier\ passe\ bien\ en\ mesure\ active.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3194}{}\doxysubsection{\texorpdfstring{Étape 5 — Écoute du topic de commande MQTT}{Étape 5 — Écoute du topic de commande MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3194}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3195}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3195}
+Sur la VM de monitoring, ouvrir un terminal pour observer la commande envoyée au boîtier.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ boitier\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'Mot\ de\ passe'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}commande"{}:"{}START"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:5,"{}id\_campagne"{}:7\}'}
+
+\end{DoxyCode}
+
+
+Garder ce terminal ouvert.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3197}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3197}
+Le terminal doit recevoir un message sur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd}
+
+\end{DoxyCode}
+
+
+avec une commande {\ttfamily START}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3199}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3199}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{root@qai:/home/adminmonitor\#\ mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ boitier\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'mV\_HH7g\&J;azA'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd\ \{"{}commande"{}:"{}STOP"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:5,"{}id\_campagne"{}:7\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'JuwLJ\%;\_4\%UDr'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}commande"{}:"{}STOP"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:5,"{}id\_campagne"{}:7\}'}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'JuwLJ\%;\_4\%UDr'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}commande"{}:"{}START"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:5,"{}id\_campagne"{}:7\}'}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{root@qai:/home/adminmonitor\#\ mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ boitier\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'mV\_HH7g\&J;azA'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd\ \{"{}commande"{}:"{}STOP"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:5,"{}id\_campagne"{}:7\}}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd\ \{"{}commande"{}:"{}START"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:5,"{}id\_campagne"{}:7\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3201}{}\doxysubsection{\texorpdfstring{Conclusion étape 5}{Conclusion étape 5}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3201}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Les\ commandes\ apparaissent\ bien\ dans\ le\ topic\ en\ réception\ avec\ le\ compte\ du\ boitier.}
+\DoxyCodeLine{}
+\DoxyCodeLine{Etape\ 5\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3203}{}\doxysubsection{\texorpdfstring{Étape 6 — Envoi de la commande START}{Étape 6 — Envoi de la commande START}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3203}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3204}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3204}
+Publier une commande {\ttfamily START} vers le boîtier.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}commande"{}:"{}START"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:<ID\_PIECE>,"{}id\_campagne"{}:<ID\_CAMPAGNE>\}'}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}commande"{}:"{}START"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:1,"{}id\_campagne"{}:6\}'}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3206}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3206}
+Le boîtier reçoit la commande et active les mesures.
+
+Logs attendus côté boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd}
+\DoxyCodeLine{[MESURE]\ Mesures\ activées}
+
+\end{DoxyCode}
+
+
+Le status MQTT doit ensuite contenir :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{"{}status\_mesure"{}:\ "{}start"{},}
+\DoxyCodeLine{"{}campagne\_active"{}:\ true,}
+\DoxyCodeLine{"{}mesure\_active"{}:\ true}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3208}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3208}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#\ mosquitto\_pub\ -\/h\ vmmonitoring.eryann.lan\ -\/p\ 8883\ -\/u\ serveur\_qai\ -\/P\ 'Mot\ de\ passe'\ -\/-\/cafile\ /etc/mosquitto/certs/server.crt\ -\/t\ "{}qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd"{}\ -\/m\ '\{"{}commande"{}:"{}START"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}id\_piece"{}:5,"{}id\_campagne"{}:7\}'}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 18:27:49\ qai\ python[8227]:\ [MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd}
+\DoxyCodeLine{May\ 15\ 18:27:49\ qai\ python[8227]:\ [MESURE]\ Mesures\ activées}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3210}{}\doxysubsection{\texorpdfstring{Conclusion étape 6}{Conclusion étape 6}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3210}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Commandes\ START\ bien\ reçue\ et\ observé\ sur\ le\ log.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3212}{}\doxysubsection{\texorpdfstring{Étape 7 — Observation du status MQTT du boîtier}{Étape 7 — Observation du status MQTT du boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3212}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3213}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3213}
+Écouter le status MQTT du boîtier.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/+/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3215}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3215}
+Recevoir un status similaire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},}
+\DoxyCodeLine{\ \ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},}
+\DoxyCodeLine{\ \ "{}hostname"{}:\ "{}qai"{},}
+\DoxyCodeLine{\ \ "{}mqtt\_connecte"{}:\ true,}
+\DoxyCodeLine{\ \ "{}status\_mesure"{}:\ "{}start"{},}
+\DoxyCodeLine{\ \ "{}campagne\_active"{}:\ true,}
+\DoxyCodeLine{\ \ "{}mesure\_active"{}:\ true,}
+\DoxyCodeLine{\ \ "{}campagne\_id"{}:\ 6,}
+\DoxyCodeLine{\ \ "{}erreurs\_actives"{}:\ \{\}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3217}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3217}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\string^Croot@vmmonitoring:/home/adminmonitormosquitto\_sub\ \(\backslash\)\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasse'}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/+/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:33:36.776432+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}MESURE\_OK"{}]\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3219}{}\doxysubsection{\texorpdfstring{Conclusion étape 7}{Conclusion étape 7}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3219}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Résultat\ étape\ 7\ :\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3221}{}\doxysubsection{\texorpdfstring{Étape 8 — Observation des mesures MQTT}{Étape 8 — Observation des mesures MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3221}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3222}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3222}
+Écouter les mesures publiées par le boîtier.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+Il est aussi possible d’écouter toutes les mesures :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/+"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3224}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3224}
+Recevoir des messages JSON de mesure similaires :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}timestamp"{}:\ "{}2026-\/05-\/15T15:17:54.544920+00:00"{},}
+\DoxyCodeLine{\ \ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},}
+\DoxyCodeLine{\ \ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},}
+\DoxyCodeLine{\ \ "{}campagne\_id"{}:\ 6,}
+\DoxyCodeLine{\ \ "{}co2"{}:\ 607,}
+\DoxyCodeLine{\ \ "{}tvoc"{}:\ 419}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Les valeurs attendues :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+{\ttfamily mac}  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+{\ttfamily mac\+\_\+topic}  &{\ttfamily D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+{\ttfamily campagne\+\_\+id}  &identifiant de campagne retenu  \\
+{\ttfamily co2}  &valeur numérique  \\
+{\ttfamily tvoc}  &valeur numérique  \\
+{\ttfamily timestamp}  &date récente  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3226}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3226}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{idem\ étape\ 6}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3228}{}\doxysubsection{\texorpdfstring{Conclusion étape 8}{Conclusion étape 8}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3228}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{JSON\ reçu}
+\DoxyCodeLine{}
+\DoxyCodeLine{Etape\ 8\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3230}{}\doxysubsection{\texorpdfstring{Étape 9 — Vérification de l’enregistrement des mesures dans Maria\+DB}{Étape 9 — Vérification de l’enregistrement des mesures dans Maria\+DB}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3230}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3231}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3231}
+Vérifier que les mesures sont insérées dans la table {\ttfamily mesure}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ m.id\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.co2,}
+\DoxyCodeLine{\ \ \ \ m.tvoc,}
+\DoxyCodeLine{\ \ \ \ m.qualite\_air,}
+\DoxyCodeLine{\ \ \ \ m.id\_piece,}
+\DoxyCodeLine{\ \ \ \ p.nom\ \textcolor{keyword}{AS}\ piece,}
+\DoxyCodeLine{\ \ \ \ p.mac\_wifi\_boitier,}
+\DoxyCodeLine{\ \ \ \ c.id\_campagne,}
+\DoxyCodeLine{\ \ \ \ c.nom\ \textcolor{keyword}{AS}\ campagne}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure\ m}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ piece\ p\ \textcolor{keyword}{ON}\ p.id\_piece\ =\ m.id\_piece}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ campagne\_mesure\ c\ \textcolor{keyword}{ON}\ c.id\_campagne\ =\ p.id\_campagne}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'}}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ m.timestamp\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{10};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3233}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3233}
+Des mesures récentes doivent apparaître en base.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+{\ttfamily co2}  &valeur numérique récente  \\
+{\ttfamily tvoc}  &valeur numérique récente  \\
+{\ttfamily qualite\+\_\+air}  &valeur calculée  \\
+{\ttfamily id\+\_\+piece}  &pièce associée au boîtier  \\
+{\ttfamily mac\+\_\+wifi\+\_\+boitier}  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+{\ttfamily id\+\_\+campagne}  &campagne retenue  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3235}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3235}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ m.id\_mesure,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ m.timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ m.co2,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ m.tvoc,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ m.qualite\_air,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ m.id\_piece,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ p.nom\ AS\ piece,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ p.mac\_wifi\_boitier,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ c.id\_campagne,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ c.nom\ AS\ campagne}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ mesure\ m}
+\DoxyCodeLine{\ \ \ \ -\/>\ INNER\ JOIN\ piece\ p\ ON\ p.id\_piece\ =\ m.id\_piece}
+\DoxyCodeLine{\ \ \ \ -\/>\ INNER\ JOIN\ campagne\_mesure\ c\ ON\ c.id\_campagne\ =\ p.id\_campagne}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ p.mac\_wifi\_boitier\ =\ 'D8:3A:DD:DD:16:44'}
+\DoxyCodeLine{\ \ \ \ -\/>\ ORDER\ BY\ m.timestamp\_mesure\ DESC}
+\DoxyCodeLine{\ \ \ \ -\/>\ LIMIT\ 10;}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ id\_mesure\ |\ timestamp\_mesure\ \ \ \ |\ co2\ |\ tvoc\ |\ qualite\_air\ |\ id\_piece\ |\ piece\ \ \ \ \ \ \ \ \ \ \ |\ mac\_wifi\_boitier\ \ |\ id\_campagne\ |\ campagne\ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ \ \ \ \ 4021\ |\ 2026-\/05-\/15\ 16:36:10\ |\ 531\ |\ \ 180\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4020\ |\ 2026-\/05-\/15\ 16:36:00\ |\ 531\ |\ \ 183\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4019\ |\ 2026-\/05-\/15\ 16:35:50\ |\ 546\ |\ \ 182\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4018\ |\ 2026-\/05-\/15\ 16:35:39\ |\ 533\ |\ \ 185\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4017\ |\ 2026-\/05-\/15\ 16:35:29\ |\ 528\ |\ \ 174\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4016\ |\ 2026-\/05-\/15\ 16:35:19\ |\ 539\ |\ \ 176\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4015\ |\ 2026-\/05-\/15\ 16:35:09\ |\ 532\ |\ \ 184\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4014\ |\ 2026-\/05-\/15\ 16:34:58\ |\ 541\ |\ \ 182\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4013\ |\ 2026-\/05-\/15\ 16:34:48\ |\ 535\ |\ \ 189\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{|\ \ \ \ \ \ 4012\ |\ 2026-\/05-\/15\ 16:34:38\ |\ 532\ |\ \ 184\ |\ VERT\ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ 5\ |\ Pièce\ test\ T03\ \ |\ D8:3A:DD:DD:16:44\ |\ \ \ \ \ \ \ \ \ \ \ 7\ |\ Cpagne\ 20\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{10\ rows\ in\ set\ (0,001\ sec)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3237}{}\doxysubsection{\texorpdfstring{Conclusion étape 9}{Conclusion étape 9}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3237}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 9\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3239}{}\doxysubsection{\texorpdfstring{Étape 10 — Vérification des LEDs pendant la mesure}{Étape 10 — Vérification des LEDs pendant la mesure}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3239}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3240}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3240}
+Observer physiquement les LEDs du boîtier et comparer avec le status MQTT.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3242}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3242}
+Le code LED doit refléter la qualité d’air ou l’état de mesure.
+
+Exemples attendus selon les mesures et seuils :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Code LED actif  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Signification attendue  \\
+{\ttfamily AIR\+\_\+\+BON}  &qualité d’air correcte  \\
+{\ttfamily AIR\+\_\+\+MOYEN}  &qualité d’air moyenne  \\
+{\ttfamily AIR\+\_\+\+MAUVAIS}  &qualité d’air mauvaise  \\
+{\ttfamily CAMPAGNE\+\_\+\+INACTIVE}  &campagne configurée mais mesure non active  \\
+{\ttfamily NON\+\_\+\+APPAIRE}  &boîtier non appairé, ne doit pas être actif pendant une campagne lancée  \\
+erreur active  &LED rouge ou code erreur selon la logique du boîtier  \\
+\end{DoxyTable}
+
+
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item aucune LED erreur n’est active ;
+\item le code {\ttfamily NON\+\_\+\+APPAIRE} est absent ;
+\item l’état LED est cohérent avec {\ttfamily codes\+\_\+led\+\_\+actifs} dans le status MQTT.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3244}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3244}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Je\ Souffle\ sur\ le\ boitier,\ les\ leds\ évoluent\ en\ lien\ avec\ le\ status\ de\ MESURE.}
+\DoxyCodeLine{Les\ leds\ verte,\ orange\ et\ rouge\ s'allume\ en\ fonction\ du\ niveau\ de\ CO2\ mesurée\ et\ du\ seuil\ configuré.}
+\DoxyCodeLine{}
+\DoxyCodeLine{ge\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}AIR\_DEGRADE"{}]\}}
+\DoxyCodeLine{May\ 15\ 18:41:48\ qai\ python[8227]:\ CO2=592\ ppm\ |\ TVOC=1139\ ppb}
+\DoxyCodeLine{May\ 15\ 18:41:48\ qai\ python[8227]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:41:48.819836+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 7,\ "{}co2"{}:\ 592,\ "{}tvoc"{}:\ 1139\}}
+\DoxyCodeLine{May\ 15\ 18:41:59\ qai\ python[8227]:\ CO2=551\ ppm\ |\ TVOC=639\ ppb}
+\DoxyCodeLine{May\ 15\ 18:41:59\ qai\ python[8227]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:41:59.069498+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 7,\ "{}co2"{}:\ 551,\ "{}tvoc"{}:\ 639\}}
+\DoxyCodeLine{May\ 15\ 18:42:09\ qai\ python[8227]:\ CO2=540\ ppm\ |\ TVOC=468\ ppb}
+\DoxyCodeLine{May\ 15\ 18:42:09\ qai\ python[8227]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:42:09.320341+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 7,\ "{}co2"{}:\ 540,\ "{}tvoc"{}:\ 468\}}
+\DoxyCodeLine{May\ 15\ 18:42:19\ qai\ python[8227]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:42:19.470721+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}MESURE\_OK"{}]\}}
+\DoxyCodeLine{May\ 15\ 18:42:19\ qai\ python[8227]:\ CO2=532\ ppm\ |\ TVOC=397\ ppb}
+\DoxyCodeLine{May\ 15\ 18:42:19\ qai\ python[8227]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:42:19.574685+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 7,\ "{}co2"{}:\ 532,\ "{}tvoc"{}:\ 397\}}
+\DoxyCodeLine{May\ 15\ 18:42:29\ qai\ python[8227]:\ CO2=549\ ppm\ |\ TVOC=343\ ppb}
+\DoxyCodeLine{May\ 15\ 18:42:29\ qai\ python[8227]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:42:29.824130+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 7,\ "{}co2"{}:\ 549,\ "{}tvoc"{}:\ 343\}}
+\DoxyCodeLine{May\ 15\ 18:42:40\ qai\ python[8227]:\ CO2=538\ ppm\ |\ TVOC=324\ ppb}
+\DoxyCodeLine{May\ 15\ 18:42:40\ qai\ python[8227]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T16:42:40.074245+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 7,\ "{}co2"{}:\ 538,\ "{}tvoc"{}:\ 324\}}
+\DoxyCodeLine{May\ 15\ 18:42:50\ qai\ python[8227]:\ [STATUS]}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3246}{}\doxysubsection{\texorpdfstring{Conclusion étape 10}{Conclusion étape 10}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3246}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 10\ validée}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3248}{}\doxysection{\texorpdfstring{6. Validation importante}{6. Validation importante}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3248}
+La validation principale du test repose sur trois contrôles.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3249}{}\doxysubsection{\texorpdfstring{6.\+1 Campagne active et boîtier associé}{6.\+1 Campagne active et boîtier associé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3249}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ p.id\_piece,}
+\DoxyCodeLine{\ \ \ \ p.nom\ \textcolor{keyword}{AS}\ piece,}
+\DoxyCodeLine{\ \ \ \ p.mac\_wifi\_boitier,}
+\DoxyCodeLine{\ \ \ \ c.id\_campagne,}
+\DoxyCodeLine{\ \ \ \ c.nom\ \textcolor{keyword}{AS}\ campagne,}
+\DoxyCodeLine{\ \ \ \ c.active}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ piece\ p}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ campagne\_mesure\ c\ \textcolor{keyword}{ON}\ c.id\_campagne\ =\ p.id\_campagne}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3250}{}\doxysubsection{\texorpdfstring{6.\+2 Status du boîtier}{6.\+2 Status du boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3250}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact,}
+\DoxyCodeLine{\ \ \ \ date\_derniere\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3251}{}\doxysubsection{\texorpdfstring{6.\+3 Mesures enregistrées}{6.\+3 Mesures enregistrées}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3251}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ m.timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.co2,}
+\DoxyCodeLine{\ \ \ \ m.tvoc,}
+\DoxyCodeLine{\ \ \ \ m.qualite\_air,}
+\DoxyCodeLine{\ \ \ \ p.nom\ \textcolor{keyword}{AS}\ piece,}
+\DoxyCodeLine{\ \ \ \ c.nom\ \textcolor{keyword}{AS}\ campagne}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure\ m}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ piece\ p\ \textcolor{keyword}{ON}\ p.id\_piece\ =\ m.id\_piece}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ campagne\_mesure\ c\ \textcolor{keyword}{ON}\ c.id\_campagne\ =\ p.id\_campagne}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'}}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ m.timestamp\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{10};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3253}{}\doxysection{\texorpdfstring{7. Critères de réussite}{7. Critères de réussite}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3253}
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item une campagne active existe dans {\ttfamily campagne\+\_\+mesure} ;
+\item une pièce est associée à cette campagne ;
+\item le boîtier est associé à la pièce via {\ttfamily piece.\+mac\+\_\+wifi\+\_\+boitier} ;
+\item la configuration MQTT est publiée sur le topic {\ttfamily config} du boîtier ;
+\item la commande {\ttfamily START} est publiée sur le topic {\ttfamily cmd} du boîtier ;
+\item le boîtier applique la configuration ;
+\item le boîtier active les mesures ;
+\item le status MQTT indique {\ttfamily status\+\_\+mesure = start} ;
+\item le status MQTT indique {\ttfamily mesure\+\_\+active = true} ;
+\item les mesures MQTT sont publiées sur {\ttfamily qai/\+mesures/\+\texorpdfstring{$<$}{<}mac\texorpdfstring{$>$}{>}} ;
+\item les mesures sont enregistrées dans Maria\+DB ;
+\item les LEDs sont cohérentes avec l’état de mesure ;
+\item aucune erreur critique persistante n’apparaît dans les logs.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3255}{}\doxysection{\texorpdfstring{8. Critères d’échec}{8. Critères d’échec}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3255}
+Le test est considéré en échec si :\+
+
+
+\begin{DoxyItemize}
+\item aucune campagne active n’existe ;
+\item aucune pièce n’est associée au boîtier ;
+\item le boîtier ne reçoit pas la configuration ;
+\item le boîtier ne reçoit pas la commande {\ttfamily START} ;
+\item le boîtier reste en {\ttfamily stop} après commande {\ttfamily START} ;
+\item aucune mesure MQTT n’est publiée ;
+\item aucune mesure n’est insérée dans Maria\+DB ;
+\item une erreur critique persistante apparaît dans les logs ;
+\item les LEDs indiquent un état incohérent avec le status MQTT.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3257}{}\doxysection{\texorpdfstring{9. Résultat du test}{9. Résultat du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3257}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat  \\
+Test réalisé par  &JMP  \\
+Date  &15/\+05/\+2026  \\
+Résultat global  &ok  \\
+Observations  &\\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+ 

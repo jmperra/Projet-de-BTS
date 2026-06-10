@@ -1,0 +1,403 @@
+\chapter{Fiche – Configuration réseau et pare-\/feu UFW du serveur vm\+Replication }
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw}{}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw}\index{Fiche – Configuration réseau et pare-\/feu UFW du serveur vmReplication@{Fiche – Configuration réseau et pare-\/feu UFW du serveur vmReplication}}
+\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2812}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2812}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2813}{}\doxysection{\texorpdfstring{1. Objectif}{1. Objectif}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2813}
+Le serveur {\bfseries{vm\+Replication}} assure la réplication et la conservation des journaux de supervision du projet QAI.
+
+Ses principales fonctions sont :\+
+
+
+\begin{DoxyItemize}
+\item centralisation intermédiaire des journaux ;
+\item transmission sécurisée vers le serveur distant vm\+Home ;
+\item supervision via Zabbix ;
+\item stockage temporaire en cas d\textquotesingle{}indisponibilité du site distant.
+\end{DoxyItemize}
+
+Afin de limiter la surface d\textquotesingle{}attaque, le serveur utilise le pare-\/feu {\bfseries{UFW (Uncomplicated Firewall)}} avec une politique restrictive.
+
+Cette configuration permet :\+
+
+
+\begin{DoxyItemize}
+\item de limiter les accès aux seuls services nécessaires ;
+\item de contrôler les flux de supervision ;
+\item de sécuriser la transmission des journaux ;
+\item de réduire les risques d\textquotesingle{}accès non autorisés.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2815}{}\doxysection{\texorpdfstring{2. Informations réseau}{2. Informations réseau}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2815}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2816}{}\doxysubsection{\texorpdfstring{Configuration IP}{Configuration IP}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2816}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ route}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{default\ via\ 192.168.40.1\ dev\ ens18\ onlink}
+\DoxyCodeLine{192.168.20.0/24\ via\ 192.168.40.178\ dev\ ens18}
+\DoxyCodeLine{192.168.40.0/24\ dev\ ens18\ proto\ kernel\ scope\ link\ src\ 192.168.40.179}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2817}{}\doxysubsection{\texorpdfstring{Paramètres réseau}{Paramètres réseau}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2817}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Nom du serveur  &vm\+Replication  \\
+Adresse IP  &192.\+168.\+40.\+179  \\
+Interface réseau  &ens18  \\
+Passerelle par défaut  &192.\+168.\+40.\+1  \\
+Réseau local  &192.\+168.\+40.\+0/\+24  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2819}{}\doxysection{\texorpdfstring{3. Service utilisé}{3. Service utilisé}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2819}
+Le pare-\/feu est géré par :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw.service}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ufw}
+
+\end{DoxyCode}
+
+
+Activation au démarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ ufw}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2821}{}\doxysection{\texorpdfstring{4. Politique de sécurité}{4. Politique de sécurité}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2821}
+Le fichier de configuration principal est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/default/ufw}
+
+\end{DoxyCode}
+
+
+Politique observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DEFAULT\_INPUT\_POLICY="{}DROP"{}}
+\DoxyCodeLine{DEFAULT\_OUTPUT\_POLICY="{}ACCEPT"{}}
+\DoxyCodeLine{DEFAULT\_FORWARD\_POLICY="{}DROP"{}}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2822}{}\doxysubsection{\texorpdfstring{Interprétation}{Interprétation}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2822}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2823}{}\doxysubsubsection{\texorpdfstring{Flux entrants}{Flux entrants}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2823}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DROP}
+
+\end{DoxyCode}
+
+
+Toutes les connexions entrantes sont interdites sauf celles explicitement autorisées.\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2824}{}\doxysubsubsection{\texorpdfstring{Flux sortants}{Flux sortants}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2824}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ACCEPT}
+
+\end{DoxyCode}
+
+
+Le serveur peut initier des connexions vers les services nécessaires.\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2825}{}\doxysubsubsection{\texorpdfstring{Flux routés}{Flux routés}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2825}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DROP}
+
+\end{DoxyCode}
+
+
+Le routage est interdit sauf lorsqu\textquotesingle{}une règle UFW spécifique l\textquotesingle{}autorise.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2827}{}\doxysection{\texorpdfstring{5. Réseaux autorisés}{5. Réseaux autorisés}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2827}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Réseau /\+ Hôte  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+192.\+168.\+20.\+22  &Serveur vm\+Home  \\
+192.\+168.\+40.\+0/\+24  &Réseau infrastructure  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2829}{}\doxysection{\texorpdfstring{6. Services autorisés}{6. Services autorisés}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2829}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2830}{}\doxysubsection{\texorpdfstring{SSH}{SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2830}
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/tcp}
+
+\end{DoxyCode}
+
+
+Origine autorisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Anywhere}
+
+\end{DoxyCode}
+
+
+Cette règle permet l\textquotesingle{}administration du serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2832}{}\doxysubsection{\texorpdfstring{Agent Zabbix}{Agent Zabbix}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2832}
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{10050/tcp}
+
+\end{DoxyCode}
+
+
+Origine autorisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22}
+
+\end{DoxyCode}
+
+
+Le serveur vm\+Home peut superviser vm\+Replication via l\textquotesingle{}agent Zabbix.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2834}{}\doxysection{\texorpdfstring{7. Résultat observé}{7. Résultat observé}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2834}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ numbered}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status:\ active}
+\DoxyCodeLine{}
+\DoxyCodeLine{To\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Action\ \ \ \ \ \ From}
+\DoxyCodeLine{-\/-\/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/\ \ \ \ \ \ -\/-\/-\/-\/}
+\DoxyCodeLine{}
+\DoxyCodeLine{22/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ Anywhere}
+\DoxyCodeLine{192.168.20.22\ 10051/tcp\ \ \ \ ALLOW\ FWD\ \ \ 192.168.40.179}
+\DoxyCodeLine{10050/tcp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ 192.168.20.22}
+\DoxyCodeLine{}
+\DoxyCodeLine{22/tcp\ (v6)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ALLOW\ IN\ \ \ \ Anywhere\ (v6)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2836}{}\doxysection{\texorpdfstring{8. Règles de routage}{8. Règles de routage}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2836}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2837}{}\doxysubsection{\texorpdfstring{Supervision Zabbix}{Supervision Zabbix}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2837}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2838}{}\doxysubsubsection{\texorpdfstring{Agent Zabbix}{Agent Zabbix}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2838}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmHome\ (192.168.20.22)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{vmReplication\ (192.168.40.179)}
+\DoxyCodeLine{TCP\ 10050}
+
+\end{DoxyCode}
+
+
+Le serveur vm\+Home interroge l\textquotesingle{}agent Zabbix installé sur vm\+Replication.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2840}{}\doxysubsubsection{\texorpdfstring{Serveur Zabbix}{Serveur Zabbix}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2840}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmReplication\ (192.168.40.179)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{vmHome\ (192.168.20.22)}
+\DoxyCodeLine{TCP\ 10051}
+
+\end{DoxyCode}
+
+
+Les données de supervision sont transmises au serveur Zabbix distant.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2842}{}\doxysubsection{\texorpdfstring{Route statique vers le site distant}{Route statique vers le site distant}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2842}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/network/interfaces}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{up\ ip\ route\ add\ 192.168.20.0/24\ via\ 192.168.40.178}
+\DoxyCodeLine{down\ ip\ route\ del\ 192.168.20.0/24\ via\ 192.168.40.178}
+
+\end{DoxyCode}
+
+
+Cette route permet d\textquotesingle{}atteindre le serveur vm\+Home via le routeur opti2.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2844}{}\doxysection{\texorpdfstring{9. Journalisation distante}{9. Journalisation distante}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2844}
+Le serveur transmet ses journaux vers vm\+Home via rsyslog TLS.
+
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rsyslog.d/90-\/vmhome.conf}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{target="{}192.168.20.22"{}}
+\DoxyCodeLine{port="{}6514"{}}
+\DoxyCodeLine{protocol="{}tcp"{}}
+\DoxyCodeLine{StreamDriver="{}gtls"{}}
+
+\end{DoxyCode}
+
+
+Les journaux sont mis en file d\textquotesingle{}attente localement en cas de perte temporaire de connectivité.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2846}{}\doxysection{\texorpdfstring{10. Intégration avec la sécurité du projet}{10. Intégration avec la sécurité du projet}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2846}
+Le serveur fonctionne conjointement avec :\+
+
+
+\begin{DoxyItemize}
+\item UFW ;
+\item SSH ;
+\item Zabbix ;
+\item rsyslog TLS ;
+\item VPN IPsec porté par vmmonitoring.
+\end{DoxyItemize}
+
+Architecture :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Filtrage\ réseau\ \ \ \ \ \ →\ UFW}
+\DoxyCodeLine{Administration\ \ \ \ \ \ \ →\ SSH}
+\DoxyCodeLine{Supervision\ \ \ \ \ \ \ \ \ \ →\ Zabbix}
+\DoxyCodeLine{Journalisation\ \ \ \ \ \ \ →\ Rsyslog\ TLS}
+\DoxyCodeLine{Routage\ distant\ \ \ \ \ \ →\ opti2}
+\DoxyCodeLine{Tunnel\ inter-\/sites\ \ \ →\ IPsec\ (vmmonitoring)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2848}{}\doxysection{\texorpdfstring{11. Procédure de contrôle}{11. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2848}
+Vérifier le pare-\/feu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ numbered}
+
+\end{DoxyCode}
+
+
+Vérifier le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ufw}
+
+\end{DoxyCode}
+
+
+Vérifier les ports ouverts :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tuln}
+
+\end{DoxyCode}
+
+
+Vérifier les routes :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ route}
+
+\end{DoxyCode}
+
+
+Vérifier la transmission des journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ rsyslog}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2850}{}\doxysection{\texorpdfstring{12. Validation}{12. Validation}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw_autotoc_md2850}
+Les contrôles réalisés montrent :\+
+
+
+\begin{DoxyItemize}
+\item UFW actif ;
+\item politique restrictive appliquée ;
+\item supervision Zabbix opérationnelle ;
+\item communication avec vm\+Home autorisée ;
+\item transmission sécurisée des journaux configurée ;
+\item route statique vers le site distant fonctionnelle ;
+\item absence de services réseau inutiles exposés.
+\end{DoxyItemize}
+
+Le serveur vm\+Replication participe ainsi à la supervision et à la journalisation sécurisée du projet QAI tout en conservant une surface d\textquotesingle{}exposition minimale. 

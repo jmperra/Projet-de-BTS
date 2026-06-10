@@ -1,0 +1,860 @@
+\chapter{Fiche installation d\textquotesingle{}Apache en Reverse Proxy HTTPS sur VMHome }
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2}{}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2}\index{Fiche installation d\textquotesingle{}Apache en Reverse Proxy HTTPS sur VMHome@{Fiche installation d\textquotesingle{}Apache en Reverse Proxy HTTPS sur VMHome}}
+\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1730}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1730}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1731}{}\doxysection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1731}
+Cette procédure décrit la configuration du serveur {\bfseries{Apache2}} installé sur {\bfseries{VMHome}} afin de publier plusieurs applications internes en {\bfseries{HTTPS}} grâce à un reverse proxy.
+
+Apache est utilisé pour :\+
+
+
+\begin{DoxyItemize}
+\item écouter les ports HTTP et HTTPS ;
+\item rediriger les accès HTTP vers HTTPS ;
+\item présenter un certificat SSL auto-\/signé ;
+\item transmettre les requêtes vers les services Docker internes ;
+\item publier GLPI et Zabbix avec des noms DNS distincts.
+\end{DoxyItemize}
+
+Dans cette infrastructure, Apache publie :\+
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Application  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}URL  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port local redirigé  \\
+GLPI  &{\ttfamily \href{https://glpi.eryann.lan}{\texttt{https:\+/\+/\+glpi.\+eryann.\+lan}}}  &{\ttfamily 127.\+0.\+0.\+1:\+8080}  \\
+Zabbix  &{\ttfamily \href{https://zabbix.eryann.lan}{\texttt{https:\+/\+/\+zabbix.\+eryann.\+lan}}}  &{\ttfamily 127.\+0.\+0.\+1:\+8081}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1733}{}\doxysection{\texorpdfstring{Architecture}{Architecture}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1733}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Client}
+\DoxyCodeLine{\ \ |}
+\DoxyCodeLine{\ \ |\ HTTPS\ 443}
+\DoxyCodeLine{\ \ v}
+\DoxyCodeLine{Apache2\ sur\ VMHome}
+\DoxyCodeLine{\ \ |}
+\DoxyCodeLine{\ \ +-\/-\/>\ GLPI\ \ \ :\ http://127.0.0.1:8080}
+\DoxyCodeLine{\ \ |}
+\DoxyCodeLine{\ \ +-\/-\/>\ Zabbix\ :\ http://127.0.0.1:8081}
+
+\end{DoxyCode}
+
+
+Apache joue le rôle de point d\textquotesingle{}entrée HTTPS. Les applications restent accessibles localement sur VMHome par des ports Docker.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1735}{}\doxysection{\texorpdfstring{Installation d\textquotesingle{}Apache et Open\+SSL}{Installation d\textquotesingle{}Apache et Open\+SSL}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1735}
+Installer Apache2 et Open\+SSL :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ apache2\ openssl\ -\/y}
+
+\end{DoxyCode}
+
+
+Vérifier l\textquotesingle{}état du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ apache2\ -\/-\/no-\/pager}
+
+\end{DoxyCode}
+
+
+Sur VMHome, le service Apache est actif et démarré automatiquement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apache2.service\ -\/\ The\ Apache\ HTTP\ Server}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1737}{}\doxysection{\texorpdfstring{Modules Apache activés}{Modules Apache activés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1737}
+Les modules nécessaires au reverse proxy HTTPS sont activés dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/mods-\/enabled/}
+
+\end{DoxyCode}
+
+
+Les modules importants observés sur VMHome sont :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Module  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily ssl}  &Activation du HTTPS  \\
+{\ttfamily proxy}  &Fonction reverse proxy  \\
+{\ttfamily proxy\+\_\+http}  &Proxy vers des services HTTP  \\
+{\ttfamily headers}  &Ajout des en-\/têtes {\ttfamily X-\/\+Forwarded-\/\texorpdfstring{$\ast$}{*}}  \\
+{\ttfamily rewrite}  &Réécriture/\+redirection d\textquotesingle{}URL  \\
+{\ttfamily socache\+\_\+shmcb}  &Cache SSL utilisé par Apache  \\
+{\ttfamily mpm\+\_\+event}  &Module de gestion des processus Apache  \\
+\end{DoxyTable}
+
+
+Commandes d\textquotesingle{}activation utilisées ou équivalentes :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{a2enmod\ ssl}
+\DoxyCodeLine{a2enmod\ proxy}
+\DoxyCodeLine{a2enmod\ proxy\_http}
+\DoxyCodeLine{a2enmod\ headers}
+\DoxyCodeLine{a2enmod\ rewrite}
+
+\end{DoxyCode}
+
+
+Redémarrer Apache après activation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ apache2}
+
+\end{DoxyCode}
+
+
+Vérifier les modules chargés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apache2ctl\ -\/M}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1739}{}\doxysection{\texorpdfstring{Certificat SSL utilisé sur VMHome}{Certificat SSL utilisé sur VMHome}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1739}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1740}{}\doxysubsection{\texorpdfstring{Type de certificat}{Type de certificat}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1740}
+Le certificat utilisé sur VMHome est un {\bfseries{certificat auto-\/signé}}.
+
+Il n\textquotesingle{}y a pas de CA séparée utilisée pour Apache dans la configuration actuellement observée.
+
+Le certificat a été généré directement avec Open\+SSL.
+
+Commande présente dans l\textquotesingle{}historique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{openssl\ req\ -\/x509\ -\/nodes\ -\/days\ 3650\ -\/newkey\ rsa:4096\ \(\backslash\)}
+\DoxyCodeLine{-\/keyout\ /etc/ssl/private/vmhome.eryann.lan.key\ \(\backslash\)}
+\DoxyCodeLine{-\/out\ /etc/ssl/certs/vmhome.eryann.lan.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/subj\ "{}/CN=vmhome.eryann.lan"{}}
+
+\end{DoxyCode}
+
+
+Cette commande crée directement :\+
+
+
+\begin{DoxyItemize}
+\item une clé privée RSA 4096 bits ;
+\item un certificat auto-\/signé ;
+\item une validité de 3650 jours ;
+\item un sujet {\ttfamily CN=vmhome.\+eryann.\+lan}.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1742}{}\doxysubsection{\texorpdfstring{Emplacement des fichiers SSL}{Emplacement des fichiers SSL}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1742}
+Certificat public :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssl/certs/vmhome.eryann.lan.crt}
+
+\end{DoxyCode}
+
+
+Clé privée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssl/private/vmhome.eryann.lan.key}
+
+\end{DoxyCode}
+
+
+Permissions observées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/rw-\/r-\/-\/-\/-\/-\/\ 1\ root\ root\ 1830\ /etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{-\/rw-\/-\/-\/-\/-\/-\/-\/\ 1\ root\ root\ 3272\ /etc/ssl/private/vmhome.eryann.lan.key}
+
+\end{DoxyCode}
+
+
+La clé privée est uniquement lisible par {\ttfamily root}, ce qui limite les risques d\textquotesingle{}exposition.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1744}{}\doxysubsection{\texorpdfstring{Vérification du certificat}{Vérification du certificat}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1744}
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{openssl\ x509\ -\/in\ /etc/ssl/certs/vmhome.eryann.lan.crt\ -\/text\ -\/noout}
+
+\end{DoxyCode}
+
+
+Informations observées :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Version  &X.\+509 v3  \\
+Algorithme de signature  &{\ttfamily sha256\+With\+RSAEncryption}  \\
+Sujet  &{\ttfamily CN=vmhome.\+eryann.\+lan}  \\
+Émetteur  &{\ttfamily CN=vmhome.\+eryann.\+lan}  \\
+Type  &Auto-\/signé  \\
+Clé publique  &RSA 4096 bits  \\
+Début de validité  &04/\+06/\+2026  \\
+Fin de validité  &01/\+06/\+2036  \\
+Basic Constraints  &{\ttfamily CA:\+TRUE}  \\
+\end{DoxyTable}
+
+
+Le sujet et l\textquotesingle{}émetteur sont identiques :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Issuer:\ CN=vmhome.eryann.lan}
+\DoxyCodeLine{Subject:\ CN=vmhome.eryann.lan}
+
+\end{DoxyCode}
+
+
+Cela confirme que le certificat est auto-\/signé.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1746}{}\doxysubsection{\texorpdfstring{Remarque sur les noms DNS}{Remarque sur les noms DNS}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1746}
+Le certificat contient uniquement le nom commun :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CN=vmhome.eryann.lan}
+
+\end{DoxyCode}
+
+
+Aucun champ {\ttfamily Subject Alternative Name} n\textquotesingle{}a été observé dans le certificat.
+
+Apache utilise cependant ce même certificat pour :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpi.eryann.lan}
+\DoxyCodeLine{zabbix.eryann.lan}
+\DoxyCodeLine{vmhome.eryann.lan}
+
+\end{DoxyCode}
+
+
+Dans un navigateur moderne, cela peut provoquer un avertissement de certificat, car le certificat n\textquotesingle{}inclut pas explicitement {\ttfamily glpi.\+eryann.\+lan} et {\ttfamily zabbix.\+eryann.\+lan} dans des SAN.
+
+Pour le projet, cette configuration est acceptable en environnement de laboratoire, mais elle n\textquotesingle{}est pas équivalente à un certificat public valide.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1748}{}\doxysection{\texorpdfstring{Configuration des ports Apache}{Configuration des ports Apache}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1748}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/ports.conf}
+
+\end{DoxyCode}
+
+
+Contenu observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Listen\ 80}
+\DoxyCodeLine{}
+\DoxyCodeLine{<IfModule\ ssl\_module>}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ Listen\ 443}
+\DoxyCodeLine{</IfModule>}
+\DoxyCodeLine{}
+\DoxyCodeLine{<IfModule\ mod\_gnutls.c>}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ Listen\ 443}
+\DoxyCodeLine{</IfModule>}
+
+\end{DoxyCode}
+
+
+Apache écoute donc sur :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Usage  \\
+80  &HTTP  \\
+443  &HTTPS  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1750}{}\doxysection{\texorpdfstring{Sites Apache disponibles}{Sites Apache disponibles}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1750}
+Répertoire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/sites-\/available/}
+
+\end{DoxyCode}
+
+
+Fichiers observés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{000-\/default.conf}
+\DoxyCodeLine{default-\/ssl.conf}
+\DoxyCodeLine{glpi.conf}
+\DoxyCodeLine{zabbix.conf}
+
+\end{DoxyCode}
+
+
+Les fichiers importants pour le reverse proxy sont :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/sites-\/available/glpi.conf}
+\DoxyCodeLine{/etc/apache2/sites-\/available/zabbix.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1752}{}\doxysection{\texorpdfstring{Sites Apache activés}{Sites Apache activés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1752}
+Répertoire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/sites-\/enabled/}
+
+\end{DoxyCode}
+
+
+Sites activés observés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpi.conf\ -\/>\ ../sites-\/available/glpi.conf}
+\DoxyCodeLine{zabbix.conf\ -\/>\ ../sites-\/available/zabbix.conf}
+
+\end{DoxyCode}
+
+
+Cela signifie que seuls les Virtual\+Hosts GLPI et Zabbix sont actifs pour cette configuration.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1754}{}\doxysection{\texorpdfstring{Configuration Reverse Proxy GLPI}{Configuration Reverse Proxy GLPI}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1754}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/sites-\/available/glpi.conf}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{<VirtualHost\ *:80>}
+\DoxyCodeLine{\ \ \ \ ServerName\ vmhome.eryann.lan}
+\DoxyCodeLine{\ \ \ \ Redirect\ permanent\ /\ https://glpi.eryann.lan/}
+\DoxyCodeLine{</VirtualHost>}
+\DoxyCodeLine{}
+\DoxyCodeLine{<VirtualHost\ *:443>}
+\DoxyCodeLine{\ \ \ \ ServerName\ glpi.eryann.lan}
+\DoxyCodeLine{\ \ \ \ ServerAlias\ vmhome.eryann.lan}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ SSLEngine\ on}
+\DoxyCodeLine{\ \ \ \ SSLCertificateFile\ /etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{\ \ \ \ SSLCertificateKeyFile\ /etc/ssl/private/vmhome.eryann.lan.key}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ ProxyPreserveHost\ On}
+\DoxyCodeLine{\ \ \ \ RequestHeader\ set\ X-\/Forwarded-\/Proto\ "{}https"{}}
+\DoxyCodeLine{\ \ \ \ RequestHeader\ set\ X-\/Forwarded-\/Port\ "{}443"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ ProxyPass\ /\ http://127.0.0.1:8080/}
+\DoxyCodeLine{\ \ \ \ ProxyPassReverse\ /\ http://127.0.0.1:8080/}
+\DoxyCodeLine{</VirtualHost>}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1755}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1755}
+Le Virtual\+Host HTTP écoute sur le port 80 :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{<VirtualHost\ *:80>}
+
+\end{DoxyCode}
+
+
+Il redirige vers l\textquotesingle{}adresse HTTPS de GLPI :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Redirect\ permanent\ /\ https://glpi.eryann.lan/}
+
+\end{DoxyCode}
+
+
+Le Virtual\+Host HTTPS écoute sur le port 443 :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{<VirtualHost\ *:443>}
+
+\end{DoxyCode}
+
+
+Il utilise le certificat auto-\/signé installé sur VMHome :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SSLCertificateFile\ /etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{SSLCertificateKeyFile\ /etc/ssl/private/vmhome.eryann.lan.key}
+
+\end{DoxyCode}
+
+
+Il transmet ensuite les requêtes vers le conteneur GLPI :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ProxyPass\ /\ http://127.0.0.1:8080/}
+\DoxyCodeLine{ProxyPassReverse\ /\ http://127.0.0.1:8080/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1757}{}\doxysection{\texorpdfstring{Configuration Reverse Proxy Zabbix}{Configuration Reverse Proxy Zabbix}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1757}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/sites-\/available/zabbix.conf}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{<VirtualHost\ *:80>}
+\DoxyCodeLine{\ \ \ \ ServerName\ zabbix.eryann.lan}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ Redirect\ permanent\ /\ https://zabbix.eryann.lan/}
+\DoxyCodeLine{</VirtualHost>}
+\DoxyCodeLine{}
+\DoxyCodeLine{<VirtualHost\ *:443>}
+\DoxyCodeLine{\ \ \ \ ServerName\ zabbix.eryann.lan}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ SSLEngine\ On}
+\DoxyCodeLine{\ \ \ \ SSLCertificateFile\ /etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{\ \ \ \ SSLCertificateKeyFile\ /etc/ssl/private/vmhome.eryann.lan.key}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ ProxyPreserveHost\ On}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ ProxyPass\ /\ http://127.0.0.1:8081/}
+\DoxyCodeLine{\ \ \ \ ProxyPassReverse\ /\ http://127.0.0.1:8081/}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ RequestHeader\ set\ X-\/Forwarded-\/Proto\ "{}https"{}}
+\DoxyCodeLine{\ \ \ \ RequestHeader\ set\ X-\/Forwarded-\/Port\ "{}443"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ ErrorLog\ \$\{APACHE\_LOG\_DIR\}/zabbix-\/error.log}
+\DoxyCodeLine{\ \ \ \ CustomLog\ \$\{APACHE\_LOG\_DIR\}/zabbix-\/access.log\ combined}
+\DoxyCodeLine{</VirtualHost>}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1758}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1758}
+Le Virtual\+Host HTTP redirige vers HTTPS :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Redirect\ permanent\ /\ https://zabbix.eryann.lan/}
+
+\end{DoxyCode}
+
+
+Le Virtual\+Host HTTPS utilise le même certificat que GLPI :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SSLCertificateFile\ /etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{SSLCertificateKeyFile\ /etc/ssl/private/vmhome.eryann.lan.key}
+
+\end{DoxyCode}
+
+
+Les requêtes sont transmises vers le service Zabbix exposé localement sur le port 8081 :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ProxyPass\ /\ http://127.0.0.1:8081/}
+\DoxyCodeLine{ProxyPassReverse\ /\ http://127.0.0.1:8081/}
+
+\end{DoxyCode}
+
+
+Des journaux spécifiques sont configurés pour Zabbix :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ErrorLog\ \$\{APACHE\_LOG\_DIR\}/zabbix-\/error.log}
+\DoxyCodeLine{CustomLog\ \$\{APACHE\_LOG\_DIR\}/zabbix-\/access.log\ combined}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1760}{}\doxysection{\texorpdfstring{En-\/têtes transmis aux applications}{En-\/têtes transmis aux applications}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1760}
+Les deux configurations utilisent :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{RequestHeader\ set\ X-\/Forwarded-\/Proto\ "{}https"{}}
+\DoxyCodeLine{RequestHeader\ set\ X-\/Forwarded-\/Port\ "{}443"{}}
+
+\end{DoxyCode}
+
+
+Ces en-\/têtes indiquent aux applications que la connexion initiale du client est faite en HTTPS, même si Apache transmet ensuite la requête en HTTP local vers le conteneur.
+
+Cela évite certains problèmes de redirection ou de génération d\textquotesingle{}URL dans les applications web.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1762}{}\doxysection{\texorpdfstring{Activation des sites}{Activation des sites}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1762}
+Activer les sites :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{a2ensite\ glpi.conf}
+\DoxyCodeLine{a2ensite\ zabbix.conf}
+
+\end{DoxyCode}
+
+
+Recharger Apache :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ reload\ apache2}
+
+\end{DoxyCode}
+
+
+Sur VMHome, les liens symboliques suivants sont présents :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/sites-\/enabled/glpi.conf\ -\/>\ ../sites-\/available/glpi.conf}
+\DoxyCodeLine{/etc/apache2/sites-\/enabled/zabbix.conf\ -\/>\ ../sites-\/available/zabbix.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1764}{}\doxysection{\texorpdfstring{Vérification des Virtual\+Hosts}{Vérification des Virtual\+Hosts}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1764}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apachectl\ -\/S}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{VirtualHost\ configuration:}
+\DoxyCodeLine{*:80\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ is\ a\ NameVirtualHost}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ default\ server\ vmhome.eryann.lan\ (/etc/apache2/sites-\/enabled/glpi.conf:1)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ port\ 80\ namevhost\ vmhome.eryann.lan\ (/etc/apache2/sites-\/enabled/glpi.conf:1)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ port\ 80\ namevhost\ zabbix.eryann.lan\ (/etc/apache2/sites-\/enabled/zabbix.conf:1)}
+\DoxyCodeLine{*:443\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ is\ a\ NameVirtualHost}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ default\ server\ glpi.eryann.lan\ (/etc/apache2/sites-\/enabled/glpi.conf:6)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ port\ 443\ namevhost\ glpi.eryann.lan\ (/etc/apache2/sites-\/enabled/glpi.conf:6)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ alias\ vmhome.eryann.lan}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ port\ 443\ namevhost\ zabbix.eryann.lan\ (/etc/apache2/sites-\/enabled/zabbix.conf:7)}
+
+\end{DoxyCode}
+
+
+Cette sortie confirme que :\+
+
+
+\begin{DoxyItemize}
+\item GLPI est le Virtual\+Host par défaut en HTTPS ;
+\item Zabbix possède son propre Virtual\+Host HTTPS ;
+\item {\ttfamily vmhome.\+eryann.\+lan} est un alias du Virtual\+Host GLPI ;
+\item les ports 80 et 443 sont bien configurés en Name\+Virtual\+Host.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1766}{}\doxysection{\texorpdfstring{Vérification des ports ouverts}{Vérification des ports ouverts}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1766}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tlnp\ |\ grep\ apache}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LISTEN\ 0\ 511\ *:443\ *:*\ users:(("{}apache2"{},...))}
+\DoxyCodeLine{LISTEN\ 0\ 511\ *:80\ \ *:*\ users:(("{}apache2"{},...))}
+
+\end{DoxyCode}
+
+
+Apache écoute donc correctement sur les ports 80 et 443.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1768}{}\doxysection{\texorpdfstring{Vérification des conteneurs Docker publiés}{Vérification des conteneurs Docker publiés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1768}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{docker\ ps}
+
+\end{DoxyCode}
+
+
+Conteneurs observés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{glpi/glpi:latest\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.0.0.0:8080-\/>80/tcp}
+\DoxyCodeLine{zabbix/zabbix-\/web-\/nginx-\/mysql:alpine-\/7.4-\/latest\ 0.0.0.0:8081-\/>8080/tcp}
+
+\end{DoxyCode}
+
+
+Les ports utilisés par Apache correspondent donc bien aux ports exposés par Docker.
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Application  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Conteneur  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port Docker  \\
+GLPI  &{\ttfamily glpi-\/glpi-\/1}  &{\ttfamily 8080 -\/\texorpdfstring{$>$}{>} 80/\+tcp}  \\
+Zabbix Web  &{\ttfamily zabbix-\/zabbix-\/web-\/nginx-\/mysql-\/1}  &{\ttfamily 8081 -\/\texorpdfstring{$>$}{>} 8080/\+tcp}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1770}{}\doxysection{\texorpdfstring{Vérification de la configuration Apache}{Vérification de la configuration Apache}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1770}
+Tester la syntaxe :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apachectl\ configtest}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Syntax\ OK}
+
+\end{DoxyCode}
+
+
+Recharger la configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ reload\ apache2}
+
+\end{DoxyCode}
+
+
+Vérifier le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ apache2\ -\/-\/no-\/pager}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1772}{}\doxysection{\texorpdfstring{Incident rencontré :\+ mauvais chemin de certificat}{Incident rencontré :\+ mauvais chemin de certificat}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1772}
+Lors de la configuration du reverse proxy Zabbix, Apache a échoué au rechargement à cause d\textquotesingle{}un mauvais chemin de certificat.
+
+Erreur observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AH00526:\ Syntax\ error\ on\ line\ 11\ of\ /etc/apache2/sites-\/enabled/zabbix.conf:}
+\DoxyCodeLine{SSLCertificateFile:\ file\ '/etc/ssl/certs/eryann.lan.crt'\ does\ not\ exist\ or\ is\ empty}
+
+\end{DoxyCode}
+
+
+Cette erreur indique que le fichier déclaré dans {\ttfamily SSLCertificate\+File} n\textquotesingle{}existait pas ou était vide.
+
+La configuration a été corrigée en utilisant le certificat réellement présent sur VMHome :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SSLCertificateFile\ /etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{SSLCertificateKeyFile\ /etc/ssl/private/vmhome.eryann.lan.key}
+
+\end{DoxyCode}
+
+
+Après correction, Apache a été rechargé correctement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Reloaded\ apache2.service\ -\/\ The\ Apache\ HTTP\ Server.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1774}{}\doxysection{\texorpdfstring{Maintenance}{Maintenance}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1774}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1775}{}\doxysubsection{\texorpdfstring{Recharger Apache}{Recharger Apache}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1775}
+À utiliser après une modification de Virtual\+Host :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ reload\ apache2}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1776}{}\doxysubsection{\texorpdfstring{Redémarrer Apache}{Redémarrer Apache}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1776}
+À utiliser après activation de modules ou problème de service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ apache2}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1777}{}\doxysubsection{\texorpdfstring{Consulter les journaux système}{Consulter les journaux système}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1777}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ apache2\ -\/f}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1778}{}\doxysubsection{\texorpdfstring{Consulter le journal d\textquotesingle{}erreurs Apache}{Consulter le journal d\textquotesingle{}erreurs Apache}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1778}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tail\ -\/f\ /var/log/apache2/error.log}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1779}{}\doxysubsection{\texorpdfstring{Consulter les journaux Zabbix dédiés}{Consulter les journaux Zabbix dédiés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1779}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tail\ -\/f\ /var/log/apache2/zabbix-\/error.log}
+\DoxyCodeLine{tail\ -\/f\ /var/log/apache2/zabbix-\/access.log}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1781}{}\doxysection{\texorpdfstring{Sauvegarde}{Sauvegarde}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1781}
+Fichiers et répertoires à sauvegarder :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/}
+\DoxyCodeLine{/etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{/etc/ssl/private/vmhome.eryann.lan.key}
+
+\end{DoxyCode}
+
+
+Exemple de sauvegarde :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tar\ czf\ sauvegarde-\/apache-\/vmhome.tar.gz\ \(\backslash\)}
+\DoxyCodeLine{/etc/apache2\ \(\backslash\)}
+\DoxyCodeLine{/etc/ssl/certs/vmhome.eryann.lan.crt\ \(\backslash\)}
+\DoxyCodeLine{/etc/ssl/private/vmhome.eryann.lan.key}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1783}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1783}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/apache2.conf}
+\DoxyCodeLine{/etc/apache2/ports.conf}
+\DoxyCodeLine{}
+\DoxyCodeLine{/etc/apache2/sites-\/available/glpi.conf}
+\DoxyCodeLine{/etc/apache2/sites-\/available/zabbix.conf}
+\DoxyCodeLine{}
+\DoxyCodeLine{/etc/apache2/sites-\/enabled/glpi.conf}
+\DoxyCodeLine{/etc/apache2/sites-\/enabled/zabbix.conf}
+\DoxyCodeLine{}
+\DoxyCodeLine{/etc/apache2/mods-\/enabled/ssl.load}
+\DoxyCodeLine{/etc/apache2/mods-\/enabled/ssl.conf}
+\DoxyCodeLine{/etc/apache2/mods-\/enabled/proxy.load}
+\DoxyCodeLine{/etc/apache2/mods-\/enabled/proxy.conf}
+\DoxyCodeLine{/etc/apache2/mods-\/enabled/proxy\_http.load}
+\DoxyCodeLine{/etc/apache2/mods-\/enabled/headers.load}
+\DoxyCodeLine{/etc/apache2/mods-\/enabled/rewrite.load}
+\DoxyCodeLine{}
+\DoxyCodeLine{/etc/ssl/certs/vmhome.eryann.lan.crt}
+\DoxyCodeLine{/etc/ssl/private/vmhome.eryann.lan.key}
+\DoxyCodeLine{}
+\DoxyCodeLine{/var/log/apache2/error.log}
+\DoxyCodeLine{/var/log/apache2/access.log}
+\DoxyCodeLine{/var/log/apache2/zabbix-\/error.log}
+\DoxyCodeLine{/var/log/apache2/zabbix-\/access.log}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1785}{}\doxysection{\texorpdfstring{Résumé}{Résumé}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2_autotoc_md1785}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Serveur  &VMHome  \\
+Logiciel  &Apache2  \\
+Fonction  &Reverse Proxy HTTPS  \\
+Applications publiées  &GLPI, Zabbix  \\
+URL GLPI  &{\ttfamily \href{https://glpi.eryann.lan}{\texttt{https:\+/\+/\+glpi.\+eryann.\+lan}}}  \\
+URL Zabbix  &{\ttfamily \href{https://zabbix.eryann.lan}{\texttt{https:\+/\+/\+zabbix.\+eryann.\+lan}}}  \\
+Port HTTP  &80  \\
+Port HTTPS  &443  \\
+Port local GLPI  &8080  \\
+Port local Zabbix  &8081  \\
+Certificat  &{\ttfamily /\+etc/\+ssl/\+certs/\+vmhome.eryann.\+lan.\+crt}  \\
+Clé privée  &{\ttfamily /\+etc/\+ssl/\+private/\+vmhome.eryann.\+lan.\+key}  \\
+Type de certificat  &Auto-\/signé  \\
+Nom commun du certificat  &{\ttfamily vmhome.\+eryann.\+lan}  \\
+Algorithme  &RSA 4096 bits  \\
+Validité  &04/\+06/\+2026 au 01/\+06/\+2036  \\
+Sites activés  &{\ttfamily glpi.\+conf}, {\ttfamily zabbix.\+conf}  \\
+Utilisateur Apache  &{\ttfamily www-\/data}  \\
+Groupe Apache  &{\ttfamily www-\/data}  \\
+\end{DoxyTable}

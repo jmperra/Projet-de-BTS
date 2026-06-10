@@ -1,0 +1,205 @@
+\doxysection{Répertoire de référence de Docs/\+\+Manuel\+\_\+\+Maintenance/\+vmmonitoring}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c}{}\label{dir_16cc99ee4ff40e9a0200132b632b173c}\index{Répertoire de référence de Docs/Manuel\_Maintenance/vmmonitoring@{Répertoire de référence de Docs/Manuel\_Maintenance/vmmonitoring}}
+Graphe des dépendances de répertoires pour vmmonitoring:\+
+% FIG 0
+
+
+\doxysubsection{Description détaillée}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2570}{}\doxysubsection{\texorpdfstring{VMMonitoring}{VMMonitoring}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2570}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2571}{}\doxysubsection{\texorpdfstring{Présentation}{Présentation}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2571}
+VMMonitoring est le serveur de collecte, de traitement et de supervision du projet {\bfseries{QAI (Qualité de l\textquotesingle{}Air Intérieur)}}.
+
+Cette machine assure plusieurs fonctions essentielles :\+
+
+
+\begin{DoxyItemize}
+\item collecte des mesures des boîtiers QAI ;
+\item serveur MQTT Mosquitto ;
+\item traitement des données via Node-\/\+RED ;
+\item stockage des données dans Maria\+DB ;
+\item supervision des équipements ;
+\item tunnel SSH de réplication ;
+\item services réseau associés ;
+\item sécurisation des communications.
+\end{DoxyItemize}
+
+Cette documentation regroupe l\textquotesingle{}ensemble des procédures permettant de déployer, configurer, maintenir ou reconstruire complètement le serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2573}{}\doxysubsection{\texorpdfstring{Documentation}{Documentation}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2573}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2574}{}\doxysubsubsection{\texorpdfstring{Infrastructure réseau}{Infrastructure réseau}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2574}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2575}{}\doxysubsubsubsection{\texorpdfstring{Configuration réseau}{Configuration réseau}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2575}
+Configuration des interfaces réseau, adressage IP et connectivité.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau}{Configuration réseau}{0}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2576}{}\doxysubsubsubsection{\texorpdfstring{Synchronisation horaire}{Synchronisation horaire}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2576}
+Configuration du service NTP.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp}{Configuration NTP}{0}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2577}{}\doxysubsubsubsection{\texorpdfstring{DNS et DHCP}{DNS et DHCP}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2577}
+Configuration du service DNSMasq.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq}{DNSMasq}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2579}{}\doxysubsubsection{\texorpdfstring{Sécurisation du système}{Sécurisation du système}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2579}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2580}{}\doxysubsubsubsection{\texorpdfstring{Serveur SSH}{Serveur SSH}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2580}
+Configuration et durcissement du serveur SSH.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd}{SSH}{0}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2581}{}\doxysubsubsubsection{\texorpdfstring{Pare-\/feu UFW}{Pare-\/feu UFW}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2581}
+Configuration du pare-\/feu local.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw}{UFW}{0}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2582}{}\doxysubsubsubsection{\texorpdfstring{Fail2\+Ban}{Fail2\+Ban}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2582}
+Protection contre les attaques par force brute.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban}{Fail2\+Ban}{0}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2583}{}\doxysubsubsubsection{\texorpdfstring{Durcissement du noyau Linux}{Durcissement du noyau Linux}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2583}
+Configuration des paramètres de sécurité sysctl.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl}{Sysctl}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2585}{}\doxysubsubsection{\texorpdfstring{Communication sécurisée}{Communication sécurisée}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2585}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2586}{}\doxysubsubsubsection{\texorpdfstring{Tunnel VPN IPsec}{Tunnel VPN IPsec}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2586}
+Configuration du tunnel VPN reliant VMMonitoring à VMHome.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ipsec}{VPN IPsec}{0}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2587}{}\doxysubsubsubsection{\texorpdfstring{Tunnel SSH de réplication}{Tunnel SSH de réplication}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2587}
+Configuration du tunnel SSH utilisé pour la réplication Maria\+DB.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__tunnel_s_s_h}{Tunnel SSH}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2589}{}\doxysubsubsection{\texorpdfstring{Services applicatifs}{Services applicatifs}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2589}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2590}{}\doxysubsubsubsection{\texorpdfstring{Serveur MQTT Mosquitto}{Serveur MQTT Mosquitto}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2590}
+Configuration du broker MQTT.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mosquitto}{Mosquitto}{0}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2591}{}\doxysubsubsubsection{\texorpdfstring{Traitement des données Node-\/\+RED}{Traitement des données Node-\/\+RED}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2591}
+Configuration des flux et traitements Node-\/\+RED.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered}{Node-\/\+RED}{0}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2592}{}\doxysubsubsubsection{\texorpdfstring{Environnement Python}{Environnement Python}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2592}
+Installation des dépendances Python nécessaires aux scripts du projet.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python}{Python}{0}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2593}{}\doxysubsubsubsection{\texorpdfstring{Base de données Maria\+DB}{Base de données Maria\+DB}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2593}
+Configuration de la base de données du projet.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb}{Maria\+DB}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2595}{}\doxysubsection{\texorpdfstring{Reconstruction complète du serveur}{Reconstruction complète du serveur}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2595}
+Ordre recommandé de déploiement :\+
+
+
+\begin{DoxyEnumerate}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau}{Configuration réseau}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp}{Configuration NTP}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq}{DNSMasq}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ipsec}{VPN IPsec}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd}{SSH}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw}{UFW}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban}{Fail2\+Ban}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl}{Sysctl}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mosquitto}{Mosquitto}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb}{Maria\+DB}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__tunnel_s_s_h}{Tunnel SSH}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python}{Python}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered}{Node-\/\+RED}{0}
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2597}{}\doxysubsection{\texorpdfstring{Architecture fonctionnelle}{Architecture fonctionnelle}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2597}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Boîtiers\ QAI}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ │\ MQTT\ TLS}
+\DoxyCodeLine{\ \ \ \ \ \ ▼}
+\DoxyCodeLine{\ Mosquitto}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ ▼}
+\DoxyCodeLine{\ \ Node-\/RED}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ ▼}
+\DoxyCodeLine{\ \ MariaDB}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ ├────────►\ Réplication\ MariaDB\ (vmReplication)}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ ▼}
+\DoxyCodeLine{\ Supervision\ et\ exploitation}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ ▼}
+\DoxyCodeLine{\ \ \ \ \ VPN\ IPSEC}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ ▼}
+\DoxyCodeLine{\ \ \ \ VMHome}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2599}{}\doxysubsection{\texorpdfstring{Services hébergés}{Services hébergés}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2599}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2600}{}\doxysubsubsection{\texorpdfstring{Services système}{Services système}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2600}
+
+\begin{DoxyItemize}
+\item SSH
+\item DNSMasq
+\item UFW
+\item Fail2\+Ban
+\item NTP
+\item Strong\+Swan
+\end{DoxyItemize}\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2601}{}\doxysubsubsection{\texorpdfstring{Services applicatifs}{Services applicatifs}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2601}
+
+\begin{DoxyItemize}
+\item Mosquitto
+\item Node-\/\+RED
+\item Maria\+DB
+\item Scripts Python
+\item Tunnel SSH de réplication
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2603}{}\doxysubsection{\texorpdfstring{Arborescence}{Arborescence}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2603}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmmonitoring/}
+\DoxyCodeLine{├──\ README.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_ipsec.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_dnsmasq.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_fail2ban.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_mariadb.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_mosquitto.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_nodered.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_python.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_reseau.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_sshd.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_sysctl.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_tunnelSSH.md}
+\DoxyCodeLine{├──\ \_vmmonitoring\_ufw.md}
+\DoxyCodeLine{└──\ \_vmmonoitoring\_ntp.md}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2605}{}\doxysubsection{\texorpdfstring{Accès rapide}{Accès rapide}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2605}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Domaine  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  \\
+Réseau  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau}{📄 \+\_\+vmmonitoring\+\_\+reseau.md}{0}  \\
+NTP  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp}{📄 \+\_\+vmmonoitoring\+\_\+ntp.md}{0}  \\
+DNSMasq  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__dnsmasq}{📄 \+\_\+vmmonitoring\+\_\+dnsmasq.md}{0}  \\
+SSH  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd}{📄 \+\_\+vmmonitoring\+\_\+sshd.md}{0}  \\
+UFW  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw}{📄 \+\_\+vmmonitoring\+\_\+ufw.md}{0}  \\
+Fail2\+Ban  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban}{📄 \+\_\+vmmonitoring\+\_\+fail2ban.md}{0}  \\
+Sysctl  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sysctl}{📄 \+\_\+vmmonitoring\+\_\+sysctl.md}{0}  \\
+IPsec  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ipsec}{📄 vmmonitoring\+\_\+ipsec.md}{0}  \\
+Tunnel SSH  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__tunnel_s_s_h}{📄 \+\_\+vmmonitoring\+\_\+tunnel\+SSH.md}{0}  \\
+Mosquitto  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mosquitto}{📄 \+\_\+vmmonitoring\+\_\+mosquitto.md}{0}  \\
+Maria\+DB  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb}{📄 \+\_\+vmmonitoring\+\_\+mariadb.md}{0}  \\
+Python  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__python}{📄 \+\_\+vmmonitoring\+\_\+python.md}{0}  \\
+Node-\/\+RED  &\doxysectlink{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered}{📄 \+\_\+vmmonitoring\+\_\+nodered.md}{0}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2607}{}\doxysubsection{\texorpdfstring{Remarque}{Remarque}}\label{dir_16cc99ee4ff40e9a0200132b632b173c_autotoc_md2607}
+Les certificats, mots de passe, clés privées, secrets MQTT, secrets Maria\+DB et identifiants de réplication ne doivent pas être stockés dans la documentation.
+
+Les exemples présents dans les fiches doivent être anonymisés avant diffusion ou publication. 

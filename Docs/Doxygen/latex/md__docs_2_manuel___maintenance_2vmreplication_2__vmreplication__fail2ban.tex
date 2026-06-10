@@ -1,0 +1,475 @@
+\chapter{Fiche installation et configuration de Fail2\+Ban -\/ vmreplication }
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban}{}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban}\index{Fiche installation et configuration de Fail2Ban -\/ vmreplication@{Fiche installation et configuration de Fail2Ban -\/ vmreplication}}
+\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2690}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2690}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2691}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2691}
+Fail2\+Ban est un mécanisme de protection permettant de détecter et bloquer automatiquement les tentatives d\textquotesingle{}intrusion sur les services exposés d\textquotesingle{}un serveur Linux.
+
+Sur {\bfseries{vmreplication}}, il est utilisé pour protéger :\+
+
+
+\begin{DoxyItemize}
+\item le service SSH utilisé pour l\textquotesingle{}administration distante ;
+\item le service Maria\+DB utilisé pour la réplication des données.
+\end{DoxyItemize}
+
+Fail2\+Ban analyse les journaux système et ajoute automatiquement des règles de blocage dans {\bfseries{nftables}} lorsqu\textquotesingle{}un comportement suspect est détecté.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2693}{}\doxysection{\texorpdfstring{2. Objectifs de sécurité}{2. Objectifs de sécurité}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2693}
+Les objectifs du déploiement de Fail2\+Ban sont :\+
+
+
+\begin{DoxyItemize}
+\item limiter les attaques par force brute ;
+\item bloquer automatiquement les adresses IP malveillantes ;
+\item renforcer la sécurité de SSH ;
+\item renforcer la sécurité de Maria\+DB ;
+\item compléter la protection assurée par UFW et le durcissement des services.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2695}{}\doxysection{\texorpdfstring{3. Installation de Fail2\+Ban}{3. Installation de Fail2\+Ban}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2695}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2696}{}\doxysubsection{\texorpdfstring{Mise à jour du système}{Mise à jour du système}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2696}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ upgrade\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2697}{}\doxysubsection{\texorpdfstring{Installation du paquet}{Installation du paquet}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2697}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ fail2ban\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2698}{}\doxysubsection{\texorpdfstring{Vérification de l\textquotesingle{}installation}{Vérification de l\textquotesingle{}installation}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2698}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ version}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1.1.0}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2700}{}\doxysection{\texorpdfstring{4. Activation du service}{4. Activation du service}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2700}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2701}{}\doxysubsection{\texorpdfstring{Démarrage}{Démarrage}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2701}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ start\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2702}{}\doxysubsection{\texorpdfstring{Activation au démarrage}{Activation au démarrage}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2702}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ enable\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2703}{}\doxysubsection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2703}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Loaded:\ loaded\ (/usr/lib/systemd/system/fail2ban.service;\ enabled)}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+Le service démarre automatiquement au démarrage de la machine.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2705}{}\doxysection{\texorpdfstring{5. Architecture de protection}{5. Architecture de protection}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2705}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2706}{}\doxysubsection{\texorpdfstring{Services protégés}{Services protégés}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2706}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Jail  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service protégé  \\
+sshd  &Serveur SSH  \\
+mysqld-\/auth  &Maria\+DB  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2707}{}\doxysubsection{\texorpdfstring{Pare-\/feu utilisé}{Pare-\/feu utilisé}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2707}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nftables}
+
+\end{DoxyCode}
+
+
+Fail2\+Ban crée dynamiquement des règles de blocage dans nftables lorsqu\textquotesingle{}une adresse IP dépasse les seuils définis.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2709}{}\doxysection{\texorpdfstring{6. Configuration globale}{6. Configuration globale}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2709}
+Fichier utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/fail2ban/jail.local}
+
+\end{DoxyCode}
+
+
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[DEFAULT]}
+\DoxyCodeLine{bantime\ =\ 1h}
+\DoxyCodeLine{findtime\ =\ 10m}
+\DoxyCodeLine{maxretry\ =\ 5}
+\DoxyCodeLine{backend\ =\ systemd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2710}{}\doxysubsection{\texorpdfstring{Signification des paramètres}{Signification des paramètres}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2710}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+bantime  &1h  &Durée du bannissement  \\
+findtime  &10m  &Fenêtre d\textquotesingle{}observation  \\
+maxretry  &5  &Nombre d\textquotesingle{}échecs autorisés  \\
+backend  &systemd  &Lecture des journaux via Journald  \\
+\end{DoxyTable}
+
+
+Une adresse IP effectuant plus de cinq tentatives échouées en moins de dix minutes est bannie pendant une heure.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2712}{}\doxysection{\texorpdfstring{7. Protection SSH}{7. Protection SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2712}
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[sshd]}
+\DoxyCodeLine{enabled\ =\ true}
+\DoxyCodeLine{port\ =\ ssh}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2713}{}\doxysubsection{\texorpdfstring{Service protégé}{Service protégé}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2713}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SSH}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2714}{}\doxysubsection{\texorpdfstring{Port surveillé}{Port surveillé}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2714}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/TCP}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2715}{}\doxysubsection{\texorpdfstring{Journaux surveillés}{Journaux surveillés}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2715}
+Le backend systemd utilise :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_SYSTEMD\_UNIT=ssh.service}
+\DoxyCodeLine{\_COMM=sshd}
+
+\end{DoxyCode}
+
+
+Fail2\+Ban détecte notamment :\+
+
+
+\begin{DoxyItemize}
+\item les mots de passe incorrects ;
+\item les utilisateurs inexistants ;
+\item les utilisateurs interdits par Allow\+Users ;
+\item les tentatives excessives d\textquotesingle{}authentification.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2717}{}\doxysection{\texorpdfstring{8. Protection Maria\+DB}{8. Protection Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2717}
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[mysqld-\/auth]}
+\DoxyCodeLine{enabled\ =\ true}
+\DoxyCodeLine{port\ =\ 3306}
+\DoxyCodeLine{filter\ =\ mysqld-\/auth}
+\DoxyCodeLine{logpath\ =\ /var/log/mysql/error.log}
+\DoxyCodeLine{maxretry\ =\ 5}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2718}{}\doxysubsection{\texorpdfstring{Service protégé}{Service protégé}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2718}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2719}{}\doxysubsection{\texorpdfstring{Port surveillé}{Port surveillé}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2719}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{3306/TCP}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2720}{}\doxysubsection{\texorpdfstring{Événements surveillés}{Événements surveillés}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2720}
+Le filtre détecte les messages :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Access\ denied\ for\ user\ ...}
+
+\end{DoxyCode}
+
+
+Une adresse IP effectuant plusieurs tentatives d\textquotesingle{}authentification invalides est automatiquement bloquée.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2722}{}\doxysection{\texorpdfstring{9. Configuration nftables}{9. Configuration nftables}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2722}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/fail2ban/jail.d/defaults-\/debian.conf}
+
+\end{DoxyCode}
+
+
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[DEFAULT]}
+\DoxyCodeLine{banaction\ =\ nftables}
+\DoxyCodeLine{banaction\_allports\ =\ nftables[type=allports]}
+
+\end{DoxyCode}
+
+
+Fail2\+Ban utilise directement nftables pour appliquer les blocages.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2724}{}\doxysection{\texorpdfstring{10. Vérification du fonctionnement}{10. Vérification du fonctionnement}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2724}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2725}{}\doxysubsection{\texorpdfstring{État général}{État général}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2725}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status}
+\DoxyCodeLine{|-\/\ Number\ of\ jail:\ 2}
+\DoxyCodeLine{\`{}-\/\ Jail\ list:\ mysqld-\/auth,\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2726}{}\doxysubsection{\texorpdfstring{État de la protection SSH}{État de la protection SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2726}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2727}{}\doxysubsection{\texorpdfstring{État de la protection Maria\+DB}{État de la protection Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2727}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ mysqld-\/auth}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2729}{}\doxysection{\texorpdfstring{11. Consultation des journaux}{11. Consultation des journaux}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2729}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2730}{}\doxysubsection{\texorpdfstring{Journal Fail2\+Ban}{Journal Fail2\+Ban}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2730}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2731}{}\doxysubsection{\texorpdfstring{Journal SSH}{Journal SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2731}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ssh}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2732}{}\doxysubsection{\texorpdfstring{Journal Maria\+DB}{Journal Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2732}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tail\ -\/f\ /var/log/mysql/error.log}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2734}{}\doxysection{\texorpdfstring{12. Administration}{12. Administration}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2734}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2735}{}\doxysubsection{\texorpdfstring{Redémarrer le service}{Redémarrer le service}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2735}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2736}{}\doxysubsection{\texorpdfstring{Recharger la configuration}{Recharger la configuration}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2736}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ reload}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2737}{}\doxysubsection{\texorpdfstring{Vérifier l\textquotesingle{}activation au démarrage}{Vérifier l\textquotesingle{}activation au démarrage}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2737}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ fail2ban}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2739}{}\doxysection{\texorpdfstring{13. Gestion des bannissements}{13. Gestion des bannissements}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2739}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2740}{}\doxysubsection{\texorpdfstring{Afficher les IP bannies SSH}{Afficher les IP bannies SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2740}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2741}{}\doxysubsection{\texorpdfstring{Afficher les IP bannies Maria\+DB}{Afficher les IP bannies Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2741}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ mysqld-\/auth}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2742}{}\doxysubsection{\texorpdfstring{Bannir manuellement une adresse}{Bannir manuellement une adresse}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2742}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ set\ sshd\ banip\ 192.168.1.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2743}{}\doxysubsection{\texorpdfstring{Débannir une adresse}{Débannir une adresse}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2743}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ set\ sshd\ unbanip\ 192.168.1.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2745}{}\doxysection{\texorpdfstring{14. Vérification des règles nftables}{14. Vérification des règles nftables}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2745}
+Afficher la table Fail2\+Ban :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ table\ inet\ f2b-\/table}
+
+\end{DoxyCode}
+
+
+Afficher toutes les tables :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ tables}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2747}{}\doxysection{\texorpdfstring{15. Procédure de contrôle}{15. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2747}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2748}{}\doxysubsection{\texorpdfstring{Vérifier le service}{Vérifier le service}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2748}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2749}{}\doxysubsection{\texorpdfstring{Vérifier la version}{Vérifier la version}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2749}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ version}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2750}{}\doxysubsection{\texorpdfstring{Vérifier les jails}{Vérifier les jails}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2750}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2751}{}\doxysubsection{\texorpdfstring{Vérifier SSH}{Vérifier SSH}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2751}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ sshd}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2752}{}\doxysubsection{\texorpdfstring{Vérifier Maria\+DB}{Vérifier Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2752}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fail2ban-\/client\ status\ mysqld-\/auth}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2753}{}\doxysubsection{\texorpdfstring{Vérifier la configuration}{Vérifier la configuration}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2753}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/fail2ban/jail.local}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2754}{}\doxysubsection{\texorpdfstring{Vérifier les règles nftables}{Vérifier les règles nftables}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2754}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nft\ list\ table\ inet\ f2b-\/table}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2755}{}\doxysubsection{\texorpdfstring{Vérifier les journaux}{Vérifier les journaux}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2755}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ fail2ban\ -\/n\ 100}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2757}{}\doxysection{\texorpdfstring{16. Fichiers importants}{16. Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2757}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+fail2ban/\+jail.local}  &Configuration principale  \\
+{\ttfamily /\+etc/\+fail2ban/\+jail.d/\+defaults-\/debian.\+conf}  &Configuration nftables  \\
+{\ttfamily /\+etc/\+fail2ban/\+filter.d/\+sshd.\+conf}  &Filtre SSH  \\
+{\ttfamily /\+etc/\+fail2ban/\+filter.d/\+mysqld-\/auth.\+conf}  &Filtre Maria\+DB  \\
+{\ttfamily /\+var/\+log/\+mysql/\+error.log}  &Journal Maria\+DB  \\
+{\ttfamily /\+var/\+lib/\+fail2ban/\+fail2ban.sqlite3}  &Base de données interne Fail2\+Ban  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2759}{}\doxysection{\texorpdfstring{17. Synthèse de sécurité}{17. Synthèse de sécurité}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2759}
+La configuration actuelle permet :\+
+
+
+\begin{DoxyItemize}
+\item de protéger SSH contre les attaques par force brute ;
+\item de protéger Maria\+DB contre les tentatives d\textquotesingle{}authentification répétées ;
+\item de bloquer automatiquement les adresses IP malveillantes ;
+\item d\textquotesingle{}utiliser nftables pour appliquer les blocages ;
+\item de conserver un historique des événements de sécurité ;
+\item de compléter les protections déjà assurées par UFW et le durcissement système.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2761}{}\doxysection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban_autotoc_md2761}
+Fail2\+Ban constitue une couche de sécurité supplémentaire sur {\bfseries{vmreplication}}. La solution surveille les journaux de SSH et Maria\+DB, détecte les comportements suspects et applique automatiquement des règles de blocage via nftables.
+
+Cette protection réduit considérablement les risques liés aux attaques automatisées tout en nécessitant peu de ressources système. 

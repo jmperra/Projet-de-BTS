@@ -1,0 +1,1055 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage reception\+\_\+status\+\_\+boitier}
+\hypertarget{namespacereception__status__boitier}{}\label{namespacereception__status__boitier}\index{reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__status__boitier_aaa79332a17907e18a212402027b15345}{extraire\+\_\+mac\+\_\+topic\+\_\+status}} (str topic)
+\item 
+str\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__status__boitier_ae676a540cba31dfafa2d787c0c2eff1c}{verifier\+\_\+coherence\+\_\+topic\+\_\+payload}} (str topic, dict donnees)
+\item 
+list \doxymbox{\hyperlink{namespacereception__status__boitier_a6b382c6402b243ac01665ec35a2d6d05}{extraire\+\_\+liste}} (dict donnees, str cle)
+\item 
+dict \doxymbox{\hyperlink{namespacereception__status__boitier_a17bc67124a412674dc2efdb4e98a2dff}{extraire\+\_\+erreurs\+\_\+actives}} (dict donnees)
+\item 
+dict\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__status__boitier_a2ff09c41d28d988c0feba04a258ecce5}{lire\+\_\+etat\+\_\+boitier}} (curseur, str mac)
+\item 
+bool \doxymbox{\hyperlink{namespacereception__status__boitier_ae415fc9c905d92498579c82156d9d698}{journaliser\+\_\+evenement}} (curseur, str mac, str action, str detail, int\texorpdfstring{$\vert$}{|}None id\+\_\+campagne=None, int\texorpdfstring{$\vert$}{|}None delai\+\_\+antirebond\+\_\+s=None)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a523bd1c2350e3c30441fa102c14b51bc}{journaliser\+\_\+changement\+\_\+status\+\_\+mesure}} (curseur, str mac, str\texorpdfstring{$\vert$}{|}None ancien\+\_\+status, str nouveau\+\_\+status, int\texorpdfstring{$\vert$}{|}None id\+\_\+campagne)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a738dd111cdade1bcda01415a13fa8ae3}{journaliser\+\_\+changement\+\_\+etalonnage}} (curseur, str mac, str\texorpdfstring{$\vert$}{|}None ancien\+\_\+etat, str nouvel\+\_\+etat, int\texorpdfstring{$\vert$}{|}None baseline\+\_\+eco2, int\texorpdfstring{$\vert$}{|}None baseline\+\_\+tvoc, int\texorpdfstring{$\vert$}{|}None id\+\_\+campagne)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a5043d36ac6b631e01388a8997af03cbf}{journaliser\+\_\+erreurs\+\_\+actives}} (curseur, str mac, dict erreurs\+\_\+actives, int\texorpdfstring{$\vert$}{|}None id\+\_\+campagne)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a0be640ed28daa461cf0f2237206ba7ba}{mettre\+\_\+a\+\_\+jour\+\_\+boitier}} (dict donnees, str topic)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_ac147cd9d49f19989e4bb3af8974c2493}{on\+\_\+connect}} (client, userdata, flags, reason\+\_\+code, properties=None)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_af37cd92370413f3631c058c8f730e6d1}{on\+\_\+disconnect}} (client, userdata, disconnect\+\_\+flags, reason\+\_\+code, properties=None)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_ab264f37ccb291efb9c7d60f24d7e1892}{on\+\_\+message}} (client, userdata, msg)
+\item 
+None \doxymbox{\hyperlink{namespacereception__status__boitier_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacereception__status__boitier_a30b70bfaa6f5b82609ea32e127649088}{MQTT\+\_\+\+TOPIC\+\_\+\+STATUS}} = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+STATUS"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__status__boitier_af0f456a41cbb3254a7caab670ee80ad4}{MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+STATUS}} = lire\+\_\+env("{}MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+STATUS"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__status__boitier_a9d2b8016d0d3c5ac972dda4cff1cad66}{TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+STATUS"{}, 1)
+\item 
+int \doxymbox{\hyperlink{namespacereception__status__boitier_a67fc8f0cacf3ff26abd15fcc59323d4e}{ID\+\_\+\+TECHNICIEN\+\_\+\+SYSTEME}} = 1
+\item 
+int \doxymbox{\hyperlink{namespacereception__status__boitier_a5367cc1c5560ab6398aa3c3d4dd926da}{DELAI\+\_\+\+ANTIREBOND\+\_\+\+ERREUR\+\_\+S}} = 600
+\item 
+list \doxymbox{\hyperlink{namespacereception__status__boitier_ad77877863e955c662c95da3d4af4c35b}{STATUTS\+\_\+\+MESURE\+\_\+\+AUTORISES}} = \+["{}stop"{}, "{}start"{}, "{}mesure"{}, "{}etalonnage"{}]\+
+\item 
+list \doxymbox{\hyperlink{namespacereception__status__boitier_ad068f37fd19b2752bf9e6553e778cbe2}{ETATS\+\_\+\+ETALONNAGE\+\_\+\+AUTORISES}}
+\item 
+dict \doxymbox{\hyperlink{namespacereception__status__boitier_accbd4b0b82912641be158185beedefb2}{ACTIONS\+\_\+\+STATUT\+\_\+\+MESURE}}
+\item 
+dict \doxymbox{\hyperlink{namespacereception__status__boitier_a3aa8dfe452e04bd5802a95d64f59e886}{ACTIONS\+\_\+\+ETALONNAGE}}
+\item 
+list \doxymbox{\hyperlink{namespacereception__status__boitier_a5cacb198d233dc5e7eb1f8ea8e1f8897}{CODES\+\_\+\+LED\+\_\+\+ERREUR}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file reception_status_boitier.py
+@brief Réception MQTT des états des boîtiers QAI.
+
+@details
+Ce service écoute les messages MQTT de status publiés par les boîtiers QAI. Il
+contrôle le payload JSON, vérifie la cohérence entre la MAC du topic MQTT et la
+MAC du JSON, valide les champs réseau, puis met à jour dans MariaDB l'état de
+connexion, l'état de mesure, les baselines du capteur, l'avancement de
+l'étalonnage et la date du dernier contact.
+
+Le boîtier ne modifie pas etat_appairage. Cet état reste piloté côté serveur ou
+interface technicien.
+
+Le service journalise aussi dans journal_technicien :
+- les commandes vues depuis le status publié par le boîtier ;
+- les événements d'étalonnage ;
+- les erreurs actives remontées par le boîtier.
+
+Les erreurs utilisent un anti-rebond de 10 minutes afin d'éviter une ligne de
+journal à chaque publication périodique du status MQTT. Les événements détectés
+par changement d'état ne nécessitent pas d'anti-rebond.
+\end{DoxyVerb}
+ 
+
+\label{namespacereception__status__boitier_doc-func-members}
+\Hypertarget{namespacereception__status__boitier_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacereception__status__boitier_a17bc67124a412674dc2efdb4e98a2dff}\index{reception\_status\_boitier@{reception\_status\_boitier}!extraire\_erreurs\_actives@{extraire\_erreurs\_actives}}
+\index{extraire\_erreurs\_actives@{extraire\_erreurs\_actives}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{extraire\_erreurs\_actives()}{extraire\_erreurs\_actives()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a17bc67124a412674dc2efdb4e98a2dff} 
+ dict extraire\+\_\+erreurs\+\_\+actives (\begin{DoxyParamCaption}\item[{dict}]{donnees}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Extrait les erreurs actives remontées par le boîtier.
+
+@details
+Le boîtier publie normalement un dictionnaire erreurs_actives. Par sécurité,
+la fonction ajoute aussi les codes LED de type erreur si le status contient
+codes_led_actifs. Cela permet de journaliser une erreur visible en LED même
+si le détail n'est pas présent dans erreurs_actives.
+
+@param donnees Payload MQTT décodé.
+@return Dictionnaire code_erreur -> detail.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00166}{166}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00166\ \textcolor{keyword}{def\ }extraire\_erreurs\_actives(donnees:\ dict)\ -\/>\ dict:}
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00168\ \textcolor{stringliteral}{\ \ \ \ @brief\ Extrait\ les\ erreurs\ actives\ remontées\ par\ le\ boîtier.}}
+\DoxyCodeLine{00169\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00170\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00171\ \textcolor{stringliteral}{\ \ \ \ Le\ boîtier\ publie\ normalement\ un\ dictionnaire\ erreurs\_actives.\ Par\ sécurité,}}
+\DoxyCodeLine{00172\ \textcolor{stringliteral}{\ \ \ \ la\ fonction\ ajoute\ aussi\ les\ codes\ LED\ de\ type\ erreur\ si\ le\ status\ contient}}
+\DoxyCodeLine{00173\ \textcolor{stringliteral}{\ \ \ \ codes\_led\_actifs.\ Cela\ permet\ de\ journaliser\ une\ erreur\ visible\ en\ LED\ même}}
+\DoxyCodeLine{00174\ \textcolor{stringliteral}{\ \ \ \ si\ le\ détail\ n'est\ pas\ présent\ dans\ erreurs\_actives.}}
+\DoxyCodeLine{00175\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00176\ \textcolor{stringliteral}{\ \ \ \ @param\ donnees\ Payload\ MQTT\ décodé.}}
+\DoxyCodeLine{00177\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ code\_erreur\ -\/>\ detail.}}
+\DoxyCodeLine{00178\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \ \ \ \ erreurs\ =\ \{\}}
+\DoxyCodeLine{00181\ \ \ \ \ erreurs\_payload\ =\ donnees.get(\textcolor{stringliteral}{"{}erreurs\_actives"{}})}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordflow}{if}\ isinstance(erreurs\_payload,\ dict):}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ code,\ detail\ \textcolor{keywordflow}{in}\ erreurs\_payload.items():}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ code\_erreur\ =\ str(code).strip().upper()}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\_erreur:}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ erreurs[code\_erreur]\ =\ str(detail).strip()\ \textcolor{keywordflow}{if}\ detail\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \ \ \ \ \textcolor{keywordflow}{for}\ code\_led\ \textcolor{keywordflow}{in}\ extraire\_liste(donnees,\ \textcolor{stringliteral}{"{}codes\_led\_actifs"{}}):}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ code\_led\ =\ code\_led.upper()}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code\_led\ \textcolor{keywordflow}{in}\ CODES\_LED\_ERREUR\ \textcolor{keywordflow}{and}\ code\_led\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ erreurs:}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ erreurs[code\_led]\ =\ \textcolor{stringliteral}{"{}Erreur\ active\ déduite\ du\ code\ LED\ publié\ par\ le\ boîtier."{}}}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordflow}{return}\ erreurs}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_a6b382c6402b243ac01665ec35a2d6d05}\index{reception\_status\_boitier@{reception\_status\_boitier}!extraire\_liste@{extraire\_liste}}
+\index{extraire\_liste@{extraire\_liste}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{extraire\_liste()}{extraire\_liste()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a6b382c6402b243ac01665ec35a2d6d05} 
+ list extraire\+\_\+liste (\begin{DoxyParamCaption}\item[{dict}]{donnees}{, }\item[{str}]{cle}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Extrait une liste depuis le payload MQTT.
+
+@details
+Le champ est ignoré s'il n'est pas une liste. Les valeurs sont converties en
+chaînes non vides.
+
+@param donnees Payload MQTT décodé.
+@param cle Nom du champ à lire.
+@return Liste nettoyée.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00145}{145}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00145\ \textcolor{keyword}{def\ }extraire\_liste(donnees:\ dict,\ cle:\ str)\ -\/>\ list:}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00147\ \textcolor{stringliteral}{\ \ \ \ @brief\ Extrait\ une\ liste\ depuis\ le\ payload\ MQTT.}}
+\DoxyCodeLine{00148\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00149\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00150\ \textcolor{stringliteral}{\ \ \ \ Le\ champ\ est\ ignoré\ s'il\ n'est\ pas\ une\ liste.\ Les\ valeurs\ sont\ converties\ en}}
+\DoxyCodeLine{00151\ \textcolor{stringliteral}{\ \ \ \ chaînes\ non\ vides.}}
+\DoxyCodeLine{00152\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00153\ \textcolor{stringliteral}{\ \ \ \ @param\ donnees\ Payload\ MQTT\ décodé.}}
+\DoxyCodeLine{00154\ \textcolor{stringliteral}{\ \ \ \ @param\ cle\ Nom\ du\ champ\ à\ lire.}}
+\DoxyCodeLine{00155\ \textcolor{stringliteral}{\ \ \ \ @return\ Liste\ nettoyée.}}
+\DoxyCodeLine{00156\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ valeur\ =\ donnees.get(cle)}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(valeur,\ list):}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ []}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordflow}{return}\ [str(element).strip()\ \textcolor{keywordflow}{for}\ element\ \textcolor{keywordflow}{in}\ valeur\ \textcolor{keywordflow}{if}\ str(element).strip()]}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_aaa79332a17907e18a212402027b15345}\index{reception\_status\_boitier@{reception\_status\_boitier}!extraire\_mac\_topic\_status@{extraire\_mac\_topic\_status}}
+\index{extraire\_mac\_topic\_status@{extraire\_mac\_topic\_status}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{extraire\_mac\_topic\_status()}{extraire\_mac\_topic\_status()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_aaa79332a17907e18a212402027b15345} 
+ str \texorpdfstring{$\vert$}{|} None extraire\+\_\+mac\+\_\+topic\+\_\+status (\begin{DoxyParamCaption}\item[{str}]{topic}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Extrait la MAC présente dans un topic MQTT de status.
+
+@details
+Le format attendu est : qai/boitiers/AA-BB-CC-DD-EE-FF/status.
+La MAC extraite est normalisée au format AA:BB:CC:DD:EE:FF.
+
+@param topic Topic MQTT reçu.
+@return MAC normalisée, ou None si le topic est invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00086}{86}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00086\ \textcolor{keyword}{def\ }extraire\_mac\_topic\_status(topic:\ str)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00088\ \textcolor{stringliteral}{\ \ \ \ @brief\ Extrait\ la\ MAC\ présente\ dans\ un\ topic\ MQTT\ de\ status.}}
+\DoxyCodeLine{00089\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00090\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00091\ \textcolor{stringliteral}{\ \ \ \ Le\ format\ attendu\ est\ :\ qai/boitiers/AA-\/BB-\/CC-\/DD-\/EE-\/FF/status.}}
+\DoxyCodeLine{00092\ \textcolor{stringliteral}{\ \ \ \ La\ MAC\ extraite\ est\ normalisée\ au\ format\ AA:BB:CC:DD:EE:FF.}}
+\DoxyCodeLine{00093\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00094\ \textcolor{stringliteral}{\ \ \ \ @param\ topic\ Topic\ MQTT\ reçu.}}
+\DoxyCodeLine{00095\ \textcolor{stringliteral}{\ \ \ \ @return\ MAC\ normalisée,\ ou\ None\ si\ le\ topic\ est\ invalide.}}
+\DoxyCodeLine{00096\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ morceaux\ =\ str(topic).split(\textcolor{stringliteral}{"{}/"{}})}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordflow}{if}\ len(morceaux)\ !=\ 4\ \textcolor{keywordflow}{or}\ morceaux[0]\ !=\ \textcolor{stringliteral}{"{}qai"{}}\ \textcolor{keywordflow}{or}\ morceaux[1]\ !=\ \textcolor{stringliteral}{"{}boitiers"{}}\ \textcolor{keywordflow}{or}\ morceaux[3]\ !=\ \textcolor{stringliteral}{"{}status"{}}:}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Topic\ status\ invalide\ :\ \{topic\}"{}})}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ mac\_topic\ =\ normaliser\_mac(morceaux[2])}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac\_valide(mac\_topic):}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ MAC\ invalide\ dans\ le\ topic\ status\ :\ \{morceaux[2]\}"{}})}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_topic}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_a738dd111cdade1bcda01415a13fa8ae3}\index{reception\_status\_boitier@{reception\_status\_boitier}!journaliser\_changement\_etalonnage@{journaliser\_changement\_etalonnage}}
+\index{journaliser\_changement\_etalonnage@{journaliser\_changement\_etalonnage}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{journaliser\_changement\_etalonnage()}{journaliser\_changement\_etalonnage()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a738dd111cdade1bcda01415a13fa8ae3} 
+ None journaliser\+\_\+changement\+\_\+etalonnage (\begin{DoxyParamCaption}\item[{}]{curseur}{, }\item[{str}]{mac}{, }\item[{str \texorpdfstring{$\vert$}{|} None}]{ancien\+\_\+etat}{, }\item[{str}]{nouvel\+\_\+etat}{, }\item[{int \texorpdfstring{$\vert$}{|} None}]{baseline\+\_\+eco2}{, }\item[{int \texorpdfstring{$\vert$}{|} None}]{baseline\+\_\+tvoc}{, }\item[{int \texorpdfstring{$\vert$}{|} None }]{id\+\_\+campagne}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Journalise les changements d'état d'étalonnage.
+
+@details
+Les événements sont journalisés uniquement lorsque l'état reçu est différent
+de l'état déjà présent en base. Cette logique évite les doublons sans
+anti-rebond, car l'événement est traité comme une transition.
+
+@param curseur Curseur MariaDB actif.
+@param mac Adresse MAC du boîtier.
+@param ancien_etat Ancien état d'étalonnage en base.
+@param nouvel_etat Nouvel état d'étalonnage reçu.
+@param baseline_eco2 Baseline eCO2 publiée par le boîtier.
+@param baseline_tvoc Baseline TVOC publiée par le boîtier.
+@param id_campagne Identifiant de campagne associé si disponible.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00313}{313}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00321\ )\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00322\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00323\ \textcolor{stringliteral}{\ \ \ \ @brief\ Journalise\ les\ changements\ d'état\ d'étalonnage.}}
+\DoxyCodeLine{00324\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00325\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00326\ \textcolor{stringliteral}{\ \ \ \ Les\ événements\ sont\ journalisés\ uniquement\ lorsque\ l'état\ reçu\ est\ différent}}
+\DoxyCodeLine{00327\ \textcolor{stringliteral}{\ \ \ \ de\ l'état\ déjà\ présent\ en\ base.\ Cette\ logique\ évite\ les\ doublons\ sans}}
+\DoxyCodeLine{00328\ \textcolor{stringliteral}{\ \ \ \ anti-\/rebond,\ car\ l'événement\ est\ traité\ comme\ une\ transition.}}
+\DoxyCodeLine{00329\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00330\ \textcolor{stringliteral}{\ \ \ \ @param\ curseur\ Curseur\ MariaDB\ actif.}}
+\DoxyCodeLine{00331\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ du\ boîtier.}}
+\DoxyCodeLine{00332\ \textcolor{stringliteral}{\ \ \ \ @param\ ancien\_etat\ Ancien\ état\ d'étalonnage\ en\ base.}}
+\DoxyCodeLine{00333\ \textcolor{stringliteral}{\ \ \ \ @param\ nouvel\_etat\ Nouvel\ état\ d'étalonnage\ reçu.}}
+\DoxyCodeLine{00334\ \textcolor{stringliteral}{\ \ \ \ @param\ baseline\_eco2\ Baseline\ eCO2\ publiée\ par\ le\ boîtier.}}
+\DoxyCodeLine{00335\ \textcolor{stringliteral}{\ \ \ \ @param\ baseline\_tvoc\ Baseline\ TVOC\ publiée\ par\ le\ boîtier.}}
+\DoxyCodeLine{00336\ \textcolor{stringliteral}{\ \ \ \ @param\ id\_campagne\ Identifiant\ de\ campagne\ associé\ si\ disponible.}}
+\DoxyCodeLine{00337\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00338\ }
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keywordflow}{if}\ ancien\_etat\ ==\ nouvel\_etat\ \textcolor{keywordflow}{or}\ nouvel\_etat\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ ACTIONS\_ETALONNAGE:}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00341\ }
+\DoxyCodeLine{00342\ \ \ \ \ action,\ message\ =\ ACTIONS\_ETALONNAGE[nouvel\_etat]}
+\DoxyCodeLine{00343\ \ \ \ \ detail\ =\ (}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}\{message\}\ Transition\ etat\_etalonnage\_detail\ :\ \{ancien\_etat\}\ -\/>\ \{nouvel\_etat\}.\ "{}}}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Baseline\ eCO2=\{baseline\_eco2\},\ baseline\ TVOC=\{baseline\_tvoc\}."{}}}
+\DoxyCodeLine{00346\ \ \ \ \ )}
+\DoxyCodeLine{00347\ \ \ \ \ journaliser\_evenement(curseur,\ mac,\ action,\ detail,\ id\_campagne)}
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00349\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_a523bd1c2350e3c30441fa102c14b51bc}\index{reception\_status\_boitier@{reception\_status\_boitier}!journaliser\_changement\_status\_mesure@{journaliser\_changement\_status\_mesure}}
+\index{journaliser\_changement\_status\_mesure@{journaliser\_changement\_status\_mesure}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{journaliser\_changement\_status\_mesure()}{journaliser\_changement\_status\_mesure()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a523bd1c2350e3c30441fa102c14b51bc} 
+ None journaliser\+\_\+changement\+\_\+status\+\_\+mesure (\begin{DoxyParamCaption}\item[{}]{curseur}{, }\item[{str}]{mac}{, }\item[{str \texorpdfstring{$\vert$}{|} None}]{ancien\+\_\+status}{, }\item[{str}]{nouveau\+\_\+status}{, }\item[{int \texorpdfstring{$\vert$}{|} None }]{id\+\_\+campagne}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Journalise les commandes visibles via les changements de status mesure.
+
+@details
+Le service de réception status ne reçoit pas directement le topic de commande
+du boîtier. Il journalise donc la commande confirmée par le boîtier lorsque
+le status publié change. Comme il s'agit d'une transition, aucun anti-rebond
+n'est nécessaire.
+
+@param curseur Curseur MariaDB actif.
+@param mac Adresse MAC du boîtier.
+@param ancien_status Ancien status_mesure lu en base.
+@param nouveau_status Nouveau status_mesure reçu.
+@param id_campagne Identifiant de campagne associé si disponible.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00282}{282}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00288\ )\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00290\ \textcolor{stringliteral}{\ \ \ \ @brief\ Journalise\ les\ commandes\ visibles\ via\ les\ changements\ de\ status\ mesure.}}
+\DoxyCodeLine{00291\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00292\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00293\ \textcolor{stringliteral}{\ \ \ \ Le\ service\ de\ réception\ status\ ne\ reçoit\ pas\ directement\ le\ topic\ de\ commande}}
+\DoxyCodeLine{00294\ \textcolor{stringliteral}{\ \ \ \ du\ boîtier.\ Il\ journalise\ donc\ la\ commande\ confirmée\ par\ le\ boîtier\ lorsque}}
+\DoxyCodeLine{00295\ \textcolor{stringliteral}{\ \ \ \ le\ status\ publié\ change.\ Comme\ il\ s'agit\ d'une\ transition,\ aucun\ anti-\/rebond}}
+\DoxyCodeLine{00296\ \textcolor{stringliteral}{\ \ \ \ n'est\ nécessaire.}}
+\DoxyCodeLine{00297\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00298\ \textcolor{stringliteral}{\ \ \ \ @param\ curseur\ Curseur\ MariaDB\ actif.}}
+\DoxyCodeLine{00299\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ du\ boîtier.}}
+\DoxyCodeLine{00300\ \textcolor{stringliteral}{\ \ \ \ @param\ ancien\_status\ Ancien\ status\_mesure\ lu\ en\ base.}}
+\DoxyCodeLine{00301\ \textcolor{stringliteral}{\ \ \ \ @param\ nouveau\_status\ Nouveau\ status\_mesure\ reçu.}}
+\DoxyCodeLine{00302\ \textcolor{stringliteral}{\ \ \ \ @param\ id\_campagne\ Identifiant\ de\ campagne\ associé\ si\ disponible.}}
+\DoxyCodeLine{00303\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{keywordflow}{if}\ ancien\_status\ ==\ nouveau\_status\ \textcolor{keywordflow}{or}\ nouveau\_status\ \textcolor{keywordflow}{not}\ \textcolor{keywordflow}{in}\ ACTIONS\_STATUT\_MESURE:}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00308\ \ \ \ \ action,\ message\ =\ ACTIONS\_STATUT\_MESURE[nouveau\_status]}
+\DoxyCodeLine{00309\ \ \ \ \ detail\ =\ f\textcolor{stringliteral}{"{}\{message\}\ Transition\ status\_mesure\ :\ \{ancien\_status\}\ -\/>\ \{nouveau\_status\}."{}}}
+\DoxyCodeLine{00310\ \ \ \ \ journaliser\_evenement(curseur,\ mac,\ action,\ detail,\ id\_campagne)}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_a5043d36ac6b631e01388a8997af03cbf}\index{reception\_status\_boitier@{reception\_status\_boitier}!journaliser\_erreurs\_actives@{journaliser\_erreurs\_actives}}
+\index{journaliser\_erreurs\_actives@{journaliser\_erreurs\_actives}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{journaliser\_erreurs\_actives()}{journaliser\_erreurs\_actives()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a5043d36ac6b631e01388a8997af03cbf} 
+ None journaliser\+\_\+erreurs\+\_\+actives (\begin{DoxyParamCaption}\item[{}]{curseur}{, }\item[{str}]{mac}{, }\item[{dict}]{erreurs\+\_\+actives}{, }\item[{int \texorpdfstring{$\vert$}{|} None }]{id\+\_\+campagne}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Journalise les erreurs actives remontées par le boîtier.
+
+@details
+Les erreurs peuvent rester actives pendant plusieurs publications MQTT. Un
+anti-rebond de 10 minutes est donc appliqué pour chaque couple MAC/action.
+
+@param curseur Curseur MariaDB actif.
+@param mac Adresse MAC du boîtier.
+@param erreurs_actives Dictionnaire des erreurs actives.
+@param id_campagne Identifiant de campagne associé si disponible.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00350}{350}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00355\ )\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00356\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00357\ \textcolor{stringliteral}{\ \ \ \ @brief\ Journalise\ les\ erreurs\ actives\ remontées\ par\ le\ boîtier.}}
+\DoxyCodeLine{00358\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00359\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00360\ \textcolor{stringliteral}{\ \ \ \ Les\ erreurs\ peuvent\ rester\ actives\ pendant\ plusieurs\ publications\ MQTT.\ Un}}
+\DoxyCodeLine{00361\ \textcolor{stringliteral}{\ \ \ \ anti-\/rebond\ de\ 10\ minutes\ est\ donc\ appliqué\ pour\ chaque\ couple\ MAC/action.}}
+\DoxyCodeLine{00362\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00363\ \textcolor{stringliteral}{\ \ \ \ @param\ curseur\ Curseur\ MariaDB\ actif.}}
+\DoxyCodeLine{00364\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ du\ boîtier.}}
+\DoxyCodeLine{00365\ \textcolor{stringliteral}{\ \ \ \ @param\ erreurs\_actives\ Dictionnaire\ des\ erreurs\ actives.}}
+\DoxyCodeLine{00366\ \textcolor{stringliteral}{\ \ \ \ @param\ id\_campagne\ Identifiant\ de\ campagne\ associé\ si\ disponible.}}
+\DoxyCodeLine{00367\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00368\ }
+\DoxyCodeLine{00369\ \ \ \ \ \textcolor{keywordflow}{for}\ code\_erreur,\ detail\_erreur\ \textcolor{keywordflow}{in}\ erreurs\_actives.items():}
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ action\ =\ f\textcolor{stringliteral}{"{}ERREUR\_BOITIER\_\{code\_erreur\}"{}}}
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ detail\ =\ f\textcolor{stringliteral}{"{}Erreur\ active\ remontée\ par\ le\ boîtier\ :\ code=\{code\_erreur\},\ detail=\{detail\_erreur\}."{}}}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ journaliser\_evenement(curseur,\ mac,\ action,\ detail,\ id\_campagne,\ DELAI\_ANTIREBOND\_ERREUR\_S)}
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00374\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_ae415fc9c905d92498579c82156d9d698}\index{reception\_status\_boitier@{reception\_status\_boitier}!journaliser\_evenement@{journaliser\_evenement}}
+\index{journaliser\_evenement@{journaliser\_evenement}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{journaliser\_evenement()}{journaliser\_evenement()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_ae415fc9c905d92498579c82156d9d698} 
+ bool journaliser\+\_\+evenement (\begin{DoxyParamCaption}\item[{}]{curseur}{, }\item[{str}]{mac}{, }\item[{str}]{action}{, }\item[{str}]{detail}{, }\item[{int \texorpdfstring{$\vert$}{|} None }]{id\+\_\+campagne}{ = {\ttfamily None}, }\item[{int \texorpdfstring{$\vert$}{|} None }]{delai\+\_\+antirebond\+\_\+s}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Insère un événement dans journal_technicien.
+
+@details
+Le détail contient systématiquement la mention que l'événement provient du
+status MQTT publié par le boîtier. Cela permet de distinguer ces lignes des
+actions déclenchées depuis Node-RED ou par un technicien.
+
+Si delai_antirebond_s est renseigné, la fonction n'insère pas l'événement si
+une ligne identique existe déjà récemment pour la même MAC. Cette option est
+utilisée pour les erreurs persistantes.
+
+@param curseur Curseur MariaDB actif.
+@param mac Adresse MAC du boîtier concerné.
+@param action Code d'action à enregistrer.
+@param detail Détail lisible de l'événement.
+@param id_campagne Identifiant de campagne associé si disponible.
+@param delai_antirebond_s Délai anti-rebond en secondes, ou None.
+@return True si une ligne a été insérée, False sinon.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00221}{221}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00228\ )\ -\/>\ bool:}
+\DoxyCodeLine{00229\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00230\ \textcolor{stringliteral}{\ \ \ \ @brief\ Insère\ un\ événement\ dans\ journal\_technicien.}}
+\DoxyCodeLine{00231\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00232\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00233\ \textcolor{stringliteral}{\ \ \ \ Le\ détail\ contient\ systématiquement\ la\ mention\ que\ l'événement\ provient\ du}}
+\DoxyCodeLine{00234\ \textcolor{stringliteral}{\ \ \ \ status\ MQTT\ publié\ par\ le\ boîtier.\ Cela\ permet\ de\ distinguer\ ces\ lignes\ des}}
+\DoxyCodeLine{00235\ \textcolor{stringliteral}{\ \ \ \ actions\ déclenchées\ depuis\ Node-\/RED\ ou\ par\ un\ technicien.}}
+\DoxyCodeLine{00236\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00237\ \textcolor{stringliteral}{\ \ \ \ Si\ delai\_antirebond\_s\ est\ renseigné,\ la\ fonction\ n'insère\ pas\ l'événement\ si}}
+\DoxyCodeLine{00238\ \textcolor{stringliteral}{\ \ \ \ une\ ligne\ identique\ existe\ déjà\ récemment\ pour\ la\ même\ MAC.\ Cette\ option\ est}}
+\DoxyCodeLine{00239\ \textcolor{stringliteral}{\ \ \ \ utilisée\ pour\ les\ erreurs\ persistantes.}}
+\DoxyCodeLine{00240\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00241\ \textcolor{stringliteral}{\ \ \ \ @param\ curseur\ Curseur\ MariaDB\ actif.}}
+\DoxyCodeLine{00242\ \textcolor{stringliteral}{\ \ \ \ @param\ mac\ Adresse\ MAC\ du\ boîtier\ concerné.}}
+\DoxyCodeLine{00243\ \textcolor{stringliteral}{\ \ \ \ @param\ action\ Code\ d'action\ à\ enregistrer.}}
+\DoxyCodeLine{00244\ \textcolor{stringliteral}{\ \ \ \ @param\ detail\ Détail\ lisible\ de\ l'événement.}}
+\DoxyCodeLine{00245\ \textcolor{stringliteral}{\ \ \ \ @param\ id\_campagne\ Identifiant\ de\ campagne\ associé\ si\ disponible.}}
+\DoxyCodeLine{00246\ \textcolor{stringliteral}{\ \ \ \ @param\ delai\_antirebond\_s\ Délai\ anti-\/rebond\ en\ secondes,\ ou\ None.}}
+\DoxyCodeLine{00247\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ une\ ligne\ a\ été\ insérée,\ False\ sinon.}}
+\DoxyCodeLine{00248\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \ \ detail\_complet\ =\ f\textcolor{stringliteral}{"{}[SOURCE=BOITIER\_STATUS\_MQTT]\ Boîtier\ MAC=\{mac\}.\ \{detail\}"{}}}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keywordflow}{if}\ delai\_antirebond\_s\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ curseur.execute(}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00255\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ SELECT\ id\_journal}}
+\DoxyCodeLine{00256\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ FROM\ journal\_technicien}}
+\DoxyCodeLine{00257\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ WHERE\ action\ =\ \%s}}
+\DoxyCodeLine{00258\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ AND\ detail\ LIKE\ \%s}}
+\DoxyCodeLine{00259\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ AND\ timestamp\_action\ >=\ UTC\_TIMESTAMP()\ -\/\ INTERVAL\ \%s\ SECOND}}
+\DoxyCodeLine{00260\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ LIMIT\ 1}}
+\DoxyCodeLine{00261\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ "{}"{}"{}},}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ (action,\ f\textcolor{stringliteral}{"{}\%MAC=\{mac\}\%"{}},\ delai\_antirebond\_s)}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ curseur.fetchone():}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[JOURNAL]\ Anti-\/rebond\ actif\ :\ \{action\}\ déjà\ journalisé\ pour\ \{mac\}"{}})}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \ \ \ \ curseur.execute(}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00271\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ INSERT\ INTO\ journal\_technicien}}
+\DoxyCodeLine{00272\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ (id\_technicien,\ id\_campagne,\ action,\ detail,\ timestamp\_action)}}
+\DoxyCodeLine{00273\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ VALUES\ (\%s,\ \%s,\ \%s,\ \%s,\ UTC\_TIMESTAMP())}}
+\DoxyCodeLine{00274\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}},}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ (ID\_TECHNICIEN\_SYSTEME,\ id\_campagne,\ action,\ detail\_complet)}
+\DoxyCodeLine{00276\ \ \ \ \ )}
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[JOURNAL]\ \{action\}\ journalisé\ pour\ \{mac\}"{}})}
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True}}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00281\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_a2ff09c41d28d988c0feba04a258ecce5}\index{reception\_status\_boitier@{reception\_status\_boitier}!lire\_etat\_boitier@{lire\_etat\_boitier}}
+\index{lire\_etat\_boitier@{lire\_etat\_boitier}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{lire\_etat\_boitier()}{lire\_etat\_boitier()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a2ff09c41d28d988c0feba04a258ecce5} 
+ dict \texorpdfstring{$\vert$}{|} None lire\+\_\+etat\+\_\+boitier (\begin{DoxyParamCaption}\item[{}]{curseur}{, }\item[{str}]{mac}{}\end{DoxyParamCaption})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00197}{197}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00197\ \textcolor{keyword}{def\ }lire\_etat\_boitier(curseur,\ mac:\ str)\ -\/>\ dict\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00198\ \ \ \ \ curseur.execute(}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00200\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ SELECT\ status\_mesure,\ etat\_etalonnage\_detail,\ baseline\_eco2,\ baseline\_tvoc}}
+\DoxyCodeLine{00201\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ FROM\ boitier\_qai}}
+\DoxyCodeLine{00202\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ WHERE\ mac\_wifi\ =\ \%s}}
+\DoxyCodeLine{00203\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ LIMIT\ 1}}
+\DoxyCodeLine{00204\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}},}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ (mac,)}
+\DoxyCodeLine{00206\ \ \ \ \ )}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ \ \ \ \ ligne\ =\ curseur.fetchone()}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ ligne:}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \ \ \ \ \textcolor{keywordflow}{return}\ \{}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}status\_mesure"{}}:\ ligne[0],}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}etat\_etalonnage"{}}:\ ligne[1],}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}baseline\_eco2"{}}:\ ligne[2],}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}baseline\_tvoc"{}}:\ ligne[3]}
+\DoxyCodeLine{00218\ \ \ \ \ \}}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_a7ef7e0ba4dbb24a9678021d2cf41cfc6}\index{reception\_status\_boitier@{reception\_status\_boitier}!main@{main}}
+\index{main@{main}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a7ef7e0ba4dbb24a9678021d2cf41cfc6} 
+ None main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Point d'entrée principal du service reception_status_boitier.
+
+@details
+Crée le client MQTT TLS avec la configuration commune, associe les callbacks,
+se connecte au broker puis démarre l'écoute permanente des statuts boîtiers.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00565}{565}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00565\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain}{main}}()\ -\/>\ None:}
+\DoxyCodeLine{00566\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00567\ \textcolor{stringliteral}{\ \ \ \ @brief\ Point\ d'entrée\ principal\ du\ service\ reception\_status\_boitier.}}
+\DoxyCodeLine{00568\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00569\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00570\ \textcolor{stringliteral}{\ \ \ \ Crée\ le\ client\ MQTT\ TLS\ avec\ la\ configuration\ commune,\ associe\ les\ callbacks,}}
+\DoxyCodeLine{00571\ \textcolor{stringliteral}{\ \ \ \ se\ connecte\ au\ broker\ puis\ démarre\ l'écoute\ permanente\ des\ statuts\ boîtiers.}}
+\DoxyCodeLine{00572\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00573\ }
+\DoxyCodeLine{00574\ \ \ \ \ client\ =\ creer\_client\_mqtt(MQTT\_CLIENT\_ID\_STATUS)}
+\DoxyCodeLine{00575\ }
+\DoxyCodeLine{00576\ \ \ \ \ client.on\_connect\ =\ on\_connect}
+\DoxyCodeLine{00577\ \ \ \ \ client.on\_disconnect\ =\ on\_disconnect}
+\DoxyCodeLine{00578\ \ \ \ \ client.on\_message\ =\ on\_message}
+\DoxyCodeLine{00579\ }
+\DoxyCodeLine{00580\ \ \ \ \ print(\textcolor{stringliteral}{"{}[DEMARRAGE]\ Service\ réception\ status\ boîtiers\ QAI"{}})}
+\DoxyCodeLine{00581\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Fichier\ .env\ :\ \{FICHIER\_ENV\}"{}})}
+\DoxyCodeLine{00582\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Broker\ MQTT\ :\ \{MQTT\_BROKER\}:\{MQTT\_PORT\}"{}})}
+\DoxyCodeLine{00583\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Topic\ status\ :\ \{MQTT\_TOPIC\_STATUS\}"{}})}
+\DoxyCodeLine{00584\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Certificat\ MQTT\ :\ \{MQTT\_CERT\}"{}})}
+\DoxyCodeLine{00585\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Base\ MariaDB\ :\ \{MYSQL\_DATABASE\}"{}})}
+\DoxyCodeLine{00586\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Anti-\/rebond\ erreurs\ :\ \{DELAI\_ANTIREBOND\_ERREUR\_S\}s"{}})}
+\DoxyCodeLine{00587\ }
+\DoxyCodeLine{00588\ \ \ \ \ connecter\_client\_mqtt(client)}
+\DoxyCodeLine{00589\ \ \ \ \ client.loop\_forever()}
+\DoxyCodeLine{00590\ }
+\DoxyCodeLine{00591\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_a0be640ed28daa461cf0f2237206ba7ba}\index{reception\_status\_boitier@{reception\_status\_boitier}!mettre\_a\_jour\_boitier@{mettre\_a\_jour\_boitier}}
+\index{mettre\_a\_jour\_boitier@{mettre\_a\_jour\_boitier}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{mettre\_a\_jour\_boitier()}{mettre\_a\_jour\_boitier()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a0be640ed28daa461cf0f2237206ba7ba} 
+ None mettre\+\_\+a\+\_\+jour\+\_\+boitier (\begin{DoxyParamCaption}\item[{dict}]{donnees}{, }\item[{str}]{topic}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Met à jour l'état d'un boîtier QAI dans MariaDB.
+
+@details
+La MAC est validée à partir du topic MQTT et du payload JSON. La mise à jour
+ne touche pas etat_appairage afin d'éviter qu'un boîtier puisse modifier son
+propre état d'appairage.
+
+Après mise à jour, le service journalise :
+- les changements de status_mesure comme confirmation de commande boîtier ;
+- les changements d'état d'étalonnage ;
+- les erreurs actives avec anti-rebond de 10 minutes.
+
+@param donnees Payload MQTT décodé sous forme de dictionnaire.
+@param topic Topic MQTT sur lequel le message a été reçu.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00375}{375}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00375\ \textcolor{keyword}{def\ }mettre\_a\_jour\_boitier(donnees:\ dict,\ topic:\ str)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00377\ \textcolor{stringliteral}{\ \ \ \ @brief\ Met\ à\ jour\ l'état\ d'un\ boîtier\ QAI\ dans\ MariaDB.}}
+\DoxyCodeLine{00378\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00379\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00380\ \textcolor{stringliteral}{\ \ \ \ La\ MAC\ est\ validée\ à\ partir\ du\ topic\ MQTT\ et\ du\ payload\ JSON.\ La\ mise\ à\ jour}}
+\DoxyCodeLine{00381\ \textcolor{stringliteral}{\ \ \ \ ne\ touche\ pas\ etat\_appairage\ afin\ d'éviter\ qu'un\ boîtier\ puisse\ modifier\ son}}
+\DoxyCodeLine{00382\ \textcolor{stringliteral}{\ \ \ \ propre\ état\ d'appairage.}}
+\DoxyCodeLine{00383\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00384\ \textcolor{stringliteral}{\ \ \ \ Après\ mise\ à\ jour,\ le\ service\ journalise\ :}}
+\DoxyCodeLine{00385\ \textcolor{stringliteral}{\ \ \ \ -\/\ les\ changements\ de\ status\_mesure\ comme\ confirmation\ de\ commande\ boîtier\ ;}}
+\DoxyCodeLine{00386\ \textcolor{stringliteral}{\ \ \ \ -\/\ les\ changements\ d'état\ d'étalonnage\ ;}}
+\DoxyCodeLine{00387\ \textcolor{stringliteral}{\ \ \ \ -\/\ les\ erreurs\ actives\ avec\ anti-\/rebond\ de\ 10\ minutes.}}
+\DoxyCodeLine{00388\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00389\ \textcolor{stringliteral}{\ \ \ \ @param\ donnees\ Payload\ MQTT\ décodé\ sous\ forme\ de\ dictionnaire.}}
+\DoxyCodeLine{00390\ \textcolor{stringliteral}{\ \ \ \ @param\ topic\ Topic\ MQTT\ sur\ lequel\ le\ message\ a\ été\ reçu.}}
+\DoxyCodeLine{00391\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00393\ \ \ \ \ mac\ =\ verifier\_coherence\_topic\_payload(topic,\ donnees)}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00395\ \ \ \ \ \textcolor{keywordflow}{if}\ mac\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00397\ }
+\DoxyCodeLine{00398\ \ \ \ \ hostname\ =\ nettoyer\_hostname(donnees.get(\textcolor{stringliteral}{"{}hostname"{}}))}
+\DoxyCodeLine{00399\ \ \ \ \ ip\ =\ nettoyer\_ip(donnees.get(\textcolor{stringliteral}{"{}ip"{}}))}
+\DoxyCodeLine{00400\ \ \ \ \ status\_mesure\ =\ nettoyer\_texte(donnees.get(\textcolor{stringliteral}{"{}status\_mesure"{}}),\ \textcolor{stringliteral}{"{}stop"{}},\ 32)}
+\DoxyCodeLine{00401\ \ \ \ \ etat\_etalonnage\ =\ nettoyer\_texte(donnees.get(\textcolor{stringliteral}{"{}etat\_etalonnage\_detail"{}}),\ \textcolor{stringliteral}{"{}aucun"{}},\ 64)}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00403\ \ \ \ \ status\_mesure\ =\ verifier\_valeur\_autorisee(status\_mesure,\ STATUTS\_MESURE\_AUTORISES,\ \textcolor{stringliteral}{"{}stop"{}},\ \textcolor{stringliteral}{"{}status\_mesure"{}})}
+\DoxyCodeLine{00404\ \ \ \ \ etat\_etalonnage\ =\ verifier\_valeur\_autorisee(etat\_etalonnage,\ ETATS\_ETALONNAGE\_AUTORISES,\ \textcolor{stringliteral}{"{}aucun"{}},\ \textcolor{stringliteral}{"{}etat\_etalonnage\_detail"{}})}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \ \ \ \ baseline\_eco2\ =\ convertir\_entier\_ou\_none(donnees.get(\textcolor{stringliteral}{"{}baseline\_eco2"{}}))}
+\DoxyCodeLine{00407\ \ \ \ \ baseline\_tvoc\ =\ convertir\_entier\_ou\_none(donnees.get(\textcolor{stringliteral}{"{}baseline\_tvoc"{}}))}
+\DoxyCodeLine{00408\ \ \ \ \ progression\_etalonnage\ =\ borner\_entier(donnees.get(\textcolor{stringliteral}{"{}progression\_etalonnage"{}}),\ 0,\ 100,\ 0)}
+\DoxyCodeLine{00409\ \ \ \ \ temps\_restant\_etalonnage\_s\ =\ borner\_entier(donnees.get(\textcolor{stringliteral}{"{}temps\_restant\_etalonnage\_s"{}}),\ 0,\ 86400,\ 0)}
+\DoxyCodeLine{00410\ \ \ \ \ timestamp\_contact\ =\ convertir\_timestamp\_mqtt\_mariadb(donnees.get(\textcolor{stringliteral}{"{}timestamp"{}}))}
+\DoxyCodeLine{00411\ \ \ \ \ id\_campagne\ =\ convertir\_entier\_ou\_none(donnees.get(\textcolor{stringliteral}{"{}campagne\_id"{}}))}
+\DoxyCodeLine{00412\ \ \ \ \ erreurs\_actives\ =\ extraire\_erreurs\_actives(donnees)}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00414\ \ \ \ \ requete\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00415\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ UPDATE\ boitier\_qai}}
+\DoxyCodeLine{00416\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ SET}}
+\DoxyCodeLine{00417\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ hostname\ =\ COALESCE(\%s,\ hostname),}}
+\DoxyCodeLine{00418\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ ip\ =\ COALESCE(\%s,\ ip),}}
+\DoxyCodeLine{00419\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ status\_mesure\ =\ \%s,}}
+\DoxyCodeLine{00420\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ baseline\_eco2\ =\ COALESCE(\%s,\ baseline\_eco2),}}
+\DoxyCodeLine{00421\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ baseline\_tvoc\ =\ COALESCE(\%s,\ baseline\_tvoc),}}
+\DoxyCodeLine{00422\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ etat\_connexion\ =\ \%s,}}
+\DoxyCodeLine{00423\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ date\_dernier\_contact\ =\ \%s,}}
+\DoxyCodeLine{00424\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ etat\_etalonnage\ =\ \%s,}}
+\DoxyCodeLine{00425\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ etat\_etalonnage\_detail\ =\ \%s,}}
+\DoxyCodeLine{00426\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ progression\_etalonnage\ =\ \%s,}}
+\DoxyCodeLine{00427\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ temps\_restant\_etalonnage\_s\ =\ \%s,}}
+\DoxyCodeLine{00428\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ date\_dernier\_etalonnage\ =\ CASE}}
+\DoxyCodeLine{00429\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WHEN\ \%s\ =\ 'etalonnage\_termine'\ THEN\ UTC\_TIMESTAMP()}}
+\DoxyCodeLine{00430\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ELSE\ date\_dernier\_etalonnage}}
+\DoxyCodeLine{00431\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ END}}
+\DoxyCodeLine{00432\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ WHERE\ mac\_wifi\ =\ \%s}}
+\DoxyCodeLine{00433\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00434\ }
+\DoxyCodeLine{00435\ \ \ \ \ connexion\ =\ connecter\_bdd()}
+\DoxyCodeLine{00436\ \ \ \ \ curseur\ =\ connexion.cursor()}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00438\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ ancien\_etat\ =\ lire\_etat\_boitier(curseur,\ mac)}
+\DoxyCodeLine{00440\ }
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ancien\_etat\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[AVERTISSEMENT]\ Boîtier\ inconnu\ en\ base\ :\ \{mac\}"{}})}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00444\ }
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ curseur.execute(}
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ \ \ \ \ requete,}
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ \ \ \ \ (}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ hostname,}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ip,}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ status\_mesure,}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ baseline\_eco2,}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ baseline\_tvoc,}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}connecte\_mqtt"{}},}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ timestamp\_contact,}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ etat\_etalonnage,}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ etat\_etalonnage,}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ progression\_etalonnage,}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temps\_restant\_etalonnage\_s,}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ etat\_etalonnage,}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mac}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00462\ )}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ journaliser\_changement\_status\_mesure(}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ curseur,}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \ \ \ \ mac,}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \ \ \ \ ancien\_etat.get(\textcolor{stringliteral}{"{}status\_mesure"{}}),}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ \ \ \ \ status\_mesure,}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ \ \ \ \ id\_campagne}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00471\ }
+\DoxyCodeLine{00472\ \ \ \ \ \ \ \ \ journaliser\_changement\_etalonnage(}
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \ \ \ \ curseur,}
+\DoxyCodeLine{00474\ \ \ \ \ \ \ \ \ \ \ \ \ mac,}
+\DoxyCodeLine{00475\ \ \ \ \ \ \ \ \ \ \ \ \ ancien\_etat.get(\textcolor{stringliteral}{"{}etat\_etalonnage"{}}),}
+\DoxyCodeLine{00476\ \ \ \ \ \ \ \ \ \ \ \ \ etat\_etalonnage,}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \ \ \ \ baseline\_eco2,}
+\DoxyCodeLine{00478\ \ \ \ \ \ \ \ \ \ \ \ \ baseline\_tvoc,}
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ \ \ \ \ id\_campagne}
+\DoxyCodeLine{00480\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ journaliser\_erreurs\_actives(curseur,\ mac,\ erreurs\_actives,\ id\_campagne)}
+\DoxyCodeLine{00483\ }
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ connexion.commit()}
+\DoxyCodeLine{00485\ }
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ print(}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}[STATUS]\ \{mac\}\ |\ "{}}}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}hostname=\{hostname\}\ |\ "{}}}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}ip=\{ip\}\ |\ "{}}}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}status=\{status\_mesure\}\ |\ "{}}}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}baseline\_eco2=\{baseline\_eco2\}\ |\ "{}}}
+\DoxyCodeLine{00492\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}baseline\_tvoc=\{baseline\_tvoc\}\ |\ "{}}}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}etalonnage=\{etat\_etalonnage\}\ |\ "{}}}
+\DoxyCodeLine{00494\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}progression=\{progression\_etalonnage\}\%\ |\ "{}}}
+\DoxyCodeLine{00495\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}reste=\{temps\_restant\_etalonnage\_s\}s\ |\ "{}}}
+\DoxyCodeLine{00496\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}erreurs=\{json.dumps(erreurs\_actives,\ ensure\_ascii=False)\}\ |\ "{}}}
+\DoxyCodeLine{00497\ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}contact=\{timestamp\_contact\}"{}}}
+\DoxyCodeLine{00498\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00500\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{00501\ \ \ \ \ \ \ \ \ curseur.close()}
+\DoxyCodeLine{00502\ \ \ \ \ \ \ \ \ connexion.close()}
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00504\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_ac147cd9d49f19989e4bb3af8974c2493}\index{reception\_status\_boitier@{reception\_status\_boitier}!on\_connect@{on\_connect}}
+\index{on\_connect@{on\_connect}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{on\_connect()}{on\_connect()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_ac147cd9d49f19989e4bb3af8974c2493} 
+ None on\+\_\+connect (\begin{DoxyParamCaption}\item[{}]{client}{, }\item[{}]{userdata}{, }\item[{}]{flags}{, }\item[{}]{reason\+\_\+code}{, }\item[{}]{properties}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Callback appelée lors de la connexion au broker MQTT.
+
+@param client Client MQTT.
+@param userdata Données utilisateur.
+@param flags Drapeaux MQTT.
+@param reason_code Code de retour MQTT.
+@param properties Propriétés MQTT optionnelles.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00505}{505}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00505\ \textcolor{keyword}{def\ }on\_connect(client,\ userdata,\ flags,\ reason\_code,\ properties=None)\ -\/>\ None:}
+\DoxyCodeLine{00506\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00507\ \textcolor{stringliteral}{\ \ \ \ @brief\ Callback\ appelée\ lors\ de\ la\ connexion\ au\ broker\ MQTT.}}
+\DoxyCodeLine{00508\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00509\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ MQTT.}}
+\DoxyCodeLine{00510\ \textcolor{stringliteral}{\ \ \ \ @param\ userdata\ Données\ utilisateur.}}
+\DoxyCodeLine{00511\ \textcolor{stringliteral}{\ \ \ \ @param\ flags\ Drapeaux\ MQTT.}}
+\DoxyCodeLine{00512\ \textcolor{stringliteral}{\ \ \ \ @param\ reason\_code\ Code\ de\ retour\ MQTT.}}
+\DoxyCodeLine{00513\ \textcolor{stringliteral}{\ \ \ \ @param\ properties\ Propriétés\ MQTT\ optionnelles.}}
+\DoxyCodeLine{00514\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00516\ \ \ \ \ \textcolor{keywordflow}{if}\ reason\_code\ ==\ 0:}
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Connexion\ réussie"{}})}
+\DoxyCodeLine{00518\ \ \ \ \ \ \ \ \ client.subscribe(MQTT\_TOPIC\_STATUS,\ qos=MQTT\_QOS)}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Abonnement\ au\ topic\ :\ \{MQTT\_TOPIC\_STATUS\}"{}})}
+\DoxyCodeLine{00520\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Erreur\ de\ connexion\ :\ \{reason\_code\}"{}})}
+\DoxyCodeLine{00522\ }
+\DoxyCodeLine{00523\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_af37cd92370413f3631c058c8f730e6d1}\index{reception\_status\_boitier@{reception\_status\_boitier}!on\_disconnect@{on\_disconnect}}
+\index{on\_disconnect@{on\_disconnect}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{on\_disconnect()}{on\_disconnect()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_af37cd92370413f3631c058c8f730e6d1} 
+ None on\+\_\+disconnect (\begin{DoxyParamCaption}\item[{}]{client}{, }\item[{}]{userdata}{, }\item[{}]{disconnect\+\_\+flags}{, }\item[{}]{reason\+\_\+code}{, }\item[{}]{properties}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Callback appelée lors d'une déconnexion MQTT.
+
+@param client Client MQTT.
+@param userdata Données utilisateur.
+@param disconnect_flags Drapeaux de déconnexion.
+@param reason_code Code de déconnexion.
+@param properties Propriétés MQTT optionnelles.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00524}{524}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00524\ \textcolor{keyword}{def\ }on\_disconnect(client,\ userdata,\ disconnect\_flags,\ reason\_code,\ properties=None)\ -\/>\ None:}
+\DoxyCodeLine{00525\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00526\ \textcolor{stringliteral}{\ \ \ \ @brief\ Callback\ appelée\ lors\ d'une\ déconnexion\ MQTT.}}
+\DoxyCodeLine{00527\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00528\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ MQTT.}}
+\DoxyCodeLine{00529\ \textcolor{stringliteral}{\ \ \ \ @param\ userdata\ Données\ utilisateur.}}
+\DoxyCodeLine{00530\ \textcolor{stringliteral}{\ \ \ \ @param\ disconnect\_flags\ Drapeaux\ de\ déconnexion.}}
+\DoxyCodeLine{00531\ \textcolor{stringliteral}{\ \ \ \ @param\ reason\_code\ Code\ de\ déconnexion.}}
+\DoxyCodeLine{00532\ \textcolor{stringliteral}{\ \ \ \ @param\ properties\ Propriétés\ MQTT\ optionnelles.}}
+\DoxyCodeLine{00533\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00534\ }
+\DoxyCodeLine{00535\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Déconnexion\ :\ \{reason\_code\}"{}})}
+\DoxyCodeLine{00536\ }
+\DoxyCodeLine{00537\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_ab264f37ccb291efb9c7d60f24d7e1892}\index{reception\_status\_boitier@{reception\_status\_boitier}!on\_message@{on\_message}}
+\index{on\_message@{on\_message}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{on\_message()}{on\_message()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_ab264f37ccb291efb9c7d60f24d7e1892} 
+ None on\+\_\+message (\begin{DoxyParamCaption}\item[{}]{client}{, }\item[{}]{userdata}{, }\item[{}]{msg}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Callback appelée à la réception d'un message MQTT status.
+
+@param client Client MQTT.
+@param userdata Données utilisateur.
+@param msg Message MQTT reçu.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00538}{538}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00538\ \textcolor{keyword}{def\ }on\_message(client,\ userdata,\ msg)\ -\/>\ None:}
+\DoxyCodeLine{00539\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00540\ \textcolor{stringliteral}{\ \ \ \ @brief\ Callback\ appelée\ à\ la\ réception\ d'un\ message\ MQTT\ status.}}
+\DoxyCodeLine{00541\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00542\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ MQTT.}}
+\DoxyCodeLine{00543\ \textcolor{stringliteral}{\ \ \ \ @param\ userdata\ Données\ utilisateur.}}
+\DoxyCodeLine{00544\ \textcolor{stringliteral}{\ \ \ \ @param\ msg\ Message\ MQTT\ reçu.}}
+\DoxyCodeLine{00545\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00547\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00548\ \ \ \ \ \ \ \ \ donnees\ =\ decoder\_payload\_json(msg.payload,\ TAILLE\_MAX\_PAYLOAD)}
+\DoxyCodeLine{00549\ }
+\DoxyCodeLine{00550\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ donnees\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00551\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00553\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Status\ reçu\ sur\ \{msg.topic\}"{}})}
+\DoxyCodeLine{00554\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Payload\ status\ reçu\ pour\ mac=\{donnees.get('mac')\}"{}})}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ \ \ \ \ \ \ \ \ mettre\_a\_jour\_boitier(donnees,\ msg.topic)}
+\DoxyCodeLine{00557\ }
+\DoxyCodeLine{00558\ \ \ \ \ \textcolor{keywordflow}{except}\ mysql.connector.Error\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00559\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR\ BDD]\ \{erreur\}"{}})}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00561\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00562\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ \{erreur\}"{}})}
+\DoxyCodeLine{00563\ }
+\DoxyCodeLine{00564\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__status__boitier_ae676a540cba31dfafa2d787c0c2eff1c}\index{reception\_status\_boitier@{reception\_status\_boitier}!verifier\_coherence\_topic\_payload@{verifier\_coherence\_topic\_payload}}
+\index{verifier\_coherence\_topic\_payload@{verifier\_coherence\_topic\_payload}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{verifier\_coherence\_topic\_payload()}{verifier\_coherence\_topic\_payload()}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_ae676a540cba31dfafa2d787c0c2eff1c} 
+ str \texorpdfstring{$\vert$}{|} None verifier\+\_\+coherence\+\_\+topic\+\_\+payload (\begin{DoxyParamCaption}\item[{str}]{topic}{, }\item[{dict}]{donnees}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Vérifie que la MAC du topic MQTT correspond à la MAC du payload JSON.
+
+@param topic Topic MQTT reçu.
+@param donnees Payload JSON décodé.
+@return MAC validée et normalisée, ou None si la cohérence est invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00113}{113}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00113\ \textcolor{keyword}{def\ }verifier\_coherence\_topic\_payload(topic:\ str,\ donnees:\ dict)\ -\/>\ str\ |\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00115\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ que\ la\ MAC\ du\ topic\ MQTT\ correspond\ à\ la\ MAC\ du\ payload\ JSON.}}
+\DoxyCodeLine{00116\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00117\ \textcolor{stringliteral}{\ \ \ \ @param\ topic\ Topic\ MQTT\ reçu.}}
+\DoxyCodeLine{00118\ \textcolor{stringliteral}{\ \ \ \ @param\ donnees\ Payload\ JSON\ décodé.}}
+\DoxyCodeLine{00119\ \textcolor{stringliteral}{\ \ \ \ @return\ MAC\ validée\ et\ normalisée,\ ou\ None\ si\ la\ cohérence\ est\ invalide.}}
+\DoxyCodeLine{00120\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ \ \ mac\_topic\ =\ extraire\_mac\_topic\_status(topic)}
+\DoxyCodeLine{00123\ \ \ \ \ mac\_payload\ =\ donnees.get(\textcolor{stringliteral}{"{}mac"{}})}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordflow}{if}\ mac\_topic\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac\_payload:}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Status\ sans\ adresse\ MAC\ dans\ le\ payload"{}})}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ mac\_payload\ =\ normaliser\_mac(mac\_payload)}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac\_valide(mac\_payload):}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Adresse\ MAC\ invalide\ dans\ le\ payload\ :\ \{mac\_payload\}"{}})}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordflow}{if}\ mac\_topic\ !=\ mac\_payload:}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Incohérence\ MAC\ topic/payload\ :\ topic=\{mac\_topic\},\ payload=\{mac\_payload\}"{}})}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordflow}{return}\ mac\_payload}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ }
+
+\end{DoxyCode}
+
+
+\label{namespacereception__status__boitier_doc-var-members}
+\Hypertarget{namespacereception__status__boitier_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacereception__status__boitier_a3aa8dfe452e04bd5802a95d64f59e886}\index{reception\_status\_boitier@{reception\_status\_boitier}!ACTIONS\_ETALONNAGE@{ACTIONS\_ETALONNAGE}}
+\index{ACTIONS\_ETALONNAGE@{ACTIONS\_ETALONNAGE}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{ACTIONS\_ETALONNAGE}{ACTIONS\_ETALONNAGE}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a3aa8dfe452e04bd5802a95d64f59e886} 
+dict reception\+\_\+status\+\_\+boitier.\+ACTIONS\+\_\+\+ETALONNAGE}
+
+{\bfseries Valeur initiale :\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}demande"{}}:\ (\textcolor{stringliteral}{"{}COMMANDE\_BOITIER\_ETALONNAGE"{}},\ \textcolor{stringliteral}{"{}Commande\ ETALONNAGE\ reçue\ et\ prise\ en\ compte\ par\ le\ boîtier."{}}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}}:\ (\textcolor{stringliteral}{"{}ETALONNAGE\_EN\_COURS"{}},\ \textcolor{stringliteral}{"{}Étalonnage\ en\ cours\ sur\ le\ boîtier."{}}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_termine"{}}:\ (\textcolor{stringliteral}{"{}ETALONNAGE\_TERMINE"{}},\ \textcolor{stringliteral}{"{}Étalonnage\ terminé\ sur\ le\ boîtier."{}}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_erreur"{}}:\ (\textcolor{stringliteral}{"{}ETALONNAGE\_ERREUR"{}},\ \textcolor{stringliteral}{"{}Erreur\ d'étalonnage\ remontée\ par\ le\ boîtier."{}}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_interrompu"{}}:\ (\textcolor{stringliteral}{"{}ETALONNAGE\_INTERROMPU"{}},\ \textcolor{stringliteral}{"{}Étalonnage\ interrompu\ sur\ le\ boîtier."{}}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}baseline\_reset"{}}:\ (\textcolor{stringliteral}{"{}COMMANDE\_BOITIER\_RESET\_BASELINE"{}},\ \textcolor{stringliteral}{"{}Réinitialisation\ de\ baseline\ confirmée\ par\ le\ boîtier."{}}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}erreur\_reset\_baseline"{}}:\ (\textcolor{stringliteral}{"{}ERREUR\_RESET\_BASELINE"{}},\ \textcolor{stringliteral}{"{}Erreur\ de\ réinitialisation\ baseline\ remontée\ par\ le\ boîtier."{}})}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00065}{65}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__status__boitier_accbd4b0b82912641be158185beedefb2}\index{reception\_status\_boitier@{reception\_status\_boitier}!ACTIONS\_STATUT\_MESURE@{ACTIONS\_STATUT\_MESURE}}
+\index{ACTIONS\_STATUT\_MESURE@{ACTIONS\_STATUT\_MESURE}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{ACTIONS\_STATUT\_MESURE}{ACTIONS\_STATUT\_MESURE}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_accbd4b0b82912641be158185beedefb2} 
+dict reception\+\_\+status\+\_\+boitier.\+ACTIONS\+\_\+\+STATUT\+\_\+\+MESURE}
+
+{\bfseries Valeur initiale :\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}start"{}}:\ (\textcolor{stringliteral}{"{}COMMANDE\_BOITIER\_START"{}},\ \textcolor{stringliteral}{"{}Commande\ START\ confirmée\ par\ le\ status\ MQTT\ du\ boîtier."{}}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}mesure"{}}:\ (\textcolor{stringliteral}{"{}COMMANDE\_BOITIER\_START"{}},\ \textcolor{stringliteral}{"{}Commande\ START\ confirmée\ par\ le\ passage\ en\ mesure\ du\ boîtier."{}}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}stop"{}}:\ (\textcolor{stringliteral}{"{}COMMANDE\_BOITIER\_STOP"{}},\ \textcolor{stringliteral}{"{}Commande\ STOP\ confirmée\ par\ le\ status\ MQTT\ du\ boîtier."{}}),}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}etalonnage"{}}:\ (\textcolor{stringliteral}{"{}COMMANDE\_BOITIER\_ETALONNAGE"{}},\ \textcolor{stringliteral}{"{}Commande\ ETALONNAGE\ confirmée\ par\ le\ status\ MQTT\ du\ boîtier."{}})}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00058}{58}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__status__boitier_a5cacb198d233dc5e7eb1f8ea8e1f8897}\index{reception\_status\_boitier@{reception\_status\_boitier}!CODES\_LED\_ERREUR@{CODES\_LED\_ERREUR}}
+\index{CODES\_LED\_ERREUR@{CODES\_LED\_ERREUR}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{CODES\_LED\_ERREUR}{CODES\_LED\_ERREUR}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a5cacb198d233dc5e7eb1f8ea8e1f8897} 
+list reception\+\_\+status\+\_\+boitier.\+CODES\+\_\+\+LED\+\_\+\+ERREUR}
+
+{\bfseries Valeur initiale :\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ [}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}WIFI\_ERR"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}MQTT\_ERR"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}TLS\_ERR"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}CONFIG\_ERR"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}CAPTEUR\_ERR"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}SYSTEM\_ERR"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}ETALONNAGE\_ERR"{}}}
+\DoxyCodeLine{]}
+
+\end{DoxyCode}
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00075}{75}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__status__boitier_a5367cc1c5560ab6398aa3c3d4dd926da}\index{reception\_status\_boitier@{reception\_status\_boitier}!DELAI\_ANTIREBOND\_ERREUR\_S@{DELAI\_ANTIREBOND\_ERREUR\_S}}
+\index{DELAI\_ANTIREBOND\_ERREUR\_S@{DELAI\_ANTIREBOND\_ERREUR\_S}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{DELAI\_ANTIREBOND\_ERREUR\_S}{DELAI\_ANTIREBOND\_ERREUR\_S}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a5367cc1c5560ab6398aa3c3d4dd926da} 
+int reception\+\_\+status\+\_\+boitier.\+DELAI\+\_\+\+ANTIREBOND\+\_\+\+ERREUR\+\_\+S = 600}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00044}{44}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__status__boitier_ad068f37fd19b2752bf9e6553e778cbe2}\index{reception\_status\_boitier@{reception\_status\_boitier}!ETATS\_ETALONNAGE\_AUTORISES@{ETATS\_ETALONNAGE\_AUTORISES}}
+\index{ETATS\_ETALONNAGE\_AUTORISES@{ETATS\_ETALONNAGE\_AUTORISES}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{ETATS\_ETALONNAGE\_AUTORISES}{ETATS\_ETALONNAGE\_AUTORISES}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_ad068f37fd19b2752bf9e6553e778cbe2} 
+list reception\+\_\+status\+\_\+boitier.\+ETATS\+\_\+\+ETALONNAGE\+\_\+\+AUTORISES}
+
+{\bfseries Valeur initiale :\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ [}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}aucun"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}demande"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_en\_cours"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_termine"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_erreur"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}etalonnage\_interrompu"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}baseline\_reset"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}erreur\_reset\_baseline"{}}}
+\DoxyCodeLine{]}
+
+\end{DoxyCode}
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00047}{47}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__status__boitier_a67fc8f0cacf3ff26abd15fcc59323d4e}\index{reception\_status\_boitier@{reception\_status\_boitier}!ID\_TECHNICIEN\_SYSTEME@{ID\_TECHNICIEN\_SYSTEME}}
+\index{ID\_TECHNICIEN\_SYSTEME@{ID\_TECHNICIEN\_SYSTEME}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{ID\_TECHNICIEN\_SYSTEME}{ID\_TECHNICIEN\_SYSTEME}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a67fc8f0cacf3ff26abd15fcc59323d4e} 
+int reception\+\_\+status\+\_\+boitier.\+ID\+\_\+\+TECHNICIEN\+\_\+\+SYSTEME = 1}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00043}{43}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__status__boitier_af0f456a41cbb3254a7caab670ee80ad4}\index{reception\_status\_boitier@{reception\_status\_boitier}!MQTT\_CLIENT\_ID\_STATUS@{MQTT\_CLIENT\_ID\_STATUS}}
+\index{MQTT\_CLIENT\_ID\_STATUS@{MQTT\_CLIENT\_ID\_STATUS}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{MQTT\_CLIENT\_ID\_STATUS}{MQTT\_CLIENT\_ID\_STATUS}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_af0f456a41cbb3254a7caab670ee80ad4} 
+reception\+\_\+status\+\_\+boitier.\+MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+STATUS = lire\+\_\+env("{}MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+STATUS"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00040}{40}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__status__boitier_a30b70bfaa6f5b82609ea32e127649088}\index{reception\_status\_boitier@{reception\_status\_boitier}!MQTT\_TOPIC\_STATUS@{MQTT\_TOPIC\_STATUS}}
+\index{MQTT\_TOPIC\_STATUS@{MQTT\_TOPIC\_STATUS}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{MQTT\_TOPIC\_STATUS}{MQTT\_TOPIC\_STATUS}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a30b70bfaa6f5b82609ea32e127649088} 
+reception\+\_\+status\+\_\+boitier.\+MQTT\+\_\+\+TOPIC\+\_\+\+STATUS = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+STATUS"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00039}{39}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__status__boitier_ad77877863e955c662c95da3d4af4c35b}\index{reception\_status\_boitier@{reception\_status\_boitier}!STATUTS\_MESURE\_AUTORISES@{STATUTS\_MESURE\_AUTORISES}}
+\index{STATUTS\_MESURE\_AUTORISES@{STATUTS\_MESURE\_AUTORISES}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{STATUTS\_MESURE\_AUTORISES}{STATUTS\_MESURE\_AUTORISES}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_ad77877863e955c662c95da3d4af4c35b} 
+list reception\+\_\+status\+\_\+boitier.\+STATUTS\+\_\+\+MESURE\+\_\+\+AUTORISES = \+["{}stop"{}, "{}start"{}, "{}mesure"{}, "{}etalonnage"{}]\+}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00046}{46}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__status__boitier_a9d2b8016d0d3c5ac972dda4cff1cad66}\index{reception\_status\_boitier@{reception\_status\_boitier}!TAILLE\_MAX\_PAYLOAD@{TAILLE\_MAX\_PAYLOAD}}
+\index{TAILLE\_MAX\_PAYLOAD@{TAILLE\_MAX\_PAYLOAD}!reception\_status\_boitier@{reception\_status\_boitier}}
+\doxysubsubsection{\texorpdfstring{TAILLE\_MAX\_PAYLOAD}{TAILLE\_MAX\_PAYLOAD}}
+{\footnotesize\ttfamily \label{namespacereception__status__boitier_a9d2b8016d0d3c5ac972dda4cff1cad66} 
+reception\+\_\+status\+\_\+boitier.\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+STATUS"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__status__boitier_8py_source_l00041}{41}} du fichier \doxymbox{\hyperlink{reception__status__boitier_8py_source}{reception\+\_\+status\+\_\+boitier.\+py}}.
+

@@ -1,0 +1,357 @@
+\chapter{Fiche AIDE (Advanced Intrusion Detection Environment) }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide}{}\label{md__docs_2_manuel___maintenance_2commun_2__aide}\index{Fiche AIDE (Advanced Intrusion Detection Environment)@{Fiche AIDE (Advanced Intrusion Detection Environment)}}
+\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md316}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md316}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md317}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md317}
+AIDE (Advanced Intrusion Detection Environment) est un outil de contrôle d\textquotesingle{}intégrité permettant de détecter les modifications non autorisées sur un système Linux.
+
+AIDE crée une base de référence contenant les caractéristiques des fichiers :\+
+
+
+\begin{DoxyItemize}
+\item Taille
+\item Permissions
+\item Propriétaire
+\item Groupe
+\item Date de modification
+\item Attributs étendus
+\item Sommes de contrôle cryptographiques
+\end{DoxyItemize}
+
+Les contrôles ultérieurs permettent de détecter :\+
+
+
+\begin{DoxyItemize}
+\item Ajout de fichiers
+\item Suppression de fichiers
+\item Modification de fichiers
+\item Changement de permissions
+\item Altération potentielle suite à une compromission
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md319}{}\doxysection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md319}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md320}{}\doxysubsection{\texorpdfstring{Mise à jour du système}{Mise à jour du système}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md320}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md321}{}\doxysubsection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md321}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ aide}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md322}{}\doxysubsection{\texorpdfstring{Vérification de l\textquotesingle{}installation}{Vérification de l\textquotesingle{}installation}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md322}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{which\ aide}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/bin/aide}
+
+\end{DoxyCode}
+
+
+Version :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{aide\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md324}{}\doxysection{\texorpdfstring{Initialisation de la base}{Initialisation de la base}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md324}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md325}{}\doxysubsection{\texorpdfstring{Création de la base d\textquotesingle{}intégrité}{Création de la base d\textquotesingle{}intégrité}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md325}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ aideinit}
+
+\end{DoxyCode}
+
+
+Une nouvelle base est générée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/lib/aide/aide.db.new}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md326}{}\doxysubsection{\texorpdfstring{Activation de la base}{Activation de la base}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md326}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ cp\ /var/lib/aide/aide.db.new\ /var/lib/aide/aide.db}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md327}{}\doxysubsection{\texorpdfstring{Vérification}{Vérification}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md327}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/lh\ /var/lib/aide/}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{aide.db}
+\DoxyCodeLine{aide.db.new}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md329}{}\doxysection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md329}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md330}{}\doxysubsection{\texorpdfstring{Fichier principal}{Fichier principal}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md330}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/aide/aide.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md331}{}\doxysubsection{\texorpdfstring{Répertoire des règles}{Répertoire des règles}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md331}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/aide/aide.conf.d/}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md332}{}\doxysubsection{\texorpdfstring{Paramètres supplémentaires}{Paramètres supplémentaires}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md332}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/aide/aide.settings.d/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md334}{}\doxysection{\texorpdfstring{Vérification de l\textquotesingle{}intégrité}{Vérification de l\textquotesingle{}intégrité}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md334}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md335}{}\doxysubsection{\texorpdfstring{Contrôle complet}{Contrôle complet}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md335}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ aide\ -\/-\/config=/etc/aide/aide.conf\ -\/-\/check}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md337}{}\doxysubsection{\texorpdfstring{Recherche d\textquotesingle{}un fichier particulier}{Recherche d\textquotesingle{}un fichier particulier}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md337}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ aide\ -\/-\/config=/etc/aide/aide.conf\ -\/-\/check\ |\ grep\ g\_ether.conf}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Changed\ entries:}
+\DoxyCodeLine{f\ >\ ...\ :\ /usr/lib/modprobe.d/g\_ether.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md339}{}\doxysubsection{\texorpdfstring{Vérifier plusieurs fichiers}{Vérifier plusieurs fichiers}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md339}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ aide\ -\/-\/config=/etc/aide/aide.conf\ -\/-\/check\ |\ grep\ -\/E\ "{}g\_ether.conf|mirrors.dat"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md341}{}\doxysection{\texorpdfstring{Mise à jour de la base}{Mise à jour de la base}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md341}
+Après une modification volontaire du système :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ aide\ -\/-\/config=/etc/aide/aide.conf\ -\/-\/update}
+
+\end{DoxyCode}
+
+
+Une nouvelle base est créée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/lib/aide/aide.db.new}
+
+\end{DoxyCode}
+
+
+Validation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ cp\ /var/lib/aide/aide.db.new\ /var/lib/aide/aide.db}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md343}{}\doxysection{\texorpdfstring{Exécution automatique sur Raspberry}{Exécution automatique sur Raspberry}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md343}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md344}{}\doxysubsection{\texorpdfstring{Timer systemd}{Timer systemd}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md344}
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ dailyaidecheck.timer}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (waiting)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md346}{}\doxysubsection{\texorpdfstring{Afficher les timers}{Afficher les timers}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md346}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ list-\/timers\ |\ grep\ aide}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ /usr/lib/systemd/system/dailyaidecheck.timer}
+\DoxyCodeLine{[Unit]}
+\DoxyCodeLine{Description=Daily\ AIDE\ check}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Timer]}
+\DoxyCodeLine{OnCalendar=*-\/*-\/*\ 01:50:00}
+\DoxyCodeLine{RandomizedDelaySec=2h}
+\DoxyCodeLine{Persistent=true}
+\DoxyCodeLine{}
+\DoxyCodeLine{[Install]}
+\DoxyCodeLine{WantedBy=timers.target}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md348}{}\doxysubsection{\texorpdfstring{Vérifier les exécutions précédentes}{Vérifier les exécutions précédentes}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md348}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ dailyaidecheck.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md350}{}\doxysubsection{\texorpdfstring{Exécuter immédiatement un contrôle}{Exécuter immédiatement un contrôle}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md350}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ /etc/cron.daily/dailyaidecheck}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md352}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md352}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md353}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md353}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/aide/aide.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md354}{}\doxysubsection{\texorpdfstring{Règles}{Règles}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md354}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/aide/aide.conf.d/}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md355}{}\doxysubsection{\texorpdfstring{Base d\textquotesingle{}intégrité}{Base d\textquotesingle{}intégrité}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md355}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/lib/aide/aide.db}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md356}{}\doxysubsection{\texorpdfstring{Nouvelle base}{Nouvelle base}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md356}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/lib/aide/aide.db.new}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md357}{}\doxysubsection{\texorpdfstring{Contrôle quotidien}{Contrôle quotidien}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md357}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/cron.daily/dailyaidecheck}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md358}{}\doxysubsection{\texorpdfstring{Timer systemd}{Timer systemd}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md358}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/lib/systemd/system/dailyaidecheck.timer}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md360}{}\doxysection{\texorpdfstring{Utilisation en cybersécurité}{Utilisation en cybersécurité}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md360}
+AIDE permet :\+
+
+
+\begin{DoxyItemize}
+\item La détection d\textquotesingle{}altération de fichiers système.
+\item La détection de rootkits persistants.
+\item Le contrôle d\textquotesingle{}intégrité après un incident.
+\item Le suivi des modifications critiques.
+\item La vérification de conformité d\textquotesingle{}un serveur.
+\end{DoxyItemize}
+
+Il est souvent utilisé conjointement avec :\+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily rkhunter}
+\item {\ttfamily debsums}
+\item {\ttfamily auditd}
+\item {\ttfamily Lynis}
+\end{DoxyItemize}
+
+pour renforcer la surveillance de l\textquotesingle{}intégrité d\textquotesingle{}un système Linux.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md362}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2commun_2__aide_autotoc_md362}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Installation}
+\DoxyCodeLine{sudo\ apt\ install\ aide}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Initialisation}
+\DoxyCodeLine{sudo\ aideinit}
+\DoxyCodeLine{sudo\ cp\ /var/lib/aide/aide.db.new\ /var/lib/aide/aide.db}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Contrôle}
+\DoxyCodeLine{sudo\ aide\ -\/-\/config=/etc/aide/aide.conf\ -\/-\/check}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Mise\ à\ jour\ de\ la\ base}
+\DoxyCodeLine{sudo\ aide\ -\/-\/config=/etc/aide/aide.conf\ -\/-\/update}
+\DoxyCodeLine{sudo\ cp\ /var/lib/aide/aide.db.new\ /var/lib/aide/aide.db}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Vérification\ du\ timer}
+\DoxyCodeLine{systemctl\ status\ dailyaidecheck.timer}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Historique}
+\DoxyCodeLine{journalctl\ -\/u\ dailyaidecheck.service}
+
+\end{DoxyCode}
+ 

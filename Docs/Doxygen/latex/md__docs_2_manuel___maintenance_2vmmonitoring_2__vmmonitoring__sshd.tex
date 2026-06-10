@@ -1,0 +1,829 @@
+\chapter{Fiche configuration et durcissement du service SSH -\/ vmmonitoring }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd}\index{Fiche configuration et durcissement du service SSH -\/ vmmonitoring@{Fiche configuration et durcissement du service SSH -\/ vmmonitoring}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2274}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2274}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2275}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2275}
+Le protocole {\bfseries{SSH}} ({\itshape Secure Shell}) permet l\textquotesingle{}administration distante sécurisée d\textquotesingle{}un système Linux. Sur le projet QAI, il est utilisé sur la machine {\bfseries{vmmonitoring}} pour les opérations d\textquotesingle{}administration, de maintenance, de supervision et de contrôle du serveur.
+
+Cette fiche présente la configuration SSH réellement mise en place sur {\bfseries{vmmonitoring}}. Elle tient compte d\textquotesingle{}un point important de l\textquotesingle{}architecture actuelle :\+ la machine dispose également d\textquotesingle{}usages liés aux tunnels SSH, notamment dans le cadre de l\textquotesingle{}administration distante et de l\textquotesingle{}environnement de supervision. Pour cette raison, le durcissement ne désactive pas totalement les mécanismes de redirection SSH.
+
+L\textquotesingle{}objectif est donc de renforcer l\textquotesingle{}accès SSH sans casser les usages nécessaires au fonctionnement et à l\textquotesingle{}administration de la machine.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2277}{}\doxysection{\texorpdfstring{1. Contexte de la machine}{1. Contexte de la machine}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2277}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2278}{}\doxysubsection{\texorpdfstring{Serveur concerné}{Serveur concerné}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2278}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Serveur  &vmmonitoring  \\
+FQDN  &vmmonitoring.\+eryann.\+lan  \\
+Rôle  &Serveur principal de monitoring QAI  \\
+Service SSH  &Open\+SSH server  \\
+Port SSH  &TCP 22  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2279}{}\doxysubsection{\texorpdfstring{Rôle de vmmonitoring}{Rôle de vmmonitoring}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2279}
+La machine {\bfseries{vmmonitoring}} héberge les services principaux du projet QAI, notamment les services de supervision et la base de données Maria\+DB principale. Elle est donc une machine sensible du système.
+
+L\textquotesingle{}accès SSH doit être strictement contrôlé afin de limiter les risques liés :\+
+
+
+\begin{DoxyItemize}
+\item aux connexions non autorisées ;
+\item aux attaques par force brute ;
+\item à l\textquotesingle{}utilisation directe du compte root ;
+\item aux comptes utilisateurs non prévus pour l\textquotesingle{}administration ;
+\item à l\textquotesingle{}exposition excessive du service SSH sur le réseau.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2281}{}\doxysection{\texorpdfstring{2. État du service SSH}{2. État du service SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2281}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2282}{}\doxysubsection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2282}
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ssh}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{●\ ssh.service\ -\/\ OpenBSD\ Secure\ Shell\ server}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded\ (/usr/lib/systemd/system/ssh.service;\ enabled;\ preset:\ enabled)}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+Le service SSH est actif et lancé automatiquement au démarrage du système.
+
+Le serveur écoute sur le port TCP 22 :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Server\ listening\ on\ 0.0.0.0\ port\ 22.}
+\DoxyCodeLine{Server\ listening\ on\ ::\ port\ 22.}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}écoute réseau est ensuite restreinte par le pare-\/feu UFW, qui limite l\textquotesingle{}accès au port SSH depuis le réseau d\textquotesingle{}administration.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2284}{}\doxysection{\texorpdfstring{3. Organisation de la configuration SSH}{3. Organisation de la configuration SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2284}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2285}{}\doxysubsection{\texorpdfstring{Fichier principal}{Fichier principal}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2285}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config}
+
+\end{DoxyCode}
+
+
+Ce fichier contient la configuration générale du service Open\+SSH.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2286}{}\doxysubsection{\texorpdfstring{Fichier de durcissement utilisé}{Fichier de durcissement utilisé}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2286}
+Sur {\bfseries{vmmonitoring}}, le durcissement est centralisé dans le fichier suivant :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+La présence de ce fichier a été vérifiée avec la commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ /etc/ssh/sshd\_config.d}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}utilisation d\textquotesingle{}un fichier dédié dans {\ttfamily /\+etc/\+ssh/\+sshd\+\_\+config.d/\+} permet de séparer la configuration de durcissement du fichier principal fourni par le paquet Open\+SSH.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2288}{}\doxysection{\texorpdfstring{4. Configuration appliquée sur vmmonitoring}{4. Configuration appliquée sur vmmonitoring}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2288}
+Contenu du fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/ssh/sshd\_config.d/99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ ============================================================================}
+\DoxyCodeLine{\#\ SSH\ HARDENING\ E6}
+\DoxyCodeLine{\#\ ============================================================================}
+\DoxyCodeLine{}
+\DoxyCodeLine{PermitRootLogin\ no}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Authentification}
+\DoxyCodeLine{PubkeyAuthentication\ yes}
+\DoxyCodeLine{PasswordAuthentication\ no}
+\DoxyCodeLine{PermitEmptyPasswords\ no}
+\DoxyCodeLine{KbdInteractiveAuthentication\ no}
+\DoxyCodeLine{ChallengeResponseAuthentication\ no}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Sessions}
+\DoxyCodeLine{MaxAuthTries\ 3}
+\DoxyCodeLine{MaxSessions\ 2}
+\DoxyCodeLine{LoginGraceTime\ 30}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Timeouts}
+\DoxyCodeLine{ClientAliveInterval\ 300}
+\DoxyCodeLine{ClientAliveCountMax\ 2}
+\DoxyCodeLine{TCPKeepAlive\ no}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Restrictions}
+\DoxyCodeLine{X11Forwarding\ no}
+\DoxyCodeLine{AllowAgentForwarding\ no}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Conserve\ VSCode\ Remote\ /\ tunnels\ SSH}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Logs}
+\DoxyCodeLine{LogLevel\ VERBOSE}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Utilisateur\ autorisé}
+\DoxyCodeLine{AllowUsers\ adminmonitor}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Bannière}
+\DoxyCodeLine{Banner\ /etc/issue.net}
+
+\end{DoxyCode}
+
+
+Cette configuration correspond à l\textquotesingle{}état actuellement implémenté sur la machine. Elle ne doit pas être modifiée sans test préalable, car le forwarding TCP est conservé volontairement pour ne pas casser certains usages de tunnel SSH.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2290}{}\doxysection{\texorpdfstring{5. Interdiction de la connexion directe de root}{5. Interdiction de la connexion directe de root}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2290}
+Directive appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PermitRootLogin\ no}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2291}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2291}
+Le compte {\ttfamily root} ne peut pas se connecter directement au serveur par SSH.
+
+L\textquotesingle{}administration doit passer par le compte autorisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}administrateur peut ensuite utiliser {\ttfamily sudo} si une action nécessite des droits élevés.
+
+Cette mesure réduit les risques liés aux attaques ciblant directement le compte {\ttfamily root}, qui est un identifiant connu sur les systèmes Linux.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2293}{}\doxysection{\texorpdfstring{6. Authentification par clé SSH}{6. Authentification par clé SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2293}
+Directives appliquées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PubkeyAuthentication\ yes}
+\DoxyCodeLine{PasswordAuthentication\ no}
+\DoxyCodeLine{PermitEmptyPasswords\ no}
+\DoxyCodeLine{KbdInteractiveAuthentication\ no}
+\DoxyCodeLine{ChallengeResponseAuthentication\ no}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2294}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2294}
+L\textquotesingle{}authentification par clé publique est activée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PubkeyAuthentication\ yes}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}authentification par mot de passe est désactivée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PasswordAuthentication\ no}
+
+\end{DoxyCode}
+
+
+Les mots de passe vides sont interdits :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{PermitEmptyPasswords\ no}
+
+\end{DoxyCode}
+
+
+Les mécanismes d\textquotesingle{}authentification interactive sont également désactivés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{KbdInteractiveAuthentication\ no}
+\DoxyCodeLine{ChallengeResponseAuthentication\ no}
+
+\end{DoxyCode}
+
+
+Cette configuration impose l\textquotesingle{}utilisation d\textquotesingle{}une clé SSH autorisée. Elle protège efficacement contre les attaques par force brute sur mot de passe et limite les possibilités d\textquotesingle{}accès non prévu.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2296}{}\doxysection{\texorpdfstring{7. Restriction des utilisateurs autorisés}{7. Restriction des utilisateurs autorisés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2296}
+Directive appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowUsers\ adminmonitor}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2297}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2297}
+Seul l\textquotesingle{}utilisateur suivant est autorisé à ouvrir une session SSH sur {\bfseries{vmmonitoring}} :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{adminmonitor}
+
+\end{DoxyCode}
+
+
+Même si d\textquotesingle{}autres comptes existent sur le système, ils ne peuvent pas se connecter en SSH tant qu\textquotesingle{}ils ne sont pas explicitement autorisés par cette directive.
+
+Cette règle applique le principe du moindre privilège.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2299}{}\doxysection{\texorpdfstring{8. Limitation des tentatives et des sessions}{8. Limitation des tentatives et des sessions}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2299}
+Directives appliquées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MaxAuthTries\ 3}
+\DoxyCodeLine{MaxSessions\ 2}
+\DoxyCodeLine{LoginGraceTime\ 30}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2300}{}\doxysubsection{\texorpdfstring{Limitation des essais d\textquotesingle{}authentification}{Limitation des essais d\textquotesingle{}authentification}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2300}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MaxAuthTries\ 3}
+
+\end{DoxyCode}
+
+
+La connexion est interrompue après trois tentatives d\textquotesingle{}authentification échouées.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2301}{}\doxysubsection{\texorpdfstring{Limitation des sessions simultanées}{Limitation des sessions simultanées}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2301}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MaxSessions\ 2}
+
+\end{DoxyCode}
+
+
+Une connexion SSH ne peut pas ouvrir plus de deux sessions simultanées.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2302}{}\doxysubsection{\texorpdfstring{Réduction du délai d\textquotesingle{}authentification}{Réduction du délai d\textquotesingle{}authentification}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2302}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LoginGraceTime\ 30}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}utilisateur dispose de 30 secondes pour s\textquotesingle{}authentifier. Passé ce délai, la connexion est fermée.
+
+Ces paramètres réduisent l\textquotesingle{}efficacité des attaques automatisées et limitent les abus liés aux connexions ouvertes trop longtemps.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2304}{}\doxysection{\texorpdfstring{9. Gestion des sessions inactives}{9. Gestion des sessions inactives}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2304}
+Directives appliquées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ClientAliveInterval\ 300}
+\DoxyCodeLine{ClientAliveCountMax\ 2}
+\DoxyCodeLine{TCPKeepAlive\ no}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2305}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2305}
+Le serveur SSH envoie un contrôle d\textquotesingle{}activité toutes les 300 secondes :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ClientAliveInterval\ 300}
+
+\end{DoxyCode}
+
+
+Après deux absences de réponse, la session est fermée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ClientAliveCountMax\ 2}
+
+\end{DoxyCode}
+
+
+La fermeture intervient donc après environ dix minutes sans réponse du client.
+
+La directive suivante désactive les paquets TCP Keep\+Alive :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{TCPKeepAlive\ no}
+
+\end{DoxyCode}
+
+
+Cette configuration évite de conserver inutilement des sessions inactives.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2307}{}\doxysection{\texorpdfstring{10. Restrictions des fonctionnalités SSH}{10. Restrictions des fonctionnalités SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2307}
+Directives appliquées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{X11Forwarding\ no}
+\DoxyCodeLine{AllowAgentForwarding\ no}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2308}{}\doxysubsection{\texorpdfstring{Désactivation du transfert graphique X11}{Désactivation du transfert graphique X11}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2308}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{X11Forwarding\ no}
+
+\end{DoxyCode}
+
+
+Le serveur n\textquotesingle{}autorise pas le transfert d\textquotesingle{}applications graphiques X11 via SSH.
+
+Cette fonctionnalité n\textquotesingle{}est pas nécessaire pour l\textquotesingle{}administration de {\bfseries{vmmonitoring}}.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2309}{}\doxysubsection{\texorpdfstring{Désactivation du transfert d\textquotesingle{}agent SSH}{Désactivation du transfert d\textquotesingle{}agent SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2309}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowAgentForwarding\ no}
+
+\end{DoxyCode}
+
+
+Le serveur interdit le transfert de l\textquotesingle{}agent SSH du client.
+
+Cette mesure évite qu\textquotesingle{}une clé chargée dans l\textquotesingle{}agent SSH du poste d\textquotesingle{}administration puisse être réutilisée depuis la machine distante.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2310}{}\doxysubsection{\texorpdfstring{Maintien du forwarding TCP}{Maintien du forwarding TCP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2310}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+
+\end{DoxyCode}
+
+
+Le forwarding TCP reste autorisé volontairement.
+
+Ce choix est important car la machine utilise ou peut utiliser des mécanismes de tunnel SSH pour certains usages d\textquotesingle{}administration, notamment les connexions distantes ou les tunnels nécessaires à l\textquotesingle{}environnement de supervision.
+
+Il ne faut donc pas appliquer la directive suivante sur {\bfseries{vmmonitoring}} :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DisableForwarding\ yes}
+
+\end{DoxyCode}
+
+
+Cette directive désactiverait globalement les mécanismes de redirection SSH et pourrait casser les tunnels SSH ou certains usages d\textquotesingle{}administration distante.
+
+Le durcissement retenu consiste donc à désactiver les fonctionnalités non nécessaires, comme X11 et l\textquotesingle{}agent SSH, tout en conservant le forwarding TCP justifié par le contexte de la machine.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2312}{}\doxysection{\texorpdfstring{11. Cas particulier du tunnel SSH de réplication Maria\+DB}{11. Cas particulier du tunnel SSH de réplication Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2312}
+Le projet QAI utilise également un tunnel SSH inverse pour la réplication Maria\+DB entre {\bfseries{vmmonitoring}} et {\bfseries{vmreplication}}.
+
+Ce tunnel est lancé depuis {\bfseries{vmmonitoring}} à l\textquotesingle{}aide d\textquotesingle{}un service {\ttfamily autossh} :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/mariadb-\/replication-\/tunnel.service}
+
+\end{DoxyCode}
+
+
+Principe du tunnel :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmreplication:127.0.0.1:13306}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{Tunnel\ SSH\ inverse}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{vmmonitoring:127.0.0.1:3306}
+
+\end{DoxyCode}
+
+
+Option utilisée par le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/R\ 13306:127.0.0.1:3306}
+
+\end{DoxyCode}
+
+
+Cela permet au serveur de réplication Maria\+DB de joindre le serveur maître via :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1:13306}
+
+\end{DoxyCode}
+
+
+sans exposer directement Maria\+DB sur le réseau.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2313}{}\doxysubsection{\texorpdfstring{Attention sur le durcissement}{Attention sur le durcissement}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2313}
+Dans ce contexte, il faut distinguer deux choses :\+
+
+
+\begin{DoxyItemize}
+\item le service SSH de {\bfseries{vmmonitoring}}, qui sert à administrer la machine ;
+\item le service SSH de {\bfseries{vmreplication}}, qui reçoit le tunnel inverse.
+\end{DoxyItemize}
+
+Le reverse tunnel Maria\+DB est établi depuis {\bfseries{vmmonitoring}} vers {\bfseries{vmreplication}}. Le serveur SSH qui doit accepter le port {\ttfamily -\/R} est donc principalement celui de {\bfseries{vmreplication}}.
+
+Sur {\bfseries{vmmonitoring}}, il ne faut cependant pas durcir à l\textquotesingle{}aveugle en désactivant tout le forwarding, car cela pourrait casser d\textquotesingle{}autres tunnels SSH ou usages d\textquotesingle{}administration distante.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2315}{}\doxysection{\texorpdfstring{12. Journalisation SSH}{12. Journalisation SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2315}
+Directive appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LogLevel\ VERBOSE}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2316}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2316}
+Le niveau de journalisation SSH est renforcé.
+
+Cette configuration permet d\textquotesingle{}obtenir davantage d\textquotesingle{}informations dans les journaux, notamment sur :\+
+
+
+\begin{DoxyItemize}
+\item les connexions réussies ;
+\item les tentatives d\textquotesingle{}authentification ;
+\item les utilisateurs concernés ;
+\item les clés publiques utilisées.
+\end{DoxyItemize}
+
+Les journaux peuvent être consultés avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ssh}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2318}{}\doxysection{\texorpdfstring{13. Bannière légale}{13. Bannière légale}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2318}
+Directive appliquée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Banner\ /etc/issue.net}
+
+\end{DoxyCode}
+
+
+Fichier utilisé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/issue.net}
+
+\end{DoxyCode}
+
+
+Contenu observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#}
+\DoxyCodeLine{Accès\ réservé\ aux\ utilisateurs\ autorisés.}
+\DoxyCodeLine{Toute\ activité\ peut\ être\ journalisée.}
+\DoxyCodeLine{\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#}
+
+\end{DoxyCode}
+
+
+Cette bannière informe l\textquotesingle{}utilisateur que l\textquotesingle{}accès est réservé et que l\textquotesingle{}activité peut être journalisée.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2320}{}\doxysection{\texorpdfstring{14. Vérification de la configuration}{14. Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2320}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2321}{}\doxysubsection{\texorpdfstring{Vérification de la syntaxe}{Vérification de la syntaxe}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2321}
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/t}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+ aucune erreur affichée.
+
+Cela confirme que la syntaxe de la configuration SSH est valide.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2322}{}\doxysubsection{\texorpdfstring{Vérification de la configuration effective}{Vérification de la configuration effective}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2322}
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/T}
+
+\end{DoxyCode}
+
+
+Extraits importants observés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{permitrootlogin\ no}
+\DoxyCodeLine{pubkeyauthentication\ yes}
+\DoxyCodeLine{passwordauthentication\ no}
+\DoxyCodeLine{kbdinteractiveauthentication\ no}
+\DoxyCodeLine{permitemptypasswords\ no}
+\DoxyCodeLine{x11forwarding\ no}
+\DoxyCodeLine{allowagentforwarding\ no}
+\DoxyCodeLine{allowtcpforwarding\ yes}
+\DoxyCodeLine{disableforwarding\ no}
+\DoxyCodeLine{loglevel\ VERBOSE}
+\DoxyCodeLine{allowusers\ adminmonitor}
+\DoxyCodeLine{banner\ /etc/issue.net}
+
+\end{DoxyCode}
+
+
+Ces valeurs confirment que le durcissement SSH est bien appliqué, tout en conservant le forwarding TCP.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2324}{}\doxysection{\texorpdfstring{15. Protection complémentaire avec Fail2ban}{15. Protection complémentaire avec Fail2ban}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2324}
+Le service Fail2ban est actif sur {\bfseries{vmmonitoring}}.
+
+Commande utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{●\ fail2ban.service\ -\/\ Fail2Ban\ Service}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded\ (/usr/lib/systemd/system/fail2ban.service;\ enabled;\ preset:\ enabled)}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+Fail2ban surveille les journaux d\textquotesingle{}authentification et bloque automatiquement les adresses IP réalisant plusieurs tentatives d\textquotesingle{}accès échouées.
+
+Cette protection complète les restrictions déjà appliquées dans la configuration SSH.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2326}{}\doxysection{\texorpdfstring{16. Filtrage réseau avec UFW}{16. Filtrage réseau avec UFW}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2326}
+Le pare-\/feu UFW est actif sur {\bfseries{vmmonitoring}}.
+
+Commande correcte :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+
+
+La commande suivante est incorrecte et retourne une erreur de syntaxe :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ -\/verbose}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2327}{}\doxysubsection{\texorpdfstring{État observé}{État observé}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2327}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Status:\ active}
+\DoxyCodeLine{Logging:\ on\ (low)}
+\DoxyCodeLine{Default:\ deny\ (incoming),\ allow\ (outgoing),\ deny\ (routed)}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2328}{}\doxysubsection{\texorpdfstring{Règle SSH observée}{Règle SSH observée}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2328}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22/tcp\ ALLOW\ IN\ 192.168.72.0/30}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}accès SSH est donc limité au réseau d\textquotesingle{}administration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.72.0/30}
+
+\end{DoxyCode}
+
+
+Cette restriction est très importante, car elle filtre les connexions avant même la phase d\textquotesingle{}authentification SSH.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2330}{}\doxysection{\texorpdfstring{17. Synthèse de sécurité}{17. Synthèse de sécurité}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2330}
+La configuration actuelle de {\bfseries{vmmonitoring}} permet :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}interdire la connexion directe de {\ttfamily root} ;
+\item d\textquotesingle{}imposer l\textquotesingle{}authentification par clé SSH ;
+\item de désactiver l\textquotesingle{}authentification par mot de passe ;
+\item d\textquotesingle{}interdire les mots de passe vides ;
+\item de limiter l\textquotesingle{}accès au seul utilisateur {\ttfamily adminmonitor} ;
+\item de limiter les tentatives d\textquotesingle{}authentification ;
+\item de limiter le nombre de sessions ;
+\item de fermer les sessions inactives ;
+\item de désactiver le transfert X11 ;
+\item de désactiver le transfert d\textquotesingle{}agent SSH ;
+\item de conserver le forwarding TCP pour les usages nécessaires ;
+\item de journaliser plus précisément les connexions ;
+\item d\textquotesingle{}afficher une bannière légale ;
+\item de bénéficier de Fail2ban ;
+\item de limiter l\textquotesingle{}accès réseau au port SSH avec UFW.
+\end{DoxyItemize}
+
+Le choix de conserver :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+
+\end{DoxyCode}
+
+
+est volontaire. Il évite de casser les tunnels SSH et certains usages d\textquotesingle{}administration distante.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2332}{}\doxysection{\texorpdfstring{18. Points à ne pas modifier sans test}{18. Points à ne pas modifier sans test}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2332}
+Les directives suivantes ne doivent pas être changées sans vérifier les impacts :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+
+\end{DoxyCode}
+
+
+et :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{disableforwarding\ no}
+
+\end{DoxyCode}
+
+
+Il ne faut pas ajouter :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DisableForwarding\ yes}
+
+\end{DoxyCode}
+
+
+sur {\bfseries{vmmonitoring}}, car cette directive désactive tous les mécanismes de forwarding SSH.
+
+Dans le contexte de cette machine, cela pourrait bloquer des tunnels SSH ou certains usages d\textquotesingle{}administration distante.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2334}{}\doxysection{\texorpdfstring{19. Commandes de contrôle récapitulatives}{19. Commandes de contrôle récapitulatives}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2334}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2335}{}\doxysubsection{\texorpdfstring{Vérifier le service SSH}{Vérifier le service SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2335}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ ssh}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2336}{}\doxysubsection{\texorpdfstring{Vérifier la syntaxe SSH}{Vérifier la syntaxe SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2336}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/t}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2337}{}\doxysubsection{\texorpdfstring{Afficher la configuration effective}{Afficher la configuration effective}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2337}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/T}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2338}{}\doxysubsection{\texorpdfstring{Afficher uniquement les paramètres de forwarding}{Afficher uniquement les paramètres de forwarding}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2338}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sshd\ -\/T\ |\ grep\ forwarding}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2339}{}\doxysubsection{\texorpdfstring{Consulter la configuration de durcissement}{Consulter la configuration de durcissement}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2339}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/ssh/sshd\_config.d/99-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2340}{}\doxysubsection{\texorpdfstring{Consulter les journaux SSH}{Consulter les journaux SSH}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2340}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ ssh}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2341}{}\doxysubsection{\texorpdfstring{Vérifier Fail2ban}{Vérifier Fail2ban}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2341}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ fail2ban}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2342}{}\doxysubsection{\texorpdfstring{Vérifier UFW}{Vérifier UFW}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2342}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status\ verbose}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2344}{}\doxysection{\texorpdfstring{20. Récapitulatif}{20. Récapitulatif}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2344}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2345}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2345}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+ssh/\+sshd\+\_\+config}  &Configuration principale du serveur SSH  \\
+{\ttfamily /\+etc/\+ssh/\+sshd\+\_\+config.d/\+99-\/e6-\/hardening.\+conf}  &Fichier de durcissement SSH E6  \\
+{\ttfamily /\+etc/\+issue.net}  &Bannière légale SSH  \\
+{\ttfamily /\+home/\+adminmonitor/\+.ssh/\+authorized\+\_\+keys}  &Clés publiques autorisées pour l\textquotesingle{}utilisateur adminmonitor  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+mariadb-\/replication-\/tunnel.service}  &Service autossh du tunnel Maria\+DB inverse  \\
+{\ttfamily /\+root/\+.ssh/\+replication\+\_\+tunnel}  &Clé privée utilisée par le tunnel Maria\+DB depuis vmmonitoring  \\
+{\ttfamily /\+root/\+.ssh/\+replication\+\_\+tunnel.\+pub}  &Clé publique associée au tunnel Maria\+DB  \\
+{\ttfamily /\+var/\+log/\+auth.log}  &Journaux d\textquotesingle{}authentification, selon configuration système  \\
+{\ttfamily /\+var/\+log/\+syslog}  &Journaux système, selon configuration système  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2346}{}\doxysubsection{\texorpdfstring{Paramètres SSH importants}{Paramètres SSH importants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2346}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Directive  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily Permit\+Root\+Login}  &{\ttfamily no}  &Interdit la connexion directe de root  \\
+{\ttfamily Pubkey\+Authentication}  &{\ttfamily yes}  &Autorise l\textquotesingle{}authentification par clé  \\
+{\ttfamily Password\+Authentication}  &{\ttfamily no}  &Désactive les mots de passe SSH  \\
+{\ttfamily Kbd\+Interactive\+Authentication}  &{\ttfamily no}  &Désactive l\textquotesingle{}authentification interactive  \\
+{\ttfamily Allow\+Users}  &{\ttfamily adminmonitor}  &Limite les utilisateurs autorisés  \\
+{\ttfamily Max\+Auth\+Tries}  &{\ttfamily 3}  &Limite les essais d\textquotesingle{}authentification  \\
+{\ttfamily Max\+Sessions}  &{\ttfamily 2}  &Limite les sessions simultanées  \\
+{\ttfamily Client\+Alive\+Interval}  &{\ttfamily 300}  &Contrôle l\textquotesingle{}activité toutes les 5 minutes  \\
+{\ttfamily Client\+Alive\+Count\+Max}  &{\ttfamily 2}  &Ferme après deux absences de réponse  \\
+{\ttfamily X11\+Forwarding}  &{\ttfamily no}  &Désactive le transfert X11  \\
+{\ttfamily Allow\+Agent\+Forwarding}  &{\ttfamily no}  &Désactive le transfert d\textquotesingle{}agent SSH  \\
+{\ttfamily Allow\+Tcp\+Forwarding}  &{\ttfamily yes}  &Conserve les tunnels TCP nécessaires  \\
+{\ttfamily Log\+Level}  &{\ttfamily VERBOSE}  &Renforce la journalisation  \\
+{\ttfamily Banner}  &{\ttfamily /\+etc/\+issue.net}  &Affiche la bannière légale  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2348}{}\doxysection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__sshd_autotoc_md2348}
+Le service SSH de {\bfseries{vmmonitoring}} est correctement durci pour le contexte du projet QAI. L\textquotesingle{}accès direct au compte {\ttfamily root} est interdit, l\textquotesingle{}authentification par mot de passe est désactivée, l\textquotesingle{}accès est limité à l\textquotesingle{}utilisateur {\ttfamily adminmonitor}, et le port SSH est filtré par UFW depuis le réseau d\textquotesingle{}administration.
+
+La configuration conserve volontairement le forwarding TCP avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AllowTcpForwarding\ yes}
+
+\end{DoxyCode}
+
+
+Ce choix est nécessaire pour ne pas casser les tunnels SSH ou certains usages d\textquotesingle{}administration distante. Le durcissement ne doit donc pas être basé sur une désactivation globale du forwarding avec {\ttfamily Disable\+Forwarding yes}.
+
+La configuration actuelle représente un compromis adapté entre sécurité et continuité de fonctionnement. 

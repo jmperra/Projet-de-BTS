@@ -1,0 +1,151 @@
+\doxysection{Répertoire de référence de Docs/\+\+Manuel\+\_\+\+Maintenance/\+commun}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1}{}\label{dir_693191e7d1007a1cf854cff2528790d1}\index{Répertoire de référence de Docs/Manuel\_Maintenance/commun@{Répertoire de référence de Docs/Manuel\_Maintenance/commun}}
+Graphe des dépendances de répertoires pour commun:\+
+% FIG 0
+
+
+\doxysubsection{Description détaillée}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md866}{}\doxysubsection{\texorpdfstring{Configurations communes du projet QAI}{Configurations communes du projet QAI}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md866}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md867}{}\doxysubsection{\texorpdfstring{Présentation}{Présentation}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md867}
+Ce répertoire regroupe l\textquotesingle{}ensemble des procédures de configuration, de durcissement et de supervision déployées sur les équipements du projet {\bfseries{QAI (Qualité de l\textquotesingle{}Air Intérieur)}}.
+
+Ces configurations sont appliquées selon les besoins sur :\+
+
+
+\begin{DoxyItemize}
+\item les serveurs Debian de l\textquotesingle{}infrastructure ;
+\item les machines virtuelles du projet ;
+\item les équipements de supervision ;
+\item les boîtiers Raspberry Pi QAI déployés sur le terrain.
+\end{DoxyItemize}
+
+L\textquotesingle{}objectif est d\textquotesingle{}assurer :\+
+
+
+\begin{DoxyItemize}
+\item la supervision des équipements ;
+\item la centralisation des journaux ;
+\item le durcissement du système ;
+\item la détection d\textquotesingle{}incidents de sécurité ;
+\item la mise à jour automatique des composants ;
+\item le maintien en condition opérationnelle du parc.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md869}{}\doxysubsection{\texorpdfstring{Documentation disponible}{Documentation disponible}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md869}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md870}{}\doxysubsubsection{\texorpdfstring{Supervision}{Supervision}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md870}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix}{Agent Zabbix}{0}  &Installation et configuration de Zabbix Agent 2 pour la supervision des équipements.  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__glpi__agent}{GLPI Agent}{0}  &Installation et configuration de GLPI Agent pour l\textquotesingle{}inventaire automatique du parc.  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__sysstat}{Sysstat}{0}  &Collecte et analyse des performances système.  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md872}{}\doxysubsubsection{\texorpdfstring{Journalisation}{Journalisation}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md872}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__rsyslog}{Rsyslog}{0}  &Centralisation et transmission sécurisée des journaux système.  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__auditd}{Auditd}{0}  &Journalisation avancée des événements de sécurité et des actions sensibles.  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md874}{}\doxysubsubsection{\texorpdfstring{Contrôle d\textquotesingle{}intégrité}{Contrôle d\textquotesingle{}intégrité}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md874}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__aide}{AIDE}{0}  &Contrôle d\textquotesingle{}intégrité des fichiers critiques du système.  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__debsum}{Debsums}{0}  &Vérification de l\textquotesingle{}intégrité des fichiers issus des paquets Debian.  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__rkhunter}{Rkhunter}{0}  &Détection de rootkits, portes dérobées et anomalies de sécurité.  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md876}{}\doxysubsubsection{\texorpdfstring{Durcissement système}{Durcissement système}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md876}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses}{Politique de mots de passe}{0}  &Renforcement des règles de sécurité des comptes utilisateurs.  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__durcissment_01complementaire}{Durcissement complémentaire}{0}  &Mesures supplémentaires de réduction de la surface d\textquotesingle{}attaque du système.  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md878}{}\doxysubsubsection{\texorpdfstring{Maintenance et mises à jour}{Maintenance et mises à jour}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md878}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+\doxysectlink{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades}{Unattended Upgrades}{0}  &Installation automatique des mises à jour de sécurité Debian.  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md880}{}\doxysubsection{\texorpdfstring{Architecture cible}{Architecture cible}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md880}
+Les éléments décrits dans ce répertoire sont utilisés sur plusieurs catégories d\textquotesingle{}équipements :\+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md881}{}\doxysubsubsection{\texorpdfstring{Serveurs Debian}{Serveurs Debian}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md881}
+
+\begin{DoxyItemize}
+\item vm\+Home
+\item vm\+Monitoring
+\item vm\+Replication
+\item autres serveurs du projet
+\end{DoxyItemize}\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md882}{}\doxysubsubsection{\texorpdfstring{Boîtiers Raspberry Pi QAI}{Boîtiers Raspberry Pi QAI}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md882}
+
+\begin{DoxyItemize}
+\item boîtiers de mesure de qualité de l\textquotesingle{}air
+\item passerelles de collecte MQTT
+\item équipements de test et de validation
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md884}{}\doxysubsection{\texorpdfstring{Objectifs de sécurité}{Objectifs de sécurité}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md884}
+Les configurations documentées dans ce répertoire contribuent aux objectifs suivants :\+
+
+
+\begin{DoxyItemize}
+\item supervision centralisée des équipements ;
+\item détection précoce des incidents ;
+\item journalisation des événements de sécurité ;
+\item contrôle d\textquotesingle{}intégrité du système ;
+\item protection contre les compromissions ;
+\item maintien à jour des composants ;
+\item respect des recommandations de durcissement Linux.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md886}{}\doxysubsection{\texorpdfstring{Organisation du dossier}{Organisation du dossier}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md886}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{commun/}
+\DoxyCodeLine{├──\ \_agent\_zabbix.md}
+\DoxyCodeLine{├──\ \_aide.md}
+\DoxyCodeLine{├──\ \_auditd.md}
+\DoxyCodeLine{├──\ \_debsum.md}
+\DoxyCodeLine{├──\ \_durcissment\ complementaire.md}
+\DoxyCodeLine{├──\ \_glpi\_agent.md}
+\DoxyCodeLine{├──\ \_politique\_motsdepasses.md}
+\DoxyCodeLine{├──\ \_rkhunter.md}
+\DoxyCodeLine{├──\ \_rsyslog.md}
+\DoxyCodeLine{├──\ \_sysstat.md}
+\DoxyCodeLine{├──\ \_unattended-\/upgrades.md}
+\DoxyCodeLine{└──\ README.md}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md888}{}\doxysubsection{\texorpdfstring{Remarque}{Remarque}}\label{dir_693191e7d1007a1cf854cff2528790d1_autotoc_md888}
+Certaines configurations peuvent être adaptées selon le rôle de l\textquotesingle{}équipement :\+
+
+
+\begin{DoxyItemize}
+\item serveur applicatif ;
+\item serveur de supervision ;
+\item serveur de réplication ;
+\item boîtier Raspberry Pi QAI.
+\end{DoxyItemize}
+
+Les procédures décrivent les configurations de référence utilisées dans le cadre du projet QAI. 

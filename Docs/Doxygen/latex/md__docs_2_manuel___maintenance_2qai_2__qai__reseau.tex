@@ -1,0 +1,406 @@
+\chapter{Fiche configuration réseau du boîtier QAI Raspberry Pi }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau}\index{Fiche configuration réseau du boîtier QAI Raspberry Pi@{Fiche configuration réseau du boîtier QAI Raspberry Pi}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1263}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1263}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1264}{}\doxysection{\texorpdfstring{Présentation}{Présentation}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1264}
+Le boîtier QAI utilise une connexion Wi-\/\+Fi pour communiquer avec le serveur de supervision via MQTT sécurisé. La configuration réseau est gérée par {\bfseries{Network\+Manager}} et l\textquotesingle{}adresse IP est attribuée dynamiquement par un serveur DHCP.
+
+Cette configuration permet au boîtier de s\textquotesingle{}intégrer automatiquement au réseau sans nécessiter de paramétrage manuel de l\textquotesingle{}adresse IP.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1266}{}\doxysection{\texorpdfstring{Configuration actuelle}{Configuration actuelle}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1266}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Nom d\textquotesingle{}hôte  &{\ttfamily qai-\/dd1644}  \\
+Interface réseau active  &{\ttfamily wlan0}  \\
+Type de connexion  &Wi-\/\+Fi  \\
+SSID  &{\ttfamily mesure\+QAI}  \\
+Adresse MAC  &{\ttfamily d8:\+3a:\+dd:\+dd:\+16:\+44}  \\
+Adresse IPv4  &{\ttfamily 192.\+168.\+70.\+13}  \\
+Masque réseau  &{\ttfamily 255.\+255.\+255.\+0}  \\
+Passerelle par défaut  &{\ttfamily 192.\+168.\+70.\+1}  \\
+DNS  &{\ttfamily 192.\+168.\+71.\+10}  \\
+Domaine DNS  &{\ttfamily eryann.\+lan}  \\
+Attribution IP  &DHCP  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1268}{}\doxysection{\texorpdfstring{Architecture réseau}{Architecture réseau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1268}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ \ Boîtier\ QAI\ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ qai-\/dd1644\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ \ 192.168.70.13\ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ |\ Wi-\/Fi}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ Point\ d'accès\ \ \ \ \ |}
+\DoxyCodeLine{|\ mesureQAI\ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ 192.168.70.1\ \ \ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ Serveur\ DNS\ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ 192.168.71.10\ \ \ \ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1270}{}\doxysection{\texorpdfstring{Fichiers de configuration}{Fichiers de configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1270}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1271}{}\doxysubsection{\texorpdfstring{Configuration Wi-\/\+Fi}{Configuration Wi-\/\+Fi}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1271}
+Création de la connexion au départ avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nmcli\ dev\ wifi\ connect\ "{}mesureQAI"{}\ password\ "{}xxxxxxxx"{}}
+
+\end{DoxyCode}
+
+
+Le fichier suiviant est créé par la commande précédente :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/NetworkManager/system-\/connections/mesureQAI.nmconnection}
+
+\end{DoxyCode}
+
+
+configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[connection]}
+\DoxyCodeLine{id=mesureQAI}
+\DoxyCodeLine{uuid=xxxxxxxxxxxxxxxxxx}
+\DoxyCodeLine{type=wifi}
+\DoxyCodeLine{interface-\/name=wlan0}
+\DoxyCodeLine{}
+\DoxyCodeLine{[wifi]}
+\DoxyCodeLine{mode=infrastructure}
+\DoxyCodeLine{ssid=mesureQAI}
+\DoxyCodeLine{}
+\DoxyCodeLine{[wifi-\/security]}
+\DoxyCodeLine{auth-\/alg=open}
+\DoxyCodeLine{key-\/mgmt=wpa-\/psk}
+\DoxyCodeLine{psk=xxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+\DoxyCodeLine{}
+\DoxyCodeLine{[ipv4]}
+\DoxyCodeLine{method=auto}
+\DoxyCodeLine{}
+\DoxyCodeLine{[ipv6]}
+\DoxyCodeLine{addr-\/gen-\/mode=default}
+\DoxyCodeLine{method=auto}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1272}{}\doxysubsubsection{\texorpdfstring{Description des paramètres}{Description des paramètres}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1272}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+id  &Nom de la connexion  \\
+type  &Type de connexion réseau  \\
+interface-\/name  &Interface utilisée  \\
+ssid  &Nom du réseau Wi-\/\+Fi  \\
+key-\/mgmt  &Méthode d\textquotesingle{}authentification  \\
+method=auto  &Obtention de l\textquotesingle{}adresse IP par DHCP  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1274}{}\doxysubsection{\texorpdfstring{Résolution DNS}{Résolution DNS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1274}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/resolv.conf}
+
+\end{DoxyCode}
+
+
+Contenu observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{search\ eryann.lan}
+\DoxyCodeLine{nameserver\ 192.168.71.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1276}{}\doxysubsection{\texorpdfstring{Nom d\textquotesingle{}hôte}{Nom d\textquotesingle{}hôte}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1276}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/hostname}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai-\/dd1644}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1278}{}\doxysubsection{\texorpdfstring{Résolution locale}{Résolution locale}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1278}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/hosts}
+
+\end{DoxyCode}
+
+
+Permet l\textquotesingle{}association entre les noms d\textquotesingle{}hôtes et les adresses IP locales.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1280}{}\doxysection{\texorpdfstring{Paramètres DHCP reçus}{Paramètres DHCP reçus}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1280}
+Le serveur DHCP fournit automatiquement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Adresse\ IP\ :\ 192.168.70.13}
+\DoxyCodeLine{Masque\ :\ 255.255.255.0}
+\DoxyCodeLine{Passerelle\ :\ 192.168.70.1}
+\DoxyCodeLine{DNS\ :\ 192.168.71.10}
+\DoxyCodeLine{Nom\ de\ domaine\ :\ eryann.lan}
+\DoxyCodeLine{Durée\ du\ bail\ :\ 86400\ secondes}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1282}{}\doxysection{\texorpdfstring{Commandes de contrôle}{Commandes de contrôle}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1282}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1283}{}\doxysubsection{\texorpdfstring{Vérifier l\textquotesingle{}état des interfaces}{Vérifier l\textquotesingle{}état des interfaces}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1283}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ link}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{wlan0\ UP}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1285}{}\doxysubsection{\texorpdfstring{Vérifier l\textquotesingle{}adresse IP}{Vérifier l\textquotesingle{}adresse IP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1285}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ addr\ show\ wlan0}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{inet\ 192.168.70.13/24}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1287}{}\doxysubsection{\texorpdfstring{Vérifier la table de routage}{Vérifier la table de routage}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1287}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ route}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{default\ via\ 192.168.70.1\ dev\ wlan0}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1289}{}\doxysubsection{\texorpdfstring{Vérifier le réseau Wi-\/\+Fi utilisé}{Vérifier le réseau Wi-\/\+Fi utilisé}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1289}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{iwgetid}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ESSID:"{}mesureQAI"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1291}{}\doxysubsection{\texorpdfstring{Vérifier la configuration Network\+Manager}{Vérifier la configuration Network\+Manager}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1291}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nmcli\ connection\ show\ "{}mesureQAI"{}}
+
+\end{DoxyCode}
+
+
+Points à contrôler :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{GENERAL.STATE\ :\ activated}
+\DoxyCodeLine{ipv4.method\ :\ auto}
+\DoxyCodeLine{IP4.ADDRESS\ :\ 192.168.70.13/24}
+\DoxyCodeLine{IP4.GATEWAY\ :\ 192.168.70.1}
+\DoxyCodeLine{IP4.DNS\ :\ 192.168.71.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1293}{}\doxysubsection{\texorpdfstring{Vérifier la résolution DNS}{Vérifier la résolution DNS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1293}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/resolv.conf}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nameserver\ 192.168.71.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1295}{}\doxysubsection{\texorpdfstring{Tester la connectivité vers la passerelle}{Tester la connectivité vers la passerelle}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1295}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ -\/c\ 4\ 192.168.70.1}
+
+\end{DoxyCode}
+
+
+Critère de validation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{0\ \%\ packet\ loss}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1297}{}\doxysubsection{\texorpdfstring{Tester l\textquotesingle{}accès Internet}{Tester l\textquotesingle{}accès Internet}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1297}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ -\/c\ 4\ 8.8.8.8}
+
+\end{DoxyCode}
+
+
+Critère de validation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{0\ \%\ packet\ loss}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1299}{}\doxysubsection{\texorpdfstring{Tester la résolution DNS}{Tester la résolution DNS}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1299}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ -\/c\ 4\ google.fr}
+
+\end{DoxyCode}
+
+
+Critère de validation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Résolution\ du\ nom\ réussie}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1301}{}\doxysection{\texorpdfstring{Éléments de contrôle lors de la maintenance}{Éléments de contrôle lors de la maintenance}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1301}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1302}{}\doxysubsection{\texorpdfstring{Contrôle physique}{Contrôle physique}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1302}
+
+\begin{DoxyItemize}
+\item Raspberry Pi alimenté.
+\item Interface Wi-\/\+Fi active.
+\item Aucun câble Ethernet requis.
+\end{DoxyItemize}\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1303}{}\doxysubsection{\texorpdfstring{Contrôle réseau}{Contrôle réseau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1303}
+Vérifier :\+
+
+
+\begin{DoxyItemize}
+\item connexion au SSID {\ttfamily mesure\+QAI} ;
+\item obtention d\textquotesingle{}une adresse IP ;
+\item présence de la passerelle ;
+\item présence du serveur DNS ;
+\item accès au réseau local.
+\end{DoxyItemize}\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1304}{}\doxysubsection{\texorpdfstring{Contrôle des services}{Contrôle des services}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1304}
+Vérifier que Network\+Manager est actif :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ NetworkManager}
+
+\end{DoxyCode}
+
+
+Vérifier les journaux réseau :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ NetworkManager}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1306}{}\doxysection{\texorpdfstring{Fichiers importants à retenir}{Fichiers importants à retenir}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1306}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+\+Network\+Manager/\+system-\/connections/\+\texorpdfstring{$\ast$}{*}.nmconnection}  &Configuration Wi-\/\+Fi  \\
+{\ttfamily /\+etc/\+resolv.conf}  &Configuration DNS  \\
+{\ttfamily /\+etc/\+hostname}  &Nom d\textquotesingle{}hôte du système  \\
+{\ttfamily /\+etc/\+hosts}  &Résolution locale  \\
+{\ttfamily /\+var/\+lib/\+\+Network\+Manager/\+}  &Base de données Network\+Manager  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1308}{}\doxysection{\texorpdfstring{Synthèse}{Synthèse}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__reseau_autotoc_md1308}
+Le boîtier QAI utilise l\textquotesingle{}interface {\bfseries{wlan0}} pour se connecter au réseau Wi-\/\+Fi {\bfseries{mesure\+QAI}}. La configuration IP est obtenue automatiquement par DHCP via {\bfseries{Network\+Manager}}. Le boîtier reçoit l\textquotesingle{}adresse {\bfseries{192.\+168.\+70.\+13}}, utilise la passerelle {\bfseries{192.\+168.\+70.\+1}} et le serveur DNS {\bfseries{192.\+168.\+71.\+10}}. Cette configuration assure la communication avec le serveur de supervision et l\textquotesingle{}infrastructure MQTT du projet QAI. 

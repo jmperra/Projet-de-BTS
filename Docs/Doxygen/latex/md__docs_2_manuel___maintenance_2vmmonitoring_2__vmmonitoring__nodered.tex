@@ -1,0 +1,805 @@
+\chapter{Installation et configuration de Node-\/\+RED et du revers proxy HTTPS }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered}\index{Installation et configuration de Node-\/RED et du revers proxy HTTPS@{Installation et configuration de Node-\/RED et du revers proxy HTTPS}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2113}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2113}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2114}{}\doxysection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2114}
+Node-\/\+RED est utilisé dans le projet QAI pour assurer :\+
+
+
+\begin{DoxyItemize}
+\item l\textquotesingle{}interface technicien ;
+\item le dashboard public ;
+\item l\textquotesingle{}accès aux données Maria\+DB ;
+\item la communication MQTT avec le broker Mosquitto ;
+\item la visualisation des mesures de qualité de l\textquotesingle{}air.
+\end{DoxyItemize}
+
+L\textquotesingle{}architecture repose sur deux instances Node-\/\+RED indépendantes :\+
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Instance  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port local  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Répertoire  \\
+Node-\/\+RED Technicien  &1880  &{\ttfamily /\+opt/\+nodered/\+.node-\/red}  \\
+Node-\/\+RED Public  &1881  &{\ttfamily /\+opt/\+nodered-\/public}  \\
+\end{DoxyTable}
+
+
+Les instances Node-\/\+RED ne sont jamais exposées directement sur le réseau.
+
+L\textquotesingle{}accès utilisateur est assuré par Apache2 qui agit comme reverse proxy HTTPS.
+
+Architecture :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Utilisateur}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ ▼}
+\DoxyCodeLine{Apache2\ HTTPS\ (443)}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ ├──\ /\ \ \ \ \ \ \ \ \ \ \ \ →\ Node-\/RED\ Technicien\ (127.0.0.1:1880)}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ └──\ /qai-\/public/\ →\ Node-\/RED\ Public\ (127.0.0.1:1881)}
+
+\end{DoxyCode}
+
+
+Apache assure :\+
+
+
+\begin{DoxyItemize}
+\item le chiffrement TLS ;
+\item le filtrage IP ;
+\item le reverse proxy HTTP ;
+\item le reverse proxy Web\+Socket ;
+\item les en-\/têtes de sécurité HTTP.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2116}{}\doxysection{\texorpdfstring{Installation des prérequis}{Installation des prérequis}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2116}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2117}{}\doxysubsection{\texorpdfstring{Mise à jour du système}{Mise à jour du système}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2117}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+\DoxyCodeLine{sudo\ apt\ upgrade\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2118}{}\doxysubsection{\texorpdfstring{Installation de Node.\+js}{Installation de Node.\+js}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2118}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ nodejs\ npm\ -\/y}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{node\ -\/v}
+\DoxyCodeLine{npm\ -\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2120}{}\doxysection{\texorpdfstring{Création du compte de service}{Création du compte de service}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2120}
+Création du compte Node-\/\+RED :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ useradd\ \(\backslash\)}
+\DoxyCodeLine{-\/r\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ \(\backslash\)}
+\DoxyCodeLine{-\/d\ /opt/nodered\ \(\backslash\)}
+\DoxyCodeLine{-\/s\ /usr/sbin/nologin\ \(\backslash\)}
+\DoxyCodeLine{nodered}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{id\ nodered}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{uid=104(nodered)}
+\DoxyCodeLine{gid=106(nodered)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2122}{}\doxysection{\texorpdfstring{Installation de Node-\/\+RED}{Installation de Node-\/\+RED}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2122}
+Installation globale :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ npm\ install\ -\/g\ -\/-\/unsafe-\/perm\ node-\/red}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{node-\/red\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2124}{}\doxysection{\texorpdfstring{Création des répertoires}{Création des répertoires}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2124}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2125}{}\doxysubsection{\texorpdfstring{Instance technicien}{Instance technicien}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2125}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mkdir\ -\/p\ /opt/nodered/.node-\/red}
+\DoxyCodeLine{sudo\ chown\ -\/R\ nodered:nodered\ /opt/nodered}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2126}{}\doxysubsection{\texorpdfstring{Instance publique}{Instance publique}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2126}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mkdir\ -\/p\ /opt/nodered-\/public}
+\DoxyCodeLine{sudo\ chown\ -\/R\ nodered:nodered\ /opt/nodered-\/public}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/ld\ /opt/nodered\ /opt/nodered-\/public}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{drwxr-\/xr-\/x\ nodered\ nodered\ /opt/nodered}
+\DoxyCodeLine{drwxr-\/x-\/-\/-\/\ nodered\ nodered\ /opt/nodered-\/public}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2128}{}\doxysection{\texorpdfstring{Installation des modules Node-\/\+RED}{Installation des modules Node-\/\+RED}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2128}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2129}{}\doxysubsection{\texorpdfstring{Instance technicien}{Instance technicien}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2129}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ /opt/nodered/.node-\/red}
+\DoxyCodeLine{}
+\DoxyCodeLine{sudo\ -\/u\ nodered\ npm\ install\ \(\backslash\)}
+\DoxyCodeLine{@flowfuse/node-\/red-\/dashboard\ \(\backslash\)}
+\DoxyCodeLine{node-\/red-\/node-\/mysql\ \(\backslash\)}
+\DoxyCodeLine{bcrypt\ \(\backslash\)}
+\DoxyCodeLine{bcryptjs}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2130}{}\doxysubsection{\texorpdfstring{Instance publique}{Instance publique}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2130}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ /opt/nodered-\/public}
+\DoxyCodeLine{}
+\DoxyCodeLine{sudo\ -\/u\ nodered\ npm\ install\ \(\backslash\)}
+\DoxyCodeLine{@flowfuse/node-\/red-\/dashboard\ \(\backslash\)}
+\DoxyCodeLine{node-\/red-\/node-\/mysql}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{npm\ list\ -\/-\/depth=0}
+
+\end{DoxyCode}
+
+
+Modules attendus :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{@flowfuse/node-\/red-\/dashboard}
+\DoxyCodeLine{node-\/red-\/node-\/mysql}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2132}{}\doxysection{\texorpdfstring{Configuration Maria\+DB}{Configuration Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2132}
+Connexion :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mariadb}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2133}{}\doxysubsection{\texorpdfstring{Compte technicien}{Compte technicien}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2133}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{CREATE}\ \textcolor{keyword}{USER}\ \textcolor{stringliteral}{'qai\_app'}@\textcolor{stringliteral}{'localhost'}}
+\DoxyCodeLine{IDENTIFIED\ \textcolor{keyword}{BY}\ \textcolor{stringliteral}{'<mot\_de\_passe>'};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{GRANT}\ \textcolor{keyword}{SELECT},\textcolor{keyword}{INSERT},\textcolor{keyword}{UPDATE},\textcolor{keyword}{DELETE}}
+\DoxyCodeLine{\textcolor{keyword}{ON}\ qai\_db.*}
+\DoxyCodeLine{\textcolor{keyword}{TO}\ \textcolor{stringliteral}{'qai\_app'}@\textcolor{stringliteral}{'localhost'};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2134}{}\doxysubsection{\texorpdfstring{Compte public}{Compte public}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2134}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{CREATE}\ \textcolor{keyword}{USER}\ \textcolor{stringliteral}{'qai\_public'}@\textcolor{stringliteral}{'localhost'}}
+\DoxyCodeLine{IDENTIFIED\ \textcolor{keyword}{BY}\ \textcolor{stringliteral}{'<mot\_de\_passe>'};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{GRANT}\ \textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\textcolor{keyword}{ON}\ qai\_db.*}
+\DoxyCodeLine{\textcolor{keyword}{TO}\ \textcolor{stringliteral}{'qai\_public'}@\textcolor{stringliteral}{'localhost'};}
+
+\end{DoxyCode}
+
+
+Application :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{FLUSH\ PRIVILEGES;}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ \textcolor{keyword}{User},Host\ \textcolor{keyword}{FROM}\ mysql.\textcolor{keyword}{user};}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai\_app}
+\DoxyCodeLine{qai\_public}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2136}{}\doxysection{\texorpdfstring{Configuration MQTT}{Configuration MQTT}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2136}
+Le broker MQTT utilisé est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+
+
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{8883}
+
+\end{DoxyCode}
+
+
+Utilisateur MQTT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{serveur\_qai}
+
+\end{DoxyCode}
+
+
+Certificat TLS :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/mosquitto/certs/server.crt}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2138}{}\doxysection{\texorpdfstring{Configuration des variables d\textquotesingle{}environnement}{Configuration des variables d\textquotesingle{}environnement}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2138}
+Les paramètres applicatifs sont stockés dans des fichiers {\ttfamily .env} chargés automatiquement par systemd.
+
+Création du répertoire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mkdir\ -\/p\ /etc/nodered}
+
+\end{DoxyCode}
+
+
+Permissions :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ chown\ root:nodered\ /etc/nodered}
+\DoxyCodeLine{sudo\ chmod\ 750\ /etc/nodered}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2140}{}\doxysubsection{\texorpdfstring{Configuration Node-\/\+RED Technicien}{Configuration Node-\/\+RED Technicien}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2140}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/nodered/qai.env}
+
+\end{DoxyCode}
+
+
+Création :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ nano\ /etc/nodered/qai.env}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ ==========================================================}
+\DoxyCodeLine{\#\ MariaDB}
+\DoxyCodeLine{\#\ ==========================================================}
+\DoxyCodeLine{}
+\DoxyCodeLine{QAI\_MYSQL\_HOST=127.0.0.1}
+\DoxyCodeLine{QAI\_MYSQL\_PORT=3306}
+\DoxyCodeLine{QAI\_MYSQL\_DATABASE=qai\_db}
+\DoxyCodeLine{QAI\_MYSQL\_CHARSET=UTF8}
+\DoxyCodeLine{}
+\DoxyCodeLine{QAI\_MYSQL\_USER=qai\_app}
+\DoxyCodeLine{QAI\_MYSQL\_PASSWORD=<mot\_de\_passe>}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ ==========================================================}
+\DoxyCodeLine{\#\ MQTT}
+\DoxyCodeLine{\#\ ==========================================================}
+\DoxyCodeLine{}
+\DoxyCodeLine{QAI\_MQTT\_HOST=vmmonitoring.eryann.lan}
+\DoxyCodeLine{QAI\_MQTT\_PORT=8883}
+\DoxyCodeLine{}
+\DoxyCodeLine{QAI\_MQTT\_CLIENT\_ID=nodered-\/qai-\/etalonnage-\/dashboard}
+\DoxyCodeLine{QAI\_MQTT\_CLIENT\_ID\_LEGACY=nodered-\/qai-\/dashboard}
+\DoxyCodeLine{}
+\DoxyCodeLine{QAI\_MQTT\_USER=serveur\_qai}
+\DoxyCodeLine{QAI\_MQTT\_PASSWORD=<mot\_de\_passe>}
+\DoxyCodeLine{}
+\DoxyCodeLine{QAI\_MQTT\_CA\_FILE=/etc/mosquitto/certs/server.crt}
+\DoxyCodeLine{QAI\_MQTT\_TLS\_SERVERNAME=vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2142}{}\doxysubsection{\texorpdfstring{Configuration Node-\/\+RED Public}{Configuration Node-\/\+RED Public}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2142}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/nodered/qai\_public.env}
+
+\end{DoxyCode}
+
+
+Création :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ nano\ /etc/nodered/qai\_public.env}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ ==========================================================}
+\DoxyCodeLine{\#\ MariaDB}
+\DoxyCodeLine{\#\ ==========================================================}
+\DoxyCodeLine{}
+\DoxyCodeLine{QAI\_MYSQL\_HOST=127.0.0.1}
+\DoxyCodeLine{QAI\_MYSQL\_PORT=3306}
+\DoxyCodeLine{QAI\_MYSQL\_DATABASE=qai\_db}
+\DoxyCodeLine{QAI\_MYSQL\_CHARSET=UTF8}
+\DoxyCodeLine{}
+\DoxyCodeLine{QAI\_MYSQL\_USER=qai\_public}
+\DoxyCodeLine{QAI\_MYSQL\_PASSWORD=<mot\_de\_passe>}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2144}{}\doxysubsection{\texorpdfstring{Sécurisation des fichiers}{Sécurisation des fichiers}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2144}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ chown\ root:nodered\ /etc/nodered/qai.env}
+\DoxyCodeLine{sudo\ chmod\ 640\ /etc/nodered/qai.env}
+\DoxyCodeLine{}
+\DoxyCodeLine{sudo\ chown\ root:nodered\ /etc/nodered/qai\_public.env}
+\DoxyCodeLine{sudo\ chmod\ 640\ /etc/nodered/qai\_public.env}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2146}{}\doxysection{\texorpdfstring{Configuration Apache HTTPS}{Configuration Apache HTTPS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2146}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2147}{}\doxysubsection{\texorpdfstring{Modules requis}{Modules requis}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2147}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ a2enmod\ ssl}
+\DoxyCodeLine{sudo\ a2enmod\ proxy}
+\DoxyCodeLine{sudo\ a2enmod\ proxy\_http}
+\DoxyCodeLine{sudo\ a2enmod\ proxy\_wstunnel}
+\DoxyCodeLine{sudo\ a2enmod\ rewrite}
+\DoxyCodeLine{sudo\ a2enmod\ headers}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apache2ctl\ -\/M\ |\ grep\ -\/E\ "{}proxy|ssl|rewrite|headers"{}}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{headers\_module}
+\DoxyCodeLine{proxy\_module}
+\DoxyCodeLine{proxy\_http\_module}
+\DoxyCodeLine{proxy\_wstunnel\_module}
+\DoxyCodeLine{rewrite\_module}
+\DoxyCodeLine{ssl\_module}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2149}{}\doxysection{\texorpdfstring{Génération du certificat TLS}{Génération du certificat TLS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2149}
+Création :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ openssl\ req\ \(\backslash\)}
+\DoxyCodeLine{-\/x509\ \(\backslash\)}
+\DoxyCodeLine{-\/nodes\ \(\backslash\)}
+\DoxyCodeLine{-\/days\ 3650\ \(\backslash\)}
+\DoxyCodeLine{-\/newkey\ rsa:4096\ \(\backslash\)}
+\DoxyCodeLine{-\/keyout\ /etc/ssl/private/vmmonitoring-\/nodered.key\ \(\backslash\)}
+\DoxyCodeLine{-\/out\ /etc/ssl/certs/vmmonitoring-\/nodered.crt}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{openssl\ x509\ \(\backslash\)}
+\DoxyCodeLine{-\/in\ /etc/ssl/certs/vmmonitoring-\/nodered.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/text\ \(\backslash\)}
+\DoxyCodeLine{-\/noout}
+
+\end{DoxyCode}
+
+
+Date d\textquotesingle{}expiration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{openssl\ x509\ \(\backslash\)}
+\DoxyCodeLine{-\/enddate\ \(\backslash\)}
+\DoxyCodeLine{-\/noout\ \(\backslash\)}
+\DoxyCodeLine{-\/in\ /etc/ssl/certs/vmmonitoring-\/nodered.crt}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2151}{}\doxysection{\texorpdfstring{Configuration Apache Reverse Proxy}{Configuration Apache Reverse Proxy}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2151}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apache2/sites-\/available/nodered-\/ssl.conf}
+
+\end{DoxyCode}
+
+
+Fonctionnement :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}URL  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Destination  \\
+{\ttfamily /\+}  &{\ttfamily \href{http://127.0.0.1:1880}{\texttt{http:\+/\+/\+127.\+0.\+0.\+1:\+1880}}}  \\
+{\ttfamily /\+qai-\/public/\+}  &{\ttfamily \href{http://127.0.0.1:1881}{\texttt{http:\+/\+/\+127.\+0.\+0.\+1:\+1881}}}  \\
+\end{DoxyTable}
+
+
+Le dashboard public est accessible uniquement sur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/qai-\/public/ui/}
+
+\end{DoxyCode}
+
+
+Réseaux autorisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1}
+\DoxyCodeLine{192.168.72.0/30}
+\DoxyCodeLine{192.168.73.0/24}
+
+\end{DoxyCode}
+
+
+L\textquotesingle{}interface technicien est limitée à :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1}
+\DoxyCodeLine{192.168.72.0/30}
+
+\end{DoxyCode}
+
+
+Activation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ a2ensite\ nodered-\/ssl.conf}
+\DoxyCodeLine{sudo\ systemctl\ reload\ apache2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2153}{}\doxysection{\texorpdfstring{Configuration systemd}{Configuration systemd}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2153}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2154}{}\doxysubsection{\texorpdfstring{Service Node-\/\+RED Technicien}{Service Node-\/\+RED Technicien}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2154}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/nodered.service}
+
+\end{DoxyCode}
+
+
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/bin/node-\/red\ -\/-\/userDir\ /opt/nodered/.node-\/red}
+
+\end{DoxyCode}
+
+
+Chargement des variables :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{EnvironmentFile=/etc/nodered/qai.env}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2156}{}\doxysubsection{\texorpdfstring{Service Node-\/\+RED Public}{Service Node-\/\+RED Public}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2156}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/systemd/system/nodered-\/public.service}
+
+\end{DoxyCode}
+
+
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/bin/env\ node-\/red\ -\/-\/userDir\ /opt/nodered-\/public\ -\/-\/port\ 1881}
+
+\end{DoxyCode}
+
+
+Chargement des variables :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{EnvironmentFile=/etc/nodered/qai\_public.env}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2158}{}\doxysection{\texorpdfstring{Sauvegarde}{Sauvegarde}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2158}
+Répertoires à sauvegarder :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/opt/nodered/.node-\/red/}
+\DoxyCodeLine{/opt/nodered-\/public/}
+\DoxyCodeLine{/etc/nodered/}
+\DoxyCodeLine{/etc/apache2/sites-\/available/nodered-\/ssl.conf}
+\DoxyCodeLine{/etc/systemd/system/nodered.service}
+\DoxyCodeLine{/etc/systemd/system/nodered-\/public.service}
+
+\end{DoxyCode}
+
+
+Création d\textquotesingle{}une archive :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ tar\ czf\ \(\backslash\)}
+\DoxyCodeLine{/root/backup\_nodered.tar.gz\ \(\backslash\)}
+\DoxyCodeLine{/opt/nodered\ \(\backslash\)}
+\DoxyCodeLine{/opt/nodered-\/public\ \(\backslash\)}
+\DoxyCodeLine{/etc/nodered\ \(\backslash\)}
+\DoxyCodeLine{/etc/apache2/sites-\/available/nodered-\/ssl.conf}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2160}{}\doxysection{\texorpdfstring{Vérifications}{Vérifications}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2160}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2161}{}\doxysubsection{\texorpdfstring{Services}{Services}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2161}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ nodered}
+\DoxyCodeLine{systemctl\ status\ nodered-\/public}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2163}{}\doxysubsection{\texorpdfstring{Vérification des ports}{Vérification des ports}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2163}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tulpn\ |\ grep\ node-\/red}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1:1880}
+\DoxyCodeLine{127.0.0.1:1881}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2165}{}\doxysubsection{\texorpdfstring{Vérification HTTP locale}{Vérification HTTP locale}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2165}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{curl\ -\/I\ http://127.0.0.1:1880}
+\DoxyCodeLine{curl\ -\/I\ http://127.0.0.1:1881}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{HTTP/1.1\ 200\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2167}{}\doxysubsection{\texorpdfstring{Vérification Apache}{Vérification Apache}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2167}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apachectl\ configtest}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Syntax\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2169}{}\doxysubsection{\texorpdfstring{Vérification HTTPS}{Vérification HTTPS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2169}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{curl\ -\/k\ https://vmmonitoring.eryann.lan}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2171}{}\doxysubsection{\texorpdfstring{Vérification Maria\+DB}{Vérification Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2171}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ \textcolor{keyword}{User},Host\ \textcolor{keyword}{FROM}\ mysql.\textcolor{keyword}{user};}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai\_app}
+\DoxyCodeLine{qai\_public}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2173}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__nodered_autotoc_md2173}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+opt/\+nodered/\+.node-\/red/\+flows.\+json}  &Flows technicien  \\
+{\ttfamily /\+opt/\+nodered/\+.node-\/red/\+flows\+\_\+cred.\+json}  &Identifiants technicien  \\
+{\ttfamily /\+opt/\+nodered-\/public/\+flows\+\_\+publi.json}  &Flows publics  \\
+{\ttfamily /\+opt/\+nodered-\/public/\+flows\+\_\+publi\+\_\+cred.json}  &Identifiants publics  \\
+{\ttfamily /\+etc/\+nodered/\+qai.env}  &Variables technicien  \\
+{\ttfamily /\+etc/\+nodered/\+qai\+\_\+public.env}  &Variables public  \\
+{\ttfamily /\+etc/\+apache2/\+sites-\/available/\+nodered-\/ssl.conf}  &Reverse proxy HTTPS  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+nodered.service}  &Service Node-\/\+RED technicien  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+nodered-\/public.service}  &Service Node-\/\+RED public  \\
+{\ttfamily /\+etc/\+ssl/\+certs/\+vmmonitoring-\/nodered.crt}  &Certificat HTTPS  \\
+{\ttfamily /\+etc/\+ssl/\+private/\+vmmonitoring-\/nodered.key}  &Clé privée HTTPS  \\
+{\ttfamily /\+etc/\+mosquitto/\+certs/\+server.crt}  &Certificat MQTT TLS  \\
+&\\
+\end{DoxyTable}

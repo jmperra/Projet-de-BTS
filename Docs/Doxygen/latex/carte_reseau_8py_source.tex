@@ -1,0 +1,249 @@
+\doxysection{carte\+Reseau.\+py}
+\hypertarget{carte_reseau_8py_source}{}\label{carte_reseau_8py_source}\index{Code/qai/scripts/modules/carteReseau.py@{Code/qai/scripts/modules/carteReseau.py}}
+\doxymbox{\hyperlink{carte_reseau_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00001}\doxymbox{\hyperlink{namespacecarte_reseau}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ carteReseau.py}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Gestion\ simple\ de\ la\ carte\ réseau\ du\ boîtier\ QAI.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00009}00009\ \textcolor{stringliteral}{Cette\ classe\ permet\ de\ :}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00010}00010\ \textcolor{stringliteral}{-\/\ détecter\ une\ interface\ Wi-\/Fi\ présente\ ;}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00011}00011\ \textcolor{stringliteral}{-\/\ conserver\ la\ MAC\ Wi-\/Fi\ comme\ identifiant\ stable\ du\ capteur\ ;}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00012}00012\ \textcolor{stringliteral}{-\/\ détecter\ si\ le\ boîtier\ possède\ au\ moins\ une\ adresse\ IP\ ;}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00013}00013\ \textcolor{stringliteral}{-\/\ récupérer\ l'adresse\ IP\ active\ ;}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00014}00014\ \textcolor{stringliteral}{-\/\ récupérer\ la\ qualité\ du\ signal\ Wi-\/Fi\ si\ le\ Wi-\/Fi\ est\ connecté.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00015}00015\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00016}00016\ \textcolor{stringliteral}{Le\ projet\ QAI\ repose\ sur\ l'adresse\ MAC\ Wi-\/Fi\ comme\ identifiant\ stable\ du\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00017}00017\ \textcolor{stringliteral}{L'absence\ d'interface\ Wi-\/Fi\ est\ donc\ considérée\ comme\ une\ erreur\ critique.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00018}00018\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00020}00020\ \textcolor{keyword}{import}\ re}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00021}00021\ \textcolor{keyword}{import}\ subprocess}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00023}00023\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1validation}{qai\_common.validation}}\ \textcolor{keyword}{import}\ mac\_valide,\ nettoyer\_ip,\ normaliser\_mac}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00026}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{00026}}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau}{CarteReseau}}:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00027}00027\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00028}00028\ \textcolor{stringliteral}{\ \ \ \ @class\ CarteReseau}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00029}00029\ \textcolor{stringliteral}{\ \ \ \ @brief\ Représente\ la\ connectivité\ réseau\ du\ boîtier\ QAI.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00030}00030\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00032}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a25a62d91121a449be1ff24aedd998bf0}{00032}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a25a62d91121a449be1ff24aedd998bf0}{\_\_init\_\_}}(self):}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00033}00033\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00034}00034\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Constructeur\ de\ la\ classe\ CarteReseau.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00035}00035\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00036}00036\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @raise\ RuntimeError\ Si\ aucune\ interface\ Wi-\/Fi\ ou\ aucune\ MAC\ Wi-\/Fi\ valide}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00037}00037\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ n'est\ détectée.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00038}00038\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00040}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ae4feb360b66ef1539131ec1f56f5ebb6}{00040}}\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ae4feb360b66ef1539131ec1f56f5ebb6}{interface}}\ =\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00041}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{00041}}\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}}\ =\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00042}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_af321d98a1b3751c27b99acd581574949}{00042}}\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_af321d98a1b3751c27b99acd581574949}{ip}}\ =\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00043}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a0fe74ffcc6f8ccfea84d60922c632ede}{00043}}\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a0fe74ffcc6f8ccfea84d60922c632ede}{mac}}\ =\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00044}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a00c0108f8cf3ca849fd4c0c1f7506f55}{00044}}\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a00c0108f8cf3ca849fd4c0c1f7506f55}{qaiID}}\ =\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00045}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a11406727318be33bd3bb46cb7abc2f4a}{00045}}\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a11406727318be33bd3bb46cb7abc2f4a}{wifi}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00046}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a84809896aede4b71911ba46442767d92}{00046}}\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a84809896aede4b71911ba46442767d92}{qualiteSignal}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00048}00048\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a784fc224f641b211966c8d894e7f1fc4}{rafraichir}}()}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00049}00049\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aca6869506ed29154fddfd6cc6e7a218c}{verifier\_wifi\_obligatoire}}()}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00051}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a784fc224f641b211966c8d894e7f1fc4}{00051}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a784fc224f641b211966c8d894e7f1fc4}{rafraichir}}(self)\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00053}00053\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Met\ à\ jour\ les\ informations\ réseau.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00054}00054\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}}\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a9cafd889989c9a4e9ac31c812f42134a}{\_\_detecter\_interface\_wifi}}()}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00057}00057\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a11406727318be33bd3bb46cb7abc2f4a}{wifi}}\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}}\ !=\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a0fe74ffcc6f8ccfea84d60922c632ede}{mac}}\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a81c31063a755a19af0201e4584dea144}{\_\_recuperer\_mac}}(self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}})\ \textcolor{keywordflow}{if}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a11406727318be33bd3bb46cb7abc2f4a}{wifi}}\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ae4feb360b66ef1539131ec1f56f5ebb6}{interface}}\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a85982786707530c312ca308f5ff81ea1}{\_\_detecter\_interface\_active}}()}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_af321d98a1b3751c27b99acd581574949}{ip}}\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a97864dde547154723ade54478b8c2a47}{\_\_recuperer\_ip}}(self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ae4feb360b66ef1539131ec1f56f5ebb6}{interface}})}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00061}00061\ \ \ \ \ \ \ \ \ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a84809896aede4b71911ba46442767d92}{qualiteSignal}}\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a47b5b92ae5f75fce5e8a806397b31788}{\_\_recuperer\_qualite\_signal\_wifi}}()}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00063}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aca6869506ed29154fddfd6cc6e7a218c}{00063}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aca6869506ed29154fddfd6cc6e7a218c}{verifier\_wifi\_obligatoire}}(self)\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00065}00065\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Vérifie\ que\ l'interface\ Wi-\/Fi\ obligatoire\ est\ disponible.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00066}00066\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00067}00067\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @raise\ RuntimeError\ Si\ aucune\ interface\ Wi-\/Fi\ ou\ aucune\ MAC\ Wi-\/Fi\ valide}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00068}00068\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ n'est\ détectée.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00069}00069\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}}:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(\textcolor{stringliteral}{"{}Aucune\ interface\ Wi-\/Fi\ détectée\ :\ démarrage\ du\ boîtier\ QAI\ impossible."{}})}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a0fe74ffcc6f8ccfea84d60922c632ede}{mac}}:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Adresse\ MAC\ introuvable\ ou\ invalide\ pour\ l'interface\ Wi-\/Fi\ \{self.interface\_wifi\}."{}})}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00077}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aa46cdbd43ba3e4a5a2f3019c02ce171a}{00077}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aa46cdbd43ba3e4a5a2f3019c02ce171a}{getMac}}(self)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00079}00079\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Retourne\ l'adresse\ MAC\ identifiant\ le\ boîtier.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00080}00080\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Adresse\ MAC\ normalisée\ de\ l'interface\ Wi-\/Fi.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00081}00081\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a0fe74ffcc6f8ccfea84d60922c632ede}{mac}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00084}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aca66bc65582a65692de4eaffe026599e}{00084}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aca66bc65582a65692de4eaffe026599e}{getIP}}(self)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00086}00086\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Retourne\ l'adresse\ IP\ active.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00087}00087\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Adresse\ IP\ IPv4\ de\ l'interface\ active.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00088}00088\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00089}00089\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_af321d98a1b3751c27b99acd581574949}{ip}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00091}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_afc454182705e771a646157047fbf892e}{00091}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_afc454182705e771a646157047fbf892e}{getInterface}}(self)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00093}00093\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Retourne\ l'interface\ actuellement\ utilisée\ pour\ l'adresse\ IP.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00094}00094\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Nom\ de\ l'interface\ active.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00095}00095\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ae4feb360b66ef1539131ec1f56f5ebb6}{interface}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00097}00097\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00098}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a7a821226e32d939cd550d44e060cdf37}{00098}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a7a821226e32d939cd550d44e060cdf37}{getInterfaceWifi}}(self)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00100}00100\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Retourne\ le\ nom\ de\ l'interface\ Wi-\/Fi\ détectée.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00101}00101\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Nom\ de\ l'interface\ Wi-\/Fi.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00102}00102\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00104}00104\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00105}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_af45f1a9c67461fd15348ecaab0108639}{00105}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_af45f1a9c67461fd15348ecaab0108639}{estConnecte}}(self)\ -\/>\ bool:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00107}00107\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Indique\ si\ le\ boîtier\ possède\ au\ moins\ une\ adresse\ IP.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00108}00108\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ True\ si\ une\ adresse\ IP\ est\ présente,\ False\ sinon.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00109}00109\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_af321d98a1b3751c27b99acd581574949}{ip}}\ !=\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00112}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aac9d2dd291bcbd90827153b10c7d057d}{00112}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aac9d2dd291bcbd90827153b10c7d057d}{estWifi}}(self)\ -\/>\ bool:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00113}00113\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00114}00114\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Indique\ si\ une\ interface\ Wi-\/Fi\ est\ présente.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00115}00115\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ True\ si\ une\ interface\ Wi-\/Fi\ existe.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00116}00116\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a11406727318be33bd3bb46cb7abc2f4a}{wifi}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00119}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aea382f730b0192afcef5d5549d970dff}{00119}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_aea382f730b0192afcef5d5549d970dff}{qualiteSignalWifi}}(self)\ -\/>\ int:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00120}00120\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00121}00121\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Retourne\ la\ qualité\ du\ signal\ Wi-\/Fi.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00122}00122\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Qualité\ du\ signal\ Wi-\/Fi\ entre\ 0\ et\ 100.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00123}00123\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00124}00124\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a84809896aede4b71911ba46442767d92}{qualiteSignal}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00125}00125\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00126}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab4e003b9b24413a894021a6b871ad6d7}{00126}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab4e003b9b24413a894021a6b871ad6d7}{\_\_executer\_commande}}(self,\ commande:\ list)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00127}00127\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00128}00128\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Exécute\ une\ commande\ système.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00129}00129\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00130}00130\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ commande\ Commande\ à\ exécuter\ sous\ forme\ de\ liste.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00131}00131\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Sortie\ standard\ de\ la\ commande,\ ou\ chaîne\ vide\ en\ cas\ d'erreur.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00132}00132\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00134}00134\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ \ \ \ \ resultat\ =\ subprocess.run(commande,\ capture\_output=\textcolor{keyword}{True},\ text=\textcolor{keyword}{True},\ check=\textcolor{keyword}{False})}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ resultat.stdout.strip()}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00137}00137\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00138}00138\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00139}00139\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00140}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a9cafd889989c9a4e9ac31c812f42134a}{00140}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a9cafd889989c9a4e9ac31c812f42134a}{\_\_detecter\_interface\_wifi}}(self)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00141}00141\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00142}00142\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Détecte\ la\ première\ interface\ Wi-\/Fi\ présente.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00143}00143\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00144}00144\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Nom\ de\ l'interface\ Wi-\/Fi\ détectée,\ ou\ chaîne\ vide.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00145}00145\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00146}00146\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00147}00147\ \ \ \ \ \ \ \ \ sortie\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab4e003b9b24413a894021a6b871ad6d7}{\_\_executer\_commande}}([\textcolor{stringliteral}{"{}iw"{}},\ \textcolor{stringliteral}{"{}dev"{}}])}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00148}00148\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00149}00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ ligne\ \textcolor{keywordflow}{in}\ sortie.splitlines():}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00150}00150\ \ \ \ \ \ \ \ \ \ \ \ \ ligne\ =\ ligne.strip()}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00151}00151\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ligne.startswith(\textcolor{stringliteral}{"{}Interface\ "{}}):}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ligne.replace(\textcolor{stringliteral}{"{}Interface\ "{}},\ \textcolor{stringliteral}{"{}"{}}).strip()}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00153}00153\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00154}00154\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00156}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a85982786707530c312ca308f5ff81ea1}{00156}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a85982786707530c312ca308f5ff81ea1}{\_\_detecter\_interface\_active}}(self)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00157}00157\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00158}00158\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Détecte\ l'interface\ réseau\ active\ possédant\ une\ adresse\ IP.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00159}00159\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00160}00160\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Nom\ de\ l'interface\ réseau\ active.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00161}00161\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00162}00162\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00163}00163\ \ \ \ \ \ \ \ \ sortie\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab4e003b9b24413a894021a6b871ad6d7}{\_\_executer\_commande}}([\textcolor{stringliteral}{"{}ip"{}},\ \textcolor{stringliteral}{"{}-\/o"{}},\ \textcolor{stringliteral}{"{}-\/4"{}},\ \textcolor{stringliteral}{"{}addr"{}},\ \textcolor{stringliteral}{"{}show"{}}])}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00164}00164\ \ \ \ \ \ \ \ \ interfaces\_avec\_ip\ =\ []}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00165}00165\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00166}00166\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ ligne\ \textcolor{keywordflow}{in}\ sortie.splitlines():}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ elements\ =\ ligne.split()}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00168}00168\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00169}00169\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ len(elements)\ >=\ 4:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00170}00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ interface\ =\ elements[1]}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00171}00171\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00172}00172\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ interface\ !=\ \textcolor{stringliteral}{"{}lo"{}}:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00173}00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ interfaces\_avec\_ip.append(interface)}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00174}00174\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00175}00175\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}}\ \textcolor{keywordflow}{in}\ interfaces\_avec\_ip:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00176}00176\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00177}00177\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00178}00178\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ interfaces\_avec\_ip:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00179}00179\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ interfaces\_avec\_ip[0]}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00180}00180\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00181}00181\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00182}00182\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00183}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a97864dde547154723ade54478b8c2a47}{00183}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a97864dde547154723ade54478b8c2a47}{\_\_recuperer\_ip}}(self,\ interface:\ str)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00184}00184\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00185}00185\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Récupère\ et\ valide\ l'adresse\ IPv4\ de\ l'interface.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00186}00186\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00187}00187\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ interface\ Nom\ de\ l'interface\ réseau.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00188}00188\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Adresse\ IPv4\ sans\ le\ masque\ CIDR,\ ou\ chaîne\ vide\ si\ invalide.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00189}00189\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00190}00190\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00191}00191\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ interface\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00192}00192\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00193}00193\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00194}00194\ \ \ \ \ \ \ \ \ sortie\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab4e003b9b24413a894021a6b871ad6d7}{\_\_executer\_commande}}([\textcolor{stringliteral}{"{}ip"{}},\ \textcolor{stringliteral}{"{}-\/o"{}},\ \textcolor{stringliteral}{"{}-\/4"{}},\ \textcolor{stringliteral}{"{}addr"{}},\ \textcolor{stringliteral}{"{}show"{}},\ \textcolor{stringliteral}{"{}dev"{}},\ interface])}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00195}00195\ \ \ \ \ \ \ \ \ recherche\ =\ re.search(\textcolor{stringliteral}{r"{}inet\(\backslash\)s+(\(\backslash\)d+\(\backslash\).\(\backslash\)d+\(\backslash\).\(\backslash\)d+\(\backslash\).\(\backslash\)d+)"{}},\ sortie)}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00196}00196\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00197}00197\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ recherche:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ nettoyer\_ip(recherche.group(1))}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00199}00199\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00200}00200\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00201}00201\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00202}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a81c31063a755a19af0201e4584dea144}{00202}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a81c31063a755a19af0201e4584dea144}{\_\_recuperer\_mac}}(self,\ interface:\ str)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00203}00203\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00204}00204\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Récupère\ et\ valide\ l'adresse\ MAC\ de\ l'interface.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00205}00205\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00206}00206\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ interface\ Nom\ de\ l'interface\ réseau.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00207}00207\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Adresse\ MAC\ normalisée,\ ou\ chaîne\ vide\ si\ invalide.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00208}00208\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00209}00209\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00210}00210\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ interface\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00212}00212\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00213}00213\ \ \ \ \ \ \ \ \ sortie\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab4e003b9b24413a894021a6b871ad6d7}{\_\_executer\_commande}}([\textcolor{stringliteral}{"{}cat"{}},\ f\textcolor{stringliteral}{"{}/sys/class/net/\{interface\}/address"{}}])}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00214}00214\ \ \ \ \ \ \ \ \ mac\ =\ normaliser\_mac(sortie)}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00215}00215\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00216}00216\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ mac\ \textcolor{keywordflow}{if}\ mac\_valide(mac)\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00217}00217\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00218}\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a47b5b92ae5f75fce5e8a806397b31788}{00218}}\ \ \ \ \ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a47b5b92ae5f75fce5e8a806397b31788}{\_\_recuperer\_qualite\_signal\_wifi}}(self)\ -\/>\ int:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00219}00219\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00220}00220\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Récupère\ la\ qualité\ du\ signal\ Wi-\/Fi.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00221}00221\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00222}00222\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Qualité\ approximative\ du\ signal\ entre\ 0\ et\ 100.}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00223}00223\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00224}00224\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00225}00225\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_a11406727318be33bd3bb46cb7abc2f4a}{wifi}}\ \textcolor{keywordflow}{or}\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}}\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00226}00226\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00227}00227\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00228}00228\ \ \ \ \ \ \ \ \ sortie\ =\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab4e003b9b24413a894021a6b871ad6d7}{\_\_executer\_commande}}([\textcolor{stringliteral}{"{}iw"{}},\ \textcolor{stringliteral}{"{}dev"{}},\ self.\doxymbox{\hyperlink{classcarte_reseau_1_1_carte_reseau_ab9be21f72f4e61e6cf4a29032333b53a}{interface\_wifi}},\ \textcolor{stringliteral}{"{}link"{}}])}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00229}00229\ \ \ \ \ \ \ \ \ recherche\ =\ re.search(\textcolor{stringliteral}{r"{}signal:\(\backslash\)s*(-\/?\(\backslash\)d+)\(\backslash\)s*dBm"{}},\ sortie)}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00230}00230\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00231}00231\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ recherche:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00232}00232\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00233}00233\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00234}00234\ \ \ \ \ \ \ \ \ signal\_dbm\ =\ int(recherche.group(1))}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00235}00235\ \ \ \ \ \ \ \ \ qualite\ =\ int(2\ *\ (signal\_dbm\ +\ 100))}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00236}00236\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00237}00237\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ qualite\ <\ 0:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00238}00238\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00239}00239\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00240}00240\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ qualite\ >\ 100:}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 100}
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00242}00242\ }
+\DoxyCodeLine{\Hypertarget{carte_reseau_8py_source_l00243}00243\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ qualite}
+
+\end{DoxyCode}

@@ -1,0 +1,302 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage qai\+\_\+common.\+config}
+\hypertarget{namespaceqai__common_1_1config}{}\label{namespaceqai__common_1_1config}\index{qai\_common.config@{qai\_common.config}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+Path \doxymbox{\hyperlink{namespaceqai__common_1_1config_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb}{trouver\+\_\+fichier\+\_\+env}} ()
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1config_a6129ca22648b1f9e405af64f1bea8303}{lire\+\_\+env}} (str nom)
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1config_a3463948b1e6c9de5d07f2af343dd31c9}{lire\+\_\+env\+\_\+optionnelle}} (str nom, str defaut)
+\item 
+int \doxymbox{\hyperlink{namespaceqai__common_1_1config_a784aaa983a7b41ac84f413b2291b9755}{lire\+\_\+env\+\_\+int}} (str nom, int\texorpdfstring{$\vert$}{|}None minimum=None)
+\item 
+int \doxymbox{\hyperlink{namespaceqai__common_1_1config_af106b962aa2c205c6760b68149b46992}{lire\+\_\+env\+\_\+int\+\_\+optionnelle}} (str nom, int defaut, int\texorpdfstring{$\vert$}{|}None minimum=None)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+str \doxymbox{\hyperlink{namespaceqai__common_1_1config_a81cd0edd93ffd00ad6ece8225c9aecea}{VARIABLE\+\_\+\+ENV\+\_\+\+CHEMIN}} = "{}QAI\+\_\+\+ENV\+\_\+\+FILE"{}
+\item 
+list \doxymbox{\hyperlink{namespaceqai__common_1_1config_a7324d08d4df85d6d9484b4f27584a5e8}{CHEMINS\+\_\+\+ENV\+\_\+\+DEFAUT}}
+\item 
+Path \doxymbox{\hyperlink{namespaceqai__common_1_1config_a5fd5a09008a678fdd49dc13e7de3a546}{FICHIER\+\_\+\+ENV}} = \doxymbox{\hyperlink{namespaceqai__common_1_1config_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb}{trouver\+\_\+fichier\+\_\+env}}()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file config.py
+@brief Lecture centralisée de la configuration du projet QAI.
+
+@details
+Ce module charge le fichier .env utilisé par les services Python du projet QAI.
+Le chemin du fichier .env n'est pas imposé par la bibliothèque, car la même
+bibliothèque est utilisée par le boîtier Raspberry Pi et par le serveur de
+monitoring.
+
+Le chemin attendu est fourni par la variable d'environnement QAI_ENV_FILE.
+Si cette variable n'est pas définie, le module tente une recherche de secours
+dans les emplacements historiques du projet :
+- /opt/qai/scripts/config/.env pour le boîtier ;
+- /opt/qaimonitor/scripts/config/.env pour le serveur.
+
+L'objectif est d'éviter de dupliquer la logique de lecture de configuration dans
+les différents scripts applicatifs tout en gardant une bibliothèque commune
+indépendante de l'arborescence de chaque application.
+\end{DoxyVerb}
+ 
+
+\label{namespaceqai__common_1_1config_doc-func-members}
+\Hypertarget{namespaceqai__common_1_1config_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespaceqai__common_1_1config_a6129ca22648b1f9e405af64f1bea8303}\index{qai\_common.config@{qai\_common.config}!lire\_env@{lire\_env}}
+\index{lire\_env@{lire\_env}!qai\_common.config@{qai\_common.config}}
+\doxysubsubsection{\texorpdfstring{lire\_env()}{lire\_env()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1config_a6129ca22648b1f9e405af64f1bea8303} 
+ str lire\+\_\+env (\begin{DoxyParamCaption}\item[{str}]{nom}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lit une variable d'environnement obligatoire.
+
+@param nom Nom de la variable attendue dans le fichier .env ou dans
+l'environnement du service.
+@return Valeur nettoyée de la variable.
+@throws RuntimeError Si la variable est absente ou vide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{config_8py_source_l00069}{69}} du fichier \doxymbox{\hyperlink{config_8py_source}{config.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00069\ \textcolor{keyword}{def\ }lire\_env(nom:\ str)\ -\/>\ str:}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00071\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ d'environnement\ obligatoire.}}
+\DoxyCodeLine{00072\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00073\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ attendue\ dans\ le\ fichier\ .env\ ou\ dans}}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{\ \ \ \ l'environnement\ du\ service.}}
+\DoxyCodeLine{00075\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ nettoyée\ de\ la\ variable.}}
+\DoxyCodeLine{00076\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ la\ variable\ est\ absente\ ou\ vide.}}
+\DoxyCodeLine{00077\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ valeur\ =\ os.getenv(nom)}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ valeur.strip()\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ absente\ dans\ le\ .env\ :\ \{nom\}"{}})}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{return}\ valeur.strip()}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1config_a784aaa983a7b41ac84f413b2291b9755}\index{qai\_common.config@{qai\_common.config}!lire\_env\_int@{lire\_env\_int}}
+\index{lire\_env\_int@{lire\_env\_int}!qai\_common.config@{qai\_common.config}}
+\doxysubsubsection{\texorpdfstring{lire\_env\_int()}{lire\_env\_int()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1config_a784aaa983a7b41ac84f413b2291b9755} 
+ int lire\+\_\+env\+\_\+int (\begin{DoxyParamCaption}\item[{str}]{nom}{, }\item[{int \texorpdfstring{$\vert$}{|} None }]{minimum}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lit une variable d'environnement entière obligatoire.
+
+@param nom Nom de la variable attendue.
+@param minimum Valeur minimale acceptée, ou None si aucun minimum n'est imposé.
+@return Valeur entière.
+@throws RuntimeError Si la variable est absente, vide, invalide ou trop petite.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{config_8py_source_l00100}{100}} du fichier \doxymbox{\hyperlink{config_8py_source}{config.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00100\ \textcolor{keyword}{def\ }lire\_env\_int(nom:\ str,\ minimum:\ int\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ int:}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00102\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ d'environnement\ entière\ obligatoire.}}
+\DoxyCodeLine{00103\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00104\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ attendue.}}
+\DoxyCodeLine{00105\ \textcolor{stringliteral}{\ \ \ \ @param\ minimum\ Valeur\ minimale\ acceptée,\ ou\ None\ si\ aucun\ minimum\ n'est\ imposé.}}
+\DoxyCodeLine{00106\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ entière.}}
+\DoxyCodeLine{00107\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ la\ variable\ est\ absente,\ vide,\ invalide\ ou\ trop\ petite.}}
+\DoxyCodeLine{00108\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \ \ valeur\ =\ lire\_env(nom)}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ entier\ =\ int(valeur)}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordflow}{except}\ ValueError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ entière\ invalide\ dans\ le\ .env\ :\ \{nom\}=\{valeur\}"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordflow}{if}\ minimum\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ entier\ <\ minimum:}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ trop\ petite\ dans\ le\ .env\ :\ \{nom\}=\{entier\}"{}})}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordflow}{return}\ entier}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1config_af106b962aa2c205c6760b68149b46992}\index{qai\_common.config@{qai\_common.config}!lire\_env\_int\_optionnelle@{lire\_env\_int\_optionnelle}}
+\index{lire\_env\_int\_optionnelle@{lire\_env\_int\_optionnelle}!qai\_common.config@{qai\_common.config}}
+\doxysubsubsection{\texorpdfstring{lire\_env\_int\_optionnelle()}{lire\_env\_int\_optionnelle()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1config_af106b962aa2c205c6760b68149b46992} 
+ int lire\+\_\+env\+\_\+int\+\_\+optionnelle (\begin{DoxyParamCaption}\item[{str}]{nom}{, }\item[{int}]{defaut}{, }\item[{int \texorpdfstring{$\vert$}{|} None }]{minimum}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lit une variable entière optionnelle avec valeur par défaut.
+
+@param nom Nom de la variable recherchée.
+@param defaut Valeur utilisée si la variable est absente ou vide.
+@param minimum Valeur minimale acceptée, ou None si aucun minimum n'est imposé.
+@return Entier lu ou valeur par défaut.
+@throws RuntimeError Si la valeur présente dans le .env n'est pas valide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{config_8py_source_l00121}{121}} du fichier \doxymbox{\hyperlink{config_8py_source}{config.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00121\ \textcolor{keyword}{def\ }lire\_env\_int\_optionnelle(nom:\ str,\ defaut:\ int,\ minimum:\ int\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ int:}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00123\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ entière\ optionnelle\ avec\ valeur\ par\ défaut.}}
+\DoxyCodeLine{00124\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00125\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ recherchée.}}
+\DoxyCodeLine{00126\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ utilisée\ si\ la\ variable\ est\ absente\ ou\ vide.}}
+\DoxyCodeLine{00127\ \textcolor{stringliteral}{\ \ \ \ @param\ minimum\ Valeur\ minimale\ acceptée,\ ou\ None\ si\ aucun\ minimum\ n'est\ imposé.}}
+\DoxyCodeLine{00128\ \textcolor{stringliteral}{\ \ \ \ @return\ Entier\ lu\ ou\ valeur\ par\ défaut.}}
+\DoxyCodeLine{00129\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ la\ valeur\ présente\ dans\ le\ .env\ n'est\ pas\ valide.}}
+\DoxyCodeLine{00130\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ valeur\ =\ lire\_env\_optionnelle(nom,\ str(defaut))}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ entier\ =\ int(valeur)}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordflow}{except}\ ValueError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ entière\ invalide\ dans\ le\ .env\ :\ \{nom\}=\{valeur\}"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordflow}{if}\ minimum\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ entier\ <\ minimum:}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ trop\ petite\ dans\ le\ .env\ :\ \{nom\}=\{entier\}"{}})}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordflow}{return}\ entier}
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1config_a3463948b1e6c9de5d07f2af343dd31c9}\index{qai\_common.config@{qai\_common.config}!lire\_env\_optionnelle@{lire\_env\_optionnelle}}
+\index{lire\_env\_optionnelle@{lire\_env\_optionnelle}!qai\_common.config@{qai\_common.config}}
+\doxysubsubsection{\texorpdfstring{lire\_env\_optionnelle()}{lire\_env\_optionnelle()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1config_a3463948b1e6c9de5d07f2af343dd31c9} 
+ str lire\+\_\+env\+\_\+optionnelle (\begin{DoxyParamCaption}\item[{str}]{nom}{, }\item[{str}]{defaut}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Lit une variable optionnelle avec une valeur par défaut.
+
+@param nom Nom de la variable recherchée.
+@param defaut Valeur utilisée si la variable est absente ou vide.
+@return Valeur lue ou valeur par défaut.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{config_8py_source_l00085}{85}} du fichier \doxymbox{\hyperlink{config_8py_source}{config.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00085\ \textcolor{keyword}{def\ }lire\_env\_optionnelle(nom:\ str,\ defaut:\ str)\ -\/>\ str:}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00087\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ optionnelle\ avec\ une\ valeur\ par\ défaut.}}
+\DoxyCodeLine{00088\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00089\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ recherchée.}}
+\DoxyCodeLine{00090\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ utilisée\ si\ la\ variable\ est\ absente\ ou\ vide.}}
+\DoxyCodeLine{00091\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ lue\ ou\ valeur\ par\ défaut.}}
+\DoxyCodeLine{00092\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ valeur\ =\ os.getenv(nom)}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ valeur.strip()\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordflow}{return}\ valeur.strip()}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ }
+
+\end{DoxyCode}
+\Hypertarget{namespaceqai__common_1_1config_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb}\index{qai\_common.config@{qai\_common.config}!trouver\_fichier\_env@{trouver\_fichier\_env}}
+\index{trouver\_fichier\_env@{trouver\_fichier\_env}!qai\_common.config@{qai\_common.config}}
+\doxysubsubsection{\texorpdfstring{trouver\_fichier\_env()}{trouver\_fichier\_env()}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1config_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb} 
+ Path trouver\+\_\+fichier\+\_\+env (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Détermine le fichier .env à charger.
+
+@details
+La fonction utilise en priorité la variable d'environnement QAI_ENV_FILE.
+Si elle n'est pas définie, elle cherche le premier fichier existant parmi les
+chemins historiques connus du projet.
+
+@return Chemin du fichier .env retenu.
+@throws RuntimeError Si aucun fichier .env valide n'est trouvé.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{config_8py_source_l00037}{37}} du fichier \doxymbox{\hyperlink{config_8py_source}{config.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00037\ \textcolor{keyword}{def\ }trouver\_fichier\_env()\ -\/>\ Path:}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00039\ \textcolor{stringliteral}{\ \ \ \ @brief\ Détermine\ le\ fichier\ .env\ à\ charger.}}
+\DoxyCodeLine{00040\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00041\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00042\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ utilise\ en\ priorité\ la\ variable\ d'environnement\ QAI\_ENV\_FILE.}}
+\DoxyCodeLine{00043\ \textcolor{stringliteral}{\ \ \ \ Si\ elle\ n'est\ pas\ définie,\ elle\ cherche\ le\ premier\ fichier\ existant\ parmi\ les}}
+\DoxyCodeLine{00044\ \textcolor{stringliteral}{\ \ \ \ chemins\ historiques\ connus\ du\ projet.}}
+\DoxyCodeLine{00045\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00046\ \textcolor{stringliteral}{\ \ \ \ @return\ Chemin\ du\ fichier\ .env\ retenu.}}
+\DoxyCodeLine{00047\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ aucun\ fichier\ .env\ valide\ n'est\ trouvé.}}
+\DoxyCodeLine{00048\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ chemin\_configure\ =\ os.getenv(VARIABLE\_ENV\_CHEMIN)}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordflow}{if}\ chemin\_configure\ \textcolor{keywordflow}{and}\ chemin\_configure.strip():}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ fichier\_env\ =\ Path(chemin\_configure.strip()).expanduser()}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ fichier\_env.exists():}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ fichier\_env}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Fichier\ .env\ introuvable\ :\ \{fichier\_env\}"{}})}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordflow}{for}\ fichier\_env\ \textcolor{keywordflow}{in}\ CHEMINS\_ENV\_DEFAUT:}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ fichier\_env.exists():}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ fichier\_env}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ chemins\ =\ \textcolor{stringliteral}{"{},\ "{}}.join(str(chemin)\ \textcolor{keywordflow}{for}\ chemin\ \textcolor{keywordflow}{in}\ CHEMINS\_ENV\_DEFAUT)}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Fichier\ .env\ introuvable.\ Définir\ \{VARIABLE\_ENV\_CHEMIN\}\ ou\ créer\ un\ fichier\ parmi\ :\ \{chemins\}"{}})}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ }
+
+\end{DoxyCode}
+
+
+\label{namespaceqai__common_1_1config_doc-var-members}
+\Hypertarget{namespaceqai__common_1_1config_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespaceqai__common_1_1config_a7324d08d4df85d6d9484b4f27584a5e8}\index{qai\_common.config@{qai\_common.config}!CHEMINS\_ENV\_DEFAUT@{CHEMINS\_ENV\_DEFAUT}}
+\index{CHEMINS\_ENV\_DEFAUT@{CHEMINS\_ENV\_DEFAUT}!qai\_common.config@{qai\_common.config}}
+\doxysubsubsection{\texorpdfstring{CHEMINS\_ENV\_DEFAUT}{CHEMINS\_ENV\_DEFAUT}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1config_a7324d08d4df85d6d9484b4f27584a5e8} 
+list qai\+\_\+common.\+config.\+CHEMINS\+\_\+\+ENV\+\_\+\+DEFAUT}
+
+{\bfseries Valeur initiale :\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ [}
+\DoxyCodeLine{\ \ \ \ Path(\textcolor{stringliteral}{"{}/opt/qai/scripts/config/.env"{}}),}
+\DoxyCodeLine{\ \ \ \ Path(\textcolor{stringliteral}{"{}/opt/qaimonitor/scripts/config/.env"{}}),}
+\DoxyCodeLine{]}
+
+\end{DoxyCode}
+
+
+Définition à la ligne \doxymbox{\hyperlink{config_8py_source_l00031}{31}} du fichier \doxymbox{\hyperlink{config_8py_source}{config.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1config_a5fd5a09008a678fdd49dc13e7de3a546}\index{qai\_common.config@{qai\_common.config}!FICHIER\_ENV@{FICHIER\_ENV}}
+\index{FICHIER\_ENV@{FICHIER\_ENV}!qai\_common.config@{qai\_common.config}}
+\doxysubsubsection{\texorpdfstring{FICHIER\_ENV}{FICHIER\_ENV}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1config_a5fd5a09008a678fdd49dc13e7de3a546} 
+Path qai\+\_\+common.\+config.\+FICHIER\+\_\+\+ENV = \doxymbox{\hyperlink{namespaceqai__common_1_1config_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb}{trouver\+\_\+fichier\+\_\+env}}()}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{config_8py_source_l00065}{65}} du fichier \doxymbox{\hyperlink{config_8py_source}{config.\+py}}.
+
+\Hypertarget{namespaceqai__common_1_1config_a81cd0edd93ffd00ad6ece8225c9aecea}\index{qai\_common.config@{qai\_common.config}!VARIABLE\_ENV\_CHEMIN@{VARIABLE\_ENV\_CHEMIN}}
+\index{VARIABLE\_ENV\_CHEMIN@{VARIABLE\_ENV\_CHEMIN}!qai\_common.config@{qai\_common.config}}
+\doxysubsubsection{\texorpdfstring{VARIABLE\_ENV\_CHEMIN}{VARIABLE\_ENV\_CHEMIN}}
+{\footnotesize\ttfamily \label{namespaceqai__common_1_1config_a81cd0edd93ffd00ad6ece8225c9aecea} 
+str qai\+\_\+common.\+config.\+VARIABLE\+\_\+\+ENV\+\_\+\+CHEMIN = "{}QAI\+\_\+\+ENV\+\_\+\+FILE"{}}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{config_8py_source_l00030}{30}} du fichier \doxymbox{\hyperlink{config_8py_source}{config.\+py}}.
+

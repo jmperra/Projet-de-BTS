@@ -1,0 +1,280 @@
+\chapter{Fiche Mise à jour automatique de sécurité avec unattended-\/upgrades }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades}{}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades}\index{Fiche Mise à jour automatique de sécurité avec unattended-\/upgrades@{Fiche Mise à jour automatique de sécurité avec unattended-\/upgrades}}
+\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md835}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md835}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md836}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md836}
+Lorsqu\textquotesingle{}un serveur est connecté à un réseau ou à Internet, il est important d\textquotesingle{}appliquer rapidement les correctifs de sécurité publiés par les éditeurs de logiciels. Sous Debian, le paquet {\bfseries{unattended-\/upgrades}} permet d\textquotesingle{}automatiser l\textquotesingle{}installation de ces mises à jour afin de réduire les risques liés aux vulnérabilités connues.
+
+Cette solution effectue régulièrement une vérification des dépôts APT et installe automatiquement les mises à jour autorisées sans intervention de l\textquotesingle{}administrateur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md838}{}\doxysection{\texorpdfstring{1. Installation du service}{1. Installation du service}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md838}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md839}{}\doxysubsection{\texorpdfstring{Installation du paquet}{Installation du paquet}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md839}
+La fonctionnalité est fournie par le paquet {\ttfamily unattended-\/upgrades}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ unattended-\/upgrades\ -\/y}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md840}{}\doxysubsection{\texorpdfstring{Activation des mises à jour automatiques}{Activation des mises à jour automatiques}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md840}
+L\textquotesingle{}assistant Debian permet d\textquotesingle{}activer automatiquement le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dpkg-\/reconfigure\ unattended-\/upgrades}
+
+\end{DoxyCode}
+
+
+Une fenêtre de configuration apparaît et propose d\textquotesingle{}activer les mises à jour automatiques.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md842}{}\doxysection{\texorpdfstring{2. Configuration}{2. Configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md842}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md843}{}\doxysubsection{\texorpdfstring{Configuration principale}{Configuration principale}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md843}
+Le fichier principal est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apt/apt.conf.d/50unattended-\/upgrades}
+
+\end{DoxyCode}
+
+
+Dans notre configuration, seules les mises à jour de sécurité Debian sont autorisées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Unattended-\/Upgrade::Origins-\/Pattern\ \{}
+\DoxyCodeLine{\ \ \ \ "{}origin=Debian,codename=\$\{distro\_codename\},label=Debian-\/Security"{};}
+\DoxyCodeLine{\ \ \ \ "{}origin=Debian,codename=\$\{distro\_codename\}-\/security,label=Debian-\/Security"{};}
+\DoxyCodeLine{\};}
+
+\end{DoxyCode}
+
+
+Cette configuration limite les mises à jour automatiques aux correctifs de sécurité afin de réduire les risques de dysfonctionnement liés à des mises à jour majeures.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md845}{}\doxysubsection{\texorpdfstring{Planification automatique}{Planification automatique}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md845}
+Le fonctionnement automatique est défini dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apt/apt.conf.d/20auto-\/upgrades}
+
+\end{DoxyCode}
+
+
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{APT::Periodic::Update-\/Package-\/Lists\ "{}1"{};}
+\DoxyCodeLine{APT::Periodic::Unattended-\/Upgrade\ "{}1"{};}
+\DoxyCodeLine{APT::Periodic::AutocleanInterval\ "{}7"{};}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md846}{}\doxysubsubsection{\texorpdfstring{Signification des paramètres}{Signification des paramètres}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md846}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+Update-\/\+Package-\/\+Lists  &Mise à jour quotidienne de la liste des paquets  \\
+Unattended-\/\+Upgrade  &Installation automatique des mises à jour  \\
+Autoclean\+Interval  &Nettoyage automatique du cache APT tous les 7 jours  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md848}{}\doxysection{\texorpdfstring{3. Fonctionnement}{3. Fonctionnement}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md848}
+Le service est exécuté automatiquement par le système.
+
+Son rôle est de :\+
+
+
+\begin{DoxyEnumerate}
+\item Mettre à jour la liste des paquets disponibles.
+\item Rechercher les correctifs de sécurité.
+\item Télécharger les paquets concernés.
+\item Installer les mises à jour sans intervention humaine.
+\item Journaliser les opérations réalisées.
+\end{DoxyEnumerate}
+
+Ce mécanisme permet de maintenir le système à jour même en l\textquotesingle{}absence d\textquotesingle{}un administrateur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md850}{}\doxysection{\texorpdfstring{4. Vérification du fonctionnement}{4. Vérification du fonctionnement}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md850}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md851}{}\doxysubsection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md851}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ unattended-\/upgrades}
+
+\end{DoxyCode}
+
+
+Résultat obtenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{●\ unattended-\/upgrades.service\ -\/\ Unattended\ Upgrades\ Shutdown}
+\DoxyCodeLine{\ \ \ \ \ Loaded:\ loaded}
+\DoxyCodeLine{\ \ \ \ \ Active:\ active\ (running)}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md852}{}\doxysubsubsection{\texorpdfstring{Analyse}{Analyse}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md852}
+
+\begin{DoxyItemize}
+\item Le service est chargé par systemd.
+\item Il est activé au démarrage.
+\item Son état est {\bfseries{active (running)}}.
+\item Les mises à jour automatiques sont donc opérationnelles.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md854}{}\doxysubsection{\texorpdfstring{Vérification des journaux}{Vérification des journaux}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md854}
+Les actions réalisées sont enregistrées dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/log/unattended-\/upgrades/unattended-\/upgrades.log}
+
+\end{DoxyCode}
+
+
+Consultation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tail\ -\/50\ /var/log/unattended-\/upgrades/unattended-\/upgrades.log}
+
+\end{DoxyCode}
+
+
+Exemple observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Packages\ that\ will\ be\ upgraded:}
+\DoxyCodeLine{libssl-\/dev}
+\DoxyCodeLine{libssl3t64}
+\DoxyCodeLine{openssl}
+\DoxyCodeLine{openssl-\/provider-\/legacy}
+\DoxyCodeLine{}
+\DoxyCodeLine{All\ upgrades\ installed}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md855}{}\doxysubsubsection{\texorpdfstring{Analyse}{Analyse}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md855}
+Le service a détecté puis installé automatiquement plusieurs correctifs de sécurité concernant Open\+SSL.
+
+Le message :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{All\ upgrades\ installed}
+
+\end{DoxyCode}
+
+
+confirme que l\textquotesingle{}opération s\textquotesingle{}est déroulée correctement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md857}{}\doxysubsection{\texorpdfstring{Test en mode simulation}{Test en mode simulation}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md857}
+Il est possible de tester la configuration sans installer de paquets :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{unattended-\/upgrade\ -\/-\/dry-\/run\ -\/-\/debug}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{No\ packages\ found\ that\ can\ be\ upgraded\ unattended}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md858}{}\doxysubsubsection{\texorpdfstring{Analyse}{Analyse}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md858}
+Cette commande vérifie :\+
+
+
+\begin{DoxyItemize}
+\item la configuration du service ;
+\item les dépôts autorisés ;
+\item les mises à jour disponibles.
+\end{DoxyItemize}
+
+Aucune mise à jour de sécurité n\textquotesingle{}était disponible au moment du test car les correctifs avaient déjà été installés.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md860}{}\doxysection{\texorpdfstring{5. Intérêt pour la sécurité}{5. Intérêt pour la sécurité}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md860}
+L\textquotesingle{}utilisation d\textquotesingle{}{\bfseries{unattended-\/upgrades}} permet :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}appliquer rapidement les correctifs de sécurité ;
+\item de réduire les risques d\textquotesingle{}exploitation de vulnérabilités connues ;
+\item de limiter les oublis de mise à jour ;
+\item d\textquotesingle{}améliorer le maintien en condition de sécurité du serveur.
+\end{DoxyItemize}
+
+Cette mesure constitue un élément important du durcissement d\textquotesingle{}un système Linux.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md862}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md862}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md863}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md863}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/apt/apt.conf.d/50unattended-\/upgrades}
+\DoxyCodeLine{/etc/apt/apt.conf.d/20auto-\/upgrades}
+\DoxyCodeLine{/var/log/unattended-\/upgrades/unattended-\/upgrades.log}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md864}{}\doxysubsection{\texorpdfstring{Commandes utiles}{Commandes utiles}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md864}
+Installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ unattended-\/upgrades\ -\/y}
+
+\end{DoxyCode}
+
+
+Activation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dpkg-\/reconfigure\ unattended-\/upgrades}
+
+\end{DoxyCode}
+
+
+Vérification du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ unattended-\/upgrades}
+
+\end{DoxyCode}
+
+
+Consultation des journaux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tail\ -\/f\ /var/log/unattended-\/upgrades/unattended-\/upgrades.log}
+
+\end{DoxyCode}
+
+
+Test de fonctionnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{unattended-\/upgrade\ -\/-\/dry-\/run\ -\/-\/debug}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md865}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2commun_2__unattended-upgrades_autotoc_md865}
+Le service {\bfseries{unattended-\/upgrades}} a été installé et configuré afin d\textquotesingle{}automatiser l\textquotesingle{}application des correctifs de sécurité Debian. Les vérifications réalisées montrent que le service est actif et que les mises à jour de sécurité sont correctement téléchargées et installées automatiquement. Cette configuration améliore la sécurité du serveur tout en réduisant les opérations de maintenance manuelles. 

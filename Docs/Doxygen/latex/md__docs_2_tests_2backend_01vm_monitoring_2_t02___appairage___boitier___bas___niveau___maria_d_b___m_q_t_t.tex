@@ -1,0 +1,937 @@
+\chapter{Procédure de test d’intégration global }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t}\index{Procédure de test d’intégration global@{Procédure de test d’intégration global}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3050}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3050}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3051}{}\doxysection{\texorpdfstring{T02 — Appairage d’un boîtier par test bas niveau Maria\+DB /\+ MQTT}{T02 — Appairage d’un boîtier par test bas niveau Maria\+DB /\+ MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3051}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3053}{}\doxysection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3053}
+Vérifier que l’état d’appairage d’un boîtier QAI est piloté côté serveur et qu’il n’est pas modifié par le boîtier lui-\/même.
+
+Ce test ne passe pas par Node-\/\+RED. Il vérifie directement le comportement bas niveau avec :\+
+
+
+\begin{DoxyItemize}
+\item Maria\+DB ;
+\item MQTT TLS ;
+\item les services Python du serveur ;
+\item le service {\ttfamily qai.\+service} du boîtier.
+\end{DoxyItemize}
+
+Le test doit confirmer que :\+
+
+
+\begin{DoxyItemize}
+\item l’état {\ttfamily etat\+\_\+appairage} peut être fixé côté serveur ;
+\item les messages MQTT publiés par le boîtier ne modifient pas {\ttfamily etat\+\_\+appairage} ;
+\item un redémarrage du boîtier ne réinitialise pas l’appairage ;
+\item le status MQTT et l’état LED restent cohérents.
+\end{DoxyItemize}
+
+Ce test valide la règle métier suivante :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Le\ boîtier\ annonce\ son\ état,\ mais\ il\ ne\ pilote\ jamais\ son\ propre\ appairage.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3055}{}\doxysection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3055}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3056}{}\doxysubsection{\texorpdfstring{2.\+1 Infrastructure serveur}{2.\+1 Infrastructure serveur}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3056}
+La VM de monitoring doit être démarrée avec :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}État attendu  \\
+Maria\+DB  &actif  \\
+Mosquitto  &actif  \\
+qaimonitor-\/annonces.\+service  &actif  \\
+qaimonitor-\/status.\+service  &actif  \\
+\end{DoxyTable}
+
+
+Commandes de vérification possibles :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/annonces.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/status.service}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+ \hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3058}{}\doxysubsection{\texorpdfstring{Vérification des préconditions serveur}{Vérification des préconditions serveur}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3058}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3059}{}\doxysubsubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3059}
+oot@vmmonitoring:\+/\+home/\+adminmonitorsystemctl status mariadbdb systemctl status mosquitto systemctl status qaimonitor-\/annonces.\+service systemctl status qaimonitor-\/status.\+service ● mariadb.\+service -\/ Maria\+DB 11.\+8.\+6 database server Loaded:\+ loaded (/\+usr/\+lib/\+systemd/\+system/\+mariadb.servi\texorpdfstring{$>$}{>} Active:\+ active (running) since Fri 2026-\/05-\/15 15:\+54:\+3\texorpdfstring{$>$}{>} Invocation:\+ 4c6b1bb99ee242dbb16f5ed4bc363c46 Docs:\+ man:\+mariadbd(8) \href{https://mariadb.com/kb/en/library/systemd/}{\texttt{https:\+/\+/\+mariadb.\+com/\+kb/\+en/\+library/\+systemd/\+}} Process:\+ 772 Exec\+Start\+Pre=/\+bin/\+sh -\/c \+[ ! -\/e /\+usr/\+bin/\+g\texorpdfstring{$>$}{>} Process:\+ 1281 Exec\+Start\+Post=/\+bin/\+rm -\/f /\+run/\+mysqld/\+wsr\texorpdfstring{$>$}{>} Process:\+ 1283 Exec\+Start\+Post=/\+etc/\+mysql/\+debian-\/start (c\texorpdfstring{$>$}{>} Main PID:\+ 992 (mariadbd) Status:\+ "{}\+Taking your SQL requests now..."{} Tasks:\+ 21 (limit:\+ 61737) Memory:\+ 163.\+4M (peak:\+ 165.\+7M) CPU:\+ 4.\+121s CGroup:\+ /\+system.slice/\+mariadb.\+service └─992 /\+usr/\+sbin/\+mariadbd
+
+mai 15 15:\+54:\+34 vmmonitoring.\+eryann.\+lan mariadbd\+[992]\+:\+ Ver\texorpdfstring{$>$}{>} mai 15 15:\+54:\+34 vmmonitoring.\+eryann.\+lan systemd\+[1]\+:\+ Starte\texorpdfstring{$>$}{>} mai 15 15:\+54:\+34 vmmonitoring.\+eryann.\+lan /\+etc/\+mysql/\+debian-\/\texorpdfstring{$>$}{>} mai 15 15:\+54:\+34 vmmonitoring.\+eryann.\+lan /\+etc/\+mysql/\+debian-\/\texorpdfstring{$>$}{>} mai 15 15:\+55:\+16 vmmonitoring.\+eryann.\+lan mariadbd\+[992]\+:\+ 202\texorpdfstring{$>$}{>} ● mosquitto.\+service -\/ Mosquitto MQTT Broker Loaded:\+ loaded (/\+usr/\+lib/\+systemd/\+system/\+mosquitto.ser\texorpdfstring{$>$}{>} Active:\+ active (running) since Fri 2026-\/05-\/15 15:\+54:\+3\texorpdfstring{$>$}{>} Invocation:\+ c5fc0fc88aff404c83eb846b636e18c7 Docs:\+ man:\+mosquitto.\+conf(5) man:\+mosquitto(8) Process:\+ 773 Exec\+Start\+Pre=/\+bin/\+mkdir -\/m 740 -\/p /\+var/\+lo\texorpdfstring{$>$}{>} Process:\+ 798 Exec\+Start\+Pre=/\+bin/\+chown mosquitto:\+mosquit\texorpdfstring{$>$}{>} Process:\+ 826 Exec\+Start\+Pre=/\+bin/\+mkdir -\/m 740 -\/p /\+run/\+mo\texorpdfstring{$>$}{>} Process:\+ 837 Exec\+Start\+Pre=/\+bin/\+chown mosquitto:\+mosquit\texorpdfstring{$>$}{>} Main PID:\+ 862 (mosquitto) Tasks:\+ 1 (limit:\+ 9354) Memory:\+ 3.\+7M (peak:\+ 4.\+5M) CPU:\+ 1.\+276s CGroup:\+ /\+system.slice/\+mosquitto.\+service └─862 /\+usr/\+sbin/\+mosquitto -\/c /\+etc/\+mosquitto/\+m\texorpdfstring{$>$}{>}
+
+mai 15 15:\+54:\+33 vmmonitoring.\+eryann.\+lan systemd\+[1]\+:\+ Starti\texorpdfstring{$>$}{>} mai 15 15:\+54:\+33 vmmonitoring.\+eryann.\+lan mosquitto\+[862]\+:\+ 17\texorpdfstring{$>$}{>} mai 15 15:\+54:\+33 vmmonitoring.\+eryann.\+lan systemd\+[1]\+:\+ Starte\texorpdfstring{$>$}{>} ● qaimonitor-\/annonces.\+service -\/ Service reception annonces\texorpdfstring{$>$}{>} Loaded:\+ loaded (/\+etc/\+systemd/\+system/\+qaimonitor-\/annonc\texorpdfstring{$>$}{>} Active:\+ active (running) since Fri 2026-\/05-\/15 15:\+54:\+3\texorpdfstring{$>$}{>} Invocation:\+ 02217b1b2e46423d87bbf8885d4ee0fc Main PID:\+ 1286 (python) Tasks:\+ 1 (limit:\+ 9354) Memory:\+ 23.\+9M (peak:\+ 25.\+9M) CPU:\+ 939ms CGroup:\+ /\+system.slice/\+qaimonitor-\/annonces.\+service └─1286 /\+opt/\+qaimonitor/\+venv/\+bin/\+python -\/u /\+op\texorpdfstring{$>$}{>}
+
+mai 15 15:\+54:\+46 vmmonitoring.\+eryann.\+lan python\+[1286]\+:\+ \+[MAJ\texorpdfstring{$>$}{>}
+
+mai 15 16:\+16:\+55 vmmonitoring.\+eryann.\+lan python\+[1286]\+:\+ MAJ\texorpdfstring{$>$}{>} ● qaimonitor-\/status.\+service -\/ Service réception status boî\texorpdfstring{$>$}{>} Loaded:\+ loaded (/\+etc/\+systemd/\+system/\+qaimonitor-\/status\texorpdfstring{$>$}{>} Active:\+ active (running) since Fri 2026-\/05-\/15 15:\+54:\+3\texorpdfstring{$>$}{>} Invocation:\+ ac954f58c6e14c1a885cbf6998327230 Main PID:\+ 1291 (python) Tasks:\+ 1 (limit:\+ 9354) Memory:\+ 26.\+4M (peak:\+ 28.\+4M) CPU:\+ 2.\+629s CGroup:\+ /\+system.slice/\+qaimonitor-\/status.\+service └─1291 /\+opt/\+qaimonitor/\+venv/\+bin/\+python -\/u /\+op\texorpdfstring{$>$}{>}
+
+Les services nécessaires sont actifs :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}État observé  \\
+{\ttfamily mariadb.\+service}  &actif  \\
+{\ttfamily mosquitto.\+service}  &actif  \\
+{\ttfamily qaimonitor-\/annonces.\+service}  &actif  \\
+{\ttfamily qaimonitor-\/status.\+service}  &actif  \\
+\end{DoxyTable}
+
+
+Les logs montrent aussi que les services {\ttfamily qaimonitor-\/annonces} et {\ttfamily qaimonitor-\/status} reçoivent déjà des messages MQTT du boîtier.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3060}{}\doxysubsubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3060}
+Préconditions serveur :\+ OK\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3061}{}\doxysubsection{\texorpdfstring{2.\+2 Boîtier QAI}{2.\+2 Boîtier QAI}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3061}
+Le boîtier doit :\+
+
+
+\begin{DoxyItemize}
+\item être démarré ;
+\item être connecté au réseau ;
+\item être connecté au broker MQTT TLS ;
+\item publier son annonce ;
+\item publier son status ;
+\item être déjà présent dans la table {\ttfamily boitier\+\_\+qai}.
+\end{DoxyItemize}
+
+Commande de vérification côté boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3063}{}\doxysection{\texorpdfstring{3. Matériel nécessaire}{3. Matériel nécessaire}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3063}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Matériel  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Quantité  \\
+Raspberry Pi QAI  &1  \\
+VM Debian monitoring  &1  \\
+Broker Mosquitto TLS  &1  \\
+Base Maria\+DB {\ttfamily qai\+\_\+db}  &1  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3065}{}\doxysection{\texorpdfstring{4. Données du test}{4. Données du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3065}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur utilisée  \\
+MAC Wi-\/\+Fi du boîtier  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+MAC topic MQTT  &{\ttfamily D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+Hostname  &{\ttfamily qai}  \\
+IP observée  &{\ttfamily 192.\+168.\+70.\+13}  \\
+Base de données  &{\ttfamily qai\+\_\+db}  \\
+Table principale  &{\ttfamily boitier\+\_\+qai}  \\
+Topic status  &{\ttfamily qai/\+boitiers/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44/\+status}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3067}{}\doxysection{\texorpdfstring{5. Procédure de test}{5. Procédure de test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3067}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3069}{}\doxysubsection{\texorpdfstring{Étape 1 — Vérification de l’état initial en base}{Étape 1 — Vérification de l’état initial en base}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3069}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3070}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3070}
+Se connecter à Maria\+DB sur la VM de monitoring.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ mysql\ qai\_db}
+
+\end{DoxyCode}
+
+
+Exécuter la requête suivante :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ hostname,}
+\DoxyCodeLine{\ \ \ \ ip,}
+\DoxyCodeLine{\ \ \ \ etat\_appairage,}
+\DoxyCodeLine{\ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3072}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3072}
+Le boîtier doit être présent dans la table {\ttfamily boitier\+\_\+qai}.
+
+L’état d’appairage peut être {\ttfamily non\+\_\+appaire} avant le test.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+{\ttfamily mac\+\_\+wifi}  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+{\ttfamily hostname}  &{\ttfamily qai}  \\
+{\ttfamily ip}  &adresse IP connue du boîtier  \\
+{\ttfamily etat\+\_\+connexion}  &{\ttfamily connecte\+\_\+mqtt}  \\
+{\ttfamily status\+\_\+mesure}  &{\ttfamily stop}  \\
+{\ttfamily date\+\_\+dernier\+\_\+contact}  &date récente  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3074}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3074}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ hostname,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ ip,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ etat\_appairage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ boitier\_qai}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ mac\_wifi\ =\ 'D8:3A:DD:DD:16:44';}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ mac\_wifi\ \ \ \ \ \ \ \ \ \ |\ hostname\ |\ ip\ \ \ \ \ \ \ \ \ \ \ \ |\ etat\_appairage\ |\ etat\_connexion\ |\ status\_mesure\ |\ date\_dernier\_contact\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ D8:3A:DD:DD:16:44\ |\ qai\ \ \ \ \ \ |\ 192.168.70.13\ |\ stop\ \ \ \ \ \ \ \ \ \ \ |\ connecte\_mqtt\ \ |\ stop\ \ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/15\ 14:37:28\ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{1\ row\ in\ set\ (0,000\ sec)}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>}
+
+\end{DoxyCode}
+ Le boîtier est bien présent dans la table boitier\+\_\+qai.
+
+Les champs réseau et status sont cohérents :\+
+
+Champ Résultat MAC Wi-\/\+Fi OK Hostname OK IP OK Connexion MQTT OK — connecte\+\_\+mqtt Status mesure OK — stop Dernier contact OK — date récente
+
+En revanche, le champ etat\+\_\+appairage contient :\+ stop Cette valeur est incohérente pour un état d’appairage. On attend normalement une valeur métier du type :\+ non\+\_\+appaire ou appaire\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3075}{}\doxysubsection{\texorpdfstring{Conclusion étape 1}{Conclusion étape 1}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3075}
+Résultat étape 1 :\+ OK avec anomalie détectée Le boîtier est bien enregistré, mais etat\+\_\+appairage = stop semble incorrect.
+
+Après vérification, il est utilisé seulement dans \doxylink{surveillance__mesures_8py}{surveillance\+\_\+mesures.\+py} dans la fonction recuperer\+\_\+boitiers\+\_\+a\+\_\+surveiller()
+
+proposition de supprimer la lause were sur l\textquotesingle{}appairage et de se contenter de tester la présence de l\textquotesingle{}adresse mac comme c\textquotesingle{}est prévu dans le flux nodered.
+
+Pour tester l\textquotesingle{}appairage d\textquotesingle{}un boitier donné, uitiliser :\+
+
+SELECT p.\+id\+\_\+piece, p.\+nom AS piece, p.\+mac\+\_\+wifi\+\_\+boitier, b.\+hostname, b.\+status\+\_\+mesure, c.\+nom AS campagne, c.\+active FROM piece p INNER JOIN boitier\+\_\+qai b ON p.\+mac\+\_\+wifi\+\_\+boitier = b.\+mac\+\_\+wifi INNER JOIN campagne\+\_\+mesure c ON p.\+id\+\_\+campagne = c.\+id\+\_\+campagne WHERE p.\+mac\+\_\+wifi\+\_\+boitier = \textquotesingle{}D8:\+3A:\+\+DD:\+\+DD:\+16:\+44\textquotesingle{};
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3077}{}\doxysubsection{\texorpdfstring{Étape 2 — Appairage bas niveau côté serveur}{Étape 2 — Appairage bas niveau côté serveur}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3077}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3078}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3078}
+Modifier l’état d’appairage directement en base Maria\+DB pour simuler l’action serveur normalement réalisée par l’interface de supervision.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{UPDATE}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{SET}\ etat\_appairage\ =\ \textcolor{stringliteral}{'appaire'}}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+Vérifier immédiatement la mise à jour :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ etat\_appairage,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3080}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3080}
+Le champ {\ttfamily etat\+\_\+appairage} doit passer à :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{appaire}
+
+\end{DoxyCode}
+
+
+Le champ {\ttfamily status\+\_\+mesure} ne doit pas être modifié par cette opération.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3082}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3082}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ UPDATE\ boitier\_qai}
+\DoxyCodeLine{\ \ \ \ -\/>\ SET\ etat\_appairage\ =\ 'appaire'}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ mac\_wifi\ =\ 'D8:3A:DD:DD:16:44';}
+\DoxyCodeLine{Query\ OK,\ 1\ row\ affected\ (0,012\ sec)}
+\DoxyCodeLine{Rows\ matched:\ 1\ \ Changed:\ 1\ \ Warnings:\ 0}
+\DoxyCodeLine{}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{r\_qai}
+\DoxyCodeLine{WHERE\ mac\_\ \ \ \ -\/>\ \ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ etat\_appairage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ boitier\_qai}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ mac\_wifi\ =\ 'D8:3A:DD:DD:16:44';}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ mac\_wifi\ \ \ \ \ \ \ \ \ \ |\ etat\_appairage\ |\ status\_mesure\ |\ date\_dernier\_contact\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ D8:3A:DD:DD:16:44\ |\ appaire\ \ \ \ \ \ \ \ |\ stop\ \ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/15\ 15:03:10\ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{1\ row\ in\ set\ (0,001\ sec)}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{en\ complément\ les\ mesures\ ont\ commencées\ sur\ le\ boitier\ et\ la\ led\ orange\ est\ passée\ au\ fixe:}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 17:04:12\ qai\ python[2724]:\ CO2=599\ ppm\ |\ TVOC=430\ ppb\ May\ 15\ 17:04:12\ qai\ python[2724]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:04:12.426350+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 6,\ "{}co2"{}:\ 599,\ "{}tvoc"{}:\ 430\}\ May\ 15\ 17:04:22\ qai\ python[2724]:\ CO2=601\ ppm\ |\ TVOC=424\ ppb\ May\ 15\ 17:04:22\ qai\ python[2724]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:04:22.676478+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 6,\ "{}co2"{}:\ 601,\ "{}tvoc"{}:\ 424\}\ May\ 15\ 17:04:32\ qai\ python[2724]:\ CO2=598\ ppm\ |\ TVOC=432\ ppb}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3084}{}\doxysubsection{\texorpdfstring{Conclusion étape 2}{Conclusion étape 2}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3084}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Test\ Etape\ 2\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3086}{}\doxysubsection{\texorpdfstring{Étape 3 — Observation du status MQTT après appairage}{Étape 3 — Observation du status MQTT après appairage}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3086}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3087}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3087}
+Écouter le status MQTT du boîtier depuis la VM.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/+/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+Attendre la prochaine publication de status du boîtier.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3089}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3089}
+Le boîtier doit continuer à publier son status normalement.
+
+Exemple de topic attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status}
+
+\end{DoxyCode}
+
+
+Le payload doit contenir les informations techniques du boîtier :\+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily mac} ;
+\item {\ttfamily mac\+\_\+topic} ;
+\item {\ttfamily hostname} ;
+\item {\ttfamily ip} ;
+\item {\ttfamily mqtt\+\_\+connecte} ;
+\item {\ttfamily status\+\_\+mesure} ;
+\item {\ttfamily erreurs\+\_\+actives} ;
+\item {\ttfamily codes\+\_\+led\+\_\+actifs}.
+\end{DoxyItemize}
+
+Le status MQTT ne doit pas contenir d’ordre de modification de {\ttfamily etat\+\_\+appairage}.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3091}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3091}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:07:49.052649+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}AIR\_MOYEN"{}]\}}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:07:50.053163+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}AIR\_MOYEN"{}]\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3093}{}\doxysubsection{\texorpdfstring{Conclusion étape 3}{Conclusion étape 3}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3093}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Le\ boîtier\ publie\ bien\ son\ status\ sur\ le\ topic\ :}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status}
+\DoxyCodeLine{}
+\DoxyCodeLine{Etape\ 3\ validée}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3095}{}\doxysubsection{\texorpdfstring{Étape 4 — Vérification que le status MQTT ne modifie pas l’appairage}{Étape 4 — Vérification que le status MQTT ne modifie pas l’appairage}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3095}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3096}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3096}
+Après réception d’un ou plusieurs status MQTT, vérifier de nouveau la base.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ etat\_appairage,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3098}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3098}
+Le champ {\ttfamily etat\+\_\+appairage} doit rester :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{appaire}
+
+\end{DoxyCode}
+
+
+Même si le boîtier publie son status, il ne doit pas réécrire l’état d’appairage.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3100}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3100}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ etat\_appairage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ boitier\_qai}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ mac\_wifi\ =\ 'D8:3A:DD:DD:16:44';}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ mac\_wifi\ \ \ \ \ \ \ \ \ \ |\ etat\_appairage\ |\ status\_mesure\ |\ date\_dernier\_contact\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ D8:3A:DD:DD:16:44\ |\ appaire\ \ \ \ \ \ \ \ |\ stop\ \ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/15\ 15:09:50\ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{1\ row\ in\ set\ (0,001\ sec)}
+\DoxyCodeLine{}
+\DoxyCodeLine{le\ champ\ etat\ appairage\ est\ au\ statut\ appaire}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3102}{}\doxysubsection{\texorpdfstring{Conclusion étape 4}{Conclusion étape 4}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3102}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Résultat\ étape\ 4\ :\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3104}{}\doxysubsection{\texorpdfstring{Étape 5 — Redémarrage du boîtier}{Étape 5 — Redémarrage du boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3104}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3105}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3105}
+Depuis le Raspberry Pi QAI, redémarrer le service principal.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ restart\ qai.service}
+
+\end{DoxyCode}
+
+
+Observer les logs du boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3107}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3107}
+Le boîtier doit :\+
+
+
+\begin{DoxyItemize}
+\item redémarrer sans erreur critique ;
+\item reconnecter le client MQTT ;
+\item republier une annonce ;
+\item republier un status ;
+\item ne pas provoquer de remise à zéro de {\ttfamily etat\+\_\+appairage}.
+\end{DoxyItemize}
+
+Une erreur MQTT transitoire au démarrage est acceptable si elle est automatiquement résolue.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3109}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3109}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{May\ 15\ 17:12:17\ qai\ systemd[1]:\ qai.service:\ Deactivated\ successfully.}
+\DoxyCodeLine{May\ 15\ 17:12:17\ qai\ systemd[1]:\ Stopped\ qai.service\ -\/\ Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT.}
+\DoxyCodeLine{May\ 15\ 17:12:17\ qai\ systemd[1]:\ qai.service:\ Consumed\ 28.902s\ CPU\ time.}
+\DoxyCodeLine{May\ 15\ 17:12:17\ qai\ systemd[1]:\ Started\ qai.service\ -\/\ Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT.}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ python[5829]:\ Initialisation\ réseau...}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ python[5829]:\ MAC\ :\ D8:3A:DD:DD:16:44}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ python[5829]:\ IP\ :\ 192.168.70.13}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ python[5829]:\ Initialisation\ LEDs...}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ python[5829]:\ Initialisation\ capteur...}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ python[5829]:\ [SGP30]\ Baseline\ appliquée\ au\ capteur}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ python[5829]:\ [MQTT]\ Initialisé}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ systemd[1]:\ qai.service:\ Main\ process\ exited,\ code=killed,\ status=11/SEGV}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ systemd[1]:\ qai.service:\ Failed\ with\ result\ 'signal'.}
+\DoxyCodeLine{May\ 15\ 17:12:19\ qai\ systemd[1]:\ qai.service:\ Consumed\ 2.108s\ CPU\ time.}
+\DoxyCodeLine{May\ 15\ 17:12:29\ qai\ systemd[1]:\ qai.service:\ Scheduled\ restart\ job,\ restart\ counter\ is\ at\ 1.}
+\DoxyCodeLine{May\ 15\ 17:12:29\ qai\ systemd[1]:\ Started\ qai.service\ -\/\ Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT.}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ python[5847]:\ Initialisation\ réseau...}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ python[5847]:\ MAC\ :\ D8:3A:DD:DD:16:44}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ python[5847]:\ IP\ :\ 192.168.70.13}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ python[5847]:\ Initialisation\ LEDs...}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ python[5847]:\ Initialisation\ capteur...}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ python[5847]:\ [SGP30]\ Baseline\ appliquée\ au\ capteur}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ python[5847]:\ [MQTT]\ Initialisé}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ systemd[1]:\ qai.service:\ Main\ process\ exited,\ code=killed,\ status=11/SEGV}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ systemd[1]:\ qai.service:\ Failed\ with\ result\ 'signal'.}
+\DoxyCodeLine{May\ 15\ 17:12:31\ qai\ systemd[1]:\ qai.service:\ Consumed\ 2.034s\ CPU\ time.}
+\DoxyCodeLine{May\ 15\ 17:12:41\ qai\ systemd[1]:\ qai.service:\ Scheduled\ restart\ job,\ restart\ counter\ is\ at\ 2.}
+\DoxyCodeLine{May\ 15\ 17:12:42\ qai\ systemd[1]:\ Started\ qai.service\ -\/\ Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT.}
+\DoxyCodeLine{May\ 15\ 17:12:43\ qai\ python[5864]:\ Initialisation\ réseau...}
+\DoxyCodeLine{May\ 15\ 17:12:43\ qai\ python[5864]:\ MAC\ :\ D8:3A:DD:DD:16:44}
+\DoxyCodeLine{May\ 15\ 17:12:43\ qai\ python[5864]:\ IP\ :\ 192.168.70.13}
+\DoxyCodeLine{May\ 15\ 17:12:43\ qai\ python[5864]:\ Initialisation\ LEDs...}
+\DoxyCodeLine{May\ 15\ 17:12:43\ qai\ python[5864]:\ Initialisation\ capteur...}
+\DoxyCodeLine{May\ 15\ 17:12:44\ qai\ python[5864]:\ [SGP30]\ Baseline\ appliquée\ au\ capteur}
+\DoxyCodeLine{May\ 15\ 17:12:44\ qai\ python[5864]:\ [MQTT]\ Initialisé}
+\DoxyCodeLine{May\ 15\ 17:12:44\ qai\ systemd[1]:\ qai.service:\ Main\ process\ exited,\ code=killed,\ status=11/SEGV}
+\DoxyCodeLine{May\ 15\ 17:12:44\ qai\ systemd[1]:\ qai.service:\ Failed\ with\ result\ 'signal'.}
+\DoxyCodeLine{May\ 15\ 17:12:44\ qai\ systemd[1]:\ qai.service:\ Consumed\ 2.027s\ CPU\ time.}
+\DoxyCodeLine{May\ 15\ 17:12:54\ qai\ systemd[1]:\ qai.service:\ Scheduled\ restart\ job,\ restart\ counter\ is\ at\ 3.}
+\DoxyCodeLine{May\ 15\ 17:12:54\ qai\ systemd[1]:\ Started\ qai.service\ -\/\ Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT.}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ Initialisation\ réseau...}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ MAC\ :\ D8:3A:DD:DD:16:44}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ IP\ :\ 192.168.70.13}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ Initialisation\ LEDs...}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ Initialisation\ capteur...}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ [SGP30]\ Baseline\ appliquée\ au\ capteur}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ [MQTT]\ Initialisé}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ [ERREUR]\ MQTT\_ERR\ :\ Déconnexion\ MQTT\ :\ Unspecified\ error}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ [MQTT]\ Déconnexion\ anormale\ :\ Unspecified\ error}
+\DoxyCodeLine{May\ 15\ 17:12:56\ qai\ python[5882]:\ [ERREUR]\ MQTT\_ERR\ :\ Client\ MQTT\ non\ connecté}
+\DoxyCodeLine{May\ 15\ 17:13:01\ qai\ python[5882]:\ [INFO]\ Erreur\ résolue\ :\ MQTT\_ERR}
+\DoxyCodeLine{May\ 15\ 17:13:01\ qai\ python[5882]:\ [MQTT]\ Connecté}
+\DoxyCodeLine{May\ 15\ 17:13:01\ qai\ python[5882]:\ [ANNONCE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:13:01.454595+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}etat"{}:\ "{}stop"{},\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}etat\_etalonnage"{}:\ "{}aucun"{},\ "{}etat\_connexion"{}:\ "{}connecte\_mqtt"{},\ "{}qualite\_signal\_wifi"{}:\ 100\}}
+\DoxyCodeLine{May\ 15\ 17:13:01\ qai\ python[5882]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:13:01.458121+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{May\ 15\ 17:13:27\ qai\ python[5882]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:13:27.137474+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{May\ 15\ 17:13:57\ qai\ python[5882]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:13:57.978751+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3111}{}\doxysubsection{\texorpdfstring{Conclusion étape 5}{Conclusion étape 5}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3111}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Le\ service\ \`{}qai.service`\ est\ bien\ arrêté\ puis\ relancé\ :}
+\DoxyCodeLine{Stopped\ qai.service\ -\/\ Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT.}
+\DoxyCodeLine{Started\ qai.service\ -\/\ Service\ boîtier\ QAI\ -\/\ mesures\ capteur\ et\ MQTT.}
+\DoxyCodeLine{}
+\DoxyCodeLine{Plusieurs\ redémarrages\ échouent\ d’abord\ avec\ une\ erreur\ système\ :}
+\DoxyCodeLine{}
+\DoxyCodeLine{Main\ process\ exited,\ code=killed,\ status=11/SEGV}
+\DoxyCodeLine{Failed\ with\ result\ 'signal'}
+\DoxyCodeLine{}
+\DoxyCodeLine{Après\ trois\ tentatives,\ le\ service\ redémarre\ correctement\ :}
+\DoxyCodeLine{}
+\DoxyCodeLine{[MQTT]\ Connecté}
+\DoxyCodeLine{[ANNONCE]\ \{...\}}
+\DoxyCodeLine{[STATUS]\ \{...\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{Le\ boîtier\ republie\ ensuite\ son\ annonce\ et\ son\ status.}
+\DoxyCodeLine{}
+\DoxyCodeLine{Status\ final\ observé\ :}
+\DoxyCodeLine{}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}mqtt\_connecte"{}:\ true,}
+\DoxyCodeLine{\ \ "{}status\_mesure"{}:\ "{}stop"{},}
+\DoxyCodeLine{\ \ "{}campagne\_active"{}:\ true,}
+\DoxyCodeLine{\ \ "{}mesure\_active"{}:\ false,}
+\DoxyCodeLine{\ \ "{}campagne\_id"{}:\ 6,}
+\DoxyCodeLine{\ \ "{}erreurs\_actives"{}:\ \{\},}
+\DoxyCodeLine{\ \ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{|\ Point\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ Résultat\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ |\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ |}
+\DoxyCodeLine{|\ Service\ relancé\ par\ systemd\ \ \ \ \ \ \ |\ OK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ Reconnexion\ MQTT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ OK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ Publication\ annonce\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ OK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ Publication\ status\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ OK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ Campagne\ conservée\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ OK\ —\ \`{}campagne\_id\ =\ 6`\ \ \ \ \ \ |}
+\DoxyCodeLine{|\ Mesure\ inactive\ après\ redémarrage\ |\ OK\ —\ \`{}status\_mesure\ =\ stop`\ |}
+\DoxyCodeLine{|\ Code\ LED\ cohérent\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ OK\ —\ \`{}CAMPAGNE\_INACTIVE`\ \ \ \ |}
+\DoxyCodeLine{}
+\DoxyCodeLine{Cependant,\ l’erreur\ suivante\ est\ anormale\ :\ status=11/SEGV}
+\DoxyCodeLine{Il\ s’agit\ d’un\ crash\ par\ segmentation\ fault.}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\#\#\ Vérification\ complémentaire\ après\ redémarrage\ temporisé}
+\DoxyCodeLine{}
+\DoxyCodeLine{Après\ arrêt\ puis\ redémarrage\ du\ service,\ le\ boîtier\ démarre\ correctement\ :}
+
+\end{DoxyCode}
+ text Initialisation réseau... Initialisation LEDs... Initialisation capteur... \+[SGP30]\+ Baseline appliquée au capteur \+[MQTT]\+ Initialisé \+[MQTT]\+ Connecté \+[ANNONCE]\+ \{...\} \+[STATUS]\+ \{...\}
+
+Une erreur MQTT transitoire apparaît :\+
+
+\+[ERREUR]\+ MQTT\+\_\+\+ERR :\+ Client MQTT non connecté
+
+Elle est immédiatement résolue :\+
+
+\+[INFO]\+ Erreur résolue :\+ MQTT\+\_\+\+ERR \+[MQTT]\+ Connecté
+
+Aucun crash status=11/\+\+SEGV n’est observé sur ce redémarrage.
+
+Le redémarrage temporisé semble supprimer le problème de segmentation fault. L’hypothèse la plus probable est un redémarrage trop rapide, avec une ressource native encore mal libérée :\+ capteur SGP30/\+\+I2C, LEDs/\+\+GPIO ou client MQTT TLS.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3112}{}\doxysubsection{\texorpdfstring{Correction appliquée au service systemd}{Correction appliquée au service systemd}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3112}
+Le service {\ttfamily qai.\+service} a été modifié pour éviter les redémarrages trop rapides après échec.
+
+Configuration observée :\+
+
+Restart=always Restart\+Sec=10 Après redémarrage, le service est actif :\+
+
+Active:\+ active (running)
+
+Le boîtier initialise correctement :\+
+
+Initialisation réseau... Initialisation LEDs... Initialisation capteur... \+[SGP30]\+ Baseline appliquée au capteur \+[MQTT]\+ Initialisé
+
+Une erreur MQTT transitoire reste observée au démarrage :\+
+
+\+[ERREUR]\+ MQTT\+\_\+\+ERR :\+ Client MQTT non connecté
+
+Elle est automatiquement résolue :\+
+
+\+[INFO]\+ Erreur résolue :\+ MQTT\+\_\+\+ERR \+[MQTT]\+ Connecté
+
+Aucun nouveau status=11/\+\+SEGV n’est observé après correction.\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3113}{}\doxysubsection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3113}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Résultat\ étape\ 5\ :\ OK\ avec\ anomalie\ critique\ corrigé\ avec\ modification\ du\ service.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3115}{}\doxysubsection{\texorpdfstring{Étape 6 — Vérification de conservation de l’appairage après redémarrage}{Étape 6 — Vérification de conservation de l’appairage après redémarrage}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3115}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3116}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3116}
+Après redémarrage et publication d’un nouveau status, vérifier Maria\+DB.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ hostname,}
+\DoxyCodeLine{\ \ \ \ ip,}
+\DoxyCodeLine{\ \ \ \ etat\_appairage,}
+\DoxyCodeLine{\ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3118}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3118}
+L’appairage doit être conservé.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+{\ttfamily mac\+\_\+wifi}  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+{\ttfamily etat\+\_\+appairage}  &{\ttfamily appaire}  \\
+{\ttfamily etat\+\_\+connexion}  &{\ttfamily connecte\+\_\+mqtt}  \\
+{\ttfamily status\+\_\+mesure}  &{\ttfamily stop} ou état courant cohérent  \\
+{\ttfamily date\+\_\+dernier\+\_\+contact}  &date récente  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3120}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3120}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{MariaDB\ [qai\_db]>\ SELECT}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ mac\_wifi,}
+\DoxyCodeLine{sure,}
+\DoxyCodeLine{\ \ \ \ date\_d\ \ \ \ -\/>\ \ \ \ \ hostname,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ ip,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ etat\_appairage,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ etat\_connexion,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ status\_mesure,}
+\DoxyCodeLine{\ \ \ \ -\/>\ \ \ \ \ date\_dernier\_contact}
+\DoxyCodeLine{\ \ \ \ -\/>\ FROM\ boitier\_qai}
+\DoxyCodeLine{\ \ \ \ -\/>\ WHERE\ mac\_wifi\ =\ 'D8:3A:DD:DD:16:44';}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ mac\_wifi\ \ \ \ \ \ \ \ \ \ |\ hostname\ |\ ip\ \ \ \ \ \ \ \ \ \ \ \ |\ etat\_appairage\ |\ etat\_connexion\ |\ status\_mesure\ |\ date\_dernier\_contact\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ D8:3A:DD:DD:16:44\ |\ qai\ \ \ \ \ \ |\ 192.168.70.13\ |\ appaire\ \ \ \ \ \ \ \ |\ connecte\_mqtt\ \ |\ stop\ \ \ \ \ \ \ \ \ \ |\ 2026-\/05-\/15\ 15:17:33\ \ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{1\ row\ in\ set\ (0,001\ sec)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3122}{}\doxysubsection{\texorpdfstring{Conclusion étape 6}{Conclusion étape 6}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3122}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Résultat\ étape\ 6\ :\ **OK**}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3124}{}\doxysubsection{\texorpdfstring{Étape 7 — Vérification du code LED après appairage}{Étape 7 — Vérification du code LED après appairage}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3124}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3125}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3125}
+Observer physiquement les LEDs du boîtier et comparer avec le status MQTT.
+
+Écoute MQTT possible :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ vmmonitoring.eryann.lan\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ 8883\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ serveur\_qai\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ 'MotDePasseServeur'\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ /etc/mosquitto/certs/server.crt\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/+/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3127}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3127}
+Le code {\ttfamily NON\+\_\+\+APPAIRE} ne doit plus être actif si le boîtier prend bien en compte son état d’appairage côté serveur.
+
+Si aucune campagne n’est active, le boîtier doit rester en état {\ttfamily stop}, sans erreur critique.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+Erreur active  &aucune  \\
+MQTT  &connecté  \\
+Appairage en base  &{\ttfamily appaire}  \\
+Status mesure  &{\ttfamily stop}  \\
+Code LED {\ttfamily NON\+\_\+\+APPAIRE}  &absent, si la configuration d’appairage est bien transmise au boîtier  \\
+LED rouge erreur  &éteinte  \\
+\end{DoxyTable}
+
+
+\begin{quote}
+Remarque :\+ si le boîtier ne reçoit pas explicitement l’état d’appairage depuis le serveur, il peut continuer à afficher {\ttfamily NON\+\_\+\+APPAIRE} localement. Dans ce cas, ce n’est pas forcément un échec de la base, mais cela signale une incohérence fonctionnelle à traiter entre l’état serveur et l’état local du boîtier. \end{quote}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3129}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3129}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{après\ redémmarage,\ led\ orange\ clignotante.}
+\DoxyCodeLine{Apres\ un\ certain\ temps\ les\ mesures\ ont\ repris.}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 17:16:01\ qai\ python[5882]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:16:01.349688+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{May\ 15\ 17:16:32\ qai\ python[5882]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:16:32.192387+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{May\ 15\ 17:17:03\ qai\ python[5882]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:17:03.035642+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{May\ 15\ 17:17:33\ qai\ python[5882]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:17:33.880779+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{May\ 15\ 17:17:52\ qai\ python[5882]:\ [MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config}
+\DoxyCodeLine{May\ 15\ 17:17:52\ qai\ python[5882]:\ [CONFIG]\ Configuration\ appliquée}
+\DoxyCodeLine{May\ 15\ 17:17:52\ qai\ python[5882]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:17:52.191670+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{May\ 15\ 17:17:53\ qai\ python[5882]:\ [MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd}
+\DoxyCodeLine{May\ 15\ 17:17:53\ qai\ python[5882]:\ [MESURE]\ Mesures\ activées}
+\DoxyCodeLine{May\ 15\ 17:17:53\ qai\ python[5882]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:17:53.012369+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 6,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ []\}}
+\DoxyCodeLine{May\ 15\ 17:17:54\ qai\ python[5882]:\ CO2=607\ ppm\ |\ TVOC=419\ ppb}
+\DoxyCodeLine{May\ 15\ 17:17:54\ qai\ python[5882]:\ [MESURE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T15:17:54.544920+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}campagne\_id"{}:\ 6,\ "{}co2"{}:\ 607,\ "{}tvoc"{}:\ 419\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{Cela\ confirme\ que\ le\ boîtier\ a\ conservé\ sa\ configuration\ de\ campagne\ après\ redémarrage,\ mais\ que\ les\ mesures\ ne\ sont\ pas\ automatiquement\ relancées.}
+\DoxyCodeLine{}
+\DoxyCodeLine{À\ 17:17:52,\ une\ configuration\ est\ reçue\ :}
+\DoxyCodeLine{}
+\DoxyCodeLine{[MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/config}
+\DoxyCodeLine{[CONFIG]\ Configuration\ appliquée}
+\DoxyCodeLine{}
+\DoxyCodeLine{À\ 17:17:53,\ une\ commande\ est\ reçue\ :}
+\DoxyCodeLine{}
+\DoxyCodeLine{[MQTT]\ Message\ :\ qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/cmd}
+\DoxyCodeLine{[MESURE]\ Mesures\ activées}
+\DoxyCodeLine{}
+\DoxyCodeLine{Le\ status\ passe\ ensuite\ à\ :}
+\DoxyCodeLine{}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}status\_mesure"{}:\ "{}start"{},}
+\DoxyCodeLine{\ \ "{}campagne\_active"{}:\ true,}
+\DoxyCodeLine{\ \ "{}mesure\_active"{}:\ true,}
+\DoxyCodeLine{\ \ "{}campagne\_id"{}:\ 6,}
+\DoxyCodeLine{\ \ "{}erreurs\_actives"{}:\ \{\},}
+\DoxyCodeLine{\ \ "{}codes\_led\_actifs"{}:\ []}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{Puis\ une\ mesure\ est\ publiée\ :}
+\DoxyCodeLine{}
+\DoxyCodeLine{CO2=607\ ppm\ |\ TVOC=419\ ppb}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3131}{}\doxysubsection{\texorpdfstring{Conclusion étape 7}{Conclusion étape 7}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3131}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Le\ redémarrage\ conserve\ l’appairage\ et\ la\ campagne\ associée.}
+\DoxyCodeLine{}
+\DoxyCodeLine{Après\ redémarrage,\ le\ boîtier\ revient\ en\ état\ stop\ avec\ le\ code\ LED\ CAMPAGNE\_INACTIVE.\ Les\ mesures\ ne\ redémarrent\ qu’après\ réception\ d’une\ nouvelle\ configuration\ et\ d’une\ commande\ START.}
+\DoxyCodeLine{}
+\DoxyCodeLine{Ce\ comportement\ est\ cohérent\ avec\ une\ logique\ de\ sécurité\ :\ le\ boîtier\ ne\ reprend\ pas\ automatiquement\ les\ mesures\ après\ redémarrage\ sans\ ordre\ explicite\ du\ serveur.}
+\DoxyCodeLine{}
+\DoxyCodeLine{Etape\ 7\ :\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3133}{}\doxysection{\texorpdfstring{6. Validation importante}{6. Validation importante}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3133}
+La validation principale du test repose sur la requête suivante :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ mac\_wifi,}
+\DoxyCodeLine{\ \ \ \ etat\_appairage,}
+\DoxyCodeLine{\ \ \ \ status\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ boitier\_qai}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ mac\_wifi\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'};}
+
+\end{DoxyCode}
+
+
+Résultat attendu final :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Champ  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur attendue  \\
+{\ttfamily mac\+\_\+wifi}  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+{\ttfamily etat\+\_\+appairage}  &{\ttfamily appaire}  \\
+{\ttfamily status\+\_\+mesure}  &{\ttfamily stop} ou état courant cohérent  \\
+\end{DoxyTable}
+
+
+Le point essentiel est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Le\ boîtier\ ne\ doit\ jamais\ pouvoir\ écraser\ etat\_appairage.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3135}{}\doxysection{\texorpdfstring{7. Critères de réussite}{7. Critères de réussite}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3135}
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item le boîtier est présent dans Maria\+DB ;
+\item {\ttfamily etat\+\_\+appairage} peut être positionné à {\ttfamily appaire} côté serveur ;
+\item les publications MQTT du boîtier ne modifient pas {\ttfamily etat\+\_\+appairage} ;
+\item le redémarrage du service {\ttfamily qai.\+service} ne modifie pas {\ttfamily etat\+\_\+appairage};
+\item l’appairage reste conservé en base après redémarrage ;
+\item le boîtier continue de publier son annonce et son status ;
+\item aucune erreur critique persistante n’apparaît dans les logs ;
+\item aucune incohérence bloquante n’apparaît entre MQTT et Maria\+DB.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3137}{}\doxysection{\texorpdfstring{8. Critères d’échec}{8. Critères d’échec}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3137}
+Le test est considéré en échec si :\+
+
+
+\begin{DoxyItemize}
+\item le boîtier n’est pas présent dans {\ttfamily boitier\+\_\+qai} ;
+\item la mise à jour SQL de {\ttfamily etat\+\_\+appairage} échoue ;
+\item {\ttfamily etat\+\_\+appairage} repasse à {\ttfamily non\+\_\+appaire} après publication d’un status ;
+\item {\ttfamily etat\+\_\+appairage} repasse à {\ttfamily non\+\_\+appaire} après redémarrage du boîtier ;
+\item le boîtier cesse de publier son status ;
+\item une erreur critique persistante apparaît dans les logs ;
+\item la base Maria\+DB n’est plus mise à jour.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3139}{}\doxysection{\texorpdfstring{9. Résultat du test}{9. Résultat du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3139}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3140}{}\doxysubsection{\texorpdfstring{Conclusion générale du test T02}{Conclusion générale du test T02}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t02___appairage___boitier___bas___niveau___maria_d_b___m_q_t_t_autotoc_md3140}
+Le test T02 est validé.
+
+L’état d’appairage du boîtier a bien été positionné côté serveur à :\+
+
+\`{}\`{}\`{}text etat\+\_\+appairage = appaire
+
+Les publications MQTT du boîtier n’ont pas écrasé cette valeur. Après réception de plusieurs status MQTT, puis après redémarrage du service qai.\+service, la base conserve bien :\+
+
+etat\+\_\+appairage = appaire
+
+Le boîtier continue également à publier correctement son annonce, son status et ses mesures après réception d’une configuration et d’une commande START.
+
+Le test met cependant en évidence deux remarques importantes :\+
+
+le champ etat\+\_\+appairage contenait initialement la valeur incohérente stop ; plusieurs redémarrages du service qai.\+service ont provoqué un SEGV avant stabilisation automatique par systemd.
+
+L’anomalie etat\+\_\+appairage = stop indique que la base peut contenir un état incohérent si le champ n’est pas strictement contrôlé.
+
+L’analyse du flux Node-\/\+RED montre que l’appairage fonctionnel repose surtout sur :\+
+
+piece.\+mac\+\_\+wifi\+\_\+boitier
+
+Il serait donc plus robuste de considérer l’association entre une pièce et une adresse MAC comme source principale d’appairage, plutôt que de dépendre uniquement du champ boitier\+\_\+qai.\+etat\+\_\+appairage.
+
+Résultat global Élément Résultat Appairage côté serveur OK Non-\/écrasement par status MQTT OK Conservation après redémarrage OK Publication MQTT après redémarrage OK Cohérence LED/\+status OK Anomalie base détectée etat\+\_\+appairage = stop initial Anomalie système détectée status=11/\+\+SEGV au redémarrage Résultat global SUCCÈS avec anomalies à corriger Observations finales
+
+Le test confirme que le boîtier ne pilote pas directement son état d’appairage en base. Le serveur reste maître de cette information.
+
+Actions correctives recommandées :\+
+
+supprimer ou revoir l’usage de boitier\+\_\+qai.\+etat\+\_\+appairage ; utiliser prioritairement piece.\+mac\+\_\+wifi\+\_\+boitier pour déterminer si un boîtier est appairé ; corriger la requête de \doxylink{surveillance__mesures_8py}{surveillance\+\_\+mesures.\+py} pour ne pas dépendre uniquement de etat\+\_\+appairage = \textquotesingle{}appaire\textquotesingle{} ; investiguer les crashs SEGV au démarrage du service boîtier. \`{}\`{}\`{}\`{}
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat  \\
+Test réalisé par  &JMP  \\
+Date  &15/\+05/\+2026  \\
+Résultat global  &\\
+Observations  &\\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+ 

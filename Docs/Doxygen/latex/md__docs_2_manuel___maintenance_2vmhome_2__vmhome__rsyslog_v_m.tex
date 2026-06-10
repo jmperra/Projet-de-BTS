@@ -1,0 +1,337 @@
+\chapter{Procédure d\textquotesingle{}installation et de configuration de rsyslog }
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m}{}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m}\index{Procédure d\textquotesingle{}installation et de configuration de rsyslog@{Procédure d\textquotesingle{}installation et de configuration de rsyslog}}
+\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1786}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1786}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1787}{}\doxysection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1787}
+Mettre en place la centralisation des journaux système d\textquotesingle{}une machine Linux vers le serveur de collecte {\ttfamily vm\+Home} afin de disposer d\textquotesingle{}un historique unique des événements, des erreurs et des traces d\textquotesingle{}exploitation.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1789}{}\doxysection{\texorpdfstring{1. Installation de rsyslog}{1. Installation de rsyslog}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1789}
+Vérifier la présence du service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ rsyslog}
+
+\end{DoxyCode}
+
+
+Si nécessaire, installer le paquet :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ -\/y\ rsyslog}
+\DoxyCodeLine{apt\ install\ -\/y\ rsyslog-\/gnutls}
+
+\end{DoxyCode}
+
+
+Activer le démarrage automatique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ enable\ rsyslog}
+\DoxyCodeLine{systemctl\ start\ rsyslog}
+
+\end{DoxyCode}
+
+
+Vérifier le fonctionnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ rsyslog}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1791}{}\doxysection{\texorpdfstring{2. Vérification de la résolution DNS}{2. Vérification de la résolution DNS}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1791}
+Vérifier que le serveur de collecte est joignable :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ vmhome.eryann.lan}
+
+\end{DoxyCode}
+
+
+Ou :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ 192.168.20.22}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1793}{}\doxysection{\texorpdfstring{3. Installation des certificats TLS}{3. Installation des certificats TLS}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1793}
+Créer le répertoire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mkdir\ -\/p\ /etc/rsyslog/certs}
+
+\end{DoxyCode}
+
+
+Copier le certificat de l\textquotesingle{}autorité de certification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cp\ ca.crt\ /etc/rsyslog/certs/}
+
+\end{DoxyCode}
+
+
+Appliquer les droits :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chmod\ 644\ /etc/rsyslog/certs/ca.crt}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1795}{}\doxysection{\texorpdfstring{4. Configuration du client rsyslog}{4. Configuration du client rsyslog}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1795}
+Créer le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nano\ /etc/rsyslog.d/90-\/vmhome.conf}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{global(}
+\DoxyCodeLine{\ \ DefaultNetstreamDriver="{}gtls"{}}
+\DoxyCodeLine{\ \ DefaultNetstreamDriverCAFile="{}/etc/rsyslog/certs/ca.crt"{}}
+\DoxyCodeLine{)}
+\DoxyCodeLine{}
+\DoxyCodeLine{*.*\ action(}
+\DoxyCodeLine{\ \ type="{}omfwd"{}}
+\DoxyCodeLine{\ \ target="{}192.168.20.22"{}}
+\DoxyCodeLine{\ \ port="{}6514"{}}
+\DoxyCodeLine{\ \ protocol="{}tcp"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ StreamDriver="{}gtls"{}}
+\DoxyCodeLine{\ \ StreamDriverMode="{}1"{}}
+\DoxyCodeLine{\ \ StreamDriverAuthMode="{}anon"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ queue.type="{}linkedList"{}}
+\DoxyCodeLine{\ \ queue.size="{}10000"{}}
+\DoxyCodeLine{\ \ queue.filename="{}vmhome"{}}
+\DoxyCodeLine{\ \ queue.saveonshutdown="{}on"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ action.resumeRetryCount="{}-\/1"{}}
+\DoxyCodeLine{)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1797}{}\doxysection{\texorpdfstring{5. Vérification de la configuration}{5. Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1797}
+Contrôler la syntaxe :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rsyslogd\ -\/N1}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rsyslogd:\ End\ of\ config\ validation\ run.\ Bye.}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1799}{}\doxysection{\texorpdfstring{6. Redémarrage du service}{6. Redémarrage du service}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1799}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ rsyslog}
+
+\end{DoxyCode}
+
+
+Contrôler l\textquotesingle{}absence d\textquotesingle{}erreurs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ rsyslog\ -\/n\ 50\ -\/-\/no-\/pager}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1801}{}\doxysection{\texorpdfstring{7. Test d\textquotesingle{}émission}{7. Test d\textquotesingle{}émission}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1801}
+Générer un message de test :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{logger\ "{}TEST\ RSYSLOG\ TLS"{}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1803}{}\doxysection{\texorpdfstring{8. Vérification sur vm\+Home}{8. Vérification sur vm\+Home}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1803}
+Les journaux doivent apparaître dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/log/remote/<hostname>/}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ /var/log/remote/qai}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ /var/log/remote/opti2}
+
+\end{DoxyCode}
+
+
+Recherche du message :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ -\/R\ "{}TEST\ RSYSLOG\ TLS"{}\ /var/log/remote}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1805}{}\doxysection{\texorpdfstring{9. Vérifications réseau}{9. Vérifications réseau}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1805}
+Tester la connectivité TCP :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{timeout\ 5\ bash\ -\/c\ "{}</dev/tcp/192.168.20.22/6514"{}\ \&\&\ echo\ OK\ ||\ echo\ KO}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1807}{}\doxysection{\texorpdfstring{10. Vérifications du routage}{10. Vérifications du routage}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1807}
+Afficher la table de routage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ route}
+
+\end{DoxyCode}
+
+
+Vérifier que le réseau du serveur de collecte est accessible.
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22\ via\ 192.168.71.10}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1809}{}\doxysection{\texorpdfstring{11. Vérifications du tunnel IPsec}{11. Vérifications du tunnel IPsec}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1809}
+Depuis le serveur VPN :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{swanctl\ -\/-\/list-\/sas}
+
+\end{DoxyCode}
+
+
+Vérifier la présence du tunnel :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ESTABLISHED}
+
+\end{DoxyCode}
+
+
+et la présence des sous-\/réseaux concernés dans les Traffic Selectors.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1811}{}\doxysection{\texorpdfstring{12. Emplacement des journaux centralisés}{12. Emplacement des journaux centralisés}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1811}
+Les journaux sont stockés sur vm\+Home dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/log/remote/}
+
+\end{DoxyCode}
+
+
+Exemples :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/var/log/remote/qai/}
+\DoxyCodeLine{/var/log/remote/opti2/}
+\DoxyCodeLine{/var/log/remote/vmmonitoring/}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1813}{}\doxysection{\texorpdfstring{13. Maintenance}{13. Maintenance}}\label{md__docs_2_manuel___maintenance_2vmhome_2__vmhome__rsyslog_v_m_autotoc_md1813}
+Vérifier régulièrement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ rsyslog}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{df\ -\/h}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{du\ -\/sh\ /var/log/remote/*}
+
+\end{DoxyCode}
+
+
+afin de contrôler l\textquotesingle{}espace disque consommé par les journaux centralisés. 

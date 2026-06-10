@@ -1,0 +1,146 @@
+\doxysection{config.\+py}
+\hypertarget{config_8py_source}{}\label{config_8py_source}\index{Code/qai\_common/qai\_common/config.py@{Code/qai\_common/qai\_common/config.py}}
+\doxymbox{\hyperlink{config_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00001}\doxymbox{\hyperlink{namespaceqai__common_1_1config}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ config.py}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Lecture\ centralisée\ de\ la\ configuration\ du\ projet\ QAI.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ module\ charge\ le\ fichier\ .env\ utilisé\ par\ les\ services\ Python\ du\ projet\ QAI.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00010}00010\ \textcolor{stringliteral}{Le\ chemin\ du\ fichier\ .env\ n'est\ pas\ imposé\ par\ la\ bibliothèque,\ car\ la\ même}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00011}00011\ \textcolor{stringliteral}{bibliothèque\ est\ utilisée\ par\ le\ boîtier\ Raspberry\ Pi\ et\ par\ le\ serveur\ de}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00012}00012\ \textcolor{stringliteral}{monitoring.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00013}00013\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00014}00014\ \textcolor{stringliteral}{Le\ chemin\ attendu\ est\ fourni\ par\ la\ variable\ d'environnement\ QAI\_ENV\_FILE.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00015}00015\ \textcolor{stringliteral}{Si\ cette\ variable\ n'est\ pas\ définie,\ le\ module\ tente\ une\ recherche\ de\ secours}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00016}00016\ \textcolor{stringliteral}{dans\ les\ emplacements\ historiques\ du\ projet\ :}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00017}00017\ \textcolor{stringliteral}{-\/\ /opt/qai/scripts/config/.env\ pour\ le\ boîtier\ ;}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00018}00018\ \textcolor{stringliteral}{-\/\ /opt/qaimonitor/scripts/config/.env\ pour\ le\ serveur.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00019}00019\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00020}00020\ \textcolor{stringliteral}{L'objectif\ est\ d'éviter\ de\ dupliquer\ la\ logique\ de\ lecture\ de\ configuration\ dans}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00021}00021\ \textcolor{stringliteral}{les\ différents\ scripts\ applicatifs\ tout\ en\ gardant\ une\ bibliothèque\ commune}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00022}00022\ \textcolor{stringliteral}{indépendante\ de\ l'arborescence\ de\ chaque\ application.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00023}00023\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00025}00025\ \textcolor{keyword}{import}\ os}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00026}00026\ \textcolor{keyword}{from}\ pathlib\ \textcolor{keyword}{import}\ Path}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00027}00027\ \textcolor{keyword}{from}\ dotenv\ \textcolor{keyword}{import}\ load\_dotenv}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00030}\doxymbox{\hyperlink{namespaceqai__common_1_1config_a81cd0edd93ffd00ad6ece8225c9aecea}{00030}}\ VARIABLE\_ENV\_CHEMIN\ =\ \textcolor{stringliteral}{"{}QAI\_ENV\_FILE"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00031}\doxymbox{\hyperlink{namespaceqai__common_1_1config_a7324d08d4df85d6d9484b4f27584a5e8}{00031}}\ CHEMINS\_ENV\_DEFAUT\ =\ [}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00032}00032\ \ \ \ \ Path(\textcolor{stringliteral}{"{}/opt/qai/scripts/config/.env"{}}),}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00033}00033\ \ \ \ \ Path(\textcolor{stringliteral}{"{}/opt/qaimonitor/scripts/config/.env"{}}),}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00034}00034\ ]}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00037}\doxymbox{\hyperlink{namespaceqai__common_1_1config_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb}{00037}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1config_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb}{trouver\_fichier\_env}}()\ -\/>\ Path:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00038}00038\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00039}00039\ \textcolor{stringliteral}{\ \ \ \ @brief\ Détermine\ le\ fichier\ .env\ à\ charger.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00040}00040\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00041}00041\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00042}00042\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ utilise\ en\ priorité\ la\ variable\ d'environnement\ QAI\_ENV\_FILE.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00043}00043\ \textcolor{stringliteral}{\ \ \ \ Si\ elle\ n'est\ pas\ définie,\ elle\ cherche\ le\ premier\ fichier\ existant\ parmi\ les}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00044}00044\ \textcolor{stringliteral}{\ \ \ \ chemins\ historiques\ connus\ du\ projet.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00045}00045\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00046}00046\ \textcolor{stringliteral}{\ \ \ \ @return\ Chemin\ du\ fichier\ .env\ retenu.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00047}00047\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ aucun\ fichier\ .env\ valide\ n'est\ trouvé.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00048}00048\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00050}00050\ \ \ \ \ chemin\_configure\ =\ os.getenv(VARIABLE\_ENV\_CHEMIN)}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00051}00051\ \ \ \ \ \textcolor{keywordflow}{if}\ chemin\_configure\ \textcolor{keywordflow}{and}\ chemin\_configure.strip():}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ fichier\_env\ =\ Path(chemin\_configure.strip()).expanduser()}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ fichier\_env.exists():}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ fichier\_env}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Fichier\ .env\ introuvable\ :\ \{fichier\_env\}"{}})}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00057}00057\ \ \ \ \ \textcolor{keywordflow}{for}\ fichier\_env\ \textcolor{keywordflow}{in}\ CHEMINS\_ENV\_DEFAUT:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ fichier\_env.exists():}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ fichier\_env}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00061}00061\ \ \ \ \ chemins\ =\ \textcolor{stringliteral}{"{},\ "{}}.join(str(chemin)\ \textcolor{keywordflow}{for}\ chemin\ \textcolor{keywordflow}{in}\ CHEMINS\_ENV\_DEFAUT)}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00062}00062\ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Fichier\ .env\ introuvable.\ Définir\ \{VARIABLE\_ENV\_CHEMIN\}\ ou\ créer\ un\ fichier\ parmi\ :\ \{chemins\}"{}})}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00065}\doxymbox{\hyperlink{namespaceqai__common_1_1config_a5fd5a09008a678fdd49dc13e7de3a546}{00065}}\ FICHIER\_ENV\ =\ \doxymbox{\hyperlink{namespaceqai__common_1_1config_a8f3c0ae9ddfb1b1bd5d0ccbd0eb26ceb}{trouver\_fichier\_env}}()}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00066}00066\ load\_dotenv(FICHIER\_ENV)}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00069}\doxymbox{\hyperlink{namespaceqai__common_1_1config_a6129ca22648b1f9e405af64f1bea8303}{00069}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1config_a6129ca22648b1f9e405af64f1bea8303}{lire\_env}}(nom:\ str)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00070}00070\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00071}00071\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ d'environnement\ obligatoire.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00072}00072\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00073}00073\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ attendue\ dans\ le\ fichier\ .env\ ou\ dans}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00074}00074\ \textcolor{stringliteral}{\ \ \ \ l'environnement\ du\ service.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00075}00075\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ nettoyée\ de\ la\ variable.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00076}00076\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ la\ variable\ est\ absente\ ou\ vide.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00077}00077\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00079}00079\ \ \ \ \ valeur\ =\ os.getenv(nom)}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00080}00080\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ valeur.strip()\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ absente\ dans\ le\ .env\ :\ \{nom\}"{}})}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00082}00082\ \ \ \ \ \textcolor{keywordflow}{return}\ valeur.strip()}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00085}\doxymbox{\hyperlink{namespaceqai__common_1_1config_a3463948b1e6c9de5d07f2af343dd31c9}{00085}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1config_a3463948b1e6c9de5d07f2af343dd31c9}{lire\_env\_optionnelle}}(nom:\ str,\ defaut:\ str)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00086}00086\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00087}00087\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ optionnelle\ avec\ une\ valeur\ par\ défaut.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00088}00088\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00089}00089\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ recherchée.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00090}00090\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ utilisée\ si\ la\ variable\ est\ absente\ ou\ vide.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00091}00091\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ lue\ ou\ valeur\ par\ défaut.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00092}00092\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00094}00094\ \ \ \ \ valeur\ =\ os.getenv(nom)}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00095}00095\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ valeur.strip()\ ==\ \textcolor{stringliteral}{"{}"{}}:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaut}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00097}00097\ \ \ \ \ \textcolor{keywordflow}{return}\ valeur.strip()}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00100}\doxymbox{\hyperlink{namespaceqai__common_1_1config_a784aaa983a7b41ac84f413b2291b9755}{00100}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1config_a784aaa983a7b41ac84f413b2291b9755}{lire\_env\_int}}(nom:\ str,\ minimum:\ int\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ int:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00101}00101\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00102}00102\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ d'environnement\ entière\ obligatoire.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00103}00103\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00104}00104\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ attendue.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00105}00105\ \textcolor{stringliteral}{\ \ \ \ @param\ minimum\ Valeur\ minimale\ acceptée,\ ou\ None\ si\ aucun\ minimum\ n'est\ imposé.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00106}00106\ \textcolor{stringliteral}{\ \ \ \ @return\ Valeur\ entière.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00107}00107\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ la\ variable\ est\ absente,\ vide,\ invalide\ ou\ trop\ petite.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00108}00108\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00110}00110\ \ \ \ \ valeur\ =\ \doxymbox{\hyperlink{namespaceqai__common_1_1config_a6129ca22648b1f9e405af64f1bea8303}{lire\_env}}(nom)}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00111}00111\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00112}00112\ \ \ \ \ \ \ \ \ entier\ =\ int(valeur)}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00113}00113\ \ \ \ \ \textcolor{keywordflow}{except}\ ValueError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00114}00114\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ entière\ invalide\ dans\ le\ .env\ :\ \{nom\}=\{valeur\}"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00116}00116\ \ \ \ \ \textcolor{keywordflow}{if}\ minimum\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ entier\ <\ minimum:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ trop\ petite\ dans\ le\ .env\ :\ \{nom\}=\{entier\}"{}})}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00118}00118\ \ \ \ \ \textcolor{keywordflow}{return}\ entier}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00121}\doxymbox{\hyperlink{namespaceqai__common_1_1config_af106b962aa2c205c6760b68149b46992}{00121}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1config_af106b962aa2c205c6760b68149b46992}{lire\_env\_int\_optionnelle}}(nom:\ str,\ defaut:\ int,\ minimum:\ int\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None})\ -\/>\ int:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00122}00122\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00123}00123\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lit\ une\ variable\ entière\ optionnelle\ avec\ valeur\ par\ défaut.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00124}00124\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00125}00125\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\ Nom\ de\ la\ variable\ recherchée.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00126}00126\ \textcolor{stringliteral}{\ \ \ \ @param\ defaut\ Valeur\ utilisée\ si\ la\ variable\ est\ absente\ ou\ vide.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00127}00127\ \textcolor{stringliteral}{\ \ \ \ @param\ minimum\ Valeur\ minimale\ acceptée,\ ou\ None\ si\ aucun\ minimum\ n'est\ imposé.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00128}00128\ \textcolor{stringliteral}{\ \ \ \ @return\ Entier\ lu\ ou\ valeur\ par\ défaut.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00129}00129\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ la\ valeur\ présente\ dans\ le\ .env\ n'est\ pas\ valide.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00130}00130\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00131}00131\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00132}00132\ \ \ \ \ valeur\ =\ \doxymbox{\hyperlink{namespaceqai__common_1_1config_a3463948b1e6c9de5d07f2af343dd31c9}{lire\_env\_optionnelle}}(nom,\ str(defaut))}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00133}00133\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00134}00134\ \ \ \ \ \ \ \ \ entier\ =\ int(valeur)}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00135}00135\ \ \ \ \ \textcolor{keywordflow}{except}\ ValueError\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ entière\ invalide\ dans\ le\ .env\ :\ \{nom\}=\{valeur\}"{}})\ \textcolor{keyword}{from}\ erreur}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00138}00138\ \ \ \ \ \textcolor{keywordflow}{if}\ minimum\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ entier\ <\ minimum:}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Variable\ trop\ petite\ dans\ le\ .env\ :\ \{nom\}=\{entier\}"{}})}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00140}00140\ \ \ \ \ \textcolor{keywordflow}{return}\ entier}
+
+\end{DoxyCode}

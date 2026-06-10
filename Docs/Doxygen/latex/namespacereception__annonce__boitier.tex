@@ -1,0 +1,399 @@
+\doxysection{Référence de l\textquotesingle{}espace de nommage reception\+\_\+annonce\+\_\+boitier}
+\hypertarget{namespacereception__annonce__boitier}{}\label{namespacereception__annonce__boitier}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+int\texorpdfstring{$\vert$}{|}None \doxymbox{\hyperlink{namespacereception__annonce__boitier_a6b3f796d5c503d545dd17a1e09334db0}{convertir\+\_\+qualite\+\_\+signal\+\_\+wifi}} (valeur)
+\item 
+None \doxymbox{\hyperlink{namespacereception__annonce__boitier_ab06f6b3a90da58adc11b62f93ce55687}{enregistrer\+\_\+ou\+\_\+mettre\+\_\+a\+\_\+jour\+\_\+boitier}} (dict donnees)
+\item 
+None \doxymbox{\hyperlink{namespacereception__annonce__boitier_ac147cd9d49f19989e4bb3af8974c2493}{on\+\_\+connect}} (client, userdata, flags, reason\+\_\+code, properties=None)
+\item 
+None \doxymbox{\hyperlink{namespacereception__annonce__boitier_ab264f37ccb291efb9c7d60f24d7e1892}{on\+\_\+message}} (client, userdata, msg)
+\item 
+None \doxymbox{\hyperlink{namespacereception__annonce__boitier_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacereception__annonce__boitier_aaa8e3a77299d992d03a40163c15e8c4f}{MQTT\+\_\+\+TOPIC\+\_\+\+ANNONCE}} = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+ANNONCE"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__annonce__boitier_ad6c704f9be79f330b355dc9e87848a9d}{MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+ANNONCE}} = lire\+\_\+env("{}MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+ANNONCE"{})
+\item 
+\doxymbox{\hyperlink{namespacereception__annonce__boitier_a351e537b6645f564e0efb0f8ceee0850}{TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD}} = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+ANNONCE"{}, 1)
+\item 
+list \doxymbox{\hyperlink{namespacereception__annonce__boitier_aa147ba71b0a04852012ec09d20e63fbe}{ETATS\+\_\+\+CONNEXION\+\_\+\+AUTORISES}} = \+["{}connecte\+\_\+mqtt"{}, "{}deconnecte"{}, "{}inconnu"{}]\+
+\item 
+list \doxymbox{\hyperlink{namespacereception__annonce__boitier_a2666cf74b10a75dbcd43487c12d5f583}{ETATS\+\_\+\+ETALONNAGE\+\_\+\+AUTORISES}} = \+["{}non\+\_\+verifie"{}, "{}aucun"{}, "{}demande"{}, "{}etalonnage\+\_\+en\+\_\+cours"{}, "{}etalonnage\+\_\+termine"{}, "{}etalonnage\+\_\+erreur"{}]\+
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+\begin{DoxyVerb}@file reception_annonce_boitier.py
+@brief Réception MQTT des annonces de boîtiers QAI et enregistrement MariaDB.
+
+@details
+Ce service écoute le topic MQTT d'annonce des boîtiers QAI. À chaque annonce
+reçue, le payload JSON est contrôlé, l'adresse MAC est normalisée, les champs
+réseau sont validés, puis le boîtier est créé ou mis à jour dans la table
+boitier_qai.
+
+Le boîtier ne peut pas modifier librement son etat_appairage. Cet état est fixé
+à en_attente_appairage uniquement lors de la première création, puis reste piloté
+par le serveur ou par l'interface technicien.
+
+La configuration, la connexion MariaDB, le client MQTT TLS, la validation MAC et
+le décodage JSON MQTT sont factorisés dans le module commun qai_common.
+\end{DoxyVerb}
+ 
+
+\label{namespacereception__annonce__boitier_doc-func-members}
+\Hypertarget{namespacereception__annonce__boitier_doc-func-members}
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{namespacereception__annonce__boitier_a6b3f796d5c503d545dd17a1e09334db0}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!convertir\_qualite\_signal\_wifi@{convertir\_qualite\_signal\_wifi}}
+\index{convertir\_qualite\_signal\_wifi@{convertir\_qualite\_signal\_wifi}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{convertir\_qualite\_signal\_wifi()}{convertir\_qualite\_signal\_wifi()}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_a6b3f796d5c503d545dd17a1e09334db0} 
+ int \texorpdfstring{$\vert$}{|} None convertir\+\_\+qualite\+\_\+signal\+\_\+wifi (\begin{DoxyParamCaption}\item[{}]{valeur}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Convertit et valide la qualité du signal Wi-Fi.
+
+@details
+La qualité du signal Wi-Fi doit être comprise entre 0 et 100. Si la valeur
+est absente, vide ou impossible à convertir, la fonction retourne None afin
+d'éviter d'enregistrer une donnée invalide en base.
+
+@param valeur Valeur reçue dans le payload MQTT.
+@return Qualité Wi-Fi entre 0 et 100, ou None si la valeur est invalide.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00041}{41}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00041\ \textcolor{keyword}{def\ }convertir\_qualite\_signal\_wifi(valeur)\ -\/>\ int\ |\ None:}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00043\ \textcolor{stringliteral}{\ \ \ \ @brief\ Convertit\ et\ valide\ la\ qualité\ du\ signal\ Wi-\/Fi.}}
+\DoxyCodeLine{00044\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00045\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00046\ \textcolor{stringliteral}{\ \ \ \ La\ qualité\ du\ signal\ Wi-\/Fi\ doit\ être\ comprise\ entre\ 0\ et\ 100.\ Si\ la\ valeur}}
+\DoxyCodeLine{00047\ \textcolor{stringliteral}{\ \ \ \ est\ absente,\ vide\ ou\ impossible\ à\ convertir,\ la\ fonction\ retourne\ None\ afin}}
+\DoxyCodeLine{00048\ \textcolor{stringliteral}{\ \ \ \ d'éviter\ d'enregistrer\ une\ donnée\ invalide\ en\ base.}}
+\DoxyCodeLine{00049\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00050\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Valeur\ reçue\ dans\ le\ payload\ MQTT.}}
+\DoxyCodeLine{00051\ \textcolor{stringliteral}{\ \ \ \ @return\ Qualité\ Wi-\/Fi\ entre\ 0\ et\ 100,\ ou\ None\ si\ la\ valeur\ est\ invalide.}}
+\DoxyCodeLine{00052\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ qualite\ =\ borner\_entier(valeur,\ 0,\ 100,\ -\/1)}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordflow}{if}\ qualite\ ==\ -\/1:}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{return}\ qualite}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__annonce__boitier_ab06f6b3a90da58adc11b62f93ce55687}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!enregistrer\_ou\_mettre\_a\_jour\_boitier@{enregistrer\_ou\_mettre\_a\_jour\_boitier}}
+\index{enregistrer\_ou\_mettre\_a\_jour\_boitier@{enregistrer\_ou\_mettre\_a\_jour\_boitier}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{enregistrer\_ou\_mettre\_a\_jour\_boitier()}{enregistrer\_ou\_mettre\_a\_jour\_boitier()}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_ab06f6b3a90da58adc11b62f93ce55687} 
+ None enregistrer\+\_\+ou\+\_\+mettre\+\_\+a\+\_\+jour\+\_\+boitier (\begin{DoxyParamCaption}\item[{dict}]{donnees}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Crée ou met à jour un boîtier QAI dans MariaDB.
+
+@details
+La fonction utilise une requête UPSERT MariaDB avec ON DUPLICATE KEY UPDATE.
+Lors de la première création, etat_appairage est fixé à
+en_attente_appairage. Lors des mises à jour suivantes, etat_appairage n'est
+pas modifié afin d'empêcher un boîtier de changer lui-même son état
+d'appairage.
+
+@param donnees Dictionnaire issu du payload JSON MQTT.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00065}{65}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00065\ \textcolor{keyword}{def\ }enregistrer\_ou\_mettre\_a\_jour\_boitier(donnees:\ dict)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00067\ \textcolor{stringliteral}{\ \ \ \ @brief\ Crée\ ou\ met\ à\ jour\ un\ boîtier\ QAI\ dans\ MariaDB.}}
+\DoxyCodeLine{00068\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00069\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00070\ \textcolor{stringliteral}{\ \ \ \ La\ fonction\ utilise\ une\ requête\ UPSERT\ MariaDB\ avec\ ON\ DUPLICATE\ KEY\ UPDATE.}}
+\DoxyCodeLine{00071\ \textcolor{stringliteral}{\ \ \ \ Lors\ de\ la\ première\ création,\ etat\_appairage\ est\ fixé\ à}}
+\DoxyCodeLine{00072\ \textcolor{stringliteral}{\ \ \ \ en\_attente\_appairage.\ Lors\ des\ mises\ à\ jour\ suivantes,\ etat\_appairage\ n'est}}
+\DoxyCodeLine{00073\ \textcolor{stringliteral}{\ \ \ \ pas\ modifié\ afin\ d'empêcher\ un\ boîtier\ de\ changer\ lui-\/même\ son\ état}}
+\DoxyCodeLine{00074\ \textcolor{stringliteral}{\ \ \ \ d'appairage.}}
+\DoxyCodeLine{00075\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00076\ \textcolor{stringliteral}{\ \ \ \ @param\ donnees\ Dictionnaire\ issu\ du\ payload\ JSON\ MQTT.}}
+\DoxyCodeLine{00077\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ mac\ =\ donnees.get(\textcolor{stringliteral}{"{}mac"{}})}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac:}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERREUR]\ Message\ sans\ adresse\ MAC"{}})}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ mac\ =\ normaliser\_mac(mac)}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ mac\_valide(mac):}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ Adresse\ MAC\ invalide\ ignorée\ :\ \{mac\}"{}})}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ hostname\ =\ nettoyer\_hostname(donnees.get(\textcolor{stringliteral}{"{}hostname"{}}))}
+\DoxyCodeLine{00092\ \ \ \ \ ip\ =\ nettoyer\_ip(donnees.get(\textcolor{stringliteral}{"{}ip"{}}))}
+\DoxyCodeLine{00093\ \ \ \ \ etat\_etalonnage\ =\ nettoyer\_texte(donnees.get(\textcolor{stringliteral}{"{}etat\_etalonnage"{}}),\ \textcolor{stringliteral}{"{}non\_verifie"{}},\ 64)}
+\DoxyCodeLine{00094\ \ \ \ \ etat\_connexion\ =\ nettoyer\_texte(donnees.get(\textcolor{stringliteral}{"{}etat\_connexion"{}}),\ \textcolor{stringliteral}{"{}connecte\_mqtt"{}},\ 64)}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ etat\_etalonnage\ =\ verifier\_valeur\_autorisee(etat\_etalonnage,\ ETATS\_ETALONNAGE\_AUTORISES,\ \textcolor{stringliteral}{"{}non\_verifie"{}},\ \textcolor{stringliteral}{"{}etat\_etalonnage"{}})}
+\DoxyCodeLine{00097\ \ \ \ \ etat\_connexion\ =\ verifier\_valeur\_autorisee(etat\_connexion,\ ETATS\_CONNEXION\_AUTORISES,\ \textcolor{stringliteral}{"{}connecte\_mqtt"{}},\ \textcolor{stringliteral}{"{}etat\_connexion"{}})}
+\DoxyCodeLine{00098\ \ \ \ \ qualite\_signal\_wifi\ =\ convertir\_qualite\_signal\_wifi(donnees.get(\textcolor{stringliteral}{"{}qualite\_signal\_wifi"{}}))}
+\DoxyCodeLine{00099\ \ \ \ \ timestamp\_contact\ =\ convertir\_timestamp\_mqtt\_mariadb(donnees.get(\textcolor{stringliteral}{"{}timestamp"{}}))}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ requete\ =\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00102\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ INSERT\ INTO\ boitier\_qai}}
+\DoxyCodeLine{00103\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ (}}
+\DoxyCodeLine{00104\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ mac\_wifi,}}
+\DoxyCodeLine{00105\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ hostname,}}
+\DoxyCodeLine{00106\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ date\_dernier\_contact,}}
+\DoxyCodeLine{00107\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ etat\_appairage,}}
+\DoxyCodeLine{00108\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ etat\_etalonnage,}}
+\DoxyCodeLine{00109\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ etat\_connexion,}}
+\DoxyCodeLine{00110\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ ip,}}
+\DoxyCodeLine{00111\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ qualite\_signal\_wifi}}
+\DoxyCodeLine{00112\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ )}}
+\DoxyCodeLine{00113\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ VALUES\ (\%s,\ \%s,\ \%s,\ \%s,\ \%s,\ \%s,\ \%s,\ \%s)}}
+\DoxyCodeLine{00114\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ ON\ DUPLICATE\ KEY\ UPDATE}}
+\DoxyCodeLine{00115\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ hostname\ =\ COALESCE(VALUES(hostname),\ hostname),}}
+\DoxyCodeLine{00116\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ date\_dernier\_contact\ =\ VALUES(date\_dernier\_contact),}}
+\DoxyCodeLine{00117\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ etat\_etalonnage\ =\ VALUES(etat\_etalonnage),}}
+\DoxyCodeLine{00118\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ etat\_connexion\ =\ VALUES(etat\_connexion),}}
+\DoxyCodeLine{00119\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ ip\ =\ COALESCE(VALUES(ip),\ ip),}}
+\DoxyCodeLine{00120\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ qualite\_signal\_wifi\ =\ COALESCE(VALUES(qualite\_signal\_wifi),\ qualite\_signal\_wifi)}}
+\DoxyCodeLine{00121\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ connexion\ =\ connecter\_bdd()}
+\DoxyCodeLine{00124\ \ \ \ \ curseur\ =\ connexion.cursor()}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ curseur.execute(}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ requete,}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ (}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mac,}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ hostname,}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ timestamp\_contact,}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}en\_attente\_appairage"{}},}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ etat\_etalonnage,}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ etat\_connexion,}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ip,}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ qualite\_signal\_wifi}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ connexion.commit()}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ curseur.rowcount\ ==\ 1:}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[NOUVEAU]\ Boîtier\ ajouté\ :\ \{mac\}\ -\/\ \{ip\}\ -\/\ contact=\{timestamp\_contact\}"{}})}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MAJ]\ Boîtier\ mis\ à\ jour\ :\ \{mac\}\ -\/\ \{ip\}\ -\/\ contact=\{timestamp\_contact\}"{}})}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordflow}{finally}:}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ curseur.close()}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ connexion.close()}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__annonce__boitier_a7ef7e0ba4dbb24a9678021d2cf41cfc6}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!main@{main}}
+\index{main@{main}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_a7ef7e0ba4dbb24a9678021d2cf41cfc6} 
+ None main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Point d'entrée principal du service.
+
+@details
+Crée le client MQTT TLS avec la configuration commune, associe les callbacks,
+se connecte au broker puis lance l'écoute permanente des annonces de boîtiers.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00198}{198}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00198\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacemain}{main}}()\ -\/>\ None:}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00200\ \textcolor{stringliteral}{\ \ \ \ @brief\ Point\ d'entrée\ principal\ du\ service.}}
+\DoxyCodeLine{00201\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00202\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{00203\ \textcolor{stringliteral}{\ \ \ \ Crée\ le\ client\ MQTT\ TLS\ avec\ la\ configuration\ commune,\ associe\ les\ callbacks,}}
+\DoxyCodeLine{00204\ \textcolor{stringliteral}{\ \ \ \ se\ connecte\ au\ broker\ puis\ lance\ l'écoute\ permanente\ des\ annonces\ de\ boîtiers.}}
+\DoxyCodeLine{00205\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00207\ \ \ \ \ client\ =\ creer\_client\_mqtt(MQTT\_CLIENT\_ID\_ANNONCE)}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \ \ \ \ client.on\_connect\ =\ on\_connect}
+\DoxyCodeLine{00210\ \ \ \ \ client.on\_message\ =\ on\_message}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00212\ \ \ \ \ print(\textcolor{stringliteral}{"{}[DEMARRAGE]\ Réception\ des\ annonces\ de\ boîtiers\ QAI"{}})}
+\DoxyCodeLine{00213\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Fichier\ .env\ :\ \{FICHIER\_ENV\}"{}})}
+\DoxyCodeLine{00214\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Broker\ MQTT\ :\ \{MQTT\_BROKER\}:\{MQTT\_PORT\}"{}})}
+\DoxyCodeLine{00215\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Topic\ écouté\ :\ \{MQTT\_TOPIC\_ANNONCE\}"{}})}
+\DoxyCodeLine{00216\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[CONFIG]\ Base\ MariaDB\ :\ \{MYSQL\_DATABASE\}"{}})}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \ \ \ \ connecter\_client\_mqtt(client)}
+\DoxyCodeLine{00219\ \ \ \ \ client.loop\_forever()}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__annonce__boitier_ac147cd9d49f19989e4bb3af8974c2493}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!on\_connect@{on\_connect}}
+\index{on\_connect@{on\_connect}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{on\_connect()}{on\_connect()}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_ac147cd9d49f19989e4bb3af8974c2493} 
+ None on\+\_\+connect (\begin{DoxyParamCaption}\item[{}]{client}{, }\item[{}]{userdata}{, }\item[{}]{flags}{, }\item[{}]{reason\+\_\+code}{, }\item[{}]{properties}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Callback appelée lors de la connexion au broker MQTT.
+
+@param client Client MQTT.
+@param userdata Données utilisateur MQTT.
+@param flags Drapeaux MQTT.
+@param reason_code Code de retour de connexion.
+@param properties Propriétés MQTT optionnelles.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00152}{152}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00152\ \textcolor{keyword}{def\ }on\_connect(client,\ userdata,\ flags,\ reason\_code,\ properties=None)\ -\/>\ None:}
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00154\ \textcolor{stringliteral}{\ \ \ \ @brief\ Callback\ appelée\ lors\ de\ la\ connexion\ au\ broker\ MQTT.}}
+\DoxyCodeLine{00155\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00156\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ MQTT.}}
+\DoxyCodeLine{00157\ \textcolor{stringliteral}{\ \ \ \ @param\ userdata\ Données\ utilisateur\ MQTT.}}
+\DoxyCodeLine{00158\ \textcolor{stringliteral}{\ \ \ \ @param\ flags\ Drapeaux\ MQTT.}}
+\DoxyCodeLine{00159\ \textcolor{stringliteral}{\ \ \ \ @param\ reason\_code\ Code\ de\ retour\ de\ connexion.}}
+\DoxyCodeLine{00160\ \textcolor{stringliteral}{\ \ \ \ @param\ properties\ Propriétés\ MQTT\ optionnelles.}}
+\DoxyCodeLine{00161\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordflow}{if}\ reason\_code\ ==\ 0:}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Connexion\ réussie"{}})}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ client.subscribe(MQTT\_TOPIC\_ANNONCE,\ qos=MQTT\_QOS)}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Abonnement\ au\ topic\ :\ \{MQTT\_TOPIC\_ANNONCE\}"{}})}
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Erreur\ de\ connexion\ :\ \{reason\_code\}"{}})}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacereception__annonce__boitier_ab264f37ccb291efb9c7d60f24d7e1892}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!on\_message@{on\_message}}
+\index{on\_message@{on\_message}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{on\_message()}{on\_message()}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_ab264f37ccb291efb9c7d60f24d7e1892} 
+ None on\+\_\+message (\begin{DoxyParamCaption}\item[{}]{client}{, }\item[{}]{userdata}{, }\item[{}]{msg}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Callback appelée à la réception d'une annonce MQTT.
+
+@param client Client MQTT.
+@param userdata Données utilisateur MQTT.
+@param msg Message MQTT reçu.
+\end{DoxyVerb}
+ 
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00171}{171}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00171\ \textcolor{keyword}{def\ }on\_message(client,\ userdata,\ msg)\ -\/>\ None:}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{00173\ \textcolor{stringliteral}{\ \ \ \ @brief\ Callback\ appelée\ à\ la\ réception\ d'une\ annonce\ MQTT.}}
+\DoxyCodeLine{00174\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00175\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ MQTT.}}
+\DoxyCodeLine{00176\ \textcolor{stringliteral}{\ \ \ \ @param\ userdata\ Données\ utilisateur\ MQTT.}}
+\DoxyCodeLine{00177\ \textcolor{stringliteral}{\ \ \ \ @param\ msg\ Message\ MQTT\ reçu.}}
+\DoxyCodeLine{00178\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ donnees\ =\ decoder\_payload\_json(msg.payload,\ TAILLE\_MAX\_PAYLOAD)}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ donnees\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Message\ reçu\ sur\ \{msg.topic\}"{}})}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Payload\ annonce\ reçu\ pour\ mac=\{donnees.get('mac')\}"{}})}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ enregistrer\_ou\_mettre\_a\_jour\_boitier(donnees)}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{keywordflow}{except}\ mysql.connector.Error\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR\ BDD]\ \{erreur\}"{}})}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ERREUR]\ \{erreur\}"{}})}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00197\ }
+
+\end{DoxyCode}
+
+
+\label{namespacereception__annonce__boitier_doc-var-members}
+\Hypertarget{namespacereception__annonce__boitier_doc-var-members}
+\doxysubsection{Documentation des variables}
+\Hypertarget{namespacereception__annonce__boitier_aa147ba71b0a04852012ec09d20e63fbe}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!ETATS\_CONNEXION\_AUTORISES@{ETATS\_CONNEXION\_AUTORISES}}
+\index{ETATS\_CONNEXION\_AUTORISES@{ETATS\_CONNEXION\_AUTORISES}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{ETATS\_CONNEXION\_AUTORISES}{ETATS\_CONNEXION\_AUTORISES}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_aa147ba71b0a04852012ec09d20e63fbe} 
+list reception\+\_\+annonce\+\_\+boitier.\+ETATS\+\_\+\+CONNEXION\+\_\+\+AUTORISES = \+["{}connecte\+\_\+mqtt"{}, "{}deconnecte"{}, "{}inconnu"{}]\+}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00037}{37}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__annonce__boitier_a2666cf74b10a75dbcd43487c12d5f583}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!ETATS\_ETALONNAGE\_AUTORISES@{ETATS\_ETALONNAGE\_AUTORISES}}
+\index{ETATS\_ETALONNAGE\_AUTORISES@{ETATS\_ETALONNAGE\_AUTORISES}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{ETATS\_ETALONNAGE\_AUTORISES}{ETATS\_ETALONNAGE\_AUTORISES}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_a2666cf74b10a75dbcd43487c12d5f583} 
+list reception\+\_\+annonce\+\_\+boitier.\+ETATS\+\_\+\+ETALONNAGE\+\_\+\+AUTORISES = \+["{}non\+\_\+verifie"{}, "{}aucun"{}, "{}demande"{}, "{}etalonnage\+\_\+en\+\_\+cours"{}, "{}etalonnage\+\_\+termine"{}, "{}etalonnage\+\_\+erreur"{}]\+}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00038}{38}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__annonce__boitier_ad6c704f9be79f330b355dc9e87848a9d}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!MQTT\_CLIENT\_ID\_ANNONCE@{MQTT\_CLIENT\_ID\_ANNONCE}}
+\index{MQTT\_CLIENT\_ID\_ANNONCE@{MQTT\_CLIENT\_ID\_ANNONCE}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{MQTT\_CLIENT\_ID\_ANNONCE}{MQTT\_CLIENT\_ID\_ANNONCE}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_ad6c704f9be79f330b355dc9e87848a9d} 
+reception\+\_\+annonce\+\_\+boitier.\+MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+ANNONCE = lire\+\_\+env("{}MQTT\+\_\+\+CLIENT\+\_\+\+ID\+\_\+\+ANNONCE"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00034}{34}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__annonce__boitier_aaa8e3a77299d992d03a40163c15e8c4f}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!MQTT\_TOPIC\_ANNONCE@{MQTT\_TOPIC\_ANNONCE}}
+\index{MQTT\_TOPIC\_ANNONCE@{MQTT\_TOPIC\_ANNONCE}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{MQTT\_TOPIC\_ANNONCE}{MQTT\_TOPIC\_ANNONCE}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_aaa8e3a77299d992d03a40163c15e8c4f} 
+reception\+\_\+annonce\+\_\+boitier.\+MQTT\+\_\+\+TOPIC\+\_\+\+ANNONCE = lire\+\_\+env("{}MQTT\+\_\+\+TOPIC\+\_\+\+ANNONCE"{})}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00033}{33}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+
+\Hypertarget{namespacereception__annonce__boitier_a351e537b6645f564e0efb0f8ceee0850}\index{reception\_annonce\_boitier@{reception\_annonce\_boitier}!TAILLE\_MAX\_PAYLOAD@{TAILLE\_MAX\_PAYLOAD}}
+\index{TAILLE\_MAX\_PAYLOAD@{TAILLE\_MAX\_PAYLOAD}!reception\_annonce\_boitier@{reception\_annonce\_boitier}}
+\doxysubsubsection{\texorpdfstring{TAILLE\_MAX\_PAYLOAD}{TAILLE\_MAX\_PAYLOAD}}
+{\footnotesize\ttfamily \label{namespacereception__annonce__boitier_a351e537b6645f564e0efb0f8ceee0850} 
+reception\+\_\+annonce\+\_\+boitier.\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD = lire\+\_\+env\+\_\+int("{}QAI\+\_\+\+TAILLE\+\_\+\+MAX\+\_\+\+PAYLOAD\+\_\+\+ANNONCE"{}, 1)}
+
+
+
+Définition à la ligne \doxymbox{\hyperlink{reception__annonce__boitier_8py_source_l00035}{35}} du fichier \doxymbox{\hyperlink{reception__annonce__boitier_8py_source}{reception\+\_\+annonce\+\_\+boitier.\+py}}.
+

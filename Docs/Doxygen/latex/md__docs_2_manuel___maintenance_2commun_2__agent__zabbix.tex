@@ -1,0 +1,438 @@
+\chapter{Installation et configuration de Zabbix Agent 2 sous Debian 13 (Trixie) }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix}{}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix}\index{Installation et configuration de Zabbix Agent 2 sous Debian 13 (Trixie)@{Installation et configuration de Zabbix Agent 2 sous Debian 13 (Trixie)}}
+\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md289}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md289}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md290}{}\doxysection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md290}
+Cette procédure permet d\textquotesingle{}installer et de configurer Zabbix Agent 2 afin qu\textquotesingle{}un équipement Debian soit supervisé par le serveur Zabbix.
+
+Le serveur Zabbix utilisé est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22}
+
+\end{DoxyCode}
+
+
+Le boîtier supervisé est :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Hostname\ :\ qai-\/dd1644}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md292}{}\doxysection{\texorpdfstring{Installation de l\textquotesingle{}agent}{Installation de l\textquotesingle{}agent}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md292}
+Mettre à jour les dépôts :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+
+\end{DoxyCode}
+
+
+Installer l\textquotesingle{}agent :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ -\/y\ zabbix-\/agent2}
+
+\end{DoxyCode}
+
+
+Vérifier l\textquotesingle{}installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{which\ zabbix\_agent2}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/sbin/zabbix\_agent2}
+
+\end{DoxyCode}
+
+
+Afficher la version :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix\_agent2\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md294}{}\doxysection{\texorpdfstring{Configuration de l\textquotesingle{}agent}{Configuration de l\textquotesingle{}agent}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md294}
+Éditer le fichier de configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nano\ /etc/zabbix/zabbix\_agent2.conf}
+
+\end{DoxyCode}
+
+
+Configurer les paramètres suivants :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Server=192.168.20.22}
+\DoxyCodeLine{ServerActive=192.168.20.22}
+\DoxyCodeLine{Hostname=xxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md295}{}\doxysubsection{\texorpdfstring{Description des paramètres}{Description des paramètres}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md295}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+Server  &Adresse du serveur autorisé à interroger l\textquotesingle{}agent  \\
+Server\+Active  &Adresse du serveur recevant les métriques actives  \\
+Hostname  &Nom de l\textquotesingle{}équipement déclaré dans Zabbix  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md297}{}\doxysection{\texorpdfstring{Activation du service}{Activation du service}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md297}
+Activer le démarrage automatique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ enable\ zabbix-\/agent2}
+
+\end{DoxyCode}
+
+
+Démarrer le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ zabbix-\/agent2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md299}{}\doxysection{\texorpdfstring{Vérification du service}{Vérification du service}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md299}
+Contrôler son état :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ zabbix-\/agent2\ -\/-\/no-\/pager}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+Vérifier le démarrage automatique :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/enabled\ zabbix-\/agent2}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{enabled}
+
+\end{DoxyCode}
+
+
+Vérifier qu\textquotesingle{}il est actif :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ is-\/active\ zabbix-\/agent2}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{active}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md301}{}\doxysection{\texorpdfstring{Vérification de la configuration}{Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md301}
+Afficher les paramètres essentiels :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ -\/E\ "{}\string^(Server|ServerActive|Hostname)"{}\ /etc/zabbix/zabbix\_agent2.conf}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Server=192.168.20.22}
+\DoxyCodeLine{ServerActive=192.168.20.22}
+\DoxyCodeLine{Hostname=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md303}{}\doxysection{\texorpdfstring{Vérification de l\textquotesingle{}écoute réseau}{Vérification de l\textquotesingle{}écoute réseau}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md303}
+L\textquotesingle{}agent doit écouter sur le port TCP 10050.
+
+Contrôle :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tlnp\ |\ grep\ zabbix}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LISTEN\ *:10050}
+
+\end{DoxyCode}
+
+
+Test local :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nc\ -\/zv\ localhost\ 10050}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Connection\ to\ localhost\ 10050\ port\ [tcp/zabbix-\/agent]\ succeeded!}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md305}{}\doxysection{\texorpdfstring{Configuration du pare-\/feu}{Configuration du pare-\/feu}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md305}
+Autoriser uniquement le serveur Zabbix à interroger l\textquotesingle{}agent :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ allow\ from\ 192.168.20.22\ to\ any\ port\ 10050\ proto\ tcp}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{10050/tcp\ ALLOW\ 192.168.20.22}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md307}{}\doxysection{\texorpdfstring{Vérification des métriques}{Vérification des métriques}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md307}
+Tester les clés principales de l\textquotesingle{}agent :\+
+
+Version :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix\_agent2\ -\/t\ agent.version}
+
+\end{DoxyCode}
+
+
+Nom d\textquotesingle{}hôte :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix\_agent2\ -\/t\ system.hostname}
+
+\end{DoxyCode}
+
+
+Temps de fonctionnement :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix\_agent2\ -\/t\ system.uptime}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{agent.version\ [s|7.0.22]}
+\DoxyCodeLine{system.hostname\ [s|xxxxxxxxxxxxxxxxxxxx]}
+\DoxyCodeLine{system.uptime\ [s|16331]}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md309}{}\doxysection{\texorpdfstring{Vérification des journaux}{Vérification des journaux}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md309}
+Afficher les derniers événements :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ zabbix-\/agent2\ -\/n\ 50\ -\/-\/no-\/pager}
+
+\end{DoxyCode}
+
+
+Rechercher les erreurs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ zabbix-\/agent2\ -\/-\/since\ today}
+
+\end{DoxyCode}
+
+
+Le démarrage correct doit afficher :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Starting\ Zabbix\ Agent\ 2}
+\DoxyCodeLine{Zabbix\ Agent2\ hostname:\ [qai-\/dd1644]}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md311}{}\doxysection{\texorpdfstring{Vérification de la communication avec le serveur}{Vérification de la communication avec le serveur}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md311}
+Tester l\textquotesingle{}accès au serveur Zabbix :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ 192.168.20.22}
+
+\end{DoxyCode}
+
+
+Tester le port du serveur Zabbix :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nc\ -\/zv\ 192.168.20.22\ 10051}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Connection\ to\ 192.168.20.22\ 10051\ port\ [tcp/zabbix-\/trapper]\ succeeded!}
+
+\end{DoxyCode}
+
+
+Si le test échoue :\+
+
+
+\begin{DoxyItemize}
+\item vérifier le pare-\/feu du serveur ;
+\item vérifier que le service Zabbix Server est démarré ;
+\item vérifier le routage réseau.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md313}{}\doxysection{\texorpdfstring{Vérification dans l\textquotesingle{}interface Zabbix}{Vérification dans l\textquotesingle{}interface Zabbix}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md313}
+Se connecter à l\textquotesingle{}interface Web.
+
+Accéder à :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Monitoring\ →\ Hosts}
+
+\end{DoxyCode}
+
+
+Vérifier que l\textquotesingle{}hôte :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qai-\/dd1644}
+
+\end{DoxyCode}
+
+
+est présent et affiche :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Availability\ :\ ZBX\ (vert)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md315}{}\doxysection{\texorpdfstring{Contrôle complet}{Contrôle complet}}\label{md__docs_2_manuel___maintenance_2commun_2__agent__zabbix_autotoc_md315}
+Pour effectuer un diagnostic rapide :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{echo\ "{}=====\ VERSION\ ====="{}}
+\DoxyCodeLine{zabbix\_agent2\ -\/-\/version}
+\DoxyCodeLine{}
+\DoxyCodeLine{echo\ "{}=====\ SERVICE\ ====="{}}
+\DoxyCodeLine{systemctl\ status\ zabbix-\/agent2\ -\/-\/no-\/pager}
+\DoxyCodeLine{}
+\DoxyCodeLine{echo\ "{}=====\ CONFIGURATION\ ====="{}}
+\DoxyCodeLine{grep\ -\/E\ "{}\string^(Server|ServerActive|Hostname)"{}\ /etc/zabbix/zabbix\_agent2.conf}
+\DoxyCodeLine{}
+\DoxyCodeLine{echo\ "{}=====\ PORT\ ====="{}}
+\DoxyCodeLine{ss\ -\/tlnp\ |\ grep\ 10050}
+\DoxyCodeLine{}
+\DoxyCodeLine{echo\ "{}=====\ TEST\ AGENT\ ====="{}}
+\DoxyCodeLine{zabbix\_agent2\ -\/t\ agent.version}
+\DoxyCodeLine{}
+\DoxyCodeLine{echo\ "{}=====\ LOGS\ ====="{}}
+\DoxyCodeLine{journalctl\ -\/u\ zabbix-\/agent2\ -\/n\ 20\ -\/-\/no-\/pager}
+
+\end{DoxyCode}
+
+
+Si tous les contrôles sont corrects, le boîtier est correctement supervisé par le serveur Zabbix. 

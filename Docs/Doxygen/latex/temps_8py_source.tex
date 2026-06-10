@@ -1,0 +1,114 @@
+\doxysection{temps.\+py}
+\hypertarget{temps_8py_source}{}\label{temps_8py_source}\index{Code/qai\_common/qai\_common/temps.py@{Code/qai\_common/qai\_common/temps.py}}
+\doxymbox{\hyperlink{temps_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00001}\doxymbox{\hyperlink{namespaceqai__common_1_1temps}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ temps.py}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Fonctions\ communes\ de\ gestion\ du\ temps\ pour\ le\ projet\ QAI.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ module\ centralise\ la\ règle\ d'horodatage\ du\ projet\ :\ les\ dates\ manipulées\ par}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00010}00010\ \textcolor{stringliteral}{les\ scripts\ sont\ produites\ en\ UTC.\ Les\ valeurs\ destinées\ aux\ colonnes\ MariaDB\ de}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00011}00011\ \textcolor{stringliteral}{type\ DATETIME\ sont\ volontairement\ naïves,\ car\ MariaDB\ DATETIME\ ne\ conserve\ pas}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00012}00012\ \textcolor{stringliteral}{l'information\ de\ fuseau\ horaire.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00013}00013\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00014}00014\ \textcolor{stringliteral}{Les\ conversions\ vers\ l'heure\ locale\ doivent\ être\ faites\ uniquement\ au\ niveau\ de}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00015}00015\ \textcolor{stringliteral}{l'affichage,\ par\ exemple\ dans\ Node-\/RED\ ou\ dans\ le\ navigateur\ du\ technicien.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00016}00016\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00018}00018\ \textcolor{keyword}{from}\ datetime\ \textcolor{keyword}{import}\ datetime,\ timezone}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00021}\doxymbox{\hyperlink{namespaceqai__common_1_1temps_a838535fe5dff4075a21ca0481126c1b2}{00021}}\ FORMAT\_MARIADB\ =\ \textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00024}\doxymbox{\hyperlink{namespaceqai__common_1_1temps_a687c5422511d9f5396809658102a2e6c}{00024}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1temps_a687c5422511d9f5396809658102a2e6c}{maintenant\_utc}}()\ -\/>\ datetime:}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00025}00025\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00026}00026\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ la\ date\ et\ l'heure\ courantes\ en\ UTC\ avec\ fuseau.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00027}00027\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00028}00028\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00029}00029\ \textcolor{stringliteral}{\ \ \ \ Cette\ fonction\ sert\ de\ point\ d'entrée\ unique\ pour\ obtenir\ l'heure\ courante}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00030}00030\ \textcolor{stringliteral}{\ \ \ \ du\ projet.\ Elle\ retourne\ un\ objet\ timezone-\/aware\ afin\ de\ conserver}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00031}00031\ \textcolor{stringliteral}{\ \ \ \ explicitement\ l'information\ UTC\ tant\ que\ la\ date\ reste\ manipulée\ en\ Python.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00032}00032\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00033}00033\ \textcolor{stringliteral}{\ \ \ \ @return\ Date\ et\ heure\ courantes\ en\ UTC\ avec\ tzinfo\ UTC.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00034}00034\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00036}00036\ \ \ \ \ \textcolor{keywordflow}{return}\ datetime.now(timezone.utc)}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00039}\doxymbox{\hyperlink{namespaceqai__common_1_1temps_aac725a64c681cc0b713666e5406d95c1}{00039}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1temps_aac725a64c681cc0b713666e5406d95c1}{maintenant\_utc\_naif}}()\ -\/>\ datetime:}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00040}00040\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00041}00041\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ la\ date\ et\ l'heure\ courantes\ en\ UTC\ sans\ fuseau.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00042}00042\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00043}00043\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00044}00044\ \textcolor{stringliteral}{\ \ \ \ Les\ champs\ MariaDB\ DATETIME\ ne\ stockent\ pas\ le\ fuseau\ horaire.\ Cette\ fonction}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00045}00045\ \textcolor{stringliteral}{\ \ \ \ fournit\ donc\ une\ date\ UTC\ naïve,\ cohérente\ avec\ les\ valeurs\ relues\ depuis\ la}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00046}00046\ \textcolor{stringliteral}{\ \ \ \ base\ et\ utilisable\ pour\ les\ comparaisons\ avec\ les\ dates\ issues\ de\ MariaDB.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00047}00047\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00048}00048\ \textcolor{stringliteral}{\ \ \ \ @return\ Date\ et\ heure\ courantes\ en\ UTC\ sans\ tzinfo.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00049}00049\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00051}00051\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespaceqai__common_1_1temps_a687c5422511d9f5396809658102a2e6c}{maintenant\_utc}}().replace(tzinfo=\textcolor{keywordtype}{None})}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00054}\doxymbox{\hyperlink{namespaceqai__common_1_1temps_ab3a95761038a3238425dcd4952e284fa}{00054}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1temps_ab3a95761038a3238425dcd4952e284fa}{horodatage\_utc\_iso}}()\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00055}00055\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00056}00056\ \textcolor{stringliteral}{\ \ \ \ @brief\ Génère\ un\ horodatage\ UTC\ ISO\ 8601.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00057}00057\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00058}00058\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00059}00059\ \textcolor{stringliteral}{\ \ \ \ Le\ format\ ISO\ 8601\ est\ utilisé\ pour\ les\ messages\ MQTT\ afin\ d'indiquer}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00060}00060\ \textcolor{stringliteral}{\ \ \ \ clairement\ que\ l'horodatage\ transporté\ est\ en\ UTC.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00061}00061\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00062}00062\ \textcolor{stringliteral}{\ \ \ \ @return\ Horodatage\ UTC\ ISO\ 8601\ avec\ suffixe\ +00:00.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00063}00063\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00065}00065\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespaceqai__common_1_1temps_a687c5422511d9f5396809658102a2e6c}{maintenant\_utc}}().isoformat()}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00068}\doxymbox{\hyperlink{namespaceqai__common_1_1temps_a7835cd32c77f82b3082c4322145ec1ec}{00068}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1temps_a7835cd32c77f82b3082c4322145ec1ec}{horodatage\_utc\_mariadb}}()\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00069}00069\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00070}00070\ \textcolor{stringliteral}{\ \ \ \ @brief\ Génère\ un\ horodatage\ UTC\ compatible\ MariaDB\ DATETIME.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00071}00071\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00072}00072\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00073}00073\ \textcolor{stringliteral}{\ \ \ \ La\ valeur\ retournée\ ne\ contient\ pas\ de\ fuseau\ horaire,\ mais\ elle\ représente}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00074}00074\ \textcolor{stringliteral}{\ \ \ \ bien\ une\ date\ UTC\ selon\ la\ convention\ du\ projet.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00075}00075\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00076}00076\ \textcolor{stringliteral}{\ \ \ \ @return\ Horodatage\ au\ format\ YYYY-\/MM-\/DD\ HH:MM:SS.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00077}00077\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00079}00079\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespaceqai__common_1_1temps_a687c5422511d9f5396809658102a2e6c}{maintenant\_utc}}().strftime(FORMAT\_MARIADB)}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00082}\doxymbox{\hyperlink{namespaceqai__common_1_1temps_a78c86676e1d897141009165ea94bd06d}{00082}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1temps_a78c86676e1d897141009165ea94bd06d}{convertir\_timestamp\_mqtt\_mariadb}}(valeur)\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00083}00083\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00084}00084\ \textcolor{stringliteral}{\ \ \ \ @brief\ Convertit\ un\ timestamp\ MQTT\ en\ date\ UTC\ compatible\ MariaDB.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00085}00085\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00086}00086\ \textcolor{stringliteral}{\ \ \ \ @details}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00087}00087\ \textcolor{stringliteral}{\ \ \ \ Les\ boîtiers\ publient\ normalement\ un\ timestamp\ ISO\ 8601\ UTC.\ La\ fonction}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00088}00088\ \textcolor{stringliteral}{\ \ \ \ accepte\ aussi\ les\ valeurs\ terminées\ par\ Z.\ Si\ le\ timestamp\ est\ absent,}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00089}00089\ \textcolor{stringliteral}{\ \ \ \ naïf\ ou\ invalide,\ la\ fonction\ applique\ les\ règles\ suivantes\ :}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00090}00090\ \textcolor{stringliteral}{\ \ \ \ -\/\ une\ date\ naïve\ reçue\ est\ considérée\ comme\ déjà\ exprimée\ en\ UTC\ ;}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00091}00091\ \textcolor{stringliteral}{\ \ \ \ -\/\ une\ date\ avec\ fuseau\ est\ convertie\ en\ UTC\ ;}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00092}00092\ \textcolor{stringliteral}{\ \ \ \ -\/\ une\ valeur\ absente\ ou\ invalide\ est\ remplacée\ par\ l'heure\ UTC\ de\ réception.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00093}00093\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00094}00094\ \textcolor{stringliteral}{\ \ \ \ @param\ valeur\ Timestamp\ reçu\ dans\ un\ payload\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00095}00095\ \textcolor{stringliteral}{\ \ \ \ @return\ Date\ UTC\ au\ format\ YYYY-\/MM-\/DD\ HH:MM:SS\ pour\ MariaDB\ DATETIME.}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00096}00096\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00097}00097\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00098}00098\ \ \ \ \ \textcolor{keywordflow}{if}\ valeur:}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00100}00100\ \ \ \ \ \ \ \ \ \ \ \ \ texte\ =\ str(valeur).strip().replace(\textcolor{stringliteral}{"{}Z"{}},\ \textcolor{stringliteral}{"{}+00:00"{}})}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ date\ =\ datetime.fromisoformat(texte)}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00102}00102\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ date.tzinfo\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ date\ =\ date.replace(tzinfo=timezone.utc)}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ date.astimezone(timezone.utc).strftime(FORMAT\_MARIADB)}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00105}00105\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ ValueError:}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[AVERTISSEMENT]\ Timestamp\ MQTT\ invalide\ ignoré\ :\ \{valeur\}"{}})}
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{temps_8py_source_l00108}00108\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespaceqai__common_1_1temps_a7835cd32c77f82b3082c4322145ec1ec}{horodatage\_utc\_mariadb}}()}
+
+\end{DoxyCode}

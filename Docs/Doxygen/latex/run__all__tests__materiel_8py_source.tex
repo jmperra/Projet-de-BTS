@@ -1,0 +1,150 @@
+\doxysection{run\+\_\+all\+\_\+tests\+\_\+materiel.\+py}
+\hypertarget{run__all__tests__materiel_8py_source}{}\label{run__all__tests__materiel_8py_source}\index{Code/qai/scripts/testsunitaires/run\_all\_tests\_materiel.py@{Code/qai/scripts/testsunitaires/run\_all\_tests\_materiel.py}}
+\doxymbox{\hyperlink{run__all__tests__materiel_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00001}\doxymbox{\hyperlink{namespacerun__all__tests__materiel}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ run\_all\_tests\_materiel.py}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Lance\ tous\ les\ tests\ matériels\ du\ boîtier\ QAI.}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00009}00009\ \textcolor{stringliteral}{Chaque\ test\ est\ exécuté\ séparément.\ La\ sortie\ standard\ et\ les\ erreurs\ sont}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00010}00010\ \textcolor{stringliteral}{enregistrées\ dans\ un\ fichier\ individuel\ dans\ le\ dossier\ resultats\_tests.}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00011}00011\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00012}00012\ \textcolor{stringliteral}{Attention\ :\ ce\ script\ lance\ de\ vrais\ tests\ matériels.\ Il\ faut\ arrêter\ le\ service}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00013}00013\ \textcolor{stringliteral}{principal\ QAI\ avant\ exécution.}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00014}00014\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00016}00016\ \textcolor{keyword}{import}\ subprocess}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00017}00017\ \textcolor{keyword}{from}\ datetime\ \textcolor{keyword}{import}\ datetime}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00018}00018\ \textcolor{keyword}{from}\ pathlib\ \textcolor{keyword}{import}\ Path}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00021}\doxymbox{\hyperlink{namespacerun__all__tests__materiel_a77a8fc183f39334e0072a40c90e1ffff}{00021}}\ REPERTOIRE\_TESTS\ =\ Path(\_\_file\_\_).resolve().parent}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00022}\doxymbox{\hyperlink{namespacerun__all__tests__materiel_ac02939563d6e69e2722c36b2aa7582cb}{00022}}\ REPERTOIRE\_RESULTATS\ =\ REPERTOIRE\_TESTS\ /\ \textcolor{stringliteral}{"{}resultats\_tests"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00024}\doxymbox{\hyperlink{namespacerun__all__tests__materiel_a1257da5006c35e07b97f28e5460e6200}{00024}}\ TESTS\ =\ [}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00025}00025\ \ \ \ \ \textcolor{stringliteral}{"{}test\_afficheurLED\_materiel.py"{}},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00026}00026\ \ \ \ \ \textcolor{stringliteral}{"{}test\_capteurSGP30\_materiel.py"{}},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00027}00027\ \ \ \ \ \textcolor{stringliteral}{"{}test\_carteReseau\_materiel.py"{}},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00028}00028\ \ \ \ \ \textcolor{stringliteral}{"{}test\_configuration\_materiel.py"{}},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00029}00029\ \ \ \ \ \textcolor{stringliteral}{"{}test\_etat\_materiel.py"{}},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00030}00030\ \ \ \ \ \textcolor{stringliteral}{"{}test\_etalonnage\_service\_materiel.py"{}},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00031}00031\ \ \ \ \ \textcolor{stringliteral}{"{}test\_mesure\_service\_materiel.py"{}},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00032}00032\ \ \ \ \ \textcolor{stringliteral}{"{}test\_mqtt\_service\_materiel.py"{}},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00033}00033\ \ \ \ \ \textcolor{stringliteral}{"{}test\_main\_integration\_materiel.py"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00034}00034\ ]}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00037}\doxymbox{\hyperlink{namespacerun__all__tests__materiel_aa170a58f81dbca1b62933dca34dfb46b}{00037}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacerun__all__tests__materiel_aa170a58f81dbca1b62933dca34dfb46b}{horodatage}}()\ -\/>\ str:}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00038}00038\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00039}00039\ \textcolor{stringliteral}{\ \ \ \ @brief\ Retourne\ un\ horodatage\ compatible\ avec\ un\ nom\ de\ fichier.}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00040}00040\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00041}00041\ \textcolor{stringliteral}{\ \ \ \ @return\ Horodatage\ au\ format\ AAAAMMJJ\_HHMMSS.}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00042}00042\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00044}00044\ \ \ \ \ \textcolor{keywordflow}{return}\ datetime.now().strftime(\textcolor{stringliteral}{"{}\%Y\%m\%d\_\%H\%M\%S"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00047}\doxymbox{\hyperlink{namespacerun__all__tests__materiel_aa21c2d3d5d26aefd54d5909f1dbeb489}{00047}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacerun__all__tests__materiel_aa21c2d3d5d26aefd54d5909f1dbeb489}{lancer\_test}}(nom\_test:\ str)\ -\/>\ dict:}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00048}00048\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00049}00049\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ un\ test\ matériel\ et\ enregistre\ son\ résultat.}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00050}00050\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00051}00051\ \textcolor{stringliteral}{\ \ \ \ @param\ nom\_test\ Nom\ du\ fichier\ Python\ de\ test.}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00052}00052\ \textcolor{stringliteral}{\ \ \ \ @return\ Dictionnaire\ contenant\ le\ nom\ du\ test,\ le\ code\ retour\ et\ le\ fichier\ résultat.}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00053}00053\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00055}00055\ \ \ \ \ chemin\_test\ =\ REPERTOIRE\_TESTS\ /\ nom\_test}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00056}00056\ \ \ \ \ fichier\_resultat\ =\ REPERTOIRE\_RESULTATS\ /\ f\textcolor{stringliteral}{"{}\{chemin\_test.stem\}\_\{horodatage()\}.log"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00058}00058\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00059}00059\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[TEST]\ \{nom\_test\}"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00060}00060\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[RESULTAT]\ \{fichier\_resultat\}"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00061}00061\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00063}00063\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ chemin\_test.exists():}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ message\ =\ f\textcolor{stringliteral}{"{}[ERREUR]\ Fichier\ de\ test\ introuvable\ :\ \{chemin\_test\}\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ fichier\_resultat.write\_text(message,\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ print(message)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00067}00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{\textcolor{stringliteral}{"{}test"{}}:\ nom\_test,\ \textcolor{stringliteral}{"{}code"{}}:\ 127,\ \textcolor{stringliteral}{"{}fichier"{}}:\ fichier\_resultat\}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00069}00069\ \ \ \ \ debut\ =\ datetime.now()}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00071}00071\ \ \ \ \ processus\ =\ subprocess.run(}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ [\textcolor{stringliteral}{"{}python"{}},\ str(chemin\_test)],}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ cwd=REPERTOIRE\_TESTS.parent,}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ capture\_output=\textcolor{keyword}{True},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ text=\textcolor{keyword}{True},}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ check=\textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00077}00077\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00079}00079\ \ \ \ \ fin\ =\ datetime.now()}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00081}00081\ \ \ \ \ contenu\ =\ []}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00082}00082\ \ \ \ \ contenu.append(f\textcolor{stringliteral}{"{}TEST=\{nom\_test\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00083}00083\ \ \ \ \ contenu.append(f\textcolor{stringliteral}{"{}DEBUT=\{debut.isoformat(timespec='seconds')\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00084}00084\ \ \ \ \ contenu.append(f\textcolor{stringliteral}{"{}FIN=\{fin.isoformat(timespec='seconds')\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00085}00085\ \ \ \ \ contenu.append(f\textcolor{stringliteral}{"{}CODE\_RETOUR=\{processus.returncode\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00086}00086\ \ \ \ \ contenu.append(\textcolor{stringliteral}{"{}\(\backslash\)n=====\ STDOUT\ =====\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00087}00087\ \ \ \ \ contenu.append(processus.stdout)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00088}00088\ \ \ \ \ contenu.append(\textcolor{stringliteral}{"{}\(\backslash\)n=====\ STDERR\ =====\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00089}00089\ \ \ \ \ contenu.append(processus.stderr)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00091}00091\ \ \ \ \ fichier\_resultat.write\_text(\textcolor{stringliteral}{"{}"{}}.join(contenu),\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00093}00093\ \ \ \ \ \textcolor{keywordflow}{if}\ processus.returncode\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[OK]\ \{nom\_test\}"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00095}00095\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[ECHEC]\ \{nom\_test\}\ |\ code=\{processus.returncode\}"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00097}00097\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00098}00098\ \ \ \ \ \textcolor{keywordflow}{return}\ \{\textcolor{stringliteral}{"{}test"{}}:\ nom\_test,\ \textcolor{stringliteral}{"{}code"{}}:\ processus.returncode,\ \textcolor{stringliteral}{"{}fichier"{}}:\ fichier\_resultat\}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00101}\doxymbox{\hyperlink{namespacerun__all__tests__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{00101}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespacerun__all__tests__materiel_a7ef7e0ba4dbb24a9678021d2cf41cfc6}{main}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00102}00102\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00103}00103\ \textcolor{stringliteral}{\ \ \ \ @brief\ Lance\ tous\ les\ tests\ et\ écrit\ un\ résumé\ global.}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00104}00104\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00106}00106\ \ \ \ \ REPERTOIRE\_RESULTATS.mkdir(parents=\textcolor{keyword}{True},\ exist\_ok=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00108}00108\ \ \ \ \ print(\textcolor{stringliteral}{"{}[DEMARRAGE]\ Lancement\ de\ tous\ les\ tests\ matériels\ QAI"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00109}00109\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[DOSSIER\ TESTS]\ \{REPERTOIRE\_TESTS\}"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00110}00110\ \ \ \ \ print(f\textcolor{stringliteral}{"{}[DOSSIER\ RESULTATS]\ \{REPERTOIRE\_RESULTATS\}"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00111}00111\ \ \ \ \ print(\textcolor{stringliteral}{"{}[INFO]\ Arrêter\ le\ service\ principal\ QAI\ avant\ de\ lancer\ ces\ tests."{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00112}00112\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00113}00113\ \ \ \ \ resultats\ =\ []}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00115}00115\ \ \ \ \ \textcolor{keywordflow}{for}\ nom\_test\ \textcolor{keywordflow}{in}\ TESTS:}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00116}00116\ \ \ \ \ \ \ \ \ resultat\ =\ \doxymbox{\hyperlink{namespacerun__all__tests__materiel_aa21c2d3d5d26aefd54d5909f1dbeb489}{lancer\_test}}(nom\_test)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ resultats.append(resultat)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00119}00119\ \ \ \ \ fichier\_resume\ =\ REPERTOIRE\_RESULTATS\ /\ f\textcolor{stringliteral}{"{}resume\_tests\_\{horodatage()\}.txt"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00121}00121\ \ \ \ \ lignes\ =\ []}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00122}00122\ \ \ \ \ lignes.append(\textcolor{stringliteral}{"{}RESUME\ TESTS\ MATERIELS\ QAI\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00123}00123\ \ \ \ \ lignes.append(\textcolor{stringliteral}{"{}="{}}\ *\ 80\ +\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00125}00125\ \ \ \ \ \textcolor{keywordflow}{for}\ resultat\ \textcolor{keywordflow}{in}\ resultats:}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ statut\ =\ \textcolor{stringliteral}{"{}OK"{}}\ \textcolor{keywordflow}{if}\ resultat[\textcolor{stringliteral}{"{}code"{}}]\ ==\ 0\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{"{}ECHEC"{}}}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00127}00127\ \ \ \ \ \ \ \ \ lignes.append(f\textcolor{stringliteral}{"{}\{statut\}\ |\ code=\{resultat['code']\}\ |\ \{resultat['test']\}\ |\ \{resultat['fichier']\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00128}00128\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00129}00129\ \ \ \ \ fichier\_resume.write\_text(\textcolor{stringliteral}{"{}"{}}.join(lignes),\ encoding=\textcolor{stringliteral}{"{}utf-\/8"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00130}00130\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00131}00131\ \ \ \ \ print()}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00132}00132\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00133}00133\ \ \ \ \ print(\textcolor{stringliteral}{"{}[RESUME]"{}})}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00134}00134\ \ \ \ \ print(fichier\_resume.read\_text(encoding=\textcolor{stringliteral}{"{}utf-\/8"{}}))}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00135}00135\ \ \ \ \ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00136}00136\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00137}00137\ \ \ \ \ nb\_echecs\ =\ sum(1\ \textcolor{keywordflow}{for}\ resultat\ \textcolor{keywordflow}{in}\ resultats\ \textcolor{keywordflow}{if}\ resultat[\textcolor{stringliteral}{"{}code"{}}]\ !=\ 0)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00138}00138\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00139}00139\ \ \ \ \ \textcolor{keywordflow}{if}\ nb\_echecs\ >\ 0:}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00140}00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ SystemExit(1)}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00143}00143\ \textcolor{keywordflow}{if}\ \_\_name\_\_\ ==\ \textcolor{stringliteral}{"{}\_\_main\_\_"{}}:}
+\DoxyCodeLine{\Hypertarget{run__all__tests__materiel_8py_source_l00144}00144\ \ \ \ \ \doxymbox{\hyperlink{namespacemain}{main}}()}
+
+\end{DoxyCode}

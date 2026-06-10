@@ -1,0 +1,448 @@
+\chapter{Fiche configuration et durcissement du noyau Linux avec Sysctl }
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl}{}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl}\index{Fiche configuration et durcissement du noyau Linux avec Sysctl@{Fiche configuration et durcissement du noyau Linux avec Sysctl}}
+\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1393}%
+\Hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1393}%
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1394}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1394}
+Le noyau Linux propose de nombreux paramètres de sécurité configurables à l\textquotesingle{}aide du mécanisme {\bfseries{Sysctl}}. Ces paramètres permettent notamment de renforcer la protection réseau, de limiter certaines attaques locales et d\textquotesingle{}améliorer le durcissement général du système.
+
+Dans le cadre du projet QAI, un fichier de configuration spécifique a été mis en place afin d\textquotesingle{}appliquer automatiquement plusieurs mesures de sécurité au démarrage du Raspberry Pi.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1396}{}\doxysection{\texorpdfstring{1. Principe de fonctionnement}{1. Principe de fonctionnement}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1396}
+Sysctl permet de modifier des paramètres du noyau Linux sans avoir à recompiler le système.
+
+Les paramètres sont accessibles dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/proc/sys/}
+
+\end{DoxyCode}
+
+
+Ils peuvent être consultés avec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ <paramètre>}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ net.ipv4.tcp\_syncookies}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1398}{}\doxysection{\texorpdfstring{2. Fichier de configuration}{2. Fichier de configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1398}
+La configuration de durcissement est stockée dans :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/sysctl.d/99-\/rpi-\/e6-\/hardening.conf}
+
+\end{DoxyCode}
+
+
+Les paramètres sont automatiquement chargés lors du démarrage du système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1400}{}\doxysection{\texorpdfstring{3. Protection contre l\textquotesingle{}usurpation d\textquotesingle{}adresse IP}{3. Protection contre l\textquotesingle{}usurpation d\textquotesingle{}adresse IP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1400}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1401}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1401}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.rp\_filter\ =\ 1}
+\DoxyCodeLine{net.ipv4.conf.default.rp\_filter\ =\ 1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1402}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1402}
+Le filtrage inverse des routes ({\itshape Reverse Path Filtering}) permet de détecter les paquets dont l\textquotesingle{}adresse source est incohérente avec la table de routage.
+
+Cette mesure limite certaines attaques de type :\+
+
+
+\begin{DoxyItemize}
+\item IP Spoofing ;
+\item usurpation d\textquotesingle{}identité réseau.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1404}{}\doxysection{\texorpdfstring{4. Désactivation des redirections ICMP}{4. Désactivation des redirections ICMP}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1404}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1405}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1405}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_redirects\ =\ 0}
+\DoxyCodeLine{}
+\DoxyCodeLine{net.ipv4.conf.all.send\_redirects\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.default.send\_redirects\ =\ 0}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1406}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1406}
+Les redirections ICMP permettent à un routeur de modifier dynamiquement les routes d\textquotesingle{}un hôte.
+
+Sur un serveur, cette fonctionnalité n\textquotesingle{}est pas nécessaire.
+
+Sa désactivation réduit les risques :\+
+
+
+\begin{DoxyItemize}
+\item de détournement de trafic ;
+\item de manipulation des routes réseau.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1408}{}\doxysection{\texorpdfstring{5. Désactivation du source routing}{5. Désactivation du source routing}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1408}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1409}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1409}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv4.conf.default.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.all.accept\_source\_route\ =\ 0}
+\DoxyCodeLine{net.ipv6.conf.default.accept\_source\_route\ =\ 0}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1410}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1410}
+Le source routing permet à l\textquotesingle{}émetteur d\textquotesingle{}un paquet de spécifier le chemin réseau à emprunter.
+
+Cette fonctionnalité est rarement utilisée et peut faciliter certaines attaques réseau.
+
+Elle est donc désactivée.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1412}{}\doxysection{\texorpdfstring{6. Détection des paquets suspects}{6. Détection des paquets suspects}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1412}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1413}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1413}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.conf.all.log\_martians\ =\ 1}
+\DoxyCodeLine{net.ipv4.conf.default.log\_martians\ =\ 1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1414}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1414}
+Les paquets dits {\itshape Martians} possèdent des adresses IP invalides ou incohérentes.
+
+Le système journalise leur réception afin de faciliter la détection :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}erreurs réseau ;
+\item d\textquotesingle{}activités suspectes ;
+\item de tentatives d\textquotesingle{}attaque.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1416}{}\doxysection{\texorpdfstring{7. Protection contre les attaques SYN Flood}{7. Protection contre les attaques SYN Flood}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1416}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1417}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1417}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.tcp\_syncookies\ =\ 1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1418}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1418}
+Les SYN Cookies permettent de limiter les attaques de type :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SYN\ Flood}
+
+\end{DoxyCode}
+
+
+Cette protection réduit le risque de saturation des connexions TCP.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1420}{}\doxysection{\texorpdfstring{8. Durcissement mémoire}{8. Durcissement mémoire}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1420}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1421}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1421}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.randomize\_va\_space\ =\ 2}
+\DoxyCodeLine{kernel.kptr\_restrict\ =\ 2}
+\DoxyCodeLine{kernel.dmesg\_restrict\ =\ 1}
+\DoxyCodeLine{kernel.yama.ptrace\_scope\ =\ 1}
+\DoxyCodeLine{kernel.sysrq\ =\ 0}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1422}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1422}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1423}{}\doxysubsubsection{\texorpdfstring{ASLR}{ASLR}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1423}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.randomize\_va\_space\ =\ 2}
+
+\end{DoxyCode}
+
+
+Active l\textquotesingle{}Address Space Layout Randomization.
+
+Les zones mémoire des programmes sont placées aléatoirement afin de compliquer certaines attaques mémoire.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1425}{}\doxysubsubsection{\texorpdfstring{Protection des adresses du noyau}{Protection des adresses du noyau}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1425}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.kptr\_restrict\ =\ 2}
+
+\end{DoxyCode}
+
+
+Masque les adresses mémoire du noyau dans les journaux système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1427}{}\doxysubsubsection{\texorpdfstring{Restriction de dmesg}{Restriction de dmesg}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1427}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.dmesg\_restrict\ =\ 1}
+
+\end{DoxyCode}
+
+
+Empêche les utilisateurs non privilégiés de consulter les messages du noyau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1429}{}\doxysubsubsection{\texorpdfstring{Restriction ptrace}{Restriction ptrace}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1429}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.yama.ptrace\_scope\ =\ 1}
+
+\end{DoxyCode}
+
+
+Empêche un processus d\textquotesingle{}observer ou de manipuler arbitrairement un autre processus.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1431}{}\doxysubsubsection{\texorpdfstring{Désactivation des fonctions Sys\+Rq}{Désactivation des fonctions Sys\+Rq}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1431}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.sysrq\ =\ 0}
+
+\end{DoxyCode}
+
+
+Désactive les commandes d\textquotesingle{}administration d\textquotesingle{}urgence du noyau accessibles par combinaison de touches.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1433}{}\doxysection{\texorpdfstring{9. Durcissement BPF}{9. Durcissement BPF}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1433}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1434}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1434}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.unprivileged\_bpf\_disabled\ =\ 1}
+\DoxyCodeLine{net.core.bpf\_jit\_harden\ =\ 2}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1435}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1435}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1436}{}\doxysubsubsection{\texorpdfstring{Désactivation du BPF non privilégié}{Désactivation du BPF non privilégié}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1436}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.unprivileged\_bpf\_disabled\ =\ 1}
+
+\end{DoxyCode}
+
+
+Empêche les utilisateurs non administrateurs d\textquotesingle{}utiliser e\+BPF.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1438}{}\doxysubsubsection{\texorpdfstring{Durcissement du compilateur JIT BPF}{Durcissement du compilateur JIT BPF}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1438}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.core.bpf\_jit\_harden\ =\ 2}
+
+\end{DoxyCode}
+
+
+Active le niveau maximal de protection du compilateur JIT BPF.
+
+Cette mesure limite certaines techniques d\textquotesingle{}exploitation du noyau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1440}{}\doxysection{\texorpdfstring{10. Protection des liens symboliques et hardlinks}{10. Protection des liens symboliques et hardlinks}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1440}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1441}{}\doxysubsection{\texorpdfstring{Configuration}{Configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1441}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{fs.protected\_hardlinks\ =\ 1}
+\DoxyCodeLine{fs.protected\_symlinks\ =\ 1}
+\DoxyCodeLine{fs.protected\_fifos\ =\ 2}
+\DoxyCodeLine{fs.protected\_regular\ =\ 2}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1442}{}\doxysubsection{\texorpdfstring{Explication}{Explication}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1442}
+Ces protections limitent les attaques utilisant :\+
+
+
+\begin{DoxyItemize}
+\item les liens symboliques ;
+\item les hardlinks ;
+\item les fichiers FIFO ;
+\item les fichiers spéciaux.
+\end{DoxyItemize}
+
+Elles renforcent l\textquotesingle{}isolation entre les utilisateurs du système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1444}{}\doxysection{\texorpdfstring{11. Paramètres volontairement non activés}{11. Paramètres volontairement non activés}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1444}
+Certaines protections ont été étudiées mais non appliquées afin de conserver la compatibilité du système.\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1445}{}\doxysubsection{\texorpdfstring{Désactivation définitive du chargement de modules}{Désactivation définitive du chargement de modules}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1445}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.modules\_disabled\ =\ 1}
+
+\end{DoxyCode}
+
+
+Non activé.
+
+Cette option empêcherait définitivement le chargement de nouveaux modules du noyau après le démarrage.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1447}{}\doxysubsection{\texorpdfstring{Désactivation du chargement automatique des line disciplines}{Désactivation du chargement automatique des line disciplines}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1447}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{dev.tty.ldisc\_autoload\ =\ 0}
+
+\end{DoxyCode}
+
+
+Non activé afin d\textquotesingle{}éviter certains problèmes de compatibilité.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1449}{}\doxysubsection{\texorpdfstring{Activation du routage IPv4}{Activation du routage IPv4}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1449}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{net.ipv4.ip\_forward\ =\ 1}
+
+\end{DoxyCode}
+
+
+Non configuré dans le fichier Sysctl.
+
+Cette option pourrait être activée ultérieurement si le Raspberry Pi devait servir de routeur ou de passerelle NAT.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1451}{}\doxysection{\texorpdfstring{12. Vérification de la configuration}{12. Vérification de la configuration}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1451}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1452}{}\doxysubsection{\texorpdfstring{Affichage des paramètres actifs}{Affichage des paramètres actifs}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1452}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ -\/-\/system}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1454}{}\doxysubsection{\texorpdfstring{Vérification d\textquotesingle{}un paramètre}{Vérification d\textquotesingle{}un paramètre}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1454}
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ kernel.randomize\_va\_space}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{kernel.randomize\_va\_space\ =\ 2}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1456}{}\doxysubsection{\texorpdfstring{Vérification complète}{Vérification complète}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1456}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.conf.all.rp\_filter\ \(\backslash\)}
+\DoxyCodeLine{net.ipv4.tcp\_syncookies\ \(\backslash\)}
+\DoxyCodeLine{kernel.randomize\_va\_space\ \(\backslash\)}
+\DoxyCodeLine{kernel.kptr\_restrict\ \(\backslash\)}
+\DoxyCodeLine{kernel.dmesg\_restrict\ \(\backslash\)}
+\DoxyCodeLine{kernel.yama.ptrace\_scope}
+
+\end{DoxyCode}
+
+
+Cette commande permet de confirmer l\textquotesingle{}application des paramètres de durcissement.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1458}{}\doxysection{\texorpdfstring{Intérêt pour la sécurité}{Intérêt pour la sécurité}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1458}
+Les paramètres Sysctl appliqués permettent :\+
+
+
+\begin{DoxyItemize}
+\item de limiter les attaques réseau ;
+\item de réduire les risques d\textquotesingle{}usurpation IP ;
+\item de renforcer la protection mémoire ;
+\item de protéger les informations du noyau ;
+\item de limiter certaines attaques locales ;
+\item de renforcer l\textquotesingle{}isolation entre utilisateurs ;
+\item de durcir le comportement général du système Linux.
+\end{DoxyItemize}
+
+Ces mesures complètent les autres mécanismes de sécurité du projet QAI :\+
+
+
+\begin{DoxyItemize}
+\item SSH durci ;
+\item UFW ;
+\item Fail2ban ;
+\item Auditd ;
+\item Unattended-\/\+Upgrades.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1460}{}\doxysection{\texorpdfstring{Récapitulatif}{Récapitulatif}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1460}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1461}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1461}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/sysctl.d/98-\/rpi.conf}
+\DoxyCodeLine{/etc/sysctl.d/99-\/rpi-\/e6-\/hardening.conf}
+\DoxyCodeLine{/proc/sys/}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1462}{}\doxysubsection{\texorpdfstring{Commandes utiles}{Commandes utiles}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1462}
+Afficher un paramètre :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ <paramètre>}
+
+\end{DoxyCode}
+
+
+Afficher tous les paramètres :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ -\/a}
+
+\end{DoxyCode}
+
+
+Recharger la configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ -\/-\/system}
+
+\end{DoxyCode}
+
+
+Vérifier les paramètres appliqués :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sysctl\ kernel.randomize\_va\_space}
+\DoxyCodeLine{sysctl\ kernel.kptr\_restrict}
+\DoxyCodeLine{sysctl\ net.ipv4.tcp\_syncookies}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1464}{}\doxysection{\texorpdfstring{Conclusion}{Conclusion}}\label{md__docs_2_manuel___maintenance_2qai_2__qai__sysctl_autotoc_md1464}
+Le durcissement Sysctl mis en œuvre sur le Raspberry Pi QAI permet de renforcer la sécurité du noyau Linux et du réseau sans impacter le fonctionnement normal du système. Les protections appliquées réduisent la surface d\textquotesingle{}attaque et complètent les autres mécanismes de sécurité déployés sur le serveur. 

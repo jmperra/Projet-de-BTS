@@ -1,0 +1,657 @@
+\chapter{Fiche technique – Réplication Maria\+DB sécurisée par TLS }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb}\index{Fiche technique – Réplication MariaDB sécurisée par TLS@{Fiche technique – Réplication MariaDB sécurisée par TLS}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2061}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2061}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2062}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2062}
+Dans le cadre du projet QAI, une architecture de réplication Maria\+DB a été mise en place afin d\textquotesingle{}assurer la redondance des données de la base {\ttfamily qai\+\_\+db}.
+
+L\textquotesingle{}infrastructure est composée de trois serveurs :\+
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Serveur  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Adresse IP  \\
+vmmonitoring  &Maître Maria\+DB  &192.\+168.\+71.\+10  \\
+vmreplication  &Esclave Maria\+DB via tunnel SSH  &127.\+0.\+0.\+1:\+13306  \\
+vm\+Home  &Esclave Maria\+DB via tunnel IPsec  &192.\+168.\+20.\+22  \\
+\end{DoxyTable}
+
+
+L\textquotesingle{}ensemble des communications de réplication est protégé par TLS afin de garantir la confidentialité des échanges.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2064}{}\doxysection{\texorpdfstring{2. Architecture}{2. Architecture}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2064}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ \ vmmonitoring\ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ \ MariaDB\ Master\ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ \ 192.168.71.10\ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ |\ TLS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ TLS}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ v\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v}
+\DoxyCodeLine{}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+\ \ \ \ \ \ \ \ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+\DoxyCodeLine{|\ vmreplication\ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ vmHome\ \ \ \ \ \ \ \ \ \ \ |}
+\DoxyCodeLine{|\ Slave\ MariaDB\ \ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ Slave\ MariaDB\ \ \ \ |}
+\DoxyCodeLine{|\ via\ tunnel\ SSH\ \ \ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ |\ via\ tunnel\ IPsec\ |}
+\DoxyCodeLine{+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+\ \ \ \ \ \ \ \ \ \ \ \ \ \ +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/+}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2066}{}\doxysection{\texorpdfstring{2.\+1 Installation de Maria\+DB}{2.\+1 Installation de Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2066}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2067}{}\doxysubsection{\texorpdfstring{Système d\textquotesingle{}exploitation}{Système d\textquotesingle{}exploitation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2067}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Distribution  &Debian GNU/\+\+Linux 13 (Trixie)  \\
+Architecture  &amd64  \\
+Version Maria\+DB  &11.\+8.\+6  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2068}{}\doxysubsection{\texorpdfstring{Dépôts utilisés}{Dépôts utilisés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2068}
+Maria\+DB est installée depuis les dépôts officiels Debian.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{deb\ http://ftp.fr.debian.org/debian/\ trixie\ main\ non-\/free-\/firmware}
+\DoxyCodeLine{deb\ http://security.debian.org/debian-\/security\ trixie-\/security\ main\ non-\/free-\/firmware}
+\DoxyCodeLine{deb\ http://ftp.fr.debian.org/debian/\ trixie-\/updates\ main\ non-\/free-\/firmware}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ policy\ mariadb-\/server}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Installé\ :\ 1:11.8.6-\/0+deb13u1}
+\DoxyCodeLine{Candidat\ :\ 1:11.8.6-\/0+deb13u1}
+
+\end{DoxyCode}
+
+
+Installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ update}
+\DoxyCodeLine{apt\ install\ mariadb-\/server\ mariadb-\/client}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb\ -\/-\/version}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2070}{}\doxysection{\texorpdfstring{3. Configuration du serveur maître}{3. Configuration du serveur maître}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2070}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2071}{}\doxysubsection{\texorpdfstring{Informations générales}{Informations générales}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2071}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Version  &Maria\+DB 11.\+8.\+6  \\
+Nom DNS  &vmmonitoring.\+eryann.\+lan  \\
+Adresse IP  &192.\+168.\+71.\+10  \\
+Interface  &ens18  \\
+server\+\_\+id  &1  \\
+log\+\_\+bin  &ON  \\
+binlog\+\_\+format  &ROW  \\
+\end{DoxyTable}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2072}{}\doxysubsection{\texorpdfstring{Configuration de réplication}{Configuration de réplication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2072}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/mysql/mariadb.conf.d/50-\/server.cnf}
+
+\end{DoxyCode}
+
+
+Paramètres :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{server-\/id\ =\ 1}
+\DoxyCodeLine{}
+\DoxyCodeLine{bind-\/address\ =\ 0.0.0.0}
+\DoxyCodeLine{}
+\DoxyCodeLine{log\_bin\ =\ /var/log/mysql/mariadb-\/bin}
+\DoxyCodeLine{binlog\_format\ =\ ROW}
+\DoxyCodeLine{}
+\DoxyCodeLine{expire\_logs\_days\ =\ 60}
+\DoxyCodeLine{max\_binlog\_size\ =\ 100M}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2073}{}\doxysubsection{\texorpdfstring{Configuration TLS}{Configuration TLS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2073}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ssl-\/ca=/etc/mysql/ssl/ca-\/cert.pem}
+\DoxyCodeLine{ssl-\/cert=/etc/mysql/ssl/server-\/cert.pem}
+\DoxyCodeLine{ssl-\/key=/etc/mysql/ssl/server-\/key.pem}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2074}{}\doxysubsection{\texorpdfstring{Vérification de l\textquotesingle{}écoute réseau}{Vérification de l\textquotesingle{}écoute réseau}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2074}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tlnp\ |\ grep\ 3306}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LISTEN\ 0\ 80\ 0.0.0.0:3306}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2076}{}\doxysection{\texorpdfstring{3.\+1 Pare-\/feu du maître}{3.\+1 Pare-\/feu du maître}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2076}
+Le pare-\/feu UFW est activé.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ufw\ status}
+
+\end{DoxyCode}
+
+
+Règle autorisant la réplication :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{3306/tcp\ ALLOW\ 192.168.20.22}
+
+\end{DoxyCode}
+
+
+Cette règle autorise uniquement vm\+Home à se connecter directement au serveur Maria\+DB.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2078}{}\doxysection{\texorpdfstring{3.\+2 Comptes Maria\+DB}{3.\+2 Comptes Maria\+DB}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2078}
+Liste des comptes :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ \textcolor{keyword}{user},\ host}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mysql.\textcolor{keyword}{user};}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Utilisateur  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Hôte  \\
+root  &localhost  \\
+mysql  &localhost  \\
+mariadb.\+sys  &localhost  \\
+qai\+\_\+app  &localhost  \\
+qai\+\_\+public  &localhost  \\
+replication  &localhost  \\
+replication\+\_\+vmhome  &192.\+168.\+20.\+22  \\
+replication\+\_\+vmhome  &vmhome.\+eryann.\+lan  \\
+zabbix  &\%  \\
+\end{DoxyTable}
+
+
+Compte utilisé pour la réplication distante :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{replication\_vmhome}
+
+\end{DoxyCode}
+
+
+Hôtes autorisés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.20.22}
+\DoxyCodeLine{vmhome.eryann.lan}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2080}{}\doxysection{\texorpdfstring{3.\+3 État du maître}{3.\+3 État du maître}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2080}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ MASTER\ STATUS;}
+
+\end{DoxyCode}
+
+
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{File\ \ \ \ \ \ :\ mariadb-\/bin.000056}
+\DoxyCodeLine{Position\ \ :\ 3512217}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2082}{}\doxysection{\texorpdfstring{4. Configuration TLS du maître}{4. Configuration TLS du maître}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2082}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2083}{}\doxysubsection{\texorpdfstring{Autorité de certification}{Autorité de certification}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2083}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CN=QAI-\/MariaDB-\/CA}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2084}{}\doxysubsection{\texorpdfstring{Certificat serveur}{Certificat serveur}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2084}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CN=vmmonitoring}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2085}{}\doxysubsection{\texorpdfstring{Répertoire des certificats}{Répertoire des certificats}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2085}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/mysql/ssl/}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ca-\/cert.pem}
+\DoxyCodeLine{ca-\/key.pem}
+\DoxyCodeLine{server-\/cert.pem}
+\DoxyCodeLine{server-\/key.pem}
+\DoxyCodeLine{client-\/cert.pem}
+\DoxyCodeLine{client-\/key.pem}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2086}{}\doxysubsection{\texorpdfstring{Validation TLS}{Validation TLS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2086}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ VARIABLES\ \textcolor{keyword}{LIKE}\ \textcolor{stringliteral}{'\%ssl\%'};}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{have\_ssl\ =\ YES}
+\DoxyCodeLine{have\_openssl\ =\ YES}
+\DoxyCodeLine{}
+\DoxyCodeLine{ssl\_ca\ \ \ =\ /etc/mysql/ssl/ca-\/cert.pem}
+\DoxyCodeLine{ssl\_cert\ =\ /etc/mysql/ssl/server-\/cert.pem}
+\DoxyCodeLine{ssl\_key\ \ =\ /etc/mysql/ssl/server-\/key.pem}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2088}{}\doxysection{\texorpdfstring{5. Création initiale de la réplication}{5. Création initiale de la réplication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2088}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2089}{}\doxysubsection{\texorpdfstring{Création du compte de réplication}{Création du compte de réplication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2089}
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{CREATE}\ \textcolor{keyword}{USER}\ \textcolor{stringliteral}{'replication\_vmhome'}@\textcolor{stringliteral}{'192.168.20.22'}}
+\DoxyCodeLine{IDENTIFIED\ \textcolor{keyword}{BY}\ \textcolor{stringliteral}{'mot\_de\_passe'};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{GRANT}\ REPLICATION\ SLAVE\ \textcolor{keyword}{ON}\ *.*}
+\DoxyCodeLine{\textcolor{keyword}{TO}\ \textcolor{stringliteral}{'replication\_vmhome'}@\textcolor{stringliteral}{'192.168.20.22'};}
+\DoxyCodeLine{}
+\DoxyCodeLine{FLUSH\ PRIVILEGES;}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2090}{}\doxysubsection{\texorpdfstring{Sauvegarde du maître}{Sauvegarde du maître}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2090}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb-\/dump\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/all-\/databases\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/master-\/data=2\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/single-\/transaction\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ root\ -\/p\ >\ sauvegarde.sql}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2091}{}\doxysubsection{\texorpdfstring{Import sur l\textquotesingle{}esclave}{Import sur l\textquotesingle{}esclave}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2091}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb\ -\/u\ root\ -\/p\ <\ sauvegarde.sql}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2092}{}\doxysubsection{\texorpdfstring{Configuration de l\textquotesingle{}esclave}{Configuration de l\textquotesingle{}esclave}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2092}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CHANGE\ MASTER\ \textcolor{keyword}{TO}}
+\DoxyCodeLine{MASTER\_HOST=\textcolor{stringliteral}{'192.168.71.10'},}
+\DoxyCodeLine{MASTER\_USER=\textcolor{stringliteral}{'replication\_vmhome'},}
+\DoxyCodeLine{MASTER\_PASSWORD=\textcolor{stringliteral}{'mot\_de\_passe'},}
+\DoxyCodeLine{MASTER\_LOG\_FILE=\textcolor{stringliteral}{'mariadb-\/bin.000056'},}
+\DoxyCodeLine{MASTER\_LOG\_POS=\textcolor{stringliteral}{3512217};}
+
+\end{DoxyCode}
+
+
+Démarrage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{START}\ SLAVE;}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ SLAVE\ STATUS\(\backslash\)G}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2094}{}\doxysection{\texorpdfstring{6. Configuration de vmreplication}{6. Configuration de vmreplication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2094}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2095}{}\doxysubsection{\texorpdfstring{Informations générales}{Informations générales}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2095}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Version  &Maria\+DB 11.\+8.\+6  \\
+Nom DNS  &vmreplication.\+eryann.\+lan  \\
+Adresse IP  &192.\+168.\+40.\+179  \\
+server\+\_\+id  &2  \\
+read\+\_\+only  &ON  \\
+\end{DoxyTable}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{server-\/id\ =\ 2}
+\DoxyCodeLine{read\_only\ =\ ON}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2096}{}\doxysubsection{\texorpdfstring{État de la réplication}{État de la réplication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2096}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ SLAVE\ STATUS\(\backslash\)G}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Slave\_IO\_Running\ \ :\ Yes}
+\DoxyCodeLine{Slave\_SQL\_Running\ :\ Yes}
+\DoxyCodeLine{Seconds\_Behind\_Master\ :\ 0}
+
+\end{DoxyCode}
+
+
+Connexion :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Master\_Host\ :\ 127.0.0.1}
+\DoxyCodeLine{Master\_Port\ :\ 13306}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2098}{}\doxysection{\texorpdfstring{7. Configuration de vm\+Home}{7. Configuration de vm\+Home}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2098}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2099}{}\doxysubsection{\texorpdfstring{Informations générales}{Informations générales}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2099}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Version  &Maria\+DB 11.\+8.\+6  \\
+Nom DNS  &vm\+Home  \\
+Adresse IP  &192.\+168.\+20.\+22  \\
+server\+\_\+id  &22  \\
+read\+\_\+only  &ON  \\
+\end{DoxyTable}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{server-\/id\ =\ 22}
+\DoxyCodeLine{read\_only\ =\ 1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2100}{}\doxysubsection{\texorpdfstring{État de la réplication}{État de la réplication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2100}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ SLAVE\ STATUS\(\backslash\)G}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Slave\_IO\_Running\ \ :\ Yes}
+\DoxyCodeLine{Slave\_SQL\_Running\ :\ Yes}
+\DoxyCodeLine{Seconds\_Behind\_Master\ :\ 0}
+
+\end{DoxyCode}
+
+
+Connexion :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Master\_Host\ :\ 192.168.71.10}
+\DoxyCodeLine{Master\_Port\ :\ 3306}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2102}{}\doxysection{\texorpdfstring{8. Configuration TLS des esclaves}{8. Configuration TLS des esclaves}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2102}
+Certificats installés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/mysql/ssl/}
+\DoxyCodeLine{├──\ ca-\/cert.pem}
+\DoxyCodeLine{├──\ client-\/cert.pem}
+\DoxyCodeLine{└──\ client-\/key.pem}
+
+\end{DoxyCode}
+
+
+Certificat client :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CN=qai-\/replication-\/client}
+
+\end{DoxyCode}
+
+
+Configuration :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CHANGE\ MASTER\ \textcolor{keyword}{TO}}
+\DoxyCodeLine{MASTER\_SSL=\textcolor{stringliteral}{1},}
+\DoxyCodeLine{MASTER\_SSL\_CA=\textcolor{stringliteral}{'/etc/mysql/ssl/ca-\/cert.pem'},}
+\DoxyCodeLine{MASTER\_SSL\_CERT=\textcolor{stringliteral}{'/etc/mysql/ssl/client-\/cert.pem'},}
+\DoxyCodeLine{MASTER\_SSL\_KEY=\textcolor{stringliteral}{'/etc/mysql/ssl/client-\/key.pem'},}
+\DoxyCodeLine{MASTER\_SSL\_VERIFY\_SERVER\_CERT=\textcolor{stringliteral}{0};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2104}{}\doxysection{\texorpdfstring{9. Vérification du chiffrement TLS}{9. Vérification du chiffrement TLS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2104}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ SLAVE\ STATUS\(\backslash\)G}
+
+\end{DoxyCode}
+
+
+Paramètres attendus :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Master\_SSL\_Allowed\ :\ Yes}
+\DoxyCodeLine{Master\_SSL\_CA\_File\ :\ /etc/mysql/ssl/ca-\/cert.pem}
+\DoxyCodeLine{Master\_SSL\_Cert\ :\ /etc/mysql/ssl/client-\/cert.pem}
+\DoxyCodeLine{Master\_SSL\_Key\ :\ /etc/mysql/ssl/client-\/key.pem}
+
+\end{DoxyCode}
+
+
+Aucune erreur :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Last\_IO\_Errno\ :\ 0}
+\DoxyCodeLine{Last\_IO\_Error\ :}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2106}{}\doxysection{\texorpdfstring{10. Vérification de la réplication}{10. Vérification de la réplication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2106}
+Vérification du binaire :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ VARIABLES\ \textcolor{keyword}{LIKE}\ \textcolor{stringliteral}{'log\_bin'};}
+\DoxyCodeLine{SHOW\ VARIABLES\ \textcolor{keyword}{LIKE}\ \textcolor{stringliteral}{'binlog\_format'};}
+
+\end{DoxyCode}
+
+
+Résultat :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{log\_bin\ =\ ON}
+\DoxyCodeLine{binlog\_format\ =\ ROW}
+
+\end{DoxyCode}
+
+
+Test :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{INSERT}\ \textcolor{keyword}{INTO}\ test\_replication(message)}
+\DoxyCodeLine{\textcolor{keyword}{VALUES}\ (\textcolor{stringliteral}{'Test\ TLS\ replication'});}
+
+\end{DoxyCode}
+
+
+Sur les esclaves :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ *}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ test\_replication}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ id\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{5};}
+
+\end{DoxyCode}
+
+
+La présence de l\textquotesingle{}enregistrement confirme le bon fonctionnement de la réplication.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2108}{}\doxysection{\texorpdfstring{11. Procédure de contrôle}{11. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2108}
+Après toute modification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ restart\ mariadb}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+
+\end{DoxyCode}
+
+
+Contrôles côté maître :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ MASTER\ STATUS;}
+\DoxyCodeLine{SHOW\ VARIABLES\ \textcolor{keyword}{LIKE}\ \textcolor{stringliteral}{'\%ssl\%'};}
+\DoxyCodeLine{SHOW\ VARIABLES\ \textcolor{keyword}{LIKE}\ \textcolor{stringliteral}{'log\_bin'};}
+\DoxyCodeLine{SHOW\ VARIABLES\ \textcolor{keyword}{LIKE}\ \textcolor{stringliteral}{'binlog\_format'};}
+
+\end{DoxyCode}
+
+
+Contrôles côté esclave :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ SLAVE\ STATUS\(\backslash\)G}
+
+\end{DoxyCode}
+
+
+Les indicateurs suivants doivent être validés :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Slave\_IO\_Running\ \ \ \ \ \ :\ Yes}
+\DoxyCodeLine{Slave\_SQL\_Running\ \ \ \ \ :\ Yes}
+\DoxyCodeLine{Seconds\_Behind\_Master\ :\ 0}
+\DoxyCodeLine{}
+\DoxyCodeLine{Master\_SSL\_Allowed\ \ \ \ :\ Yes}
+\DoxyCodeLine{}
+\DoxyCodeLine{Last\_IO\_Errno\ \ \ \ \ \ \ \ \ :\ 0}
+\DoxyCodeLine{Last\_IO\_Error\ \ \ \ \ \ \ \ \ :}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2110}{}\doxysection{\texorpdfstring{12. Fichiers importants}{12. Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__mariadb_autotoc_md2110}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+/\+etc/\+mysql/\+mariadb.conf.\+d/\+50-\/server.cnf  &Configuration Maria\+DB  \\
+/\+etc/\+mysql/\+ssl/\+ca-\/cert.pem  &Autorité de certification  \\
+/\+etc/\+mysql/\+ssl/\+server-\/cert.pem  &Certificat du maître  \\
+/\+etc/\+mysql/\+ssl/\+server-\/key.pem  &Clé privée du maître  \\
+/\+etc/\+mysql/\+ssl/\+client-\/cert.pem  &Certificat client  \\
+/\+etc/\+mysql/\+ssl/\+client-\/key.pem  &Clé privée client  \\
+/\+var/\+log/\+mysql/\+mariadb-\/bin.\texorpdfstring{$\ast$}{*}  &Journaux binaires  \\
+/\+var/\+lib/\+mysql/\+qai\+\_\+db  &Base de données QAI  \\
+\end{DoxyTable}

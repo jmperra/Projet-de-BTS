@@ -1,0 +1,123 @@
+\doxysection{mqtt\+\_\+client.\+py}
+\hypertarget{mqtt__client_8py_source}{}\label{mqtt__client_8py_source}\index{Code/qai\_common/qai\_common/mqtt\_client.py@{Code/qai\_common/qai\_common/mqtt\_client.py}}
+\doxymbox{\hyperlink{mqtt__client_8py}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00001}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00002}00002\ \textcolor{comment}{\#\ -\/*-\/\ coding:\ utf-\/8\ -\/*-\/}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00005}00005\ \textcolor{stringliteral}{@file\ mqtt\_client.py}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00006}00006\ \textcolor{stringliteral}{@brief\ Création\ centralisée\ des\ clients\ MQTT\ TLS\ QAI\ Monitor.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00007}00007\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00008}00008\ \textcolor{stringliteral}{@details}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00009}00009\ \textcolor{stringliteral}{Ce\ module\ prépare\ un\ client\ paho-\/mqtt\ avec\ TLS,\ authentification,\ keepalive,}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00010}00010\ \textcolor{stringliteral}{délais\ de\ reconnexion\ et\ paramètres\ communs\ issus\ du\ fichier\ .env.\ Il\ fournit}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00011}00011\ \textcolor{stringliteral}{aussi\ une\ fonction\ commune\ pour\ publier\ des\ objets\ JSON\ sur\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00012}00012\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00014}00014\ \textcolor{keyword}{import}\ json}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00015}00015\ \textcolor{keyword}{from}\ pathlib\ \textcolor{keyword}{import}\ Path}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00017}00017\ \textcolor{keyword}{import}\ paho.mqtt.client\ \textcolor{keyword}{as}\ mqtt}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00019}00019\ \textcolor{keyword}{from}\ \doxymbox{\hyperlink{namespaceqai__common_1_1config}{qai\_common.config}}\ \textcolor{keyword}{import}\ lire\_env,\ lire\_env\_int}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00022}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a1507252f4b1eb4ef513a2577b797201b}{00022}}\ MQTT\_BROKER\ =\ lire\_env(\textcolor{stringliteral}{"{}MQTT\_BROKER"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00023}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a48bd161f7b04062667c59d0406dea399}{00023}}\ MQTT\_PORT\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}MQTT\_PORT"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00024}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a219ae4b97c53c61726682683777248d4}{00024}}\ MQTT\_USER\ =\ lire\_env(\textcolor{stringliteral}{"{}MQTT\_USER"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00025}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a40a9ab22c98b200d9dd983e93d021e75}{00025}}\ MQTT\_PASSWORD\ =\ lire\_env(\textcolor{stringliteral}{"{}MQTT\_PASSWORD"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00026}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ac7464ce6c45b81f9914cff4dfd27d311}{00026}}\ MQTT\_CERT\ =\ lire\_env(\textcolor{stringliteral}{"{}MQTT\_CERT"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00027}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ad379294e5c2c65da0a37acfa1c8deafe}{00027}}\ MQTT\_KEEPALIVE\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}MQTT\_KEEPALIVE"{}},\ 10)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00028}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_afc4c3da0c54cb8dcb53efcc0888baf86}{00028}}\ MQTT\_QOS\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}MQTT\_QOS"{}},\ 0)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00029}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a7f31d1bbbc984645c406d968bff14251}{00029}}\ MQTT\_PUBLISH\_TIMEOUT\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}MQTT\_PUBLISH\_TIMEOUT"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00030}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ac9417773e414e40ad4fd67626709a080}{00030}}\ MQTT\_RECONNECT\_MIN\_DELAY\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MIN\_DELAY"{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00031}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_ad06399cfdfac734bfc43e5985b3dd068}{00031}}\ MQTT\_RECONNECT\_MAX\_DELAY\ =\ lire\_env\_int(\textcolor{stringliteral}{"{}MQTT\_RECONNECT\_MAX\_DELAY"{}},\ MQTT\_RECONNECT\_MIN\_DELAY)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00034}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a0a16f0fa58d6f1f8be06b6a789074412}{00034}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a0a16f0fa58d6f1f8be06b6a789074412}{verifier\_certificat\_mqtt}}()\ -\/>\ None:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00035}00035\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00036}00036\ \textcolor{stringliteral}{\ \ \ \ @brief\ Vérifie\ l'existence\ du\ certificat\ TLS\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00037}00037\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00038}00038\ \textcolor{stringliteral}{\ \ \ \ @throws\ RuntimeError\ Si\ le\ certificat\ est\ introuvable.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00039}00039\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00041}00041\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ MQTT\_CERT\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ Path(MQTT\_CERT).exists():}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00042}00042\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ RuntimeError(f\textcolor{stringliteral}{"{}Certificat\ MQTT\ introuvable\ :\ \{MQTT\_CERT\}"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00045}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a159a38a4edda5708658ad46517cb2581}{00045}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a159a38a4edda5708658ad46517cb2581}{creer\_client\_mqtt}}(client\_id:\ str)\ -\/>\ mqtt.Client:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00046}00046\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00047}00047\ \textcolor{stringliteral}{\ \ \ \ @brief\ Crée\ un\ client\ MQTT\ TLS\ configuré\ pour\ QAI\ Monitor.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00048}00048\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00049}00049\ \textcolor{stringliteral}{\ \ \ \ @param\ client\_id\ Identifiant\ MQTT\ unique\ du\ service.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00050}00050\ \textcolor{stringliteral}{\ \ \ \ @return\ Client\ paho-\/mqtt\ configuré\ mais\ non\ connecté.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00051}00051\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00053}00053\ \ \ \ \ \doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a0a16f0fa58d6f1f8be06b6a789074412}{verifier\_certificat\_mqtt}}()}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00054}00054\ \ \ \ \ client\ =\ mqtt.Client(callback\_api\_version=mqtt.CallbackAPIVersion.VERSION2,\ client\_id=client\_id,\ protocol=mqtt.MQTTv311)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00055}00055\ \ \ \ \ client.username\_pw\_set(MQTT\_USER,\ MQTT\_PASSWORD)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00056}00056\ \ \ \ \ client.tls\_set(ca\_certs=MQTT\_CERT)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00057}00057\ \ \ \ \ client.reconnect\_delay\_set(min\_delay=MQTT\_RECONNECT\_MIN\_DELAY,\ max\_delay=MQTT\_RECONNECT\_MAX\_DELAY)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00058}00058\ \ \ \ \ \textcolor{keywordflow}{return}\ client}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00061}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_acc4986415895cc8fa05e254edfae698d}{00061}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_acc4986415895cc8fa05e254edfae698d}{connecter\_client\_mqtt}}(client:\ mqtt.Client)\ -\/>\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00062}00062\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00063}00063\ \textcolor{stringliteral}{\ \ \ \ @brief\ Connecte\ un\ client\ MQTT\ au\ broker\ configuré.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00064}00064\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00065}00065\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ paho-\/mqtt\ déjà\ configuré.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00066}00066\ \textcolor{stringliteral}{\ \ \ \ @throws\ OSError\ Si\ la\ connexion\ réseau\ échoue.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00067}00067\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00069}00069\ \ \ \ \ client.connect(MQTT\_BROKER,\ MQTT\_PORT,\ MQTT\_KEEPALIVE)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00072}\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a20613f9ef464e4200be96758628488c2}{00072}}\ \textcolor{keyword}{def\ }\doxymbox{\hyperlink{namespaceqai__common_1_1mqtt__client_a20613f9ef464e4200be96758628488c2}{publier\_json}}(client:\ mqtt.Client,\ topic:\ str,\ payload:\ dict,\ taille\_max:\ int\ |\ \textcolor{keywordtype}{None}\ =\ \textcolor{keywordtype}{None},\ attendre\_ack:\ bool\ =\ \textcolor{keyword}{True})\ -\/>\ bool:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00073}00073\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00074}00074\ \textcolor{stringliteral}{\ \ \ \ @brief\ Publie\ un\ dictionnaire\ Python\ sous\ forme\ JSON\ sur\ un\ topic\ MQTT.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00075}00075\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00076}00076\ \textcolor{stringliteral}{\ \ \ \ @param\ client\ Client\ MQTT\ connecté.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00077}00077\ \textcolor{stringliteral}{\ \ \ \ @param\ topic\ Topic\ MQTT\ cible.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00078}00078\ \textcolor{stringliteral}{\ \ \ \ @param\ payload\ Données\ à\ sérialiser\ en\ JSON.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00079}00079\ \textcolor{stringliteral}{\ \ \ \ @param\ taille\_max\ Taille\ maximale\ autorisée\ pour\ le\ message\ sérialisé.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00080}00080\ \textcolor{stringliteral}{\ \ \ \ @param\ attendre\_ack\ True\ pour\ attendre\ la\ confirmation\ de\ publication.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00081}00081\ \textcolor{stringliteral}{\ \ \ \ @return\ True\ si\ la\ publication\ est\ acceptée\ et\ confirmée,\ False\ sinon.}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00082}00082\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00084}00084\ \ \ \ \ \textcolor{keywordflow}{if}\ client\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{or}\ \textcolor{keywordflow}{not}\ client.is\_connected():}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ client\ non\ connecté"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00086}00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00088}00088\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ topic:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00089}00089\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ topic\ vide"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00090}00090\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00092}00092\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ isinstance(payload,\ dict):}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ payload\ JSON\ objet\ attendu"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00096}00096\ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ message\ =\ json.dumps(payload,\ ensure\_ascii=\textcolor{keyword}{False})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00098}00098\ \ \ \ \ \textcolor{keywordflow}{except}\ (TypeError,\ ValueError)\ \textcolor{keyword}{as}\ erreur:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ payload\ non\ sérialisable\ (\{erreur\})"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00100}00100\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00102}00102\ \ \ \ \ \textcolor{keywordflow}{if}\ taille\_max\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ len(message.encode(\textcolor{stringliteral}{"{}utf-\/8"{}}))\ >\ taille\_max:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ :\ payload\ trop\ volumineux"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00106}00106\ \ \ \ \ info\ =\ client.publish(topic,\ message,\ qos=MQTT\_QOS)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00107}00107\ \ \ \ \ \textcolor{keywordflow}{if}\ info.rc\ !=\ mqtt.MQTT\_ERR\_SUCCESS:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00108}00108\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Publication\ refusée\ sur\ \{topic\},\ rc=\{info.rc\}"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00109}00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00111}00111\ \ \ \ \ \textcolor{keywordflow}{if}\ attendre\_ack:}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00112}00112\ \ \ \ \ \ \ \ \ info.wait\_for\_publish(timeout=MQTT\_PUBLISH\_TIMEOUT)}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00113}00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ info.is\_published():}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00114}00114\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[MQTT]\ Publication\ non\ confirmée\ :\ \{topic\}"{}})}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{mqtt__client_8py_source_l00117}00117\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True}}
+
+\end{DoxyCode}

@@ -1,0 +1,234 @@
+\doxysection{Répertoire de référence de Docs/\+\+Manuel\+\_\+\+Maintenance/\+vmreplication}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d}{}\label{dir_42cb416082bc2bfbe4f46fbca219a63d}\index{Répertoire de référence de Docs/Manuel\_Maintenance/vmreplication@{Répertoire de référence de Docs/Manuel\_Maintenance/vmreplication}}
+Graphe des dépendances de répertoires pour vmreplication:\+
+% FIG 0
+
+
+\doxysubsection{Description détaillée}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2953}{}\doxysubsection{\texorpdfstring{VMReplication}{VMReplication}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2953}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2954}{}\doxysubsection{\texorpdfstring{Présentation}{Présentation}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2954}
+VMReplication est le serveur de réplication et de secours du projet {\bfseries{QAI (Qualité de l\textquotesingle{}Air Intérieur)}}.
+
+Son rôle principal est d\textquotesingle{}assurer la conservation des données issues du serveur principal {\bfseries{vm\+Monitoring}} grâce à une réplication Maria\+DB sécurisée.
+
+La machine participe également à la supervision et à la centralisation des journaux du projet.
+
+Ses principales fonctions sont :\+
+
+
+\begin{DoxyItemize}
+\item réplication Maria\+DB ;
+\item réception du tunnel SSH inverse ;
+\item supervision via Zabbix ;
+\item transmission des journaux vers vm\+Home ;
+\item stockage temporaire des données ;
+\item sécurisation des accès administrateur.
+\end{DoxyItemize}
+
+Les documentations de ce dossier décrivent les configurations réellement déployées sur le serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2956}{}\doxysubsection{\texorpdfstring{Documentation}{Documentation}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2956}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2957}{}\doxysubsubsection{\texorpdfstring{Infrastructure réseau}{Infrastructure réseau}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2957}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2958}{}\doxysubsubsubsection{\texorpdfstring{Réseau et pare-\/feu}{Réseau et pare-\/feu}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2958}
+Configuration réseau du serveur, routage, UFW et filtrage des flux.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw}{Configuration réseau et UFW}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2960}{}\doxysubsubsection{\texorpdfstring{Sécurisation du système}{Sécurisation du système}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2960}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2961}{}\doxysubsubsubsection{\texorpdfstring{Serveur SSH}{Serveur SSH}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2961}
+Configuration et durcissement du service SSH utilisé pour l\textquotesingle{}administration et la réception du tunnel de réplication.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd}{Configuration SSH}{0}\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2962}{}\doxysubsubsubsection{\texorpdfstring{Fail2\+Ban}{Fail2\+Ban}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2962}
+Protection contre les attaques par force brute sur SSH et Maria\+DB.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban}{Configuration Fail2\+Ban}{0}\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2963}{}\doxysubsubsubsection{\texorpdfstring{Durcissement Sysctl}{Durcissement Sysctl}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2963}
+Configuration des paramètres de sécurité du noyau Linux.
+
+➡️ Configuration Sysctl
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2965}{}\doxysubsubsection{\texorpdfstring{Réplication des données}{Réplication des données}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2965}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2966}{}\doxysubsubsubsection{\texorpdfstring{Tunnel SSH inverse}{Tunnel SSH inverse}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2966}
+Mise en œuvre du tunnel SSH inverse permettant à Maria\+DB de joindre le serveur maître sans exposer le port 3306 sur le réseau.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h}{Tunnel SSH inverse}{0}\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2967}{}\doxysubsubsubsection{\texorpdfstring{Réplication Maria\+DB}{Réplication Maria\+DB}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2967}
+Configuration du serveur Maria\+DB esclave, utilisation du tunnel SSH et sécurisation TLS des échanges.
+
+➡️ \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__mariadb}{Réplication Maria\+DB}{0}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2969}{}\doxysubsection{\texorpdfstring{Reconstruction complète du serveur}{Reconstruction complète du serveur}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2969}
+Ordre recommandé de déploiement :\+
+
+
+\begin{DoxyEnumerate}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw}{Configuration réseau et UFW}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd}{Configuration SSH}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban}{Configuration Fail2\+Ban}{0}
+\item Configuration Sysctl
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h}{Tunnel SSH inverse}{0}
+\item \doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__mariadb}{Réplication Maria\+DB}{0}
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2971}{}\doxysubsection{\texorpdfstring{Architecture fonctionnelle}{Architecture fonctionnelle}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2971}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ vmMonitoring}
+\DoxyCodeLine{\ \ \ \ \ \ MariaDB\ Master}
+\DoxyCodeLine{\ \ \ \ \ 192.168.71.10}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ │\ TLS}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ Tunnel\ SSH\ inverse}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ vmReplication}
+\DoxyCodeLine{\ \ \ \ \ \ 192.168.40.179}
+\DoxyCodeLine{\ \ \ \ \ \ \ MariaDB\ Slave}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ ▼}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ vmHome}
+\DoxyCodeLine{\ \ \ Supervision\ Zabbix}
+\DoxyCodeLine{Centralisation\ Syslog\ TLS}
+
+\end{DoxyCode}
+
+
+Cette architecture permet de conserver une copie synchronisée des données tout en évitant l\textquotesingle{}exposition directe du service Maria\+DB.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2973}{}\doxysubsection{\texorpdfstring{Services hébergés}{Services hébergés}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2973}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2974}{}\doxysubsubsection{\texorpdfstring{Services système}{Services système}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2974}
+
+\begin{DoxyItemize}
+\item SSH
+\item UFW
+\item Fail2\+Ban
+\item Maria\+DB
+\item Rsyslog
+\item Agent Zabbix
+\end{DoxyItemize}\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2975}{}\doxysubsubsection{\texorpdfstring{Services de réplication}{Services de réplication}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2975}
+
+\begin{DoxyItemize}
+\item Tunnel SSH inverse (autossh)
+\item Maria\+DB Replica
+\item Réplication TLS
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2977}{}\doxysubsection{\texorpdfstring{Architecture de sécurité}{Architecture de sécurité}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2977}
+La sécurité du serveur repose sur plusieurs mécanismes complémentaires :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Solution  \\
+Administration distante  &SSH durci  \\
+Protection contre les attaques  &Fail2\+Ban  \\
+Filtrage réseau  &UFW  \\
+Réplication sécurisée  &TLS  \\
+Transport sécurisé  &Tunnel SSH inverse  \\
+Supervision  &Zabbix  \\
+Journalisation  &Rsyslog TLS  \\
+\end{DoxyTable}
+
+
+Cette approche réduit fortement la surface d\textquotesingle{}exposition du serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2979}{}\doxysubsection{\texorpdfstring{Services réseau autorisés}{Services réseau autorisés}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2979}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port  \\
+SSH  &22/\+\+TCP  \\
+Agent Zabbix  &10050/\+\+TCP  \\
+Tunnel Maria\+DB local  &13306/\+\+TCP (localhost uniquement)  \\
+\end{DoxyTable}
+
+
+Le serveur applique une politique restrictive :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{INPUT\ \ \ :\ DROP}
+\DoxyCodeLine{FORWARD\ :\ DROP}
+\DoxyCodeLine{OUTPUT\ \ :\ ACCEPT}
+
+\end{DoxyCode}
+
+
+avec ouverture explicite uniquement des flux nécessaires.
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2981}{}\doxysubsection{\texorpdfstring{Arborescence}{Arborescence}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2981}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmreplication/}
+\DoxyCodeLine{├──\ README.md}
+\DoxyCodeLine{├──\ \_vmreplication\_reseau\_et\_ufw.md}
+\DoxyCodeLine{├──\ \_vmreplication\_sshd.md}
+\DoxyCodeLine{├──\ \_vmreplication\_fail2ban.md}
+\DoxyCodeLine{├──\ \_vmreplication\_sysctl.md}
+\DoxyCodeLine{├──\ \_vmreplication\_tunnelSSH.md}
+\DoxyCodeLine{└──\ \_vmreplication\_mariadb.md}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2983}{}\doxysubsection{\texorpdfstring{Accès rapide}{Accès rapide}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2983}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Domaine  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Documentation  \\
+Réseau et UFW  &\doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__reseau__et__ufw}{📄 \+\_\+vmreplication\+\_\+reseau\+\_\+et\+\_\+ufw.md}{0}  \\
+SSH  &\doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__sshd}{📄 \+\_\+vmreplication\+\_\+sshd.md}{0}  \\
+Fail2\+Ban  &\doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban}{📄 \+\_\+vmreplication\+\_\+fail2ban.md}{0}  \\
+Sysctl  &📄 \+\_\+vmreplication\+\_\+sysctl.md  \\
+Tunnel SSH  &\doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__tunnel_s_s_h}{📄 \+\_\+vmreplication\+\_\+tunnel\+SSH.md}{0}  \\
+Maria\+DB  &\doxysectlink{md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__mariadb}{📄 \+\_\+vmreplication\+\_\+mariadb.md}{0}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2985}{}\doxysubsection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2985}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fonction  \\
+{\ttfamily /\+etc/\+network/\+interfaces}  &Configuration réseau  \\
+{\ttfamily /\+etc/\+ssh/\+sshd\+\_\+config.d/\+99-\/e6-\/hardening.\+conf}  &Durcissement SSH  \\
+{\ttfamily /\+etc/\+fail2ban/\+jail.local}  &Configuration Fail2\+Ban  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+mariadb-\/replication-\/tunnel.service}  &Tunnel autossh  \\
+{\ttfamily /\+etc/\+mysql/\+mariadb.conf.\+d/\+50-\/server.cnf}  &Configuration Maria\+DB  \\
+{\ttfamily /\+etc/\+mysql/\+ssl/\+}  &Certificats TLS  \\
+{\ttfamily /\+etc/\+rsyslog.d/\+90-\/vmhome.\+conf}  &Journalisation distante  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2987}{}\doxysubsection{\texorpdfstring{Objectifs de sécurité}{Objectifs de sécurité}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2987}
+Les configurations décrites dans ce dossier permettent :\+
+
+
+\begin{DoxyItemize}
+\item d\textquotesingle{}interdire l\textquotesingle{}accès direct au serveur Maria\+DB ;
+\item de sécuriser la réplication par TLS ;
+\item de protéger les accès administrateur ;
+\item de bloquer automatiquement les tentatives d\textquotesingle{}intrusion ;
+\item de limiter les services exposés ;
+\item de maintenir une copie synchronisée des données ;
+\item de conserver la supervision du serveur ;
+\item de garantir la continuité des services du projet.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2989}{}\doxysubsection{\texorpdfstring{Remarque}{Remarque}}\label{dir_42cb416082bc2bfbe4f46fbca219a63d_autotoc_md2989}
+Les mots de passe Maria\+DB, certificats privés, clés SSH, secrets de réplication et autres informations sensibles ne doivent jamais être stockés dans la documentation.
+
+Les exemples présents dans les fiches doivent être anonymisés avant diffusion ou publication de la documentation Doxygen. 

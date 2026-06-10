@@ -1,0 +1,311 @@
+\chapter{T08 — Perte MQTT côté boîtier }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t}\index{T08 — Perte MQTT côté boîtier@{T08 — Perte MQTT côté boîtier}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3518}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3518}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3519}{}\doxysection{\texorpdfstring{T09 — Perte capteur SGP30}{T09 — Perte capteur SGP30}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3519}
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3521}{}\doxysection{\texorpdfstring{T08 — Perte MQTT côté boîtier}{T08 — Perte MQTT côté boîtier}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3521}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3522}{}\doxysubsection{\texorpdfstring{1. Objectif du test}{1. Objectif du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3522}
+Vérifier la résilience réseau du boîtier QAI lors d’une perte de connexion MQTT.
+
+Le test valide :\+
+
+
+\begin{DoxyItemize}
+\item la détection de la perte MQTT ;
+\item la signalisation locale via LEDs et status ;
+\item la reconnexion automatique ;
+\item la republication du status ;
+\item la reprise automatique des mesures.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3524}{}\doxysubsection{\texorpdfstring{2. Préconditions}{2. Préconditions}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3524}
+Services actifs sur la VM :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/status.service}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Service actif sur le boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ qai.service}
+
+\end{DoxyCode}
+
+
+Observer les logs du boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{journalctl\ -\/u\ qai.service\ -\/f}
+
+\end{DoxyCode}
+
+
+Observer le status MQTT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/+/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3526}{}\doxysubsection{\texorpdfstring{Étape 1 — Arrêt du broker Mosquitto}{Étape 1 — Arrêt du broker Mosquitto}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3526}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3527}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3527}
+Sur la VM de monitoring :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ stop\ mosquitto}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3529}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3529}
+Le boîtier détecte la perte MQTT.
+
+Logs attendus :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Déconnexion\ MQTT}
+
+\end{DoxyCode}
+
+
+Le status MQTT cesse d’être publié.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3531}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3531}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sur\ VM\ :\ sudo\ systemctl\ stop\ mosquitto}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 21:10:00\ qai\ python[8227]:\ [ERREUR]\ MQTT\_ERR\ :\ Déconnexion\ MQTT\ :\ Unspecified\ error}
+\DoxyCodeLine{May\ 15\ 21:10:00\ qai\ python[8227]:\ [MQTT]\ Déconnexion\ anormale\ :\ Unspecified\ error}
+\DoxyCodeLine{May\ 15\ 21:10:08\ qai\ python[8227]:\ [ERREUR]\ MQTT\_ERR\ :\ Client\ MQTT\ non\ connecté}
+\DoxyCodeLine{}
+\DoxyCodeLine{led\ rouge\ clignotante\ 1\ Hz}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{sur\ VM\ \ sudo\ systemctl\ start\ mos}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 21:12:15\ qai\ python[8227]:\ [INFO]\ Erreur\ résolue\ :\ MQTT\_ERR}
+\DoxyCodeLine{May\ 15\ 21:12:15\ qai\ python[8227]:\ [MQTT]\ Connecté}
+\DoxyCodeLine{May\ 15\ 21:12:15\ qai\ python[8227]:\ [ANNONCE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T19:12:15.469662+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}etat"{}:\ "{}stop"{},\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}etat\_etalonnage"{}:\ "{}aucun"{},\ "{}etat\_connexion"{}:\ "{}connecte\_mqtt"{},\ "{}qualite\_signal\_wifi"{}:\ 100\}}
+\DoxyCodeLine{May\ 15\ 21:12:15\ qai\ python[8227]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T19:12:15.472167+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{led\ orange\ clignotante\ 1\ Hz}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3533}{}\doxysubsection{\texorpdfstring{Conclusion étape 1}{Conclusion étape 1}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3533}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 1\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3535}{}\doxysubsection{\texorpdfstring{Étape 2 — Observation Wifi Ko}{Étape 2 — Observation Wifi Ko}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3535}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3536}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3536}
+Observer physiquement les LEDs du boîtier et les logs locaux.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3538}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3538}
+Le boîtier signale une erreur réseau cohérente :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Résultat attendu  \\
+LEDs  &code erreur réseau  \\
+ERREUR  &WIFI\+\_\+\+ERR :\+ Réseau Wi-\/\+Fi indisponible  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3540}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3540}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cligotement\ lent\ 1hz\ orange}
+\DoxyCodeLine{sur\ proxmox\ :\ root@opti2:\string~\#\ ifdown\ wlp2s0}
+\DoxyCodeLine{May\ 15\ 21:22:56\ qai\ python[8227]:\ [ERREUR]\ WIFI\_ERR\ :\ Réseau\ Wi-\/Fi\ indisponible}
+\DoxyCodeLine{May\ 15\ 21:22:56\ qai\ python[8227]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T19:22:56.568863+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ null,\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{"{}WIFI\_ERR"{}:\ "{}Réseau\ Wi-\/Fi\ indisponible"{}\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{},\ "{}WIFI\_ERR"{}]\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{cligotement\ rapide\ orange}
+\DoxyCodeLine{}
+\DoxyCodeLine{root@opti2:\string~\#\ ifup\ wlp2s0}
+\DoxyCodeLine{May\ 15\ 21:22:56\ qai\ python[8227]:\ [ERREUR]\ WIFI\_ERR\ :\ Réseau\ Wi-\/Fi\ indisponible}
+\DoxyCodeLine{cligotement\ lent\ 1hz\ orange}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 21:24:59\ qai\ python[8227]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T19:24:59.827442+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3542}{}\doxysubsection{\texorpdfstring{Conclusion étape 2}{Conclusion étape 2}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3542}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 2\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3544}{}\doxysubsection{\texorpdfstring{Étape 3 — Redémarrage Mosquitto}{Étape 3 — Redémarrage Mosquitto}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3544}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3545}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3545}
+Relancer le broker MQTT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ systemctl\ restart\ mosquitto}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3547}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3547}
+Le boîtier se reconnecte automatiquement au broker MQTT.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3549}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3549}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sur\ VM\ \ sudo\ systemctl\ restart\ mosquitto}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{May\ 15\ 21:30:39\ qai\ python[8227]:\ [STATUS]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T19:30:39.103510+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ false,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}CAMPAGNE\_INACTIVE"{}]\}}
+\DoxyCodeLine{May\ 15\ 21:30:59\ qai\ python[8227]:\ [ERREUR]\ MQTT\_ERR\ :\ Déconnexion\ MQTT\ :\ Unspecified\ error}
+\DoxyCodeLine{May\ 15\ 21:30:59\ qai\ python[8227]:\ [MQTT]\ Déconnexion\ anormale\ :\ Unspecified\ error}
+\DoxyCodeLine{May\ 15\ 21:31:04\ qai\ python[8227]:\ [MQTT]\ Déconnexion\ anormale\ :\ Unspecified\ error}
+\DoxyCodeLine{May\ 15\ 21:31:04\ qai\ python[8227]:\ [MQTT]\ Déconnexion\ anormale\ :\ Unspecified\ error}
+\DoxyCodeLine{May\ 15\ 21:31:09\ qai\ python[8227]:\ [ERREUR]\ MQTT\_ERR\ :\ Client\ MQTT\ non\ connecté}
+\DoxyCodeLine{May\ 15\ 21:31:14\ qai\ python[8227]:\ [INFO]\ Erreur\ résolue\ :\ MQTT\_ERR}
+\DoxyCodeLine{May\ 15\ 21:31:14\ qai\ python[8227]:\ [MQTT]\ Connecté}
+\DoxyCodeLine{May\ 15\ 21:31:14\ qai\ python[8227]:\ [ANNONCE]\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T19:31:14.661291+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}etat"{}:\ "{}stop"{},\ "{}status\_mesure"{}:\ "{}stop"{},\ "{}etat\_etalonnage"{}:\ "{}aucun"{},\ "{}etat\_connexion"{}:\ "{}connecte\_mqtt"{},\ "{}qualite\_signal\_wifi"{}:\ 100\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{Dconnexion\ puis\ reconnexion\ automatique}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3551}{}\doxysubsection{\texorpdfstring{Conclusion étape 3}{Conclusion étape 3}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3551}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 3\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3553}{}\doxysubsection{\texorpdfstring{Étape 4 — Vérification annonce et status MQTT}{Étape 4 — Vérification annonce et status MQTT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3553}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3554}{}\doxysubsubsection{\texorpdfstring{Action}{Action}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3554}
+Observer les topics MQTT :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/+/status"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/v}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3556}{}\doxysubsubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3556}
+Le boîtier republie :\+
+
+
+\begin{DoxyItemize}
+\item son annonce ;
+\item son status ;
+\item son état de campagne ;
+\item son état de mesure.
+\end{DoxyItemize}
+
+Exemple attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}mqtt\_connecte"{}:\ true,}
+\DoxyCodeLine{\ \ "{}status\_mesure"{}:\ "{}start"{},}
+\DoxyCodeLine{\ \ "{}campagne\_active"{}:\ true,}
+\DoxyCodeLine{\ \ "{}mesure\_active"{}:\ true}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3558}{}\doxysubsection{\texorpdfstring{Résultat observé}{Résultat observé}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3558}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{root@vmmonitoring:/home/adminmonitor\#\ mosquitto\_sub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/boitiers/+/status"{}\ \(\backslash\)}
+\DoxyCodeLine{>\ -\/v}
+\DoxyCodeLine{qai/boitiers/D8-\/3A-\/DD-\/DD-\/16-\/44/status\ \{"{}timestamp"{}:\ "{}2026-\/05-\/15T19:50:44.887125+00:00"{},\ "{}mac"{}:\ "{}D8:3A:DD:DD:16:44"{},\ "{}mac\_topic"{}:\ "{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},\ "{}hostname"{}:\ "{}qai"{},\ "{}ip"{}:\ "{}192.168.70.13"{},\ "{}mqtt\_connecte"{}:\ true,\ "{}status\_mesure"{}:\ "{}start"{},\ "{}campagne\_active"{}:\ true,\ "{}mesure\_active"{}:\ true,\ "{}campagne\_id"{}:\ 7,\ "{}baseline\_eco2"{}:\ 40097,\ "{}baseline\_tvoc"{}:\ 40076,\ "{}etat\_etalonnage\_detail"{}:\ "{}aucun"{},\ "{}progression\_etalonnage"{}:\ 0,\ "{}temps\_restant\_etalonnage\_s"{}:\ 0,\ "{}temps\_restant\_etalonnage\_hms"{}:\ "{}00:00:00"{},\ "{}erreurs\_actives"{}:\ \{\},\ "{}codes\_led\_actifs"{}:\ ["{}AIR\_DEGRADE"{}]\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{Json\ ok\ avec\ les\ status}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3560}{}\doxysubsection{\texorpdfstring{Conclusion étape 4}{Conclusion étape 4}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3560}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Etape\ 4\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3562}{}\doxysubsection{\texorpdfstring{Résultat global T08}{Résultat global T08}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t08___t09___resilience___m_q_t_t_autotoc_md3562}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Test réalisé par  &JMP  \\
+Date  &15/\+05/\+2026  \\
+Résultat global  &OK  \\
+Observations  &\\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+ 

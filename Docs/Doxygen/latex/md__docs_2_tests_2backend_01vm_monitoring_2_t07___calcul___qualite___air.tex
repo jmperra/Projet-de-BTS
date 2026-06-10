@@ -1,0 +1,291 @@
+\chapter{T07 — Calcul qualité d’air }
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air}{}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air}\index{T07 — Calcul qualité d’air@{T07 — Calcul qualité d’air}}
+\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3493}%
+\Hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3493}%
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3494}{}\doxysection{\texorpdfstring{1. Objectif}{1. Objectif}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3494}
+Vérifier que le service de réception des mesures calcule correctement la qualité d’air à partir du CO2 et des seuils de la campagne.
+
+Règle métier testée :\+
+
+
+\begin{DoxyTable}{4}{}{}{1}
+\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}CO2  &\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}Seuil bas  &\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}Seuil haut  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Qualité attendue  \\
+\SetCell{r}{\ttfamily 800}  &\SetCell{r}{\ttfamily 1000}  &\SetCell{r}{\ttfamily 1700}  &{\ttfamily VERT}  \\
+\SetCell{r}{\ttfamily 1200}  &\SetCell{r}{\ttfamily 1000}  &\SetCell{r}{\ttfamily 1700}  &{\ttfamily ORANGE}  \\
+\SetCell{r}{\ttfamily 1800}  &\SetCell{r}{\ttfamily 1000}  &\SetCell{r}{\ttfamily 1700}  &{\ttfamily ROUGE}  \\
+\end{DoxyTable}
+
+
+Le test consiste à publier trois mesures MQTT contrôlées, puis à vérifier la valeur {\ttfamily qualite\+\_\+air} insérée dans Maria\+DB.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3496}{}\doxysection{\texorpdfstring{2. Prérequis}{2. Prérequis}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3496}
+Les services suivants doivent être actifs sur la VM de monitoring :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mosquitto}
+\DoxyCodeLine{systemctl\ status\ mariadb}
+\DoxyCodeLine{systemctl\ status\ qaimonitor-\/mesures.service}
+
+\end{DoxyCode}
+
+
+Les variables MQTT doivent être chargées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{set\ -\/a}
+\DoxyCodeLine{source\ /opt/qaimonitor/scripts/config/.env}
+\DoxyCodeLine{set\ +a}
+
+\end{DoxyCode}
+
+
+Si le fichier {\ttfamily .env} provoque des erreurs {\ttfamily \$\textquotesingle{}\textbackslash{}r\textquotesingle{}}, convertir le fichier au format Linux :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ sed\ -\/i\ 's/\(\backslash\)r\$//'\ /opt/qaimonitor/scripts/config/.env}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3498}{}\doxysection{\texorpdfstring{3. Données du test}{3. Données du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3498}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+MAC Wi-\/\+Fi  &{\ttfamily D8:\+3A:\+\+DD:\+\+DD:\+16:\+44}  \\
+MAC topic  &{\ttfamily D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+Topic mesures  &{\ttfamily qai/\+mesures/\+\+D8-\/3\+A-\/\+DD-\/\+DD-\/16-\/44}  \\
+Campagne  &{\ttfamily 7}  \\
+Pièce  &{\ttfamily 5}  \\
+Seuil bas CO2  &{\ttfamily 1000}  \\
+Seuil haut CO2  &{\ttfamily 1700}  \\
+\end{DoxyTable}
+
+
+Vérifier que la campagne utilisée possède bien les seuils attendus :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ id\_campagne,}
+\DoxyCodeLine{\ \ \ \ nom,}
+\DoxyCodeLine{\ \ \ \ seuil\_bas\_co2,}
+\DoxyCodeLine{\ \ \ \ seuil\_haut\_co2,}
+\DoxyCodeLine{\ \ \ \ active}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ campagne\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ id\_campagne\ =\ \textcolor{stringliteral}{7};}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{seuil\_bas\_co2\ =\ 600}
+\DoxyCodeLine{seuil\_haut\_co2\ =\ 800}
+
+\end{DoxyCode}
+
+
+Si nécessaire, adapter temporairement les seuils pour le test :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{UPDATE}\ campagne\_mesure}
+\DoxyCodeLine{\textcolor{keyword}{SET}\ seuil\_bas\_co2\ =\ \textcolor{stringliteral}{1000},}
+\DoxyCodeLine{\ \ \ \ seuil\_haut\_co2\ =\ \textcolor{stringliteral}{1700}}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ id\_campagne\ =\ \textcolor{stringliteral}{7};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3500}{}\doxysection{\texorpdfstring{4. Point de référence avant injection}{4. Point de référence avant injection}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3500}
+Relever le dernier identifiant de mesure avant les tests :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ MAX(id\_mesure)\ \textcolor{keyword}{AS}\ dernier\_id\_avant\_test}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure;}
+
+\end{DoxyCode}
+
+
+Conserver la valeur obtenue pour comparer après injection.
+
+\DoxyHorRuler{0}
+ valeur relevée
+
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT -\/\texorpdfstring{$>$}{>} MAX(id\+\_\+mesure) AS dernier\+\_\+id\+\_\+avant\+\_\+test -\/\texorpdfstring{$>$}{>} FROM mesure; +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} dernier\+\_\+id\+\_\+avant\+\_\+test \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4319 \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ 1 row in set (0,000 sec)\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3502}{}\doxysection{\texorpdfstring{5. Injection des trois mesures de test}{5. Injection des trois mesures de test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3502}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3503}{}\doxysubsection{\texorpdfstring{5.\+1 Mesure attendue VERT}{5.\+1 Mesure attendue VERT}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3503}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T18:10:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:200,"{}tvoc"{}:200\}'}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qualite\_air\ =\ ROUGE}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3504}{}\doxysubsection{\texorpdfstring{5.\+2 Mesure attendue ORANGE}{5.\+2 Mesure attendue ORANGE}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3504}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T18:11:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:650,"{}tvoc"{}:200\}'}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qualite\_air\ =\ ORANGE}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3505}{}\doxysubsection{\texorpdfstring{5.\+3 Mesure attendue ROUGE}{5.\+3 Mesure attendue ROUGE}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3505}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto\_pub\ \(\backslash\)}
+\DoxyCodeLine{-\/h\ "{}\$MQTT\_BROKER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/p\ "{}\$MQTT\_PORT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/u\ "{}\$MQTT\_USER"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/P\ "{}\$MQTT\_PASSWORD"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/-\/cafile\ "{}\$MQTT\_CERT"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/t\ "{}qai/mesures/D8-\/3A-\/DD-\/DD-\/16-\/44"{}\ \(\backslash\)}
+\DoxyCodeLine{-\/m\ '\{"{}timestamp"{}:"{}2026-\/05-\/15T18:12:00+00:00"{},"{}mac"{}:"{}D8:3A:DD:DD:16:44"{},"{}mac\_topic"{}:"{}D8-\/3A-\/DD-\/DD-\/16-\/44"{},"{}campagne\_id"{}:7,"{}co2"{}:800,"{}tvoc"{}:200\}'}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qualite\_air\ =\ ROUGE}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3507}{}\doxysection{\texorpdfstring{6. Vérification Maria\+DB}{6. Vérification Maria\+DB}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3507}
+Afficher les dernières mesures insérées pour le boîtier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ m.id\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.timestamp\_mesure,}
+\DoxyCodeLine{\ \ \ \ m.co2\ \textcolor{keyword}{AS}\ valeur\_co2,}
+\DoxyCodeLine{\ \ \ \ m.tvoc,}
+\DoxyCodeLine{\ \ \ \ m.qualite\_air,}
+\DoxyCodeLine{\ \ \ \ p.id\_piece,}
+\DoxyCodeLine{\ \ \ \ p.nom\ \textcolor{keyword}{AS}\ piece,}
+\DoxyCodeLine{\ \ \ \ c.id\_campagne,}
+\DoxyCodeLine{\ \ \ \ c.nom\ \textcolor{keyword}{AS}\ campagne,}
+\DoxyCodeLine{\ \ \ \ c.seuil\_bas\_co2,}
+\DoxyCodeLine{\ \ \ \ c.seuil\_haut\_co2}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure\ m}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ piece\ p\ \textcolor{keyword}{ON}\ p.id\_piece\ =\ m.id\_piece}
+\DoxyCodeLine{\textcolor{keyword}{INNER}\ \textcolor{keyword}{JOIN}\ campagne\_mesure\ c\ \textcolor{keyword}{ON}\ c.id\_campagne\ =\ p.id\_campagne}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ p.mac\_wifi\_boitier\ =\ \textcolor{stringliteral}{'D8:3A:DD:DD:16:44'}}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ m.id\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{20};}
+
+\end{DoxyCode}
+
+
+Version simplifiée demandée pour la validation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}}
+\DoxyCodeLine{\ \ \ \ co2\ \textcolor{keyword}{AS}\ valeur\_co2,}
+\DoxyCodeLine{\ \ \ \ qualite\_air}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ mesure}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ timestamp\_mesure\ DESC}
+\DoxyCodeLine{LIMIT\ \textcolor{stringliteral}{20};}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3509}{}\doxysection{\texorpdfstring{7. Résultat attendu}{7. Résultat attendu}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3509}
+Les trois mesures injectées doivent apparaître avec les classifications suivantes :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}valeur\+\_\+co2  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}qualite\+\_\+air attendue  \\
+\SetCell{r}{\ttfamily 150}  &{\ttfamily VERT}  \\
+\SetCell{r}{\ttfamily 650}  &{\ttfamily ORANGE}  \\
+\SetCell{r}{\ttfamily 800}  &{\ttfamily ROUGE}  \\
+\end{DoxyTable}
+
+
+Le test est validé si les valeurs insérées correspondent exactement à cette classification.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3511}{}\doxysection{\texorpdfstring{8. Critères de réussite}{8. Critères de réussite}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3511}
+Le test est validé si :\+
+
+
+\begin{DoxyItemize}
+\item la mesure {\ttfamily co2 = 800} est enregistrée avec {\ttfamily qualite\+\_\+air = VERT} ;
+\item la mesure {\ttfamily co2 = 1200} est enregistrée avec {\ttfamily qualite\+\_\+air = ORANGE} ;
+\item la mesure {\ttfamily co2 = 1800} est enregistrée avec {\ttfamily qualite\+\_\+air = ROUGE} ;
+\item les seuils utilisés sont bien ceux de la campagne ;
+\item le service {\ttfamily qaimonitor-\/mesures.\+service} ne génère pas d’erreur critique.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3513}{}\doxysection{\texorpdfstring{9. Critères d’échec}{9. Critères d’échec}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3513}
+Le test est en échec si :\+
+
+
+\begin{DoxyItemize}
+\item une mesure valide n’est pas insérée ;
+\item une qualité d’air ne correspond pas aux seuils ;
+\item les seuils utilisés ne sont pas ceux de la campagne ;
+\item le service de réception des mesures plante ;
+\item Maria\+DB contient une classification incohérente.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3515}{}\doxysection{\texorpdfstring{Réalisation}{Réalisation}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3515}
+Maria\+DB \+[qai\+\_\+db]\+\texorpdfstring{$>$}{>} SELECT id\+\_\+mesure, timestamp\+\_\+mesure, co2, tvoc, qualite\+\_\+air FROM mesure ORDER BY id\+\_\+mesure DESC LIMIT 20; +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} id\+\_\+mesure \texorpdfstring{$\vert$}{|} timestamp\+\_\+mesure \texorpdfstring{$\vert$}{|} co2 \texorpdfstring{$\vert$}{|} tvoc \texorpdfstring{$\vert$}{|} qualite\+\_\+air \texorpdfstring{$\vert$}{|} +-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+-\/-\/---+-\/-\/-\/---+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---+ \texorpdfstring{$\vert$}{|} 4322 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 18:\+10:\+00 \texorpdfstring{$\vert$}{|} 150 \texorpdfstring{$\vert$}{|} 200 \texorpdfstring{$\vert$}{|} VERT \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4321 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 18:\+10:\+00 \texorpdfstring{$\vert$}{|} 650 \texorpdfstring{$\vert$}{|} 200 \texorpdfstring{$\vert$}{|} ORANGE \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|} 4320 \texorpdfstring{$\vert$}{|} 2026-\/05-\/15 18:\+10:\+00 \texorpdfstring{$\vert$}{|} 800 \texorpdfstring{$\vert$}{|} 200 \texorpdfstring{$\vert$}{|} ROUGE\hypertarget{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3516}{}\doxysection{\texorpdfstring{10. Résultat du test}{10. Résultat du test}}\label{md__docs_2_tests_2backend_01vm_monitoring_2_t07___calcul___qualite___air_autotoc_md3516}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Élément  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Test réalisé par  &JMP  \\
+Date  &15/\+05/\+2026  \\
+Résultat global  &OK  \\
+Observations  &\\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+ 

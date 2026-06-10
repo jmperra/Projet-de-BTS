@@ -1,0 +1,390 @@
+\chapter{Fiche installation, configuration et paramétrage de RKHunter }
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter}{}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter}\index{Fiche installation, configuration et paramétrage de RKHunter@{Fiche installation, configuration et paramétrage de RKHunter}}
+\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md632}%
+\Hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md632}%
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md633}{}\doxysection{\texorpdfstring{Objectif}{Objectif}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md633}
+RKHunter ({\itshape Rootkit Hunter}) est un outil de sécurité permettant de détecter :\+
+
+
+\begin{DoxyItemize}
+\item les rootkits connus ;
+\item les portes dérobées ({\itshape backdoors}) ;
+\item les modifications suspectes de fichiers système ;
+\item certaines anomalies de configuration pouvant indiquer une compromission.
+\end{DoxyItemize}
+
+Cette fiche est applicable à l\textquotesingle{}ensemble des machines virtuelles Debian du projet QAI.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md635}{}\doxysection{\texorpdfstring{Installation}{Installation}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md635}
+Mettre à jour les dépôts :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+
+\end{DoxyCode}
+
+
+Installer RKHunter :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ install\ rkhunter\ -\/y}
+
+\end{DoxyCode}
+
+
+Vérifier l\textquotesingle{}installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{rkhunter\ -\/-\/version}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Rootkit\ Hunter\ 1.4.6}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md637}{}\doxysection{\texorpdfstring{Fichiers importants}{Fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md637}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+rkhunter.conf}  &Configuration principale  \\
+{\ttfamily /\+etc/\+default/\+rkhunter}  &Configuration des scripts Debian  \\
+{\ttfamily /\+etc/\+cron.d/\+rkhunter}  &Analyse quotidienne personnalisée  \\
+{\ttfamily /\+var/\+log/\+rkhunter.log}  &Journal principal  \\
+{\ttfamily /\+var/\+log/\+rkhunter-\/cron.log}  &Journal des exécutions automatiques  \\
+{\ttfamily /\+var/\+lib/\+rkhunter/\+db/\+rkhunter.dat}  &Base d\textquotesingle{}empreintes système  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md639}{}\doxysection{\texorpdfstring{Configuration retenue}{Configuration retenue}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md639}
+Afficher les paramètres actifs :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{grep\ -\/Ev\ '\string^\(\backslash\)s*(\#|\$)'\ /etc/rkhunter.conf}
+
+\end{DoxyCode}
+
+
+Configuration observée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{UPDATE\_MIRRORS=1}
+\DoxyCodeLine{MIRRORS\_MODE=0}
+\DoxyCodeLine{WEB\_CMD="{}"{}}
+\DoxyCodeLine{TMPDIR=/var/lib/rkhunter/tmp}
+\DoxyCodeLine{DBDIR=/var/lib/rkhunter/db}
+\DoxyCodeLine{SCRIPTDIR=/usr/share/rkhunter/scripts}
+\DoxyCodeLine{UPDATE\_LANG="{}en"{}}
+\DoxyCodeLine{LOGFILE=/var/log/rkhunter.log}
+\DoxyCodeLine{USE\_SYSLOG=authpriv.warning}
+\DoxyCodeLine{AUTO\_X\_DETECT=1}
+\DoxyCodeLine{ALLOW\_SSH\_PROT\_V1=2}
+\DoxyCodeLine{ENABLE\_TESTS=ALL}
+\DoxyCodeLine{DISABLE\_TESTS=suspscan\ hidden\_ports\ hidden\_procs\ deleted\_files\ packet\_cap\_apps\ apps}
+\DoxyCodeLine{INSTALLDIR=/usr}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md641}{}\doxysection{\texorpdfstring{Contrôle de la configuration}{Contrôle de la configuration}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md641}
+Vérifier la cohérence :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/config-\/check}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Configuration\ OK}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md643}{}\doxysection{\texorpdfstring{Initialisation de la base d\textquotesingle{}empreintes}{Initialisation de la base d\textquotesingle{}empreintes}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md643}
+Après l\textquotesingle{}installation :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/propupd}
+
+\end{DoxyCode}
+
+
+Cette commande enregistre l\textquotesingle{}état de référence des fichiers système.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md645}{}\doxysection{\texorpdfstring{Mise à jour de la base de signatures}{Mise à jour de la base de signatures}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md645}
+Mettre à jour les signatures :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/update}
+
+\end{DoxyCode}
+
+
+Mettre à jour les empreintes système après une mise à jour Debian :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/propupd}
+
+\end{DoxyCode}
+
+
+Cette opération doit être réalisée après :\+
+
+
+\begin{DoxyItemize}
+\item une mise à jour système importante ;
+\item une mise à jour Open\+SSH ;
+\item une mise à jour systemd ;
+\item l\textquotesingle{}installation d\textquotesingle{}un nouveau service.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md647}{}\doxysection{\texorpdfstring{Analyse manuelle}{Analyse manuelle}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md647}
+Analyse complète :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/check}
+
+\end{DoxyCode}
+
+
+Analyse sans interaction :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/check\ -\/-\/skip-\/keypress}
+
+\end{DoxyCode}
+
+
+Afficher uniquement les alertes :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/check\ -\/-\/rwo}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md649}{}\doxysection{\texorpdfstring{Automatisation quotidienne}{Automatisation quotidienne}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md649}
+Créer le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ nano\ /etc/cron.d/rkhunter}
+
+\end{DoxyCode}
+
+
+Contenu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{0\ 2\ *\ *\ *\ root\ /usr/bin/rkhunter\ -\/-\/update\ >>\ /var/log/rkhunter-\/cron.log\ 2>\&1}
+\DoxyCodeLine{15\ 2\ *\ *\ *\ root\ /usr/bin/rkhunter\ -\/-\/check\ -\/-\/skip-\/keypress\ -\/-\/report-\/warnings-\/only\ >>\ /var/log/rkhunter-\/cron.log\ 2>\&1}
+
+\end{DoxyCode}
+
+
+Description :\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Heure  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Action  \\
+02h00  &Mise à jour des signatures  \\
+02h15  &Analyse complète du système  \\
+\end{DoxyTable}
+
+
+Vérifier le fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/cron.d/rkhunter}
+
+\end{DoxyCode}
+
+
+Vérifier les droits :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ls\ -\/l\ /etc/cron.d/rkhunter}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{-\/rw-\/r-\/-\/r-\/-\/\ root\ root}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md651}{}\doxysection{\texorpdfstring{Vérification du service Cron}{Vérification du service Cron}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md651}
+Contrôler le service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ cron}
+
+\end{DoxyCode}
+
+
+Résultat attendu :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Active:\ active\ (running)}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md653}{}\doxysection{\texorpdfstring{Consultation des journaux}{Consultation des journaux}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md653}
+Journal principal :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ tail\ -\/50\ /var/log/rkhunter.log}
+
+\end{DoxyCode}
+
+
+Journal des exécutions automatiques :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ tail\ -\/50\ /var/log/rkhunter-\/cron.log}
+
+\end{DoxyCode}
+
+
+Afficher les dernières analyses :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ grep\ "{}Start\ date"{}\ /var/log/rkhunter.log}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md655}{}\doxysection{\texorpdfstring{Alertes courantes}{Alertes courantes}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md655}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md656}{}\doxysubsection{\texorpdfstring{Fichiers système modifiés}{Fichiers système modifiés}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md656}
+Après une mise à jour Debian, RKHunter peut signaler :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/usr/bin/systemctl}
+\DoxyCodeLine{/usr/sbin/init}
+\DoxyCodeLine{/usr/sbin/sshd}
+\DoxyCodeLine{/usr/lib/systemd/systemd}
+
+\end{DoxyCode}
+
+
+Mettre alors à jour la base :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ rkhunter\ -\/-\/propupd}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md658}{}\doxysubsection{\texorpdfstring{Utilisateurs ajoutés}{Utilisateurs ajoutés}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md658}
+Exemples :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{User\ 'zabbix'\ has\ been\ added}
+\DoxyCodeLine{User\ 'tcpdump'\ has\ been\ added}
+
+\end{DoxyCode}
+
+
+Ces alertes sont normales après l\textquotesingle{}installation des services concernés.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md660}{}\doxysubsection{\texorpdfstring{Fichier caché détecté}{Fichier caché détecté}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md660}
+Exemple :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/.updated}
+
+\end{DoxyCode}
+
+
+Vérifier son origine avant éventuel ajout à une liste blanche.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md662}{}\doxysection{\texorpdfstring{Bonnes pratiques}{Bonnes pratiques}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md662}
+
+\begin{DoxyItemize}
+\item Exécuter {\ttfamily rkhunter -\/-\/propupd} après chaque mise à jour système importante.
+\item Consulter régulièrement les journaux.
+\item Vérifier toute modification de fichiers critiques.
+\item Compléter la protection avec :\+
+\begin{DoxyItemize}
+\item UFW ;
+\item Fail2ban ;
+\item mises à jour de sécurité automatiques ;
+\item sauvegardes régulières.
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md664}{}\doxysection{\texorpdfstring{Récapitulatif des fichiers importants}{Récapitulatif des fichiers importants}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md664}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/rkhunter.conf}
+\DoxyCodeLine{/etc/default/rkhunter}
+\DoxyCodeLine{/etc/cron.d/rkhunter}
+\DoxyCodeLine{/var/log/rkhunter.log}
+\DoxyCodeLine{/var/log/rkhunter-\/cron.log}
+\DoxyCodeLine{/var/lib/rkhunter/db/rkhunter.dat}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md665}{}\doxysubsection{\texorpdfstring{Résultat attendu}{Résultat attendu}}\label{md__docs_2_manuel___maintenance_2commun_2__rkhunter_autotoc_md665}
+Une fois configuré :\+
+
+
+\begin{DoxyItemize}
+\item les signatures sont mises à jour quotidiennement ;
+\item une analyse est exécutée chaque nuit ;
+\item les alertes sont consignées dans les journaux ;
+\item l\textquotesingle{}intégrité des fichiers système est surveillée en continu. 
+\end{DoxyItemize}

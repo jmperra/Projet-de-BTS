@@ -1,0 +1,657 @@
+\chapter{Fiche – Configuration réseau du serveur vmmonitoring }
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau}{}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau}\index{Fiche – Configuration réseau du serveur vmmonitoring@{Fiche – Configuration réseau du serveur vmmonitoring}}
+\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2229}%
+\Hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2229}%
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2230}{}\doxysection{\texorpdfstring{1. Présentation}{1. Présentation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2230}
+Le serveur {\bfseries{vmmonitoring}} constitue le serveur principal du projet QAI.
+
+Il centralise les services de supervision, de stockage des données, de communication et de sécurité nécessaires au fonctionnement de l\textquotesingle{}infrastructure.
+
+Le serveur héberge notamment :\+
+
+
+\begin{DoxyItemize}
+\item le broker MQTT sécurisé Mosquitto ;
+\item la base de données Maria\+DB ;
+\item les services DNS ;
+\item les services Web ;
+\item l\textquotesingle{}agent Zabbix ;
+\item les scripts de supervision QAI ;
+\item un serveur NTP basé sur Chrony ;
+\item un tunnel VPN IPsec vers le site distant vmhome ;
+\item un tunnel SSH inverse vers vmreplication pour la réplication Maria\+DB.
+\end{DoxyItemize}
+
+L\textquotesingle{}ensemble de l\textquotesingle{}infrastructure repose sur une configuration réseau statique afin de garantir la stabilité des services et de simplifier l\textquotesingle{}administration.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2232}{}\doxysection{\texorpdfstring{2. Informations système}{2. Informations système}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2232}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Paramètre  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Valeur  \\
+Nom du serveur  &vmmonitoring  \\
+Domaine  &eryann.\+lan  \\
+Adresse IP  &192.\+168.\+71.\+10  \\
+Réseau  &192.\+168.\+71.\+0/\+24  \\
+Interface réseau  &ens18  \\
+Passerelle  &192.\+168.\+71.\+1  \\
+Configuration IP  &Statique  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2234}{}\doxysection{\texorpdfstring{3. Configuration des interfaces réseau}{3. Configuration des interfaces réseau}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2234}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/network/interfaces}
+
+\end{DoxyCode}
+
+
+Contenu observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ This\ file\ describes\ the\ network\ interfaces\ available\ on\ your\ system}
+\DoxyCodeLine{\#\ and\ how\ to\ activate\ them.}
+\DoxyCodeLine{}
+\DoxyCodeLine{source\ /etc/network/interfaces.d/*}
+\DoxyCodeLine{}
+\DoxyCodeLine{auto\ lo}
+\DoxyCodeLine{iface\ lo\ inet\ loopback}
+\DoxyCodeLine{}
+\DoxyCodeLine{auto\ ens18}
+\DoxyCodeLine{iface\ ens18\ inet\ static}
+\DoxyCodeLine{\ \ \ \ address\ 192.168.71.10/24}
+\DoxyCodeLine{\ \ \ \ gateway\ 192.168.71.1}
+\DoxyCodeLine{\ \ \ \ dns-\/nameservers\ 1.1.1.1\ 9.9.9.9}
+
+\end{DoxyCode}
+
+
+Cette configuration attribue une adresse IP fixe au serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2236}{}\doxysection{\texorpdfstring{4. Table de routage}{4. Table de routage}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2236}
+Commande :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ route}
+
+\end{DoxyCode}
+
+
+Résultat observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{default\ via\ 192.168.71.1\ dev\ ens18\ onlink}
+\DoxyCodeLine{192.168.71.0/24\ dev\ ens18\ proto\ kernel\ scope\ link\ src\ 192.168.71.10}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2237}{}\doxysubsection{\texorpdfstring{Interprétation}{Interprétation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2237}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2238}{}\doxysubsubsection{\texorpdfstring{Route par défaut}{Route par défaut}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2238}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{default\ via\ 192.168.71.1}
+
+\end{DoxyCode}
+
+
+Tout trafic destiné à l\textquotesingle{}extérieur du réseau local est envoyé vers la passerelle.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2239}{}\doxysubsubsection{\texorpdfstring{Route locale}{Route locale}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2239}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192.168.71.0/24\ dev\ ens18}
+
+\end{DoxyCode}
+
+
+Les équipements du réseau local sont directement joignables via l\textquotesingle{}interface ens18.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2241}{}\doxysection{\texorpdfstring{5. Résolution locale des noms}{5. Résolution locale des noms}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2241}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/hosts}
+
+\end{DoxyCode}
+
+
+Contenu observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1\ \ \ \ \ \ \ localhost}
+\DoxyCodeLine{127.0.1.1\ \ \ \ \ \ \ vmmonitoring}
+\DoxyCodeLine{}
+\DoxyCodeLine{::1\ \ \ \ \ localhost\ ip6-\/localhost\ ip6-\/loopback}
+\DoxyCodeLine{ff02::1\ ip6-\/allnodes}
+\DoxyCodeLine{ff02::2\ ip6-\/allrouters}
+
+\end{DoxyCode}
+
+
+Cette configuration permet la résolution locale du nom d\textquotesingle{}hôte du serveur.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2243}{}\doxysection{\texorpdfstring{6. Configuration DNS}{6. Configuration DNS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2243}
+Fichier :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/etc/resolv.conf}
+
+\end{DoxyCode}
+
+
+Contenu observé :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Generated\ by\ dhcpcd}
+\DoxyCodeLine{}
+\DoxyCodeLine{nameserver\ 127.0.0.1}
+\DoxyCodeLine{search\ eryann.lan}
+\DoxyCodeLine{nameserver\ 1.1.1.1}
+\DoxyCodeLine{nameserver\ 8.8.8.8}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2244}{}\doxysubsection{\texorpdfstring{Serveurs DNS utilisés}{Serveurs DNS utilisés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2244}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2245}{}\doxysubsubsection{\texorpdfstring{DNS local}{DNS local}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2245}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1}
+
+\end{DoxyCode}
+
+
+Le serveur utilise son propre service DNS.\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2246}{}\doxysubsubsection{\texorpdfstring{DNS Cloudflare}{DNS Cloudflare}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2246}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1.1.1.1}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2247}{}\doxysubsubsection{\texorpdfstring{DNS Google}{DNS Google}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2247}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{8.8.8.8}
+
+\end{DoxyCode}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2248}{}\doxysubsubsection{\texorpdfstring{Domaine de recherche}{Domaine de recherche}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2248}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{eryann.lan}
+
+\end{DoxyCode}
+
+
+Ainsi une requête telle que :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmreplication}
+
+\end{DoxyCode}
+
+
+est automatiquement résolue en :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmreplication.eryann.lan}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2250}{}\doxysection{\texorpdfstring{7. Services réseau hébergés}{7. Services réseau hébergés}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2250}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2251}{}\doxysubsection{\texorpdfstring{DNS}{DNS}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2251}
+Le serveur fournit la résolution de noms de l\textquotesingle{}infrastructure.
+
+Service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Dnsmasq}
+
+\end{DoxyCode}
+ Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ dnsmasq}
+
+\end{DoxyCode}
+
+
+Rôle :\+
+
+
+\begin{DoxyItemize}
+\item résolution DNS locale ;
+\item résolution des noms des serveurs ;
+\item résolution des équipements du projet.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2253}{}\doxysubsection{\texorpdfstring{NTP}{NTP}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2253}
+Le serveur fournit la synchronisation horaire.
+
+Service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chrony}
+
+\end{DoxyCode}
+
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ chrony}
+
+\end{DoxyCode}
+
+
+Rôle :\+
+
+
+\begin{DoxyItemize}
+\item synchronisation des serveurs ;
+\item synchronisation des boîtiers QAI ;
+\item cohérence des journaux ;
+\item validité des certificats TLS ;
+\item bon fonctionnement de la supervision.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2255}{}\doxysubsection{\texorpdfstring{Broker MQTT}{Broker MQTT}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2255}
+Service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mosquitto}
+
+\end{DoxyCode}
+
+
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{8883/tcp}
+
+\end{DoxyCode}
+
+
+Rôle :\+
+
+
+\begin{DoxyItemize}
+\item réception des mesures des boîtiers ;
+\item distribution des messages MQTT ;
+\item communications sécurisées TLS.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2257}{}\doxysubsection{\texorpdfstring{Base de données}{Base de données}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2257}
+Service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb}
+
+\end{DoxyCode}
+
+
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{3306/tcp}
+
+\end{DoxyCode}
+
+
+Rôle :\+
+
+
+\begin{DoxyItemize}
+\item stockage des mesures ;
+\item stockage des campagnes ;
+\item stockage des équipements ;
+\item stockage des journaux techniques.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2259}{}\doxysubsection{\texorpdfstring{Services Web}{Services Web}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2259}
+Services :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apache2}
+
+\end{DoxyCode}
+
+
+Ports :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{80/tcp}
+\DoxyCodeLine{443/tcp}
+
+\end{DoxyCode}
+
+
+Rôle :\+
+
+
+\begin{DoxyItemize}
+\item interface d\textquotesingle{}administration ;
+\item tableaux de bord ;
+\item services web du projet.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2261}{}\doxysubsection{\texorpdfstring{Supervision}{Supervision}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2261}
+Service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{zabbix-\/agent2}
+
+\end{DoxyCode}
+
+
+Port :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{10050/tcp}
+
+\end{DoxyCode}
+
+
+Rôle :\+
+
+
+\begin{DoxyItemize}
+\item surveillance du serveur ;
+\item collecte des métriques ;
+\item remontée des alertes.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2263}{}\doxysection{\texorpdfstring{8. Tunnel VPN IPsec}{8. Tunnel VPN IPsec}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2263}
+Le serveur maintient un tunnel VPN permanent vers :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmhome}
+
+\end{DoxyCode}
+
+
+Technologie utilisée :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{IPsec\ /\ strongSwan}
+
+\end{DoxyCode}
+
+
+Rôle :\+
+
+
+\begin{DoxyItemize}
+\item liaison sécurisée entre sites ;
+\item administration distante ;
+\item échanges de supervision ;
+\item accès aux ressources du site distant.
+\end{DoxyItemize}
+
+Vérification :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ipsec\ status}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{swanctl\ -\/-\/list-\/sas}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2265}{}\doxysection{\texorpdfstring{9. Tunnel SSH inverse de réplication}{9. Tunnel SSH inverse de réplication}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2265}
+Le serveur établit automatiquement un tunnel SSH inverse vers :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmreplication}
+
+\end{DoxyCode}
+
+
+Service :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mariadb-\/replication-\/tunnel.service}
+
+\end{DoxyCode}
+
+
+Technologies utilisées :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SSH}
+\DoxyCodeLine{autossh}
+\DoxyCodeLine{systemd}
+
+\end{DoxyCode}
+
+
+Principe :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{vmmonitoring}
+\DoxyCodeLine{\ \ \ \ \ \ │}
+\DoxyCodeLine{\ \ \ \ \ \ │\ Tunnel\ SSH\ inverse}
+\DoxyCodeLine{\ \ \ \ \ \ ▼}
+\DoxyCodeLine{vmreplication}
+\DoxyCodeLine{127.0.0.1:13306}
+
+\end{DoxyCode}
+
+
+Le tunnel publie localement sur vmreplication :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1:13306}
+
+\end{DoxyCode}
+
+
+et redirige les connexions vers :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{127.0.0.1:3306}
+
+\end{DoxyCode}
+
+
+sur vmmonitoring.
+
+Ce mécanisme permet la réplication Maria\+DB sans exposer directement le port 3306 sur le réseau.
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2267}{}\doxysection{\texorpdfstring{10. Intégration avec le projet QAI}{10. Intégration avec le projet QAI}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2267}
+La configuration réseau permet :\+
+
+
+\begin{DoxyItemize}
+\item les communications MQTT sécurisées ;
+\item la supervision Zabbix ;
+\item la résolution DNS ;
+\item la synchronisation NTP ;
+\item la réplication Maria\+DB ;
+\item les services Web ;
+\item les accès SSH ;
+\item les communications inter-\/sites via IPsec.
+\end{DoxyItemize}
+
+Architecture des services :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DNS\ \ \ \ \ \ \ \ \ →\ Bind9}
+\DoxyCodeLine{NTP\ \ \ \ \ \ \ \ \ →\ Chrony}
+\DoxyCodeLine{MQTT\ \ \ \ \ \ \ \ →\ Mosquitto\ TLS}
+\DoxyCodeLine{Web\ \ \ \ \ \ \ \ \ →\ Apache\ HTTPS}
+\DoxyCodeLine{BDD\ \ \ \ \ \ \ \ \ →\ MariaDB}
+\DoxyCodeLine{VPN\ \ \ \ \ \ \ \ \ →\ IPsec\ /\ strongSwan}
+\DoxyCodeLine{Réplication\ →\ Tunnel\ SSH\ inverse}
+\DoxyCodeLine{Monitoring\ \ →\ Zabbix}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2269}{}\doxysection{\texorpdfstring{11. Fichiers importants}{11. Fichiers importants}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2269}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Fichier  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Rôle  \\
+{\ttfamily /\+etc/\+network/\+interfaces}  &Configuration réseau  \\
+{\ttfamily /\+etc/\+hosts}  &Résolution locale  \\
+{\ttfamily /\+etc/\+resolv.conf}  &Configuration DNS  \\
+{\ttfamily /\+etc/\+hostname}  &Nom du serveur  \\
+{\ttfamily /\+etc/\+ipsec.conf}  &Configuration IPsec  \\
+{\ttfamily /\+etc/\+ipsec.secrets}  &Secrets IPsec  \\
+{\ttfamily /\+etc/\+chrony/\+chrony.conf}  &Configuration NTP  \\
+{\ttfamily /\+etc/\+systemd/\+system/\+mariadb-\/replication-\/tunnel.service}  &Tunnel SSH inverse  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2271}{}\doxysection{\texorpdfstring{12. Procédure de contrôle}{12. Procédure de contrôle}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2271}
+Afficher les interfaces :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ addr}
+
+\end{DoxyCode}
+
+
+Afficher la table de routage :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ip\ route}
+
+\end{DoxyCode}
+
+
+Afficher les DNS :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cat\ /etc/resolv.conf}
+
+\end{DoxyCode}
+
+
+Vérifier la synchronisation NTP :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{chronyc\ tracking}
+\DoxyCodeLine{chronyc\ sources}
+
+\end{DoxyCode}
+
+
+Vérifier le tunnel IPsec :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ipsec\ status}
+
+\end{DoxyCode}
+
+
+ou
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{swanctl\ -\/-\/list-\/sas}
+
+\end{DoxyCode}
+
+
+Vérifier le tunnel SSH :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{systemctl\ status\ mariadb-\/replication-\/tunnel}
+
+\end{DoxyCode}
+
+
+Vérifier les ports ouverts :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ss\ -\/tuln}
+
+\end{DoxyCode}
+
+
+Tester la connectivité :\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ping\ 192.168.71.1}
+\DoxyCodeLine{ping\ 1.1.1.1}
+\DoxyCodeLine{ping\ google.com}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2273}{}\doxysection{\texorpdfstring{13. Validation}{13. Validation}}\label{md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__reseau_autotoc_md2273}
+Les contrôles réalisés montrent :\+
+
+
+\begin{DoxyItemize}
+\item adresse IP statique configurée ;
+\item routage fonctionnel ;
+\item résolution DNS opérationnelle ;
+\item synchronisation NTP assurée par Chrony ;
+\item tunnel VPN IPsec actif ;
+\item tunnel SSH inverse actif ;
+\item services réseau accessibles ;
+\item connectivité locale et Internet fonctionnelle.
+\end{DoxyItemize}
+
+La configuration réseau du serveur vmmonitoring répond aux besoins du projet QAI et assure le fonctionnement des services de supervision, de communication et de réplication. 
