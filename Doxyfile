@@ -68,7 +68,7 @@ EXCLUDE_PATTERNS       = */__pycache__/* \
                          *.txt
 
 # Navigation HTML
-UTPUT_DIRECTORY       = Docs/Doxygen
+OUTPUT_DIRECTORY       = Docs/Doxygen
 GENERATE_HTML          = YES
 HTML_OUTPUT            = html
 GENERATE_TREEVIEW      = YES
