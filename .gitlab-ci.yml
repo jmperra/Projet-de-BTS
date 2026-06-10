@@ -189,7 +189,7 @@ pages:
 
   script:
     - doxygen Doxyfile
-    - find Docs/Doxygen -type f | head -50
+    - find Docs/Doxygen -type f | sed -n '1,50p'
     - ls -la Docs/Doxygen/html
     - cp -r Docs/Doxygen/html/* public/
 
