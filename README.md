@@ -24,7 +24,7 @@ L’architecture repose sur un boîtier Raspberry Pi équipé d’un capteur Gro
 
 La documentation Doxygen du projet est publiée avec GitLab Pages :
 
-https://e6mqa-e0e3d3.gitlab.io/
+https://e6mqa-e0e3d3.gitlab.io/index.html
 
 
 # Fonctionnalités principales
@@ -378,24 +378,47 @@ Le projet intègre plusieurs mécanismes de sécurité :
 - analyse SAST GitLab.
 
 ---
-
-# Documentation
+# Documentation technique
 
 ## Documentation Doxygen
 
-La documentation technique est générée avec :
+Documentation générée automatiquement :
+
+* Documentation GitLab Pages : https://e6mqa-e0e3d3.gitlab.io/
+* Documentation locale : `Docs/Doxygen/html/index.html`
+
+Génération manuelle :
 
 ```bash
 doxygen Doxyfile
 ```
 
+## Guides de maintenance
+
+La documentation de maintenance est organisée par système :
+
+| Documentation                                                     | Description                                  |
+| ----------------------------------------------------------------- | -------------------------------------------- |
+| [Maintenance générale](Docs/Manuel_Maintenance/README.md)         | Vue d'ensemble des procédures de maintenance |
+| [Composants communs](Docs/Manuel_Maintenance/commun/README.md)    | Outils et configurations communes            |
+| [Boîtier QAI](Docs/Manuel_Maintenance/qai/README.md)              | Maintenance du Raspberry Pi QAI              |
+| [VM Monitoring](Docs/Manuel_Maintenance/vmmonitoring/README.md)   | Mosquitto, MariaDB, Node-RED et supervision  |
+| [VM Réplication](Docs/Manuel_Maintenance/vmreplication/README.md) | Réplication et PRA                           |
+| [VM Home](Docs/Manuel_Maintenance/vmhome/README.md)               | Services d'infrastructure                    |
+| [Proxmox](Docs/Manuel_Maintenance/opti2_proxmox/README.md)        | Configuration réseau et virtualisation       |
+
+## Documentation utilisateur
+
+* Guide d'installation et d'utilisation :
+  `Docs/Manuels d utilisation/JM PERRA - Guide d installation et d utilisation.pdf`
+
 ## Documentation SysML
 
-Les diagrammes SysML sont disponibles dans :
+* Diagrammes Draw.io :
+  `Docs/SysML/SyMl.drawio`
+* Projet Modelio :
+  `Docs/SysML/ModelioSysML.zip`
 
-```text
-docs/SysML
-```
 
 ---
 
