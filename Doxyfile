@@ -1,3 +1,4 @@
+```ini
 # ============================================================
 # Doxyfile - Projet E6 MQA
 # Documentation Python + Markdown + YAML + Docker
@@ -13,12 +14,13 @@ OUTPUT_LANGUAGE        = French
 # Dossiers
 # ============================================================
 
-INPUT                  = Code *.md
-OUTPUT_DIRECTORY       = docs/Doxygen
+INPUT                  = .
+
+OUTPUT_DIRECTORY       = Docs/Doxygen
 
 RECURSIVE              = YES
 CREATE_SUBDIRS         = NO
-ALLOW_UNICODE_NAMES    = NO
+ALLOW_UNICODE_NAMES    = YES
 
 USE_MDFILE_AS_MAINPAGE = README.md
 
@@ -63,6 +65,7 @@ FILE_PATTERNS          = *.py \
                          *.markdown \
                          *.yml \
                          *.yaml \
+                         *.sh \
                          Dockerfile \
                          docker-compose.yml \
                          docker-compose.yaml \
@@ -70,7 +73,8 @@ FILE_PATTERNS          = *.py \
                          *.txt
 
 EXTENSION_MAPPING      = yml=md \
-                         yaml=md
+                         yaml=md \
+                         sh=md
 
 INPUT_ENCODING         = UTF-8
 MARKDOWN_SUPPORT       = YES
@@ -80,7 +84,9 @@ TOC_INCLUDE_HEADINGS   = 6
 # Exclusions
 # ============================================================
 
-EXCLUDE                =
+EXCLUDE                = Docs/Doxygen \
+                         public
+
 EXCLUDE_PATTERNS       = */__pycache__/* \
                          */.venv/* \
                          */venv/* \
@@ -93,8 +99,23 @@ EXCLUDE_PATTERNS       = */__pycache__/* \
                          */latex/* \
                          */.pytest_cache/* \
                          */.mypy_cache/* \
+                         */Docs/Doxygen/* \
                          */docs/Doxygen/* \
-                         */public/*
+                         */public/* \
+                         *.zip \
+                         *.7z \
+                         *.pdf \
+                         *.docx \
+                         *.pptx \
+                         *.xlsx \
+                         *.png \
+                         *.jpg \
+                         *.jpeg \
+                         *.gif \
+                         *.log \
+                         *.env \
+                         *.db \
+                         *.sqlite
 
 EXCLUDE_SYMLINKS       = YES
 
@@ -157,7 +178,7 @@ GENERATE_DEPRECATEDLIST= YES
 # ============================================================
 
 FULL_PATH_NAMES        = YES
-STRIP_FROM_PATH        = Code
+STRIP_FROM_PATH        = .
 
 SORT_MEMBER_DOCS       = NO
 SORT_BRIEF_DOCS        = NO
@@ -205,3 +226,4 @@ TIMESTAMP              = NO
 CASE_SENSE_NAMES       = SYSTEM
 LOOKUP_CACHE_SIZE      = 0
 NUM_PROC_THREADS       = 0
+```
