@@ -1,6 +1,5 @@
 # Évolution proposée du Doxyfile
 
-```ini
 # Page d'accueil Doxygen dédiée
 USE_MDFILE_AS_MAINPAGE = Docs/index_doxygen.md
 
@@ -80,4 +79,4 @@ SEARCHENGINE           = YES
 SOURCE_BROWSER         = YES
 INLINE_SOURCES         = YES
 STRIP_CODE_COMMENTS    = NO
-```
+
