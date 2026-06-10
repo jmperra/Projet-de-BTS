@@ -4,6 +4,8 @@
 # Page d'accueil Doxygen dédiée
 USE_MDFILE_AS_MAINPAGE = Docs/index_doxygen.md
 
+
+
 # Entrées documentées
 INPUT                  = Docs/index_doxygen.md \
                          README.md \
@@ -67,6 +69,7 @@ EXCLUDE_PATTERNS       = */__pycache__/* \
                          *.txt
 
 # Navigation HTML
+UTPUT_DIRECTORY       = Docs/Doxygen
 GENERATE_HTML          = YES
 HTML_OUTPUT            = html
 GENERATE_TREEVIEW      = YES

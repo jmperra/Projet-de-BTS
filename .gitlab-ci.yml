@@ -1,3 +1,4 @@
+```yaml
 # ============================================================
 # Pipeline CI/CD - Projet e6mqa
 # ============================================================
@@ -11,10 +12,9 @@
 # ============================================================
 
 stages:
-  - quality
-  - test
+  - checks
   - security
-  - documentation
+  - deploy
 
 variables:
   # Cache pip utilisé pour accélérer les installations Python.
@@ -42,7 +42,7 @@ include:
 # ============================================================
 
 python_quality:
-  stage: quality
+  stage: checks
   image: python:3.12-slim
   before_script:
     - python --version
@@ -60,7 +60,7 @@ python_quality:
 # ============================================================
 
 python_tests:
-  stage: test
+  stage: checks
   image: python:3.12-slim
   before_script:
     - python --version
@@ -106,7 +106,7 @@ python_tests:
 # ============================================================
 
 check_sensitive_files:
-  stage: security
+  stage: checks
   image: alpine:latest
   script:
     - |
@@ -129,9 +129,9 @@ check_sensitive_files:
       fi
 
       echo "Aucun fichier sensible interdit détecté."
-      
+
 check_nodered_credentials:
-  stage: security
+  stage: checks
   image: alpine:latest
   script:
     - |
@@ -154,8 +154,9 @@ check_nodered_credentials:
       fi
 
       echo "Aucun credential Node-RED réel détecté."
+
 check_secrets_in_files:
-  stage: security
+  stage: checks
   image: alpine:latest
   script:
     - |
@@ -174,30 +175,33 @@ check_secrets_in_files:
 
       echo "Aucun secret évident détecté dans le contenu des fichiers."
 
-
 # ============================================================
 # Documentation Doxygen publiée avec GitLab Pages
 # ============================================================
 
 pages:
-  stage: documentation
+  stage: checks
   image: alpine:latest
-
   before_script:
     - apk add --no-cache doxygen graphviz
+    - rm -rf Docs/Doxygen public
     - mkdir -p Docs/Doxygen public
-
   script:
     - doxygen Doxyfile
-    - find Docs/Doxygen -type f | sed -n '1,50p'
-    - ls -la Docs/Doxygen/html
+    - |
+      if [ ! -d Docs/Doxygen/html ]; then
+        echo "Erreur : le dossier Docs/Doxygen/html est introuvable."
+        echo "Vérifier dans Doxyfile : OUTPUT_DIRECTORY = Docs/Doxygen et HTML_OUTPUT = html"
+        echo "Recherche des fichiers index.html générés :"
+        find . -type f -name "index.html" | sed -n '1,50p'
+        exit 1
+      fi
+    - find Docs/Doxygen/html -type f | sed -n '1,50p'
     - cp -r Docs/Doxygen/html/* public/
-
   artifacts:
     paths:
       - public
     expire_in: 1 week
-
   only:
     - main
 
@@ -206,7 +210,7 @@ pages:
 # ============================================================
 
 deploy_manual_help:
-  stage: documentation
+  stage: deploy
   image: alpine:latest
   script:
     - echo "Déploiement manuel recommandé :"
@@ -225,3 +229,4 @@ deploy_manual_help:
   when: manual
   only:
     - main
+```
