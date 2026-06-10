@@ -1,4 +1,3 @@
-```ini
 # ============================================================
 # Doxyfile - Projet E6 MQA
 # Documentation Python + Markdown + YAML + Docker
@@ -226,4 +225,3 @@ TIMESTAMP              = NO
 CASE_SENSE_NAMES       = SYSTEM
 LOOKUP_CACHE_SIZE      = 0
 NUM_PROC_THREADS       = 0
-```
