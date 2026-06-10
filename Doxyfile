@@ -1,91 +1,41 @@
-# ============================================================
-# Doxyfile - Projet E6 MQA
-# Documentation Python + Markdown + YAML + Docker
-# ============================================================
+# Évolution proposée du Doxyfile
 
-DOXYFILE_ENCODING      = UTF-8
-PROJECT_NAME           = "e6mqa"
-PROJECT_BRIEF          = "Documentation technique du projet E6 MQA"
-PROJECT_NUMBER         =
-OUTPUT_LANGUAGE        = French
+```ini
+# Page d'accueil Doxygen dédiée
+USE_MDFILE_AS_MAINPAGE = Docs/index_doxygen.md
 
-# ============================================================
-# Dossiers
-# ============================================================
+# Entrées documentées
+INPUT                  = Docs/index_doxygen.md \
+                         README.md \
+                         Code \
+                         NodeRed/README.md \
+                         SQL/README.md \
+                         Docs/Manuel d'installation \
+                         Docs/Manuel_Maintenance \
+                         Docs/Tests \
+                         VM
 
-INPUT                  = .
-
-OUTPUT_DIRECTORY       = Docs/Doxygen
-
-RECURSIVE              = YES
-CREATE_SUBDIRS         = NO
-ALLOW_UNICODE_NAMES    = YES
-
-USE_MDFILE_AS_MAINPAGE = README.md
-
-# ============================================================
-# Configuration adaptée à Python
-# ============================================================
-
-OPTIMIZE_OUTPUT_FOR_C  = NO
-OPTIMIZE_OUTPUT_JAVA   = NO
-OPTIMIZE_FOR_FORTRAN   = NO
-OPTIMIZE_OUTPUT_VHDL   = NO
-
-PYTHON_DOCSTRING       = YES
-
-EXTRACT_ALL            = YES
-EXTRACT_PRIVATE        = YES
-EXTRACT_PRIV_VIRTUAL   = YES
-EXTRACT_PACKAGE        = YES
-EXTRACT_STATIC         = YES
-EXTRACT_LOCAL_CLASSES  = YES
-EXTRACT_LOCAL_METHODS  = YES
-
-HIDE_UNDOC_MEMBERS     = NO
-HIDE_UNDOC_CLASSES     = NO
-HIDE_UNDOC_NAMESPACES  = NO
-
-BRIEF_MEMBER_DESC      = YES
-REPEAT_BRIEF           = YES
-ALWAYS_DETAILED_SEC    = YES
-
-JAVADOC_AUTOBRIEF      = YES
-QT_AUTOBRIEF           = NO
-MULTILINE_CPP_IS_BRIEF = NO
-
-# ============================================================
 # Fichiers analysés
-# ============================================================
-
 FILE_PATTERNS          = *.py \
-                         *.pyw \
                          *.md \
                          *.markdown \
                          *.yml \
                          *.yaml \
-                         *.sh \
-                         Dockerfile \
-                         docker-compose.yml \
-                         docker-compose.yaml \
-                         *.env.example \
-                         *.txt
+                         *.sh
 
+# Extensions traitées comme du Markdown
 EXTENSION_MAPPING      = yml=md \
                          yaml=md \
                          sh=md
 
-INPUT_ENCODING         = UTF-8
-MARKDOWN_SUPPORT       = YES
-TOC_INCLUDE_HEADINGS   = 6
-
-# ============================================================
-# Exclusions
-# ============================================================
-
+# Exclusions principales
 EXCLUDE                = Docs/Doxygen \
-                         public
+                         public \
+                         Capteur \
+                         Docs/SysML \
+                         Docs/Manuels d utilisation
 
+# Exclusions détaillées
 EXCLUDE_PATTERNS       = */__pycache__/* \
                          */.venv/* \
                          */venv/* \
@@ -99,7 +49,6 @@ EXCLUDE_PATTERNS       = */__pycache__/* \
                          */.pytest_cache/* \
                          */.mypy_cache/* \
                          */Docs/Doxygen/* \
-                         */docs/Doxygen/* \
                          */public/* \
                          *.zip \
                          *.7z \
@@ -114,114 +63,18 @@ EXCLUDE_PATTERNS       = */__pycache__/* \
                          *.log \
                          *.env \
                          *.db \
-                         *.sqlite
+                         *.sqlite \
+                         *.txt
 
-EXCLUDE_SYMLINKS       = YES
-
-# ============================================================
-# Navigation source
-# ============================================================
-
-SOURCE_BROWSER         = YES
-INLINE_SOURCES         = YES
-STRIP_CODE_COMMENTS    = NO
-
-REFERENCED_BY_RELATION = YES
-REFERENCES_RELATION    = YES
-REFERENCES_LINK_SOURCE = YES
-
-# ============================================================
-# Sortie HTML
-# ============================================================
-
+# Navigation HTML
 GENERATE_HTML          = YES
 HTML_OUTPUT            = html
-HTML_FILE_EXTENSION    = .html
-HTML_COLORSTYLE        = AUTO_LIGHT
 GENERATE_TREEVIEW      = YES
 FULL_SIDEBAR           = YES
 SEARCHENGINE           = YES
 
-GENERATE_LATEX         = NO
-GENERATE_RTF           = NO
-GENERATE_MAN           = NO
-GENERATE_XML           = NO
-GENERATE_DOCBOOK       = NO
-GENERATE_SQLITE3       = NO
-
-# ============================================================
-# Logs et avertissements
-# ============================================================
-
-QUIET                  = NO
-WARNINGS               = YES
-WARN_IF_UNDOCUMENTED   = YES
-WARN_IF_DOC_ERROR      = YES
-WARN_IF_INCOMPLETE_DOC = YES
-WARN_NO_PARAMDOC       = NO
-WARN_AS_ERROR          = NO
-WARN_FORMAT            = "$file:$line: $text"
-WARN_LOGFILE           =
-
-# ============================================================
-# Listes utiles
-# ============================================================
-
-GENERATE_TODOLIST      = YES
-GENERATE_TESTLIST      = YES
-GENERATE_BUGLIST       = YES
-GENERATE_DEPRECATEDLIST= YES
-
-# ============================================================
-# Apparence / index
-# ============================================================
-
-FULL_PATH_NAMES        = YES
-STRIP_FROM_PATH        = .
-
-SORT_MEMBER_DOCS       = NO
-SORT_BRIEF_DOCS        = NO
-SORT_BY_SCOPE_NAME     = NO
-ALPHABETICAL_INDEX     = YES
-
-SHOW_FILES             = YES
-SHOW_NAMESPACES        = YES
-SHOW_INCLUDE_FILES     = NO
-SHOW_USED_FILES        = YES
-
-# ============================================================
-# Graphes
-# ============================================================
-
-HAVE_DOT               = YES
-CLASS_GRAPH            = YES
-COLLABORATION_GRAPH    = NO
-CALL_GRAPH             = NO
-CALLER_GRAPH           = NO
-DIRECTORY_GRAPH        = YES
-
-# ============================================================
-# Préprocesseur
-# ============================================================
-
-ENABLE_PREPROCESSING   = NO
-MACRO_EXPANSION        = NO
-SEARCH_INCLUDES        = NO
-SKIP_FUNCTION_MACROS   = YES
-
-# ============================================================
-# Diagrammes externes
-# ============================================================
-
-PLANTUML_JAR_PATH      =
-PLANTUML_INCLUDE_PATH  =
-
-# ============================================================
-# Divers
-# ============================================================
-
-TAB_SIZE               = 4
-TIMESTAMP              = NO
-CASE_SENSE_NAMES       = SYSTEM
-LOOKUP_CACHE_SIZE      = 0
-NUM_PROC_THREADS       = 0
+# Documentation source
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+STRIP_CODE_COMMENTS    = NO
+```
