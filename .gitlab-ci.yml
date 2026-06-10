@@ -1,28 +1,16 @@
 # ============================================================
 # Pipeline CI/CD - Projet e6mqa
 # ============================================================
-# Objectifs :
-# - vérifier la qualité du code Python ;
-# - contrôler la syntaxe des fichiers Python ;
-# - exécuter les tests logiciels compatibles avec GitLab CI ;
-# - détecter les fichiers sensibles ;
-# - lancer les analyses de sécurité GitLab ;
-# - générer et publier la documentation Doxygen avec GitLab Pages.
-# ============================================================
 
 stages:
-  - checks
+  - quality
+  - test
   - security
   - deploy
 
 variables:
-  # Cache pip utilisé pour accélérer les installations Python.
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-
-  # Chemins Python nécessaires pour retrouver les modules du projet pendant les tests.
   PYTHONPATH: "$CI_PROJECT_DIR/Code/qai/scripts:$CI_PROJECT_DIR/Code/qai/scripts/modules:$CI_PROJECT_DIR/Code/qaimonitor/scripts"
-
-  # Profondeur maximale utilisée par certains analyseurs de sécurité GitLab.
   SEARCH_MAX_DEPTH: "20"
 
 cache:
@@ -30,51 +18,30 @@ cache:
     - .cache/pip/
 
 include:
-  # Analyse statique de sécurité du code source.
   - template: Jobs/SAST.gitlab-ci.yml
-
-  # Détection de secrets : mots de passe, clés privées, tokens ou certificats oubliés.
   - template: Jobs/Secret-Detection.gitlab-ci.yml
 
-# ============================================================
-# Qualité du code Python
-# ============================================================
-
 python_quality:
-  stage: checks
+  stage: quality
   image: python:3.12-slim
   before_script:
     - python --version
     - pip install --upgrade pip
     - pip install ruff
   script:
-    # Vérifie les règles définies dans pyproject.toml.
     - ruff check Code/
-
-    # Vérifie que les fichiers Python sont syntaxiquement valides.
     - python -m compileall Code/
 
-# ============================================================
-# Tests logiciels
-# ============================================================
-
 python_tests:
-  stage: checks
+  stage: test
   image: python:3.12-slim
   before_script:
     - python --version
     - pip install --upgrade pip
-
-    # Installe les dépendances du projet si requirements.txt existe.
     - if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
-    # Installe les dépendances nécessaires aux tests logiciels en CI.
     - pip install pytest pytest-cov python-dotenv paho-mqtt mysql-connector-python
   script:
     - mkdir -p reports
-
-    # Les tests matériels *_materiel.py sont ignorés en CI.
-    # Ils nécessitent le Raspberry Pi, les GPIO ou le capteur SGP30.
     - |
       if find Code -type f -name "test_*.py" ! -name "*_materiel.py" | grep -q .; then
         pytest Code/ \
@@ -100,12 +67,8 @@ python_tests:
     expire_in: 1 week
   allow_failure: true
 
-# ============================================================
-# Contrôle des fichiers sensibles
-# ============================================================
-
 check_sensitive_files:
-  stage: checks
+  stage: security
   image: alpine:latest
   script:
     - |
@@ -126,16 +89,14 @@ check_sensitive_files:
         \)
         exit 1
       fi
-
       echo "Aucun fichier sensible interdit détecté."
 
 check_nodered_credentials:
-  stage: checks
+  stage: security
   image: alpine:latest
   script:
     - |
       echo "Contrôle spécifique Node-RED..."
-
       if find . -type f -name "flows_cred.json" | grep -q .; then
         echo "Erreur : fichier flows_cred.json détecté."
         find . -type f -name "flows_cred.json"
@@ -155,12 +116,11 @@ check_nodered_credentials:
       echo "Aucun credential Node-RED réel détecté."
 
 check_secrets_in_files:
-  stage: checks
+  stage: security
   image: alpine:latest
   script:
     - |
       echo "Recherche de secrets dans les fichiers texte..."
-
       if grep -RInE \
         --exclude-dir=.git \
         --exclude-dir=node_modules \
@@ -171,15 +131,11 @@ check_secrets_in_files:
         echo "Erreur : secret potentiel détecté dans un fichier."
         exit 1
       fi
-
       echo "Aucun secret évident détecté dans le contenu des fichiers."
 
-# ============================================================
-# Documentation Doxygen publiée avec GitLab Pages
-# ============================================================
-
 pages:
-  stage: checks
+  stage: quality
+  needs: []
   image: alpine:latest
   before_script:
     - apk add --no-cache doxygen graphviz
@@ -203,10 +159,6 @@ pages:
     expire_in: 1 week
   only:
     - main
-
-# ============================================================
-# Aide au déploiement manuel
-# ============================================================
 
 deploy_manual_help:
   stage: deploy
