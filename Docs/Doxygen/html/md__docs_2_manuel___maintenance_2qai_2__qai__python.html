@@ -1,0 +1,484 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche installation de Python 3.15 et des bibliothèques du projet QAI</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2qai_2__qai__python.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche installation de Python 3.15 et des bibliothèques du projet QAI </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md968"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md970"></a>
+Présentation</h1>
+<p>Le Raspberry Pi du projet QAI est installé avec <b>Raspberry Pi OS basé sur Debian 13</b>.</p>
+<p>Le système possède déjà une version de Python utilisée par Debian. Pour ne pas modifier le fonctionnement du système, une version spécifique de Python a été installée séparément dans <span class="tt">/opt/python/3.15</span>.</p>
+<p>Le projet QAI utilise ensuite un environnement virtuel dédié situé dans <span class="tt">/opt/qai/venv315</span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md972"></a>
+Objectifs</h1>
+<p>Cette installation permet :</p>
+<ul>
+<li>de conserver le Python système ;</li>
+<li>d'installer Python 3.15 sans remplacer <span class="tt">/usr/bin/python3</span> ;</li>
+<li>d'isoler les bibliothèques du projet QAI ;</li>
+<li>d'utiliser un environnement Python stable pour le service du boîtier ;</li>
+<li>de faciliter la maintenance et les contrôles.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md974"></a>
+Vérification du Python système</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">python3 --version</div>
+<div class="line">which python3</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Python 3.13.5</div>
+<div class="line">/usr/bin/python3</div>
+</div><!-- fragment --><p>Le Python système est donc toujours celui fourni par Debian.</p>
+<p>Il ne doit pas être remplacé.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md976"></a>
+Installation de Python 3.15 dans /opt</h1>
+<p>Python 3.15 est installé dans :</p>
+<div class="fragment"><div class="line">/opt/python/3.15</div>
+</div><!-- fragment --><p>La compilation a été réalisée avec le préfixe suivant :</p>
+<div class="fragment"><div class="line">--prefix=/opt/python/3.15</div>
+</div><!-- fragment --><p>et avec l'option :</p>
+<div class="fragment"><div class="line">--enable-optimizations</div>
+</div><!-- fragment --><p>Cela permet d'installer Python dans un répertoire indépendant du système.</p>
+<p>Commande de contrôle :</p>
+<div class="fragment"><div class="line">/opt/python/3.15/bin/python3.15 --version</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Python 3.15.0b1</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md978"></a>
+Pourquoi ne pas remplacer le Python système ?</h1>
+<p>Sur Debian, Python est utilisé par de nombreux outils système :</p>
+<ul>
+<li>gestionnaire de paquets ;</li>
+<li>scripts d'administration ;</li>
+<li>services système ;</li>
+<li>outils réseau ;</li>
+<li>modules installés avec <span class="tt">apt</span>.</li>
+</ul>
+<p>Remplacer <span class="tt">/usr/bin/python3</span> pourrait rendre certains outils inutilisables.</p>
+<p>La solution retenue est donc d'installer Python 3.15 dans <span class="tt">/opt</span>, puis d'utiliser un environnement virtuel pour le projet QAI.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md980"></a>
+Dépendances de compilation</h1>
+<p>Sur un Raspberry Pi OS fraîchement installé, les paquets suivants sont nécessaires pour compiler Python :</p>
+<div class="fragment"><div class="line">sudo apt update</div>
+<div class="line">sudo apt upgrade -y</div>
+</div><!-- fragment --><div class="fragment"><div class="line">sudo apt install -y build-essential libssl-dev zlib1g-dev libncurses5-dev libncursesw5-dev libreadline-dev libsqlite3-dev libgdbm-dev libdb5.3-dev libbz2-dev libexpat1-dev liblzma-dev tk-dev libffi-dev wget</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md982"></a>
+Téléchargement et compilation de Python</h1>
+<p>Se placer dans <span class="tt">/tmp</span> :</p>
+<div class="fragment"><div class="line">cd /tmp</div>
+</div><!-- fragment --><p>Télécharger les sources :</p>
+<div class="fragment"><div class="line">wget https://www.python.org/ftp/python/3.15.0/Python-3.15.0b1.tgz</div>
+</div><!-- fragment --><p>Décompresser :</p>
+<div class="fragment"><div class="line">tar -xzf Python-3.15.0b1.tgz</div>
+<div class="line">cd Python-3.15.0b1</div>
+</div><!-- fragment --><p>Configurer la compilation :</p>
+<div class="fragment"><div class="line">./configure --prefix=/opt/python/3.15 --enable-optimizations</div>
+</div><!-- fragment --><p>Compiler :</p>
+<div class="fragment"><div class="line">make -j$(nproc)</div>
+</div><!-- fragment --><p>Installer :</p>
+<div class="fragment"><div class="line">sudo make install</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md984"></a>
+Création de l'environnement virtuel QAI</h1>
+<p>Créer le répertoire du projet :</p>
+<div class="fragment"><div class="line">sudo mkdir -p /opt/qai</div>
+</div><!-- fragment --><p>Créer l'environnement virtuel :</p>
+<div class="fragment"><div class="line">/opt/python/3.15/bin/python3.15 -m venv /opt/qai/venv315</div>
+</div><!-- fragment --><p>L'environnement virtuel est installé dans :</p>
+<div class="fragment"><div class="line">/opt/qai/venv315</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md986"></a>
+Vérification de l'environnement virtuel</h1>
+<p>Activer l'environnement :</p>
+<div class="fragment"><div class="line">source /opt/qai/venv315/bin/activate</div>
+</div><!-- fragment --><p>Contrôler le Python utilisé :</p>
+<div class="fragment"><div class="line">which python</div>
+<div class="line">python --version</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">/opt/qai/venv315/bin/python</div>
+<div class="line">Python 3.15.0b1</div>
+</div><!-- fragment --><p>Désactiver l'environnement :</p>
+<div class="fragment"><div class="line">deactivate</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md988"></a>
+Récupération du code du projet</h1>
+<p>Le code source du projet est disponible sur GitLab dans les releases :</p>
+<div class="fragment"><div class="line">https://gitlab.com/jeanmichel.perra/e6mqa/-/releases</div>
+</div><!-- fragment --><p>Le code du boîtier QAI est placé dans :</p>
+<div class="fragment"><div class="line">/opt/qai/scripts</div>
+</div><!-- fragment --><p>La bibliothèque commune du projet est placée dans :</p>
+<div class="fragment"><div class="line">/opt/qai_common</div>
+</div><!-- fragment --><p>Arborescence utile :</p>
+<div class="fragment"><div class="line">/opt</div>
+<div class="line">├── python/3.15</div>
+<div class="line">├── qai</div>
+<div class="line">│   ├── scripts</div>
+<div class="line">│   └── venv315</div>
+<div class="line">└── qai_common</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md991"></a>
+Installation des bibliothèques Python</h1>
+<p>Activer l'environnement virtuel :</p>
+<div class="fragment"><div class="line">source /opt/qai/venv315/bin/activate</div>
+</div><!-- fragment --><p>Mettre à jour les outils Python :</p>
+<div class="fragment"><div class="line">pip install --upgrade pip setuptools</div>
+</div><!-- fragment --><p>Installer les bibliothèques nécessaires :</p>
+<div class="fragment"><div class="line">pip install paho-mqtt python-dotenv adafruit-circuitpython-sgp30 gpiozero RPi.GPIO sysv_ipc</div>
+</div><!-- fragment --><p>Installer la bibliothèque commune du projet :</p>
+<div class="fragment"><div class="line">pip install -e /opt/qai_common</div>
+</div><!-- fragment --><p>Désactiver l'environnement :</p>
+<div class="fragment"><div class="line">deactivate</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md994"></a>
+Bibliothèques installées</h1>
+<p>Commande de contrôle :</p>
+<div class="fragment"><div class="line">source /opt/qai/venv315/bin/activate</div>
+<div class="line">pip list</div>
+<div class="line">deactivate</div>
+</div><!-- fragment --><p>Bibliothèques principales observées :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Bibliothèque  </th><th class="markdownTableHeadRight">Version  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">paho-mqtt</span>  </td><td class="markdownTableBodyRight">2.1.0  </td><td class="markdownTableBodyNone">Communication MQTT  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">python-dotenv</span>  </td><td class="markdownTableBodyRight">1.2.2  </td><td class="markdownTableBodyNone">Chargement des fichiers <span class="tt">.env</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">adafruit-circuitpython-sgp30</span>  </td><td class="markdownTableBodyRight">3.0.16  </td><td class="markdownTableBodyNone">Pilotage du capteur SGP30  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">gpiozero</span>  </td><td class="markdownTableBodyRight">2.0.1  </td><td class="markdownTableBodyNone">Pilotage des 3 LEDs d'état raccordées directement aux GPIO  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">RPi.GPIO</span>  </td><td class="markdownTableBodyRight">0.7.1  </td><td class="markdownTableBodyNone">Accès bas niveau aux broches GPIO du Raspberry Pi  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">sysv_ipc</span>  </td><td class="markdownTableBodyRight">1.2.0  </td><td class="markdownTableBodyNone">Communication inter-processus  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">qai-common</span>  </td><td class="markdownTableBodyRight">0.1.0  </td><td class="markdownTableBodyNone">Fonctions communes du projet  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1007"></a>
+Vérification des imports Python</h1>
+<p>Activer l'environnement :</p>
+<div class="fragment"><div class="line">source /opt/qai/venv315/bin/activate</div>
+</div><!-- fragment --><p>Tester les bibliothèques :</p>
+<div class="fragment"><div class="line">python -c &quot;import paho.mqtt.client; print(&#39;paho-mqtt OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import dotenv; print(&#39;python-dotenv OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import adafruit_sgp30; print(&#39;SGP30 OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import gpiozero; print(&#39;gpiozero OK&#39;)&quot;</div>
+<div class="line">python -c &quot;import RPi.GPIO; print(&#39;RPi.GPIO OK&#39;)&quot;</div>
+</div><!-- fragment --><p>Désactiver :</p>
+<div class="fragment"><div class="line">deactivate</div>
+</div><!-- fragment --><p>Aucune erreur ne doit apparaître.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1011"></a>
+Configuration du service QAI</h1>
+<p>Le programme du boîtier QAI est lancé automatiquement par le service systemd :</p>
+<div class="fragment"><div class="line">/etc/systemd/system/qai.service</div>
+</div><!-- fragment --><p>Contenu du service :</p>
+<div class="fragment"><div class="line">[Unit]</div>
+<div class="line">Description=Service boîtier QAI - mesures capteur et MQTT</div>
+<div class="line">After=network-online.target</div>
+<div class="line">Wants=network-online.target</div>
+<div class="line"> </div>
+<div class="line">[Service]</div>
+<div class="line">Type=simple</div>
+<div class="line">User=adminmonitor</div>
+<div class="line">Group=adminmonitor</div>
+<div class="line">WorkingDirectory=/opt/qai/scripts</div>
+<div class="line">ExecStart=/opt/qai/venv315/bin/python -u /opt/qai/scripts/main.py</div>
+<div class="line">Restart=always</div>
+<div class="line">RestartSec=10</div>
+<div class="line"> </div>
+<div class="line">[Install]</div>
+<div class="line">WantedBy=multi-user.target</div>
+</div><!-- fragment --><p>Le service utilise explicitement :</p>
+<div class="fragment"><div class="line">/opt/qai/venv315/bin/python</div>
+</div><!-- fragment --><p>Il n'utilise donc pas le Python système <span class="tt">/usr/bin/python3</span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1015"></a>
+Configuration des journaux du service</h1>
+<p>Un fichier de surcharge systemd est présent :</p>
+<div class="fragment"><div class="line">/etc/systemd/system/qai.service.d/override.conf</div>
+</div><!-- fragment --><p>Contenu :</p>
+<div class="fragment"><div class="line">[Service]</div>
+<div class="line">StandardOutput=journal</div>
+<div class="line">StandardError=journal</div>
+<div class="line">SyslogIdentifier=qai-boitier-d83adddd1644</div>
+</div><!-- fragment --><p>Ce fichier permet d'envoyer les sorties du programme dans le journal systemd avec l'identifiant :</p>
+<div class="fragment"><div class="line">qai-boitier-d83adddd1644</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1019"></a>
+Activation du service</h1>
+<p>Recharger systemd après modification du service :</p>
+<div class="fragment"><div class="line">sudo systemctl daemon-reload</div>
+</div><!-- fragment --><p>Activer le service au démarrage :</p>
+<div class="fragment"><div class="line">sudo systemctl enable qai</div>
+</div><!-- fragment --><p>Démarrer le service :</p>
+<div class="fragment"><div class="line">sudo systemctl start qai</div>
+</div><!-- fragment --><p>Redémarrer le service :</p>
+<div class="fragment"><div class="line">sudo systemctl restart qai</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1023"></a>
+Contrôle du service</h1>
+<p>Afficher la configuration complète du service :</p>
+<div class="fragment"><div class="line">sudo systemctl cat qai</div>
+</div><!-- fragment --><p>Contrôler son état :</p>
+<div class="fragment"><div class="line">systemctl status qai</div>
+</div><!-- fragment --><p>État observé :</p>
+<div class="fragment"><div class="line">Active: active (running)</div>
+<div class="line">Loaded: loaded (/etc/systemd/system/qai.service; enabled)</div>
+<div class="line">Main PID: python</div>
+</div><!-- fragment --><p>Afficher les journaux :</p>
+<div class="fragment"><div class="line">journalctl -u qai</div>
+</div><!-- fragment --><p>Suivre les journaux en direct :</p>
+<div class="fragment"><div class="line">journalctl -u qai -f</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1157"></a>
+Éléments de contrôle attendus</h1>
+<p>Dans les journaux, on doit observer :</p>
+<div class="fragment"><div class="line">CO2=... ppm | TVOC=... ppb</div>
+<div class="line">[MESURE] {...}</div>
+<div class="line">[STATUS] {...}</div>
+</div><!-- fragment --><p>Cela confirme que :</p>
+<ul>
+<li>le service est lancé ;</li>
+<li>Python 3.15 fonctionne ;</li>
+<li>les bibliothèques sont disponibles ;</li>
+<li>le capteur est lu correctement ;</li>
+<li>les mesures sont produites ;</li>
+<li>l'application QAI tourne en continu.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1162"></a>
+Commandes de contrôle récapitulatives</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1163"></a>
+Python système</h2>
+<div class="fragment"><div class="line">python3 --version</div>
+<div class="line">which python3</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Python 3.13.5</div>
+<div class="line">/usr/bin/python3</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1164"></a>
+Python QAI</h2>
+<div class="fragment"><div class="line">/opt/python/3.15/bin/python3.15 --version</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Python 3.15.0b1</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1165"></a>
+Environnement virtuel</h2>
+<div class="fragment"><div class="line">source /opt/qai/venv315/bin/activate</div>
+<div class="line">which python</div>
+<div class="line">python --version</div>
+<div class="line">deactivate</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">/opt/qai/venv315/bin/python</div>
+<div class="line">Python 3.15.0b1</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1166"></a>
+Bibliothèques</h2>
+<div class="fragment"><div class="line">source /opt/qai/venv315/bin/activate</div>
+<div class="line">pip list</div>
+<div class="line">deactivate</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1167"></a>
+Service QAI</h2>
+<div class="fragment"><div class="line">sudo systemctl cat qai</div>
+<div class="line">systemctl status qai</div>
+<div class="line">journalctl -u qai -f</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1169"></a>
+Procédure de dépannage</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Problème  </th><th class="markdownTableHeadNone">Vérification  </th><th class="markdownTableHeadNone">Correction possible  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Mauvais Python utilisé  </td><td class="markdownTableBodyNone"><span class="tt">which python</span>  </td><td class="markdownTableBodyNone">Activer <span class="tt">/opt/qai/venv315</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Python système modifié  </td><td class="markdownTableBodyNone"><span class="tt">which python3</span>  </td><td class="markdownTableBodyNone">Ne pas modifier <span class="tt">/usr/bin/python3</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Bibliothèque absente  </td><td class="markdownTableBodyNone"><span class="tt">pip list</span>  </td><td class="markdownTableBodyNone">Réinstaller dans le venv  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Erreur d'import  </td><td class="markdownTableBodyNone"><span class="tt">python -c "import module"</span>  </td><td class="markdownTableBodyNone">Installer le module manquant  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Service arrêté  </td><td class="markdownTableBodyNone"><span class="tt">systemctl status qai</span>  </td><td class="markdownTableBodyNone"><span class="tt">sudo systemctl restart qai</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Erreur au démarrage  </td><td class="markdownTableBodyNone"><span class="tt">journalctl -u qai</span>  </td><td class="markdownTableBodyNone">Lire les logs  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Service non activé  </td><td class="markdownTableBodyNone"><span class="tt">systemctl is-enabled qai</span>  </td><td class="markdownTableBodyNone"><span class="tt">sudo systemctl enable qai</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Réseau non prêt  </td><td class="markdownTableBodyNone"><span class="tt">network-online.target</span>  </td><td class="markdownTableBodyNone">Vérifier NetworkManager  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1204"></a>
+Fichiers et répertoires importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Chemin  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/usr/bin/python3</span>  </td><td class="markdownTableBodyNone">Python système Debian  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/python/3.15</span>  </td><td class="markdownTableBodyNone">Installation indépendante de Python 3.15  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/python/3.15/bin/python3.15</span>  </td><td class="markdownTableBodyNone">Exécutable Python 3.15  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qai/venv315</span>  </td><td class="markdownTableBodyNone">Environnement virtuel du projet  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qai/venv315/bin/python</span>  </td><td class="markdownTableBodyNone">Python utilisé par le service QAI  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qai/scripts</span>  </td><td class="markdownTableBodyNone">Scripts du boîtier QAI  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qai/scripts/main.py</span>  </td><td class="markdownTableBodyNone">Programme principal du boîtier  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qai_common</span>  </td><td class="markdownTableBodyNone">Bibliothèque commune du projet  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/qai.service</span>  </td><td class="markdownTableBodyNone">Service systemd du boîtier  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/qai.service.d/override.conf</span>  </td><td class="markdownTableBodyNone">Configuration des journaux  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/var/log/journal</span>  </td><td class="markdownTableBodyNone">Journaux systemd  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1208"></a>
+Synthèse</h1>
+<p>Le Raspberry Pi conserve le Python fourni par Debian :</p>
+<div class="fragment"><div class="line">/usr/bin/python3 → Python 3.13.5</div>
+</div><!-- fragment --><p>Une version spécifique est installée séparément :</p>
+<div class="fragment"><div class="line">/opt/python/3.15 → Python 3.15.0b1</div>
+</div><!-- fragment --><p>Le projet QAI utilise un environnement virtuel dédié :</p>
+<div class="fragment"><div class="line">/opt/qai/venv315</div>
+</div><!-- fragment --><p>Le service systemd lance le programme avec :</p>
+<div class="fragment"><div class="line">/opt/qai/venv315/bin/python -u /opt/qai/scripts/main.py</div>
+</div><!-- fragment --><p>Cette organisation permet d'isoler l'application QAI du système Debian tout en garantissant un démarrage automatique et surveillé du programme de mesure. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

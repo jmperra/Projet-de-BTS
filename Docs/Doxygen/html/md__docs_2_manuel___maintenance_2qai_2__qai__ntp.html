@@ -1,0 +1,298 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche configuration de la synchronisation horaire NTP</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2qai_2__qai__ntp.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche configuration de la synchronisation horaire NTP </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1634"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1792"></a>
+1. Présentation</h1>
+<p>La synchronisation horaire du boîtier QAI est assurée par le service <b>systemd-timesyncd</b> intégré à Debian.</p>
+<p>Ce service permet de maintenir l'horloge système à l'heure en interrogeant périodiquement un serveur NTP (<em>Network Time Protocol</em>).</p>
+<p>Dans le projet QAI, la synchronisation horaire est indispensable afin de garantir la cohérence :</p>
+<ul>
+<li>des mesures de qualité de l'air ;</li>
+<li>des journaux système ;</li>
+<li>des échanges MQTT ;</li>
+<li>de la supervision Zabbix ;</li>
+<li>des événements de sécurité enregistrés par Auditd et Fail2Ban.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1794"></a>
+2. Service utilisé</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1796"></a>
+Vérifier l'état du service</h2>
+<div class="fragment"><div class="line">systemctl status systemd-timesyncd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1797"></a>
+Vérifier son activation au démarrage</h2>
+<div class="fragment"><div class="line">systemctl is-enabled systemd-timesyncd</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">enabled</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1799"></a>
+3. Fichier de configuration</h1>
+<p>Le service est configuré dans le fichier :</p>
+<div class="fragment"><div class="line">/etc/systemd/timesyncd.conf</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1803"></a>
+4. Configuration du serveur NTP</h1>
+<p>Éditer le fichier :</p>
+<div class="fragment"><div class="line">nano /etc/systemd/timesyncd.conf</div>
+</div><!-- fragment --><p>Configuration utilisée sur le boîtier QAI :</p>
+<div class="fragment"><div class="line">[Time]</div>
+<div class="line">NTP=ntp.eryann.lan</div>
+<div class="line">FallbackNTP=pool.ntp.org</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1805"></a>
+Explications</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">NTP  </td><td class="markdownTableBodyNone">Serveur NTP principal  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">FallbackNTP  </td><td class="markdownTableBodyNone">Serveur de secours utilisé en cas d'indisponibilité du serveur principal  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1824"></a>
+Serveur principal</h2>
+<div class="fragment"><div class="line">ntp.eryann.lan</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1825"></a>
+Serveur de secours</h2>
+<div class="fragment"><div class="line">pool.ntp.org</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1827"></a>
+5. Application de la configuration</h1>
+<p>Après modification :</p>
+<div class="fragment"><div class="line">systemctl restart systemd-timesyncd</div>
+</div><!-- fragment --><p>Vérifier que le service est actif :</p>
+<div class="fragment"><div class="line">systemctl status systemd-timesyncd</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1831"></a>
+6. Vérification de la synchronisation</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1832"></a>
+Vérification générale</h2>
+<div class="fragment"><div class="line">timedatectl</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">System clock synchronized: yes</div>
+<div class="line">NTP service: active</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1838"></a>
+Vérification détaillée</h2>
+<div class="fragment"><div class="line">timedatectl timesync-status</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">Server: 192.168.71.10 (ntp.eryann.lan)</div>
+<div class="line">Poll interval: 34min 8s</div>
+<div class="line">Leap: normal</div>
+<div class="line">Stratum: 2</div>
+</div><!-- fragment --><p>Cette commande permet de vérifier :</p>
+<ul>
+<li>le serveur NTP utilisé ;</li>
+<li>la qualité de la synchronisation ;</li>
+<li>le délai réseau ;</li>
+<li>l'offset de l'horloge.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1841"></a>
+7. Vérification de la configuration active</h1>
+<p>Afficher les paramètres chargés :</p>
+<div class="fragment"><div class="line">timedatectl show-timesync --all</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">ServerName=ntp.eryann.lan</div>
+<div class="line">ServerAddress=192.168.71.10</div>
+<div class="line">FallbackNTPServers=pool.ntp.org</div>
+</div><!-- fragment --><p>Cette sortie confirme le serveur réellement utilisé par le système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1843"></a>
+8. Vérification de la résolution DNS</h1>
+<p>Le serveur NTP étant configuré par son nom DNS, il est nécessaire de vérifier sa résolution.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1847"></a>
+Vérification DNS</h2>
+<div class="fragment"><div class="line">getent hosts ntp.eryann.lan</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">192.168.71.10 ntp.eryann.lan</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1849"></a>
+Test réseau</h2>
+<div class="fragment"><div class="line">ping -c 4 ntp.eryann.lan</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1854"></a>
+9. Consultation des journaux</h1>
+<p>Afficher les événements liés à la synchronisation :</p>
+<div class="fragment"><div class="line">journalctl -u systemd-timesyncd</div>
+</div><!-- fragment --><p>Afficher les derniers événements :</p>
+<div class="fragment"><div class="line">journalctl -u systemd-timesyncd -n 50</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1860"></a>
+10. Procédure de dépannage</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1862"></a>
+Vérifier la connectivité réseau</h2>
+<div class="fragment"><div class="line">ping -c 4 ntp.eryann.lan</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1864"></a>
+Vérifier la résolution DNS</h2>
+<div class="fragment"><div class="line">getent hosts ntp.eryann.lan</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1865"></a>
+Vérifier le service</h2>
+<div class="fragment"><div class="line">systemctl status systemd-timesyncd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1866"></a>
+Redémarrer le service</h2>
+<div class="fragment"><div class="line">systemctl restart systemd-timesyncd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1868"></a>
+Vérifier la synchronisation</h2>
+<div class="fragment"><div class="line">timedatectl timesync-status</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1884"></a>
+11. Procédure de contrôle périodique</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1887"></a>
+Vérifier que l'horloge est synchronisée</h2>
+<div class="fragment"><div class="line">timedatectl</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">System clock synchronized: yes</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1889"></a>
+Vérifier le serveur utilisé</h2>
+<div class="fragment"><div class="line">timedatectl timesync-status</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Server: 192.168.71.10 (ntp.eryann.lan)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1892"></a>
+Vérifier les journaux</h2>
+<div class="fragment"><div class="line">journalctl -u systemd-timesyncd -n 20</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1899"></a>
+12. Intérêt dans le projet QAI</h1>
+<p>La synchronisation horaire garantit :</p>
+<ul>
+<li>l'horodatage exact des mesures de qualité de l'air ;</li>
+<li>la cohérence des journaux système ;</li>
+<li>la corrélation des événements de supervision ;</li>
+<li>la traçabilité des opérations d'administration ;</li>
+<li>le bon fonctionnement des mécanismes de sécurité.</li>
+</ul>
+<p>L'utilisation du serveur interne <b>ntp.eryann.lan</b> permet également de conserver une source de temps commune à l'ensemble de l'infrastructure du projet. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

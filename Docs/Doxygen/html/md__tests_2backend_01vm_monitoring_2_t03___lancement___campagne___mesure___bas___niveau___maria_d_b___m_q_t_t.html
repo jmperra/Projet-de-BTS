@@ -1,0 +1,1143 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Procédure de test d’intégration global</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__tests_2backend_01vm_monitoring_2_t03___lancement___campagne___mesure___bas___niveau___maria_d_b___m_q_t_t.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Procédure de test d’intégration global </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md3448"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3540"></a>
+T03 — Lancement d’une campagne de mesure par test bas niveau MariaDB / MQTT</h1>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3542"></a>
+1. Objectif du test</h1>
+<p>Vérifier le parcours complet de lancement d’une campagne de mesure QAI, sans utiliser directement l’interface Node-RED.</p>
+<p>Ce test reproduit en bas niveau les actions normalement réalisées par l’interface de supervision :</p>
+<div class="fragment"><div class="line">MariaDB → MQTT → Boîtier QAI → Mesures MQTT → Services Python → MariaDB</div>
+</div><!-- fragment --><p>Le test doit confirmer que :</p>
+<ul>
+<li>une campagne active existe en base ;</li>
+<li>une pièce est associée à cette campagne ;</li>
+<li>le boîtier est associé à cette pièce ;</li>
+<li>la configuration MQTT est envoyée au boîtier ;</li>
+<li>la commande <span class="tt">START</span> est envoyée au boîtier ;</li>
+<li>le boîtier passe en mesure active ;</li>
+<li>le boîtier publie des mesures ;</li>
+<li>les mesures sont reçues et enregistrées dans MariaDB.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3544"></a>
+2. Préconditions</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3546"></a>
+2.1 Infrastructure serveur</h2>
+<p>La VM de monitoring doit être démarrée avec :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Service  </th><th class="markdownTableHeadNone">État attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MariaDB  </td><td class="markdownTableBodyNone">actif  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Mosquitto  </td><td class="markdownTableBodyNone">actif  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">qaimonitor-annonces.service  </td><td class="markdownTableBodyNone">actif  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">qaimonitor-status.service  </td><td class="markdownTableBodyNone">actif  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">qaimonitor-mesures.service  </td><td class="markdownTableBodyNone">actif  </td></tr>
+</table>
+<p>Commandes de vérification possibles :</p>
+<div class="fragment"><div class="line">systemctl status mariadb</div>
+<div class="line">systemctl status mosquitto</div>
+<div class="line">systemctl status qaimonitor-annonces.service</div>
+<div class="line">systemctl status qaimonitor-status.service</div>
+<div class="line">systemctl status qaimonitor-mesures.service</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3552"></a>
+2.2 Boîtier QAI</h2>
+<p>Le boîtier doit :</p>
+<ul>
+<li>être démarré ;</li>
+<li>être connecté au réseau ;</li>
+<li>être connecté au broker MQTT TLS ;</li>
+<li>publier son annonce ;</li>
+<li>publier son status ;</li>
+<li>être présent dans la table <span class="tt">boitier_qai</span> ;</li>
+<li>disposer d’un capteur SGP30 fonctionnel ;</li>
+<li>être associé à une pièce ou prêt à l’être.</li>
+</ul>
+<p>Commande de vérification côté boîtier :</p>
+<div class="fragment"><div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3559"></a>
+3. Matériel nécessaire</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Matériel  </th><th class="markdownTableHeadNone">Quantité  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Raspberry Pi QAI  </td><td class="markdownTableBodyNone">1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Capteur Grove SGP30  </td><td class="markdownTableBodyNone">1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">VM Debian monitoring  </td><td class="markdownTableBodyNone">1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Broker Mosquitto TLS  </td><td class="markdownTableBodyNone">1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Base MariaDB <span class="tt">qai_db</span>  </td><td class="markdownTableBodyNone">1  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3568"></a>
+4. Données du test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur utilisée  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MAC Wi-Fi du boîtier  </td><td class="markdownTableBodyNone"><span class="tt">D8:3A:DD:DD:16:44</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">MAC topic MQTT  </td><td class="markdownTableBodyNone"><span class="tt">D8-3A-DD-DD-16-44</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Hostname  </td><td class="markdownTableBodyNone"><span class="tt">qai</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IP observée  </td><td class="markdownTableBodyNone"><span class="tt">192.168.70.13</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Base de données  </td><td class="markdownTableBodyNone"><span class="tt">qai_db</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Topic configuration  </td><td class="markdownTableBodyNone"><span class="tt">qai/boitiers/D8-3A-DD-DD-16-44/config</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Topic commande  </td><td class="markdownTableBodyNone"><span class="tt">qai/boitiers/D8-3A-DD-DD-16-44/cmd</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Topic status  </td><td class="markdownTableBodyNone"><span class="tt">qai/boitiers/D8-3A-DD-DD-16-44/status</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Topic mesures  </td><td class="markdownTableBodyNone"><span class="tt">qai/mesures/D8-3A-DD-DD-16-44</span>  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3587"></a>
+5. Procédure de test</h1>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3589"></a>
+Étape 1 — Vérification ou création d’une campagne active</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3590"></a>
+Action</h3>
+<p>Se connecter à MariaDB sur la VM de monitoring.</p>
+<div class="fragment"><div class="line">sudo mysql qai_db</div>
+</div><!-- fragment --><p>Lister les campagnes existantes :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    id_campagne,</div>
+<div class="line">    nom,</div>
+<div class="line">    ville,</div>
+<div class="line">    date_debut,</div>
+<div class="line">    date_fin,</div>
+<div class="line">    frequence_echantillonnage,</div>
+<div class="line">    seuil_bas_co2,</div>
+<div class="line">    seuil_haut_co2,</div>
+<div class="line">    active</div>
+<div class="line"><span class="keyword">FROM</span> campagne_mesure</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> id_campagne DESC;</div>
+</div><!-- fragment --><p>Si aucune campagne adaptée n’est active, activer une campagne existante :</p>
+<div class="fragment"><div class="line"><span class="keyword">UPDATE</span> campagne_mesure</div>
+<div class="line"><span class="keyword">SET</span> active = <span class="stringliteral">1</span></div>
+<div class="line"><span class="keyword">WHERE</span> id_campagne = &lt;ID_CAMPAGNE&gt;;</div>
+</div><!-- fragment --><p>Ou création d'une campagne de test :</p>
+<div class="fragment"><div class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> campagne_mesure</div>
+<div class="line">(</div>
+<div class="line">    nom,</div>
+<div class="line">    adresse,</div>
+<div class="line">    code_postal,</div>
+<div class="line">    ville,</div>
+<div class="line">    date_debut,</div>
+<div class="line">    date_fin,</div>
+<div class="line">    frequence_echantillonnage,</div>
+<div class="line">    seuil_bas_co2,</div>
+<div class="line">    seuil_haut_co2,</div>
+<div class="line">    active</div>
+<div class="line">)</div>
+<div class="line"><span class="keyword">VALUES</span></div>
+<div class="line">(</div>
+<div class="line">    <span class="stringliteral">&#39;Campagne test intégration T03&#39;</span>,</div>
+<div class="line">    <span class="stringliteral">&#39;Adresse de test&#39;</span>,</div>
+<div class="line">    <span class="stringliteral">&#39;00000&#39;</span>,</div>
+<div class="line">    <span class="stringliteral">&#39;Ville test&#39;</span>,</div>
+<div class="line">    NOW(),</div>
+<div class="line">    DATE_ADD(NOW(), <span class="keyword">INTERVAL</span> <span class="stringliteral">1</span> <span class="keyword">DAY</span>),</div>
+<div class="line">    <span class="stringliteral">10</span>,</div>
+<div class="line">    <span class="stringliteral">600</span>,</div>
+<div class="line">    <span class="stringliteral">800</span>,</div>
+<div class="line">    <span class="stringliteral">1</span></div>
+<div class="line">);</div>
+</div><!-- fragment --><p>Récupérer l’identifiant de campagne à utiliser :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    id_campagne,</div>
+<div class="line">    nom,</div>
+<div class="line">    frequence_echantillonnage,</div>
+<div class="line">    seuil_bas_co2,</div>
+<div class="line">    seuil_haut_co2,</div>
+<div class="line">    active</div>
+<div class="line"><span class="keyword">FROM</span> campagne_mesure</div>
+<div class="line"><span class="keyword">WHERE</span> active = <span class="stringliteral">1</span></div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> id_campagne DESC</div>
+<div class="line">LIMIT <span class="stringliteral">1</span>;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3592"></a>
+Résultat attendu</h3>
+<p>Une campagne active existe dans <span class="tt">campagne_mesure</span>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Champ  </th><th class="markdownTableHeadNone">Résultat attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">id_campagne</span>  </td><td class="markdownTableBodyNone">valeur non nulle  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">active</span>  </td><td class="markdownTableBodyNone"><span class="tt">1</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">frequence_echantillonnage</span>  </td><td class="markdownTableBodyNone">valeur positive  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">seuil_bas_co2</span>  </td><td class="markdownTableBodyNone">valeur positive  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">seuil_haut_co2</span>  </td><td class="markdownTableBodyNone">supérieur au seuil bas  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3594"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">MariaDB [qai_db]&gt; SELECT</div>
+<div class="line">    -&gt;     id_campagne,</div>
+<div class="line">    -&gt;     nom,</div>
+<div class="line">    -&gt;     ville,</div>
+<div class="line">    -&gt;     date_debut,</div>
+<div class="line">    -&gt;     date_fin,</div>
+<div class="line">    -&gt;     frequence_echantillonnage,</div>
+<div class="line">    -&gt;     seuil_bas_co2,</div>
+<div class="line">    -&gt;     seuil_haut_co2,</div>
+<div class="line">    -&gt;     active</div>
+<div class="line">    -&gt; FROM campagne_mesure</div>
+<div class="line">    -&gt; ORDER BY id_campagne DESC;</div>
+<div class="line">+-------------+---------------+----------------+---------------------+---------------------+---------------------------+---------------+----------------+--------+</div>
+<div class="line">| id_campagne | nom           | ville          | date_debut          | date_fin            | frequence_echantillonnage | seuil_bas_co2 | seuil_haut_co2 | active |</div>
+<div class="line">+-------------+---------------+----------------+---------------------+---------------------+---------------------------+---------------+----------------+--------+</div>
+<div class="line">|           7 | Cpagne 20     | Vinght         | 2026-05-15 00:00:00 | 2026-05-15 00:00:00 |                        10 |           600 |            800 |      0 |</div>
+<div class="line">|           6 | campagnbe 10  | qsdfg          | 2026-04-30 00:00:00 | 2026-05-15 00:00:00 |                        10 |           600 |            800 |      1 |</div>
+<div class="line">|           5 | Campagne test | Ville test     | 2026-05-10 14:47:25 | NULL                |                        10 |          1000 |           1700 |      1 |</div>
+<div class="line">|           4 | campagne 4    | Lyon           | 2026-05-08 00:00:00 | 2026-05-24 00:00:00 |                        30 |           600 |            800 |      0 |</div>
+<div class="line">|           3 | campagne 3    | Chazay         | 2026-05-21 00:00:00 | 2026-05-07 00:00:00 |                        30 |           600 |            800 |      0 |</div>
+<div class="line">|           2 | campagne 2    | surzur         | 2026-05-10 00:00:00 | 2026-05-10 00:00:00 |                        30 |           600 |            800 |      0 |</div>
+<div class="line">|           1 | Campagne 1    | Le Port en Mer | 2026-05-12 00:00:00 | 2026-05-22 00:00:00 |                        30 |           600 |            800 |      1 |</div>
+<div class="line">+-------------+---------------+----------------+---------------------+---------------------+---------------------------+---------------+----------------+--------+</div>
+<div class="line">7 rows in set (0,001 sec)</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3600"></a>
+Conclusion étape 1</h2>
+<div class="fragment"><div class="line">Des campagnes sont disponibles., sélactionons la n°7</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3603"></a>
+Étape 2 — Association d’une pièce au boîtier</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3605"></a>
+Action</h3>
+<p>Lister les pièces de la campagne retenue :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    id_piece,</div>
+<div class="line">    nom,</div>
+<div class="line">    batiment,</div>
+<div class="line">    etage,</div>
+<div class="line">    mac_wifi_boitier</div>
+<div class="line"><span class="keyword">FROM</span> piece</div>
+<div class="line"><span class="keyword">WHERE</span> id_campagne = &lt;ID_CAMPAGNE&gt;</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> id_piece;</div>
+</div><!-- fragment --><p>Si aucune pièce n’existe, créer une pièce de test :</p>
+<div class="fragment"><div class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> piece</div>
+<div class="line">(</div>
+<div class="line">    id_campagne,</div>
+<div class="line">    nom,</div>
+<div class="line">    batiment,</div>
+<div class="line">    etage,</div>
+<div class="line">    description</div>
+<div class="line">)</div>
+<div class="line"><span class="keyword">VALUES</span></div>
+<div class="line">(</div>
+<div class="line">    &lt;ID_CAMPAGNE&gt;,</div>
+<div class="line">    <span class="stringliteral">&#39;Pièce test T03&#39;</span>,</div>
+<div class="line">    <span class="stringliteral">&#39;Bâtiment test&#39;</span>,</div>
+<div class="line">    <span class="stringliteral">&#39;RDC&#39;</span>,</div>
+<div class="line">    <span class="stringliteral">&#39;Pièce utilisée pour le test T03&#39;</span></div>
+<div class="line">);</div>
+</div><!-- fragment --><p>Récupérer l’identifiant de pièce :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    id_piece,</div>
+<div class="line">    nom,</div>
+<div class="line">    mac_wifi_boitier</div>
+<div class="line"><span class="keyword">FROM</span> piece</div>
+<div class="line"><span class="keyword">WHERE</span> id_campagne = &lt;ID_CAMPAGNE&gt;</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> id_piece DESC</div>
+<div class="line">LIMIT <span class="stringliteral">1</span>;</div>
+</div><!-- fragment --><p>Désappairer d’abord le boîtier d’une éventuelle ancienne pièce :</p>
+<div class="fragment"><div class="line"><span class="keyword">UPDATE</span> piece</div>
+<div class="line"><span class="keyword">SET</span> mac_wifi_boitier = <span class="stringliteral">NULL</span></div>
+<div class="line"><span class="keyword">WHERE</span> mac_wifi_boitier = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span>;</div>
+</div><!-- fragment --><p>Associer ensuite le boîtier à la pièce choisie :</p>
+<div class="fragment"><div class="line"><span class="keyword">UPDATE</span> piece</div>
+<div class="line"><span class="keyword">SET</span> mac_wifi_boitier = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span></div>
+<div class="line"><span class="keyword">WHERE</span> id_piece = &lt;ID_PIECE&gt;;</div>
+</div><!-- fragment --><p>Vérifier l’association :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    p.id_piece,</div>
+<div class="line">    p.nom <span class="keyword">AS</span> piece,</div>
+<div class="line">    p.mac_wifi_boitier,</div>
+<div class="line">    b.hostname,</div>
+<div class="line">    b.ip,</div>
+<div class="line">    b.etat_connexion,</div>
+<div class="line">    b.status_mesure,</div>
+<div class="line">    c.id_campagne,</div>
+<div class="line">    c.nom <span class="keyword">AS</span> campagne,</div>
+<div class="line">    c.active</div>
+<div class="line"><span class="keyword">FROM</span> piece p</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> boitier_qai b <span class="keyword">ON</span> b.mac_wifi = p.mac_wifi_boitier</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> campagne_mesure c <span class="keyword">ON</span> c.id_campagne = p.id_campagne</div>
+<div class="line"><span class="keyword">WHERE</span> p.mac_wifi_boitier = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span>;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3608"></a>
+Résultat attendu</h3>
+<p>Le boîtier est associé à une pièce appartenant à une campagne active.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Champ  </th><th class="markdownTableHeadNone">Résultat attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">p.mac_wifi_boitier</span>  </td><td class="markdownTableBodyNone"><span class="tt">D8:3A:DD:DD:16:44</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">c.active</span>  </td><td class="markdownTableBodyNone"><span class="tt">1</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">b.etat_connexion</span>  </td><td class="markdownTableBodyNone"><span class="tt">connecte_mqtt</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">b.status_mesure</span>  </td><td class="markdownTableBodyNone"><span class="tt">stop</span> ou état courant cohérent  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3612"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">MariaDB [qai_db]&gt; SELECT</div>
+<div class="line">    -&gt;     id_piece,</div>
+<div class="line">    -&gt;     nom,</div>
+<div class="line">    -&gt;     batiment,</div>
+<div class="line">    -&gt;     etage,</div>
+<div class="line">    -&gt;     mac_wifi_boitier</div>
+<div class="line">    -&gt; FROM piece</div>
+<div class="line">    -&gt; WHERE id_campagne = &lt;ID_CAMPAGNE&gt;</div>
+<div class="line">    -&gt; ORDER BY id_piece;</div>
+<div class="line">ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;&lt;ID_CAMPAGNE&gt;</div>
+<div class="line">ORDER BY id_piece&#39; at line 8</div>
+<div class="line">MariaDB [qai_db]&gt; SELECT</div>
+<div class="line">    -&gt;     id_piece,</div>
+<div class="line">    -&gt;     nom,</div>
+<div class="line">    -&gt;     batiment,</div>
+<div class="line">    -&gt;     etage,</div>
+<div class="line">    -&gt;     mac_wifi_boitier</div>
+<div class="line">    -&gt; FROM piece</div>
+<div class="line">    -&gt; WHERE id_campagne =7</div>
+<div class="line">    -&gt; ORDER BY id_piece;</div>
+<div class="line">Empty set (0,001 sec)</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">création d&#39;une pièce</div>
+<div class="line"> </div>
+<div class="line">INSERT INTO piece</div>
+<div class="line">(</div>
+<div class="line">    id_campagne,</div>
+<div class="line">    nom,</div>
+<div class="line">    batiment,</div>
+<div class="line">    etage,</div>
+<div class="line">    description</div>
+<div class="line">)</div>
+<div class="line">VALUES</div>
+<div class="line">(</div>
+<div class="line">    7,</div>
+<div class="line">    &#39;Pièce test T03&#39;,</div>
+<div class="line">    &#39;Bâtiment test&#39;,</div>
+<div class="line">    &#39;RDC&#39;,</div>
+<div class="line">    &#39;Pièce utilisée pour le test T03&#39;</div>
+<div class="line">);</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">MariaDB [qai_db]&gt;</div>
+<div class="line">MariaDB [qai_db]&gt; SELECT</div>
+<div class="line">    -&gt;     id_piece,</div>
+<div class="line">    -&gt;     nom,</div>
+<div class="line">    -&gt;     mac_wifi_boitier</div>
+<div class="line">    -&gt; FROM piece</div>
+<div class="line">    -&gt; WHERE id_campagne = 7</div>
+<div class="line">    -&gt; ORDER BY id_piece DESC</div>
+<div class="line">    -&gt; LIMIT 1;</div>
+<div class="line">+----------+-----------------+------------------+</div>
+<div class="line">| id_piece | nom             | mac_wifi_boitier |</div>
+<div class="line">+----------+-----------------+------------------+</div>
+<div class="line">|        5 | Pièce test T03  | NULL             |</div>
+<div class="line">+----------+-----------------+------------------+</div>
+<div class="line">1 row in set (0,001 sec)</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">MariaDB [qai_db]&gt; UPDATE piece</div>
+<div class="line">    -&gt; SET mac_wifi_boitier = NULL</div>
+<div class="line">    -&gt; WHERE mac_wifi_boitier = &#39;D8:3A:DD:DD:16:44&#39;;</div>
+<div class="line">Query OK, 1 row affected (0,010 sec)</div>
+<div class="line">Rows matched: 1  Changed: 1  Warnings: 0</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">MariaDB [qai_db]&gt; UPDATE piece</div>
+<div class="line">    -&gt; SET mac_wifi_boitier = &#39;D8:3A:DD:DD:16:44&#39;</div>
+<div class="line">    -&gt; WHERE id_piece = 5;</div>
+<div class="line">Query OK, 1 row affected (0,012 sec)</div>
+<div class="line">Rows matched: 1  Changed: 1  Warnings: 0</div>
+<div class="line"> </div>
+<div class="line">MariaDB [qai_db]&gt; SELECT</div>
+<div class="line">    -&gt;     p.id_piece,</div>
+<div class="line">    -&gt;     p.nom AS piece,</div>
+<div class="line">    -&gt;     p.mac_wifi_boitier,</div>
+<div class="line">    -&gt;     b.hostname,</div>
+<div class="line">    -&gt;     b.ip,</div>
+<div class="line">    -&gt;     b.etat_connexion,</div>
+<div class="line">    -&gt;     b.status_mesure,</div>
+<div class="line">    -&gt;     c.id_campagne,</div>
+<div class="line">    -&gt;     c.nom AS campagne,</div>
+<div class="line">    -&gt;     c.active</div>
+<div class="line">R JOIN boitier_qai b ON b.mac_wifi = p.mac_wifi_boitier</div>
+<div class="line">INNER JOIN campagne_mesu    -&gt; FROM piece p</div>
+<div class="line">    -&gt; INNER JOIN boitier_qai b ON b.mac_wifi = p.mac_wifi_boitier</div>
+<div class="line">    -&gt; INNER JOIN campagne_mesure c ON c.id_campagne = p.id_campagne</div>
+<div class="line">    -&gt; WHERE p.mac_wifi_boitier = &#39;D8:3A:DD:DD:16:44&#39;;</div>
+<div class="line">+----------+-----------------+-------------------+----------+---------------+----------------+---------------+-------------+-----------+--------+</div>
+<div class="line">| id_piece | piece           | mac_wifi_boitier  | hostname | ip            | etat_connexion | status_mesure | id_campagne | campagne  | active |</div>
+<div class="line">+----------+-----------------+-------------------+----------+---------------+----------------+---------------+-------------+-----------+--------+</div>
+<div class="line">|        5 | Pièce test T03  | D8:3A:DD:DD:16:44 | qai      | 192.168.70.13 | connecte_mqtt  | stop          |           7 | Cpagne 20 |      0 |</div>
+<div class="line">+----------+-----------------+-------------------+----------+---------------+----------------+---------------+-------------+-----------+--------+</div>
+<div class="line">1 row in set (0,001 sec)</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">La campagne n&#39;est pas activé, je l&#39;active manuellement</div>
+<div class="line"> </div>
+<div class="line">MariaDB [qai_db]&gt; UPDATE campagne_mesure</div>
+<div class="line">    -&gt; SET active = 1</div>
+<div class="line">    -&gt; WHERE id_campagne = 7;</div>
+<div class="line">Query OK, 1 row affected (0,012 sec)</div>
+<div class="line">Rows matched: 1  Changed: 1  Warnings: 0</div>
+<div class="line"> </div>
+<div class="line">MariaDB [qai_db]&gt; SELECT id_campagne, nom, frequence_echantillonnage, seuil_bas_co2, seuil_haut_co2, active</div>
+<div class="line">    -&gt; FROM campagne_mesure</div>
+<div class="line">    -&gt; WHERE id_campagne = 7;</div>
+<div class="line">+-------------+-----------+---------------------------+---------------+----------------+--------+</div>
+<div class="line">| id_campagne | nom       | frequence_echantillonnage | seuil_bas_co2 | seuil_haut_co2 | active |</div>
+<div class="line">+-------------+-----------+---------------------------+---------------+----------------+--------+</div>
+<div class="line">|           7 | Cpagne 20 |                        10 |           600 |            800 |      1 |</div>
+<div class="line">+-------------+-----------+---------------------------+---------------+----------------+--------+</div>
+<div class="line">1 row in set (0,001 sec)</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3621"></a>
+Conclusion étape 2</h2>
+<div class="fragment"><div class="line">Résultat étape 2 : OK; campagne active avec une piece et un boitié appairé</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3623"></a>
+Étape 3 — Écoute du topic de configuration MQTT</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3624"></a>
+Action</h3>
+<p>Sur la VM de monitoring, ouvrir un terminal pour observer la configuration envoyée au boîtier.</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/config&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><p>Garder ce terminal ouvert.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3626"></a>
+Résultat attendu</h3>
+<p>Le terminal doit recevoir un message sur :</p>
+<div class="fragment"><div class="line">qai/boitiers/D8-3A-DD-DD-16-44/config</div>
+</div><!-- fragment --><p>avec un payload JSON contenant au minimum :</p>
+<ul>
+<li><span class="tt">campagne_id</span> ;</li>
+<li><span class="tt">active</span> ;</li>
+<li><span class="tt">frequence_echantillonnage</span> ;</li>
+<li><span class="tt">seuil_bas_co2</span> ;</li>
+<li><span class="tt">seuil_haut_co2</span>.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3629"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">root@vmmonitoring:/home/adminmonitor# mosquitto_sub -h vmmonitoring.eryann.lan -p 8883 -u serveur_qai -P &#39;JuwLJ%;_4%UDr&#39; --cafile /etc/mosquitto/certs/server.crt -t &quot;qai/boitiers/D8-3A-DD-DD-16-44/status&quot; -v</div>
+<div class="line">qai/boitiers/D8-3A-DD-DD-16-44/status {&quot;timestamp&quot;: &quot;2026-05-15T16:00:51.701689+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;start&quot;, &quot;campagne_active&quot;: true, &quot;mesure_active&quot;: true, &quot;campagne_id&quot;: 7, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;aucun&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 0, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;AIR_MOYEN&quot;]}</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3632"></a>
+Conclusion étape 3</h2>
+<div class="fragment"><div class="line">Le boîtier est en mesure active sur la campagne 7.</div>
+<div class="line">La LED orange fixe est cohérente avec AIR_MOYEN.</div>
+<div class="line"> </div>
+<div class="line">Etape 3 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3635"></a>
+Étape 4 — Envoi de la configuration MQTT au boîtier</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3636"></a>
+Action</h3>
+<p>Dans un autre terminal sur la VM, publier la configuration MQTT.</p>
+<p>Adapter <span class="tt">&lt;ID_CAMPAGNE&gt;</span>, <span class="tt">&lt;FREQUENCE&gt;</span>, <span class="tt">&lt;SEUIL_BAS&gt;</span> et <span class="tt">&lt;SEUIL_HAUT&gt;</span> avec les valeurs de la campagne retenue.</p>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/config&quot; \</div>
+<div class="line">-m &#39;{&quot;campagne_id&quot;:&lt;ID_CAMPAGNE&gt;,&quot;active&quot;:true,&quot;frequence_echantillonnage&quot;:&lt;FREQUENCE&gt;,&quot;seuil_bas_co2&quot;:&lt;SEUIL_BAS&gt;,&quot;seuil_haut_co2&quot;:&lt;SEUIL_HAUT&gt;}&#39;</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/config&quot; \</div>
+<div class="line">-m &#39;{&quot;campagne_id&quot;:6,&quot;active&quot;:true,&quot;frequence_echantillonnage&quot;:10,&quot;seuil_bas_co2&quot;:600,&quot;seuil_haut_co2&quot;:800}&#39;</div>
+</div><!-- fragment --><p>Observer les logs du boîtier :</p>
+<div class="fragment"><div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3638"></a>
+Résultat attendu</h3>
+<p>Côté MQTT, le message est visible sur le topic de configuration.</p>
+<p>Côté boîtier, les logs affichent :</p>
+<div class="fragment"><div class="line">[MQTT] Message : qai/boitiers/D8-3A-DD-DD-16-44/config</div>
+<div class="line">[CONFIG] Configuration appliquée</div>
+</div><!-- fragment --><p>Le status suivant doit indiquer :</p>
+<div class="fragment"><div class="line">&quot;campagne_active&quot;: true,</div>
+<div class="line">&quot;campagne_id&quot;: &lt;ID_CAMPAGNE&gt;</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3641"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasse&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/config&quot; \</div>
+<div class="line">-m &#39;{&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;campagne_id&quot;:7,&quot;active&quot;:true,&quot;frequence_echantillonnage&quot;:10,&quot;seuil_bas_co2&quot;:600,&quot;seuil_haut_co2&quot;:800}&#39;</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasee&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-m &#39;{&quot;commande&quot;:&quot;START&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:5,&quot;id_campagne&quot;:7}&#39;</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">May 15 18:13:26 qai python[8227]: [MQTT] Message : qai/boitiers/D8-3A-DD-DD-16-44/config</div>
+<div class="line">May 15 18:13:26 qai python[8227]: [CONFIG] Configuration appliquée</div>
+<div class="line">May 15 18:13:26 qai python[8227]: [STATUS] {&quot;timestamp&quot;: &quot;2026-05-15T16:13:26.960424+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;stop&quot;, &quot;campagne_active&quot;: true, &quot;mesure_active&quot;: false, &quot;campagne_id&quot;: 7, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;aucun&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 0, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;CAMPAGNE_INACTIVE&quot;]}</div>
+<div class="line">May 15 18:13:35 qai python[8227]: [MQTT] Message : qai/boitiers/D8-3A-DD-DD-16-44/cmd</div>
+<div class="line">May 15 18:13:35 qai python[8227]: [MESURE] Mesures activées</div>
+<div class="line">May 15 18:13:35 qai python[8227]: [STATUS] {&quot;timestamp&quot;: &quot;2026-05-15T16:13:35.151992+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;start&quot;, &quot;campagne_active&quot;: true, &quot;mesure_active&quot;: true, &quot;campagne_id&quot;: 7, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;aucun&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 0, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: []}</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3643"></a>
+Conclusion étape 4</h2>
+<div class="fragment"><div class="line">La commande START est reçue et le boîtier passe bien en mesure active.</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3646"></a>
+Étape 5 — Écoute du topic de commande MQTT</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3648"></a>
+Action</h3>
+<p>Sur la VM de monitoring, ouvrir un terminal pour observer la commande envoyée au boîtier.</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u boitier_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-v</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;Mot de passe&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-m &#39;{&quot;commande&quot;:&quot;START&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:5,&quot;id_campagne&quot;:7}&#39;</div>
+</div><!-- fragment --><p>Garder ce terminal ouvert.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3652"></a>
+Résultat attendu</h3>
+<p>Le terminal doit recevoir un message sur :</p>
+<div class="fragment"><div class="line">qai/boitiers/D8-3A-DD-DD-16-44/cmd</div>
+</div><!-- fragment --><p>avec une commande <span class="tt">START</span>.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3656"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">root@qai:/home/adminmonitor# mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u boitier_qai \</div>
+<div class="line">-P &#39;mV_HH7g&amp;J;azA&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-v</div>
+<div class="line">qai/boitiers/D8-3A-DD-DD-16-44/cmd {&quot;commande&quot;:&quot;STOP&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:5,&quot;id_campagne&quot;:7}</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">root@vmmonitoring:/home/adminmonitor#</div>
+<div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;JuwLJ%;_4%UDr&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-m &#39;{&quot;commande&quot;:&quot;STOP&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:5,&quot;id_campagne&quot;:7}&#39;</div>
+<div class="line">root@vmmonitoring:/home/adminmonitor#</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;JuwLJ%;_4%UDr&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-m &#39;{&quot;commande&quot;:&quot;START&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:5,&quot;id_campagne&quot;:7}&#39;</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">root@qai:/home/adminmonitor# mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u boitier_qai \</div>
+<div class="line">-P &#39;mV_HH7g&amp;J;azA&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-v</div>
+<div class="line">qai/boitiers/D8-3A-DD-DD-16-44/cmd {&quot;commande&quot;:&quot;STOP&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:5,&quot;id_campagne&quot;:7}</div>
+<div class="line">qai/boitiers/D8-3A-DD-DD-16-44/cmd {&quot;commande&quot;:&quot;START&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:5,&quot;id_campagne&quot;:7}</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3664"></a>
+Conclusion étape 5</h2>
+<div class="fragment"><div class="line">Les commandes apparaissent bien dans le topic en réception avec le compte du boitier.</div>
+<div class="line"> </div>
+<div class="line">Etape 5 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3668"></a>
+Étape 6 — Envoi de la commande START</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3669"></a>
+Action</h3>
+<p>Publier une commande <span class="tt">START</span> vers le boîtier.</p>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-m &#39;{&quot;commande&quot;:&quot;START&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:&lt;ID_PIECE&gt;,&quot;id_campagne&quot;:&lt;ID_CAMPAGNE&gt;}&#39;</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-m &#39;{&quot;commande&quot;:&quot;START&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:1,&quot;id_campagne&quot;:6}&#39;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3672"></a>
+Résultat attendu</h3>
+<p>Le boîtier reçoit la commande et active les mesures.</p>
+<p>Logs attendus côté boîtier :</p>
+<div class="fragment"><div class="line">[MQTT] Message : qai/boitiers/D8-3A-DD-DD-16-44/cmd</div>
+<div class="line">[MESURE] Mesures activées</div>
+</div><!-- fragment --><p>Le status MQTT doit ensuite contenir :</p>
+<div class="fragment"><div class="line">&quot;status_mesure&quot;: &quot;start&quot;,</div>
+<div class="line">&quot;campagne_active&quot;: true,</div>
+<div class="line">&quot;mesure_active&quot;: true</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3674"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">root@vmmonitoring:/home/adminmonitor# mosquitto_pub -h vmmonitoring.eryann.lan -p 8883 -u serveur_qai -P &#39;Mot de passe&#39; --cafile /etc/mosquitto/certs/server.crt -t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; -m &#39;{&quot;commande&quot;:&quot;START&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;id_piece&quot;:5,&quot;id_campagne&quot;:7}&#39;</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">May 15 18:27:49 qai python[8227]: [MQTT] Message : qai/boitiers/D8-3A-DD-DD-16-44/cmd</div>
+<div class="line">May 15 18:27:49 qai python[8227]: [MESURE] Mesures activées</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3676"></a>
+Conclusion étape 6</h2>
+<div class="fragment"><div class="line">Commandes START bien reçue et observé sur le log.</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3678"></a>
+Étape 7 — Observation du status MQTT du boîtier</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3679"></a>
+Action</h3>
+<p>Écouter le status MQTT du boîtier.</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/+/status&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3681"></a>
+Résultat attendu</h3>
+<p>Recevoir un status similaire :</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;,</div>
+<div class="line">  &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;,</div>
+<div class="line">  &quot;hostname&quot;: &quot;qai&quot;,</div>
+<div class="line">  &quot;mqtt_connecte&quot;: true,</div>
+<div class="line">  &quot;status_mesure&quot;: &quot;start&quot;,</div>
+<div class="line">  &quot;campagne_active&quot;: true,</div>
+<div class="line">  &quot;mesure_active&quot;: true,</div>
+<div class="line">  &quot;campagne_id&quot;: 6,</div>
+<div class="line">  &quot;erreurs_actives&quot;: {}</div>
+<div class="line">}</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3683"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">^Croot@vmmonitoring:/home/adminmonitormosquitto_sub \ \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasse&#39;</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/boitiers/+/status&quot; \</div>
+<div class="line">-v</div>
+<div class="line">qai/boitiers/D8-3A-DD-DD-16-44/status {&quot;timestamp&quot;: &quot;2026-05-15T16:33:36.776432+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;start&quot;, &quot;campagne_active&quot;: true, &quot;mesure_active&quot;: true, &quot;campagne_id&quot;: 7, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;aucun&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 0, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;MESURE_OK&quot;]}</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3685"></a>
+Conclusion étape 7</h2>
+<div class="fragment"><div class="line">Résultat étape 7 : OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3687"></a>
+Étape 8 — Observation des mesures MQTT</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3688"></a>
+Action</h3>
+<p>Écouter les mesures publiées par le boîtier.</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><p>Il est aussi possible d’écouter toutes les mesures :</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MotDePasseServeur&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &quot;qai/mesures/+&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3690"></a>
+Résultat attendu</h3>
+<p>Recevoir des messages JSON de mesure similaires :</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;timestamp&quot;: &quot;2026-05-15T15:17:54.544920+00:00&quot;,</div>
+<div class="line">  &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;,</div>
+<div class="line">  &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;,</div>
+<div class="line">  &quot;campagne_id&quot;: 6,</div>
+<div class="line">  &quot;co2&quot;: 607,</div>
+<div class="line">  &quot;tvoc&quot;: 419</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Les valeurs attendues :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Champ  </th><th class="markdownTableHeadNone">Résultat attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">mac</span>  </td><td class="markdownTableBodyNone"><span class="tt">D8:3A:DD:DD:16:44</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">mac_topic</span>  </td><td class="markdownTableBodyNone"><span class="tt">D8-3A-DD-DD-16-44</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">campagne_id</span>  </td><td class="markdownTableBodyNone">identifiant de campagne retenu  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">co2</span>  </td><td class="markdownTableBodyNone">valeur numérique  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">tvoc</span>  </td><td class="markdownTableBodyNone">valeur numérique  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">timestamp</span>  </td><td class="markdownTableBodyNone">date récente  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3696"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">idem étape 6</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3700"></a>
+Conclusion étape 8</h2>
+<div class="fragment"><div class="line">JSON reçu</div>
+<div class="line"> </div>
+<div class="line">Etape 8 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3703"></a>
+Étape 9 — Vérification de l’enregistrement des mesures dans MariaDB</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3704"></a>
+Action</h3>
+<p>Vérifier que les mesures sont insérées dans la table <span class="tt">mesure</span>.</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    m.id_mesure,</div>
+<div class="line">    m.timestamp_mesure,</div>
+<div class="line">    m.co2,</div>
+<div class="line">    m.tvoc,</div>
+<div class="line">    m.qualite_air,</div>
+<div class="line">    m.id_piece,</div>
+<div class="line">    p.nom <span class="keyword">AS</span> piece,</div>
+<div class="line">    p.mac_wifi_boitier,</div>
+<div class="line">    c.id_campagne,</div>
+<div class="line">    c.nom <span class="keyword">AS</span> campagne</div>
+<div class="line"><span class="keyword">FROM</span> mesure m</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> piece p <span class="keyword">ON</span> p.id_piece = m.id_piece</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> campagne_mesure c <span class="keyword">ON</span> c.id_campagne = p.id_campagne</div>
+<div class="line"><span class="keyword">WHERE</span> p.mac_wifi_boitier = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span></div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> m.timestamp_mesure DESC</div>
+<div class="line">LIMIT <span class="stringliteral">10</span>;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3706"></a>
+Résultat attendu</h3>
+<p>Des mesures récentes doivent apparaître en base.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Champ  </th><th class="markdownTableHeadNone">Résultat attendu  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">co2</span>  </td><td class="markdownTableBodyNone">valeur numérique récente  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">tvoc</span>  </td><td class="markdownTableBodyNone">valeur numérique récente  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">qualite_air</span>  </td><td class="markdownTableBodyNone">valeur calculée  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">id_piece</span>  </td><td class="markdownTableBodyNone">pièce associée au boîtier  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">mac_wifi_boitier</span>  </td><td class="markdownTableBodyNone"><span class="tt">D8:3A:DD:DD:16:44</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">id_campagne</span>  </td><td class="markdownTableBodyNone">campagne retenue  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3708"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">ariaDB [qai_db]&gt; SELECT</div>
+<div class="line">    -&gt;     m.id_mesure,</div>
+<div class="line">    -&gt;     m.timestamp_mesure,</div>
+<div class="line">    -&gt;     m.co2,</div>
+<div class="line">    -&gt;     m.tvoc,</div>
+<div class="line">    -&gt;     m.qualite_air,</div>
+<div class="line">    -&gt;     m.id_piece,</div>
+<div class="line">    -&gt;     p.nom AS piece,</div>
+<div class="line">    -&gt;     p.mac_wifi_boitier,</div>
+<div class="line">    -&gt;     c.id_campagne,</div>
+<div class="line">    -&gt;     c.nom AS campagne</div>
+<div class="line">    -&gt; FROM mesure m</div>
+<div class="line">    -&gt; INNER JOIN piece p ON p.id_piece = m.id_piece</div>
+<div class="line">    -&gt; INNER JOIN campagne_mesure c ON c.id_campagne = p.id_campagne</div>
+<div class="line">    -&gt; WHERE p.mac_wifi_boitier = &#39;D8:3A:DD:DD:16:44&#39;</div>
+<div class="line">    -&gt; ORDER BY m.timestamp_mesure DESC</div>
+<div class="line">    -&gt; LIMIT 10;</div>
+<div class="line">+-----------+---------------------+-----+------+-------------+----------+-----------------+-------------------+-------------+-----------+</div>
+<div class="line">| id_mesure | timestamp_mesure    | co2 | tvoc | qualite_air | id_piece | piece           | mac_wifi_boitier  | id_campagne | campagne  |</div>
+<div class="line">+-----------+---------------------+-----+------+-------------+----------+-----------------+-------------------+-------------+-----------+</div>
+<div class="line">|      4021 | 2026-05-15 16:36:10 | 531 |  180 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">|      4020 | 2026-05-15 16:36:00 | 531 |  183 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">|      4019 | 2026-05-15 16:35:50 | 546 |  182 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">|      4018 | 2026-05-15 16:35:39 | 533 |  185 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">|      4017 | 2026-05-15 16:35:29 | 528 |  174 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">|      4016 | 2026-05-15 16:35:19 | 539 |  176 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">|      4015 | 2026-05-15 16:35:09 | 532 |  184 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">|      4014 | 2026-05-15 16:34:58 | 541 |  182 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">|      4013 | 2026-05-15 16:34:48 | 535 |  189 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">|      4012 | 2026-05-15 16:34:38 | 532 |  184 | VERT        |        5 | Pièce test T03  | D8:3A:DD:DD:16:44 |           7 | Cpagne 20 |</div>
+<div class="line">+-----------+---------------------+-----+------+-------------+----------+-----------------+-------------------+-------------+-----------+</div>
+<div class="line">10 rows in set (0,001 sec)</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3710"></a>
+Conclusion étape 9</h2>
+<div class="fragment"><div class="line">Etape 9 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3712"></a>
+Étape 10 — Vérification des LEDs pendant la mesure</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3713"></a>
+Action</h3>
+<p>Observer physiquement les LEDs du boîtier et comparer avec le status MQTT.</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3715"></a>
+Résultat attendu</h3>
+<p>Le code LED doit refléter la qualité d’air ou l’état de mesure.</p>
+<p>Exemples attendus selon les mesures et seuils :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Code LED actif  </th><th class="markdownTableHeadNone">Signification attendue  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">AIR_BON</span>  </td><td class="markdownTableBodyNone">qualité d’air correcte  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">AIR_MOYEN</span>  </td><td class="markdownTableBodyNone">qualité d’air moyenne  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">AIR_MAUVAIS</span>  </td><td class="markdownTableBodyNone">qualité d’air mauvaise  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">CAMPAGNE_INACTIVE</span>  </td><td class="markdownTableBodyNone">campagne configurée mais mesure non active  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">NON_APPAIRE</span>  </td><td class="markdownTableBodyNone">boîtier non appairé, ne doit pas être actif pendant une campagne lancée  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">erreur active  </td><td class="markdownTableBodyNone">LED rouge ou code erreur selon la logique du boîtier  </td></tr>
+</table>
+<p>Le test est validé si :</p>
+<ul>
+<li>aucune LED erreur n’est active ;</li>
+<li>le code <span class="tt">NON_APPAIRE</span> est absent ;</li>
+<li>l’état LED est cohérent avec <span class="tt">codes_led_actifs</span> dans le status MQTT.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3717"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">Je Souffle sur le boitier, les leds évoluent en lien avec le status de MESURE.</div>
+<div class="line">Les leds verte, orange et rouge s&#39;allume en fonction du niveau de CO2 mesurée et du seuil configuré.</div>
+<div class="line"> </div>
+<div class="line">ge_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;AIR_DEGRADE&quot;]}</div>
+<div class="line">May 15 18:41:48 qai python[8227]: CO2=592 ppm | TVOC=1139 ppb</div>
+<div class="line">May 15 18:41:48 qai python[8227]: [MESURE] {&quot;timestamp&quot;: &quot;2026-05-15T16:41:48.819836+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;campagne_id&quot;: 7, &quot;co2&quot;: 592, &quot;tvoc&quot;: 1139}</div>
+<div class="line">May 15 18:41:59 qai python[8227]: CO2=551 ppm | TVOC=639 ppb</div>
+<div class="line">May 15 18:41:59 qai python[8227]: [MESURE] {&quot;timestamp&quot;: &quot;2026-05-15T16:41:59.069498+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;campagne_id&quot;: 7, &quot;co2&quot;: 551, &quot;tvoc&quot;: 639}</div>
+<div class="line">May 15 18:42:09 qai python[8227]: CO2=540 ppm | TVOC=468 ppb</div>
+<div class="line">May 15 18:42:09 qai python[8227]: [MESURE] {&quot;timestamp&quot;: &quot;2026-05-15T16:42:09.320341+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;campagne_id&quot;: 7, &quot;co2&quot;: 540, &quot;tvoc&quot;: 468}</div>
+<div class="line">May 15 18:42:19 qai python[8227]: [STATUS] {&quot;timestamp&quot;: &quot;2026-05-15T16:42:19.470721+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;hostname&quot;: &quot;qai&quot;, &quot;ip&quot;: &quot;192.168.70.13&quot;, &quot;mqtt_connecte&quot;: true, &quot;status_mesure&quot;: &quot;start&quot;, &quot;campagne_active&quot;: true, &quot;mesure_active&quot;: true, &quot;campagne_id&quot;: 7, &quot;baseline_eco2&quot;: 40097, &quot;baseline_tvoc&quot;: 40076, &quot;etat_etalonnage_detail&quot;: &quot;aucun&quot;, &quot;progression_etalonnage&quot;: 0, &quot;temps_restant_etalonnage_s&quot;: 0, &quot;temps_restant_etalonnage_hms&quot;: &quot;00:00:00&quot;, &quot;erreurs_actives&quot;: {}, &quot;codes_led_actifs&quot;: [&quot;MESURE_OK&quot;]}</div>
+<div class="line">May 15 18:42:19 qai python[8227]: CO2=532 ppm | TVOC=397 ppb</div>
+<div class="line">May 15 18:42:19 qai python[8227]: [MESURE] {&quot;timestamp&quot;: &quot;2026-05-15T16:42:19.574685+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;campagne_id&quot;: 7, &quot;co2&quot;: 532, &quot;tvoc&quot;: 397}</div>
+<div class="line">May 15 18:42:29 qai python[8227]: CO2=549 ppm | TVOC=343 ppb</div>
+<div class="line">May 15 18:42:29 qai python[8227]: [MESURE] {&quot;timestamp&quot;: &quot;2026-05-15T16:42:29.824130+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;campagne_id&quot;: 7, &quot;co2&quot;: 549, &quot;tvoc&quot;: 343}</div>
+<div class="line">May 15 18:42:40 qai python[8227]: CO2=538 ppm | TVOC=324 ppb</div>
+<div class="line">May 15 18:42:40 qai python[8227]: [MESURE] {&quot;timestamp&quot;: &quot;2026-05-15T16:42:40.074245+00:00&quot;, &quot;mac&quot;: &quot;D8:3A:DD:DD:16:44&quot;, &quot;mac_topic&quot;: &quot;D8-3A-DD-DD-16-44&quot;, &quot;campagne_id&quot;: 7, &quot;co2&quot;: 538, &quot;tvoc&quot;: 324}</div>
+<div class="line">May 15 18:42:50 qai python[8227]: [STATUS]</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3719"></a>
+Conclusion étape 10</h2>
+<div class="fragment"><div class="line">Etape 10 validée</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3721"></a>
+6. Validation importante</h1>
+<p>La validation principale du test repose sur trois contrôles.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3722"></a>
+6.1 Campagne active et boîtier associé</h2>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    p.id_piece,</div>
+<div class="line">    p.nom <span class="keyword">AS</span> piece,</div>
+<div class="line">    p.mac_wifi_boitier,</div>
+<div class="line">    c.id_campagne,</div>
+<div class="line">    c.nom <span class="keyword">AS</span> campagne,</div>
+<div class="line">    c.active</div>
+<div class="line"><span class="keyword">FROM</span> piece p</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> campagne_mesure c <span class="keyword">ON</span> c.id_campagne = p.id_campagne</div>
+<div class="line"><span class="keyword">WHERE</span> p.mac_wifi_boitier = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span>;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3723"></a>
+6.2 Status du boîtier</h2>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    mac_wifi,</div>
+<div class="line">    etat_connexion,</div>
+<div class="line">    status_mesure,</div>
+<div class="line">    date_dernier_contact,</div>
+<div class="line">    date_derniere_mesure</div>
+<div class="line"><span class="keyword">FROM</span> boitier_qai</div>
+<div class="line"><span class="keyword">WHERE</span> mac_wifi = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span>;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3724"></a>
+6.3 Mesures enregistrées</h2>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    m.timestamp_mesure,</div>
+<div class="line">    m.co2,</div>
+<div class="line">    m.tvoc,</div>
+<div class="line">    m.qualite_air,</div>
+<div class="line">    p.nom <span class="keyword">AS</span> piece,</div>
+<div class="line">    c.nom <span class="keyword">AS</span> campagne</div>
+<div class="line"><span class="keyword">FROM</span> mesure m</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> piece p <span class="keyword">ON</span> p.id_piece = m.id_piece</div>
+<div class="line"><span class="keyword">INNER</span> <span class="keyword">JOIN</span> campagne_mesure c <span class="keyword">ON</span> c.id_campagne = p.id_campagne</div>
+<div class="line"><span class="keyword">WHERE</span> p.mac_wifi_boitier = <span class="stringliteral">&#39;D8:3A:DD:DD:16:44&#39;</span></div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> m.timestamp_mesure DESC</div>
+<div class="line">LIMIT <span class="stringliteral">10</span>;</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3726"></a>
+7. Critères de réussite</h1>
+<p>Le test est validé si :</p>
+<ul>
+<li>une campagne active existe dans <span class="tt">campagne_mesure</span> ;</li>
+<li>une pièce est associée à cette campagne ;</li>
+<li>le boîtier est associé à la pièce via <span class="tt">piece.mac_wifi_boitier</span> ;</li>
+<li>la configuration MQTT est publiée sur le topic <span class="tt">config</span> du boîtier ;</li>
+<li>la commande <span class="tt">START</span> est publiée sur le topic <span class="tt">cmd</span> du boîtier ;</li>
+<li>le boîtier applique la configuration ;</li>
+<li>le boîtier active les mesures ;</li>
+<li>le status MQTT indique <span class="tt">status_mesure = start</span> ;</li>
+<li>le status MQTT indique <span class="tt">mesure_active = true</span> ;</li>
+<li>les mesures MQTT sont publiées sur <span class="tt">qai/mesures/&lt;mac&gt;</span> ;</li>
+<li>les mesures sont enregistrées dans MariaDB ;</li>
+<li>les LEDs sont cohérentes avec l’état de mesure ;</li>
+<li>aucune erreur critique persistante n’apparaît dans les logs.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3728"></a>
+8. Critères d’échec</h1>
+<p>Le test est considéré en échec si :</p>
+<ul>
+<li>aucune campagne active n’existe ;</li>
+<li>aucune pièce n’est associée au boîtier ;</li>
+<li>le boîtier ne reçoit pas la configuration ;</li>
+<li>le boîtier ne reçoit pas la commande <span class="tt">START</span> ;</li>
+<li>le boîtier reste en <span class="tt">stop</span> après commande <span class="tt">START</span> ;</li>
+<li>aucune mesure MQTT n’est publiée ;</li>
+<li>aucune mesure n’est insérée dans MariaDB ;</li>
+<li>une erreur critique persistante apparaît dans les logs ;</li>
+<li>les LEDs indiquent un état incohérent avec le status MQTT.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3730"></a>
+9. Résultat du test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Résultat  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Test réalisé par  </td><td class="markdownTableBodyNone">JMP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Date  </td><td class="markdownTableBodyNone">15/05/2026  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Résultat global  </td><td class="markdownTableBodyNone">ok  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Observations  </td><td class="markdownTableBodyNone"></td></tr>
+</table>
+<hr  />
+ </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

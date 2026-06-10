@@ -1,0 +1,452 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche configuration de Fail2Ban</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__fail2ban.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche configuration de Fail2Ban </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1294"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1304"></a>
+1. Présentation</h1>
+<p>Fail2Ban est un outil de sécurité permettant de protéger automatiquement la VMReplication contre les tentatives d'intrusion.</p>
+<p>Son fonctionnement repose sur l'analyse des journaux système afin de détecter les échecs répétés d'authentification. Lorsqu'un comportement suspect est identifié, l'adresse IP concernée est temporairement bloquée via le pare-feu.</p>
+<p>Dans le projet QAI, Fail2Ban protège plusieurs services exposés sur le réseau :</p>
+<ul>
+<li>SSH ;</li>
+<li>Mosquitto (MQTT) ;</li>
+<li>Node-RED ;</li>
+<li>MariaDB.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1310"></a>
+2. Architecture</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1312"></a>
+Service système</h2>
+<div class="fragment"><div class="line">fail2ban.service</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1314"></a>
+Processus principal</h2>
+<div class="fragment"><div class="line">fail2ban-server</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1317"></a>
+Services protégés</h2>
+<div class="fragment"><div class="line">sshd</div>
+<div class="line">mosquitto</div>
+<div class="line">nodered</div>
+<div class="line">mysqld-auth</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1319"></a>
+Pare-feu utilisé</h2>
+<div class="fragment"><div class="line">nftables</div>
+</div><!-- fragment --><p>Le blocage des adresses IP est réalisé directement par l'ajout de règles dynamiques dans nftables.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1322"></a>
+3. Fonctionnement</h1>
+<p>Le mécanisme de protection suit les étapes suivantes :</p>
+<ol type="1">
+<li>Un client tente de se connecter à un service.</li>
+<li>Les événements sont enregistrés dans les journaux.</li>
+<li>Fail2Ban analyse les journaux.</li>
+<li>Plusieurs échecs consécutifs sont détectés.</li>
+<li>L'adresse IP est considérée comme suspecte.</li>
+<li>Une règle de blocage est créée dans nftables.</li>
+<li>Toute nouvelle connexion provenant de cette adresse est rejetée.</li>
+</ol>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1328"></a>
+4. Configuration observée</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1330"></a>
+Version</h2>
+<div class="fragment"><div class="line">fail2ban-client version</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">1.1.0</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1333"></a>
+État du service</h2>
+<div class="fragment"><div class="line">systemctl status fail2ban</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Active: active (running)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1336"></a>
+Jails actives</h2>
+<div class="fragment"><div class="line">fail2ban-client status</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">Status</div>
+<div class="line">|- Number of jail: 4</div>
+<div class="line">`- Jail list: mosquitto, mysqld-auth, nodered, sshd</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1339"></a>
+5. Configuration globale</h1>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/fail2ban/jail.local</div>
+</div><!-- fragment --><p>Configuration :</p>
+<div class="fragment"><div class="line">[DEFAULT]</div>
+<div class="line">bantime = 1h</div>
+<div class="line">findtime = 10m</div>
+<div class="line">maxretry = 5</div>
+<div class="line">backend = systemd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1342"></a>
+Signification</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">bantime  </td><td class="markdownTableBodyNone">1h  </td><td class="markdownTableBodyNone">Durée du bannissement  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">findtime  </td><td class="markdownTableBodyNone">10m  </td><td class="markdownTableBodyNone">Fenêtre d'observation  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">maxretry  </td><td class="markdownTableBodyNone">5  </td><td class="markdownTableBodyNone">Nombre d'échecs autorisés  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">backend  </td><td class="markdownTableBodyNone">systemd  </td><td class="markdownTableBodyNone">Lecture des journaux via journald  </td></tr>
+</table>
+<p>Une adresse IP effectuant plus de 5 échecs en moins de 10 minutes est bannie pendant 1 heure.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1356"></a>
+6. Services protégés</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1357"></a>
+SSH</h2>
+<div class="fragment"><div class="line">[sshd]</div>
+<div class="line">enabled = true</div>
+<div class="line">port = ssh</div>
+</div><!-- fragment --><p>Protection contre les attaques par force brute SSH.</p>
+<p>Port surveillé :</p>
+<div class="fragment"><div class="line">22/TCP</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1361"></a>
+Mosquitto</h2>
+<div class="fragment"><div class="line">[mosquitto]</div>
+<div class="line">enabled = true</div>
+<div class="line">port = 1883,8883</div>
+<div class="line">filter = mosquitto</div>
+<div class="line">logpath = /var/log/mosquitto/mosquitto.log</div>
+<div class="line">maxretry = 5</div>
+</div><!-- fragment --><p>Protection du broker MQTT.</p>
+<p>Ports surveillés :</p>
+<div class="fragment"><div class="line">1883/TCP</div>
+<div class="line">8883/TCP</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1365"></a>
+Node-RED</h2>
+<div class="fragment"><div class="line">[nodered]</div>
+<div class="line">enabled = true</div>
+<div class="line">port = 1880,1881</div>
+<div class="line">filter = nodered</div>
+<div class="line">logpath = /var/log/nodered/nodered.log</div>
+<div class="line">maxretry = 5</div>
+</div><!-- fragment --><p>Protection de l'interface d'administration Node-RED.</p>
+<p>Ports surveillés :</p>
+<div class="fragment"><div class="line">1880/TCP</div>
+<div class="line">1881/TCP</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1369"></a>
+MariaDB</h2>
+<div class="fragment"><div class="line">[mysqld-auth]</div>
+<div class="line">enabled = true</div>
+<div class="line">port = 3306</div>
+<div class="line">filter = mysqld-auth</div>
+<div class="line">logpath = /var/log/mysql/error.log</div>
+<div class="line">maxretry = 5</div>
+</div><!-- fragment --><p>Protection de la base de données MariaDB.</p>
+<p>Port surveillé :</p>
+<div class="fragment"><div class="line">3306/TCP</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1374"></a>
+7. Configuration nftables</h1>
+<p>Configuration Debian :</p>
+<div class="fragment"><div class="line">/etc/fail2ban/jail.d/defaults-debian.conf</div>
+</div><!-- fragment --><p>Paramètres :</p>
+<div class="fragment"><div class="line">[DEFAULT]</div>
+<div class="line">banaction = nftables</div>
+<div class="line">banaction_allports = nftables[type=allports]</div>
+</div><!-- fragment --><p>Fail2Ban crée automatiquement une table dédiée :</p>
+<div class="fragment"><div class="line">inet f2b-table</div>
+</div><!-- fragment --><p>contenant les adresses IP bannies.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1382"></a>
+8. Vérification du fonctionnement</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1383"></a>
+État général</h2>
+<div class="fragment"><div class="line">fail2ban-client status</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1384"></a>
+Détail de la jail SSH</h2>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1385"></a>
+Détail de la jail Mosquitto</h2>
+<div class="fragment"><div class="line">fail2ban-client status mosquitto</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1386"></a>
+Détail de la jail Node-RED</h2>
+<div class="fragment"><div class="line">fail2ban-client status nodered</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1387"></a>
+Détail de la jail MariaDB</h2>
+<div class="fragment"><div class="line">fail2ban-client status mysqld-auth</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1389"></a>
+9. Consultation des journaux</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1390"></a>
+Journal Fail2Ban</h2>
+<div class="fragment"><div class="line">journalctl -u fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1391"></a>
+Journal SSH</h2>
+<div class="fragment"><div class="line">journalctl -u ssh</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1392"></a>
+Journal Mosquitto</h2>
+<div class="fragment"><div class="line">tail -f /var/log/mosquitto/mosquitto.log</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1393"></a>
+Journal Node-RED</h2>
+<div class="fragment"><div class="line">tail -f /var/log/nodered/nodered.log</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1394"></a>
+Journal MariaDB</h2>
+<div class="fragment"><div class="line">tail -f /var/log/mysql/error.log</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1396"></a>
+10. Administration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1397"></a>
+Redémarrer le service</h2>
+<div class="fragment"><div class="line">systemctl restart fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1398"></a>
+Recharger la configuration</h2>
+<div class="fragment"><div class="line">fail2ban-client reload</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1399"></a>
+Vérifier l'activation au démarrage</h2>
+<div class="fragment"><div class="line">systemctl is-enabled fail2ban</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">enabled</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1401"></a>
+11. Gestion des bannissements</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1402"></a>
+Afficher les adresses bannies</h2>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><p>ou</p>
+<div class="fragment"><div class="line">fail2ban-client status mosquitto</div>
+</div><!-- fragment --><p>ou</p>
+<div class="fragment"><div class="line">fail2ban-client status nodered</div>
+</div><!-- fragment --><p>ou</p>
+<div class="fragment"><div class="line">fail2ban-client status mysqld-auth</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1403"></a>
+Bannir manuellement une adresse IP</h2>
+<div class="fragment"><div class="line">fail2ban-client set sshd banip 192.168.1.10</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1404"></a>
+Débannir une adresse IP</h2>
+<div class="fragment"><div class="line">fail2ban-client set sshd unbanip 192.168.1.10</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1405"></a>
+Réinitialiser tous les bannissements</h2>
+<div class="fragment"><div class="line">systemctl restart fail2ban</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1407"></a>
+12. Vérification des règles nftables</h1>
+<p>Afficher les règles créées par Fail2Ban :</p>
+<div class="fragment"><div class="line">nft list table inet f2b-table</div>
+</div><!-- fragment --><p>Afficher les adresses bannies SSH :</p>
+<div class="fragment"><div class="line">nft list set inet f2b-table addr-set-sshd</div>
+</div><!-- fragment --><p>Afficher les adresses bannies Mosquitto :</p>
+<div class="fragment"><div class="line">nft list set inet f2b-table addr-set-mosquitto</div>
+</div><!-- fragment --><p>Afficher les adresses bannies Node-RED :</p>
+<div class="fragment"><div class="line">nft list set inet f2b-table addr-set-nodered</div>
+</div><!-- fragment --><p>Afficher les adresses bannies MariaDB :</p>
+<div class="fragment"><div class="line">nft list set inet f2b-table addr-set-mysqld-auth</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1409"></a>
+13. Test de fonctionnement</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1410"></a>
+SSH</h2>
+<p>Depuis une autre machine :</p>
+<div class="fragment"><div class="line">ssh utilisateur@adresse_ip</div>
+</div><!-- fragment --><p>Effectuer plusieurs tentatives avec un mot de passe erroné.</p>
+<p>Contrôler ensuite :</p>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><p>L'adresse IP doit apparaître dans :</p>
+<div class="fragment"><div class="line">Banned IP list</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1412"></a>
+14. Interaction avec les autres mécanismes de sécurité</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1413"></a>
+SSH</h2>
+<p>Protection contre les attaques par force brute.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1414"></a>
+Mosquitto</h2>
+<p>Protection contre les tentatives répétées d'authentification MQTT.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1415"></a>
+Node-RED</h2>
+<p>Protection de l'interface d'administration.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1416"></a>
+MariaDB</h2>
+<p>Protection contre les tentatives d'accès à la base de données.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1417"></a>
+nftables</h2>
+<p>Application des règles de blocage.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1418"></a>
+Journald</h2>
+<p>Source des événements analysés.</p>
+<p>Architecture :</p>
+<div class="fragment"><div class="line">Services réseau</div>
+<div class="line"> │</div>
+<div class="line"> ▼</div>
+<div class="line">Journald</div>
+<div class="line"> │</div>
+<div class="line"> ▼</div>
+<div class="line">Fail2Ban</div>
+<div class="line"> │</div>
+<div class="line"> ▼</div>
+<div class="line">nftables</div>
+<div class="line"> │</div>
+<div class="line"> ▼</div>
+<div class="line">Blocage de l&#39;adresse IP</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1420"></a>
+15. Procédure de contrôle</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1421"></a>
+Vérifier que le service est actif</h2>
+<div class="fragment"><div class="line">systemctl status fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1422"></a>
+Vérifier les jails</h2>
+<div class="fragment"><div class="line">fail2ban-client status</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1423"></a>
+Vérifier les statistiques d'une jail</h2>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1424"></a>
+Consulter les journaux</h2>
+<div class="fragment"><div class="line">journalctl -u fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1425"></a>
+Vérifier les règles nftables</h2>
+<div class="fragment"><div class="line">nft list table inet f2b-table</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1427"></a>
+16. Intérêt dans le projet QAI</h1>
+<p>Fail2Ban participe au durcissement de la VMReplication en :</p>
+<ul>
+<li>protégeant SSH ;</li>
+<li>protégeant le broker MQTT ;</li>
+<li>protégeant l'interface Node-RED ;</li>
+<li>protégeant MariaDB ;</li>
+<li>bloquant automatiquement les attaques par force brute ;</li>
+<li>réduisant les risques de compromission ;</li>
+<li>complétant les mécanismes de sécurité assurés par nftables, Auditd et RKHunter.</li>
+</ul>
+<p>Cette solution permet d'améliorer significativement la sécurité de l'infrastructure tout en nécessitant peu de ressources système. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

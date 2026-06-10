@@ -1,0 +1,399 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche sysstat</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2commun_2__sysstat.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche sysstat </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md637"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md692"></a>
+Présentation</h1>
+<p><span class="tt">sysstat</span> est une suite d'outils permettant de surveiller et d'analyser les performances d'un système Linux. Elle collecte des statistiques sur l'utilisation du processeur, de la mémoire, des disques, du réseau et des processus.</p>
+<p>Les données sont enregistrées périodiquement et peuvent être consultées en temps réel ou analysées a posteriori.</p>
+<p>Principaux outils inclus :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Outil  </th><th class="markdownTableHeadNone">Fonction  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">sar</span>  </td><td class="markdownTableBodyNone">Consultation des statistiques système  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">iostat</span>  </td><td class="markdownTableBodyNone">Surveillance des entrées/sorties disque  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">mpstat</span>  </td><td class="markdownTableBodyNone">Statistiques des processeurs  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">pidstat</span>  </td><td class="markdownTableBodyNone">Statistiques des processus  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">sadf</span>  </td><td class="markdownTableBodyNone">Export des données collectées  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">sadc</span>  </td><td class="markdownTableBodyNone">Collecte des données  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md694"></a>
+Installation</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md695"></a>
+Mise à jour du système</h2>
+<div class="fragment"><div class="line">sudo apt update</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md696"></a>
+Installation de sysstat</h2>
+<div class="fragment"><div class="line">sudo apt install sysstat</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md697"></a>
+Vérification de l'installation</h2>
+<div class="fragment"><div class="line">sar -V</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">sysstat version 12.6.1</div>
+<div class="line">(C) Sebastien Godard</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md699"></a>
+Activation de la collecte</h1>
+<p>Vérifier l'état du service :</p>
+<div class="fragment"><div class="line">systemctl status sysstat</div>
+</div><!-- fragment --><p>Activer le service :</p>
+<div class="fragment"><div class="line">sudo systemctl enable --now sysstat</div>
+</div><!-- fragment --><p>Vérifier qu'il est actif :</p>
+<div class="fragment"><div class="line">systemctl is-active sysstat</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">active</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md701"></a>
+Consultation des statistiques</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md702"></a>
+Charge CPU en temps réel</h2>
+<div class="fragment"><div class="line">sar 1 10</div>
+</div><!-- fragment --><p>Affiche les statistiques CPU toutes les secondes pendant 10 secondes.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md704"></a>
+Utilisation mémoire</h2>
+<div class="fragment"><div class="line">sar -r</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md706"></a>
+Activité des disques</h2>
+<div class="fragment"><div class="line">sar -d</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md709"></a>
+Activité réseau</h2>
+<div class="fragment"><div class="line">sar -n DEV</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md712"></a>
+Charge système</h2>
+<div class="fragment"><div class="line">sar -q</div>
+</div><!-- fragment --><p>Affiche :</p>
+<ul>
+<li>Load Average.</li>
+<li>Nombre de processus.</li>
+<li>Files d'attente CPU.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md714"></a>
+Utilisation de iostat</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md716"></a>
+Statistiques CPU et disque</h2>
+<div class="fragment"><div class="line">iostat</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md719"></a>
+Actualisation toutes les 2 secondes</h2>
+<div class="fragment"><div class="line">iostat 2</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md721"></a>
+Affichage détaillé</h2>
+<div class="fragment"><div class="line">iostat -x</div>
+</div><!-- fragment --><p>Informations supplémentaires :</p>
+<ul>
+<li>Temps d'attente.</li>
+<li>Débit disque.</li>
+<li>Saturation des périphériques.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md723"></a>
+Utilisation de mpstat</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md724"></a>
+Statistiques globales CPU</h2>
+<div class="fragment"><div class="line">mpstat</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md726"></a>
+Statistiques par cœur</h2>
+<div class="fragment"><div class="line">mpstat -P ALL</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md730"></a>
+Actualisation toutes les secondes</h2>
+<div class="fragment"><div class="line">mpstat 1</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md732"></a>
+Utilisation de pidstat</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md734"></a>
+Surveillance des processus</h2>
+<div class="fragment"><div class="line">pidstat</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md737"></a>
+Utilisation CPU par processus</h2>
+<div class="fragment"><div class="line">pidstat -u</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md739"></a>
+Utilisation mémoire</h2>
+<div class="fragment"><div class="line">pidstat -r</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md741"></a>
+Entrées/sorties disque</h2>
+<div class="fragment"><div class="line">pidstat -d</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md743"></a>
+Consultation des données historiques</h1>
+<p>Les données sont stockées dans :</p>
+<div class="fragment"><div class="line">/var/log/sysstat/</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">/var/log/sysstat/sa01</div>
+<div class="line">/var/log/sysstat/sa02</div>
+<div class="line">/var/log/sysstat/sa03</div>
+</div><!-- fragment --><p>Chaque fichier correspond à une journée.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md745"></a>
+Afficher les statistiques d'hier</h2>
+<div class="fragment"><div class="line">sar -f /var/log/sysstat/sa$(date -d yesterday +%d)</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md747"></a>
+Afficher les statistiques d'un jour précis</h2>
+<div class="fragment"><div class="line">sar -f /var/log/sysstat/sa15</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md749"></a>
+Export des données</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md750"></a>
+Format CSV</h2>
+<div class="fragment"><div class="line">sadf -d /var/log/sysstat/sa15 -- -A</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md752"></a>
+Format JSON</h2>
+<div class="fragment"><div class="line">sadf -j /var/log/sysstat/sa15 -- -A</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md754"></a>
+Format XML</h2>
+<div class="fragment"><div class="line">sadf -x /var/log/sysstat/sa15 -- -A</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md756"></a>
+Fichiers importants</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md757"></a>
+Configuration principale</h2>
+<div class="fragment"><div class="line">/etc/default/sysstat</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md759"></a>
+Service systemd</h2>
+<div class="fragment"><div class="line">/lib/systemd/system/sysstat.service</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md761"></a>
+Données collectées</h2>
+<div class="fragment"><div class="line">/var/log/sysstat/</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md763"></a>
+Documentation</h2>
+<div class="fragment"><div class="line">/usr/share/doc/sysstat/</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md765"></a>
+Analyse des performances</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md766"></a>
+Utilisation CPU élevée</h2>
+<div class="fragment"><div class="line">sar -u</div>
+</div><!-- fragment --><p>Surveiller :</p>
+<div class="fragment"><div class="line">%user</div>
+<div class="line">%system</div>
+<div class="line">%iowait</div>
+</div><!-- fragment --><p>Un taux élevé de <span class="tt">iowait</span> peut indiquer un problème disque.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md768"></a>
+Saturation mémoire</h2>
+<div class="fragment"><div class="line">sar -r</div>
+</div><!-- fragment --><p>Surveiller :</p>
+<div class="fragment"><div class="line">kbmemfree</div>
+<div class="line">kbmemused</div>
+<div class="line">%memused</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md770"></a>
+Saturation disque</h2>
+<div class="fragment"><div class="line">iostat -x</div>
+</div><!-- fragment --><p>Surveiller :</p>
+<div class="fragment"><div class="line">%util</div>
+<div class="line">await</div>
+<div class="line">svctm</div>
+</div><!-- fragment --><p>Un <span class="tt">util</span> proche de 100 % indique un disque fortement sollicité.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md772"></a>
+Récapitulatif</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md773"></a>
+Installation</h2>
+<div class="fragment"><div class="line">sudo apt update</div>
+<div class="line">sudo apt install sysstat</div>
+<div class="line">sudo systemctl enable --now sysstat</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md774"></a>
+Commandes essentielles</h2>
+<div class="fragment"><div class="line"># CPU</div>
+<div class="line">sar -u</div>
+<div class="line"> </div>
+<div class="line"># Mémoire</div>
+<div class="line">sar -r</div>
+<div class="line"> </div>
+<div class="line"># Disques</div>
+<div class="line">sar -d</div>
+<div class="line"> </div>
+<div class="line"># Réseau</div>
+<div class="line">sar -n DEV</div>
+<div class="line"> </div>
+<div class="line"># Charge système</div>
+<div class="line">sar -q</div>
+<div class="line"> </div>
+<div class="line"># Disques détaillés</div>
+<div class="line">iostat -x</div>
+<div class="line"> </div>
+<div class="line"># CPU par cœur</div>
+<div class="line">mpstat -P ALL</div>
+<div class="line"> </div>
+<div class="line"># Processus</div>
+<div class="line">pidstat</div>
+<div class="line"> </div>
+<div class="line"># Données historiques</div>
+<div class="line">sar -f /var/log/sysstat/sa15</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md775"></a>
+Fichiers importants</h2>
+<div class="fragment"><div class="line">/etc/default/sysstat</div>
+<div class="line">/var/log/sysstat/</div>
+<div class="line">/usr/share/doc/sysstat/</div>
+<div class="line">/lib/systemd/system/sysstat.service</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md777"></a>
+Utilisation en cybersécurité</h1>
+<p><span class="tt">sysstat</span> est particulièrement utile pour :</p>
+<ul>
+<li>Détecter des activités anormales.</li>
+<li>Identifier des pics de charge suspects.</li>
+<li>Surveiller les ressources lors d'une attaque.</li>
+<li>Analyser un incident de sécurité.</li>
+<li>Réaliser des audits de performance et de disponibilité.</li>
+</ul>
+<p>C'est un outil indispensable pour la supervision, le diagnostic et l'analyse forensique des systèmes Linux. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

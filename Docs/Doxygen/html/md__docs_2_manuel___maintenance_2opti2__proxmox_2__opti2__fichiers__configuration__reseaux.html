@@ -1,0 +1,426 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fichiers de configuration du serveur opti2</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2opti2__proxmox_2__opti2__fichiers__configuration__reseaux.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fichiers de configuration du serveur opti2 </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md691"></a></p>
+<p>Le serveur <b>opti2</b> assure les rôles de routeur, passerelle Internet, point d’accès Wi-Fi, serveur DHCP/DNS et pare-feu principal du projet QAI.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md710"></a>
+Configuration réseau</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/network/interfaces</div>
+</div><!-- fragment --><div class="fragment"><div class="line">auto lo</div>
+<div class="line">iface lo inet loopback</div>
+<div class="line"> </div>
+<div class="line">iface nic0 inet manual</div>
+<div class="line">iface nic1 inet manual</div>
+<div class="line"> </div>
+<div class="line">auto wlp2s0</div>
+<div class="line">iface wlp2s0 inet static</div>
+<div class="line">    address 192.168.70.1/24</div>
+<div class="line"> </div>
+<div class="line">auto vmbr0</div>
+<div class="line">iface vmbr0 inet static</div>
+<div class="line">    address 192.168.40.178/24</div>
+<div class="line">    gateway 192.168.40.1</div>
+<div class="line">    bridge-ports nic0</div>
+<div class="line">    bridge-stp off</div>
+<div class="line">    bridge-fd 0</div>
+<div class="line"> </div>
+<div class="line">auto vmbr1</div>
+<div class="line">iface vmbr1 inet static</div>
+<div class="line">    address 192.168.71.1/24</div>
+<div class="line">    bridge-ports none</div>
+<div class="line">    bridge-stp off</div>
+<div class="line">    bridge-fd 0</div>
+<div class="line">    up ip route add 192.168.20.22/32 via 192.168.71.10</div>
+<div class="line">    down ip route del 192.168.20.22/32 via 192.168.71.10</div>
+<div class="line"> </div>
+<div class="line">auto wlp2s0_admin</div>
+<div class="line">iface wlp2s0_admin inet static</div>
+<div class="line">    address 192.168.72.1/30</div>
+<div class="line"> </div>
+<div class="line">auto wlx40ed00ef7c57</div>
+<div class="line">iface wlx40ed00ef7c57 inet static</div>
+<div class="line">    address 192.168.73.1/24</div>
+<div class="line"> </div>
+<div class="line">source /etc/network/interfaces.d/*</div>
+</div><!-- fragment --><p>Cette configuration définit les interfaces réseau utilisées par opti2 : réseau infrastructure, réseau IoT, réseau de monitoring, réseau administration et réseau public.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md717"></a>
+Pare-feu et NAT nftables</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/nftables.conf</div>
+</div><!-- fragment --><div class="fragment"><div class="line">#!/usr/sbin/nft -f</div>
+<div class="line"> </div>
+<div class="line">flush ruleset</div>
+<div class="line"> </div>
+<div class="line">define LAN = 192.168.40.0/24</div>
+<div class="line">define IOT = 192.168.70.0/24</div>
+<div class="line">define ADMIN = 192.168.72.0/30</div>
+<div class="line">define CLIENTS = 192.168.73.0/24</div>
+<div class="line"> </div>
+<div class="line">define PROXMOX = 192.168.40.178</div>
+<div class="line">define VM_MONITORING = 192.168.71.10</div>
+<div class="line">define VM_REPLICATION = 192.168.40.179</div>
+<div class="line">define VM_HOME = 192.168.20.22</div>
+<div class="line"> </div>
+<div class="line">table inet filter {</div>
+<div class="line">    chain input {</div>
+<div class="line">        type filter hook input priority 0;</div>
+<div class="line">        policy drop;</div>
+<div class="line"> </div>
+<div class="line">        iif &quot;lo&quot; accept</div>
+<div class="line">        ct state established,related accept</div>
+<div class="line">        ip protocol icmp accept</div>
+<div class="line"> </div>
+<div class="line">        udp dport { 67, 68 } accept</div>
+<div class="line">        udp dport 53 accept</div>
+<div class="line">        tcp dport 53 accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $ADMIN ip daddr $PROXMOX tcp dport { 22, 8006 } accept</div>
+<div class="line">        ip saddr $LAN ip daddr $PROXMOX tcp dport { 22, 8006 } accept</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    chain forward {</div>
+<div class="line">        type filter hook forward priority 0;</div>
+<div class="line">        policy drop;</div>
+<div class="line"> </div>
+<div class="line">        ct state established,related accept</div>
+<div class="line">        ip protocol icmp accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $IOT ip daddr $VM_MONITORING tcp dport { 53, 8883, 10050 } accept</div>
+<div class="line">        ip saddr $IOT ip daddr $VM_MONITORING udp dport { 53, 123 } accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $IOT oifname &quot;vmbr0&quot; tcp dport { 53, 80, 443 } accept</div>
+<div class="line">        ip saddr $IOT oifname &quot;vmbr0&quot; udp dport { 53, 123 } accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $VM_MONITORING ip daddr $IOT tcp dport 8883 accept</div>
+<div class="line">        ip saddr $VM_MONITORING ip daddr $VM_REPLICATION tcp dport 22 accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $VM_MONITORING oifname &quot;vmbr0&quot; tcp dport { 53, 80, 443 } accept</div>
+<div class="line">        ip saddr $VM_MONITORING oifname &quot;vmbr0&quot; udp dport { 53, 123 } accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $ADMIN ip daddr $IOT tcp dport { 22, 8883 } accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $ADMIN ip daddr $VM_MONITORING tcp dport { 22, 53, 80, 443, 8883 } accept</div>
+<div class="line">        ip saddr $ADMIN ip daddr $VM_MONITORING udp dport { 53, 123 } accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $ADMIN ip daddr $PROXMOX tcp dport { 22, 8006 } accept</div>
+<div class="line">        ip saddr $ADMIN ip daddr $VM_REPLICATION tcp dport 22 accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $ADMIN oifname &quot;vmbr0&quot; tcp dport { 53, 80, 443 } accept</div>
+<div class="line">        ip saddr $ADMIN oifname &quot;vmbr0&quot; udp dport { 53, 123 } accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $CLIENTS ip daddr $VM_MONITORING tcp dport { 53, 80, 443 } accept</div>
+<div class="line">        ip saddr $CLIENTS ip daddr $VM_MONITORING udp dport 53 accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $VM_MONITORING oifname &quot;vmbr0&quot; udp dport { 500, 4500 } accept</div>
+<div class="line">        ip saddr $VM_MONITORING oifname &quot;vmbr0&quot; tcp dport 22 accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $VM_REPLICATION ip daddr $VM_HOME tcp dport { 6514, 10051 } accept</div>
+<div class="line">        ip saddr $VM_HOME ip daddr $VM_REPLICATION tcp dport 10050 accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $VM_HOME ip daddr $IOT tcp dport 10050 accept</div>
+<div class="line">        ip saddr $IOT ip daddr $VM_HOME tcp dport 10051 accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $VM_REPLICATION ip daddr $VM_HOME tcp dport 10051 accept</div>
+<div class="line">        ip saddr $VM_HOME ip daddr $VM_REPLICATION tcp dport 10050 accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $VM_HOME ip daddr $VM_REPLICATION ip protocol icmp accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $IOT ip daddr $VM_HOME accept</div>
+<div class="line">        ip saddr $ADMIN ip daddr $VM_HOME accept</div>
+<div class="line">        ip saddr $VM_MONITORING ip daddr $VM_HOME accept</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $CLIENTS ip daddr $IOT drop</div>
+<div class="line">        ip saddr $CLIENTS ip daddr $ADMIN drop</div>
+<div class="line">        ip saddr $CLIENTS ip daddr $LAN drop</div>
+<div class="line">        ip saddr $CLIENTS oifname &quot;vmbr0&quot; drop</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">table ip nat {</div>
+<div class="line">    chain postrouting {</div>
+<div class="line">        type nat hook postrouting priority 100;</div>
+<div class="line"> </div>
+<div class="line">        ip saddr $IOT oifname &quot;vmbr0&quot; masquerade</div>
+<div class="line">        ip saddr $VM_MONITORING oifname &quot;vmbr0&quot; masquerade</div>
+<div class="line">        ip saddr $ADMIN oifname &quot;vmbr0&quot; masquerade</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Le fichier nftables applique une politique de filtrage restrictive avec <span class="tt">policy drop</span>. Les flux autorisés sont déclarés explicitement. La table NAT permet aux réseaux internes IoT, administration et monitoring d’accéder à Internet via l’interface <span class="tt">vmbr0</span>.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md729"></a>
+Configuration DHCP et DNS</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/dnsmasq.conf</div>
+</div><!-- fragment --><div class="fragment"><div class="line">bind-dynamic</div>
+<div class="line">domain-needed</div>
+<div class="line">bogus-priv</div>
+<div class="line"> </div>
+<div class="line">server=/eryann.lan/192.168.71.10</div>
+<div class="line"> </div>
+<div class="line">server=1.1.1.1</div>
+<div class="line">server=9.9.9.9</div>
+<div class="line"> </div>
+<div class="line">interface=wlp2s0</div>
+<div class="line">dhcp-range=interface:wlp2s0,192.168.70.10,192.168.70.100,255.255.255.0,24h</div>
+<div class="line">dhcp-option=interface:wlp2s0,6,192.168.71.10</div>
+<div class="line">dhcp-option=interface:wlp2s0,42,192.168.71.10</div>
+<div class="line">dhcp-option=interface:wlp2s0,15,eryann.lan</div>
+<div class="line"> </div>
+<div class="line">interface=wlp2s0_admin</div>
+<div class="line">dhcp-range=interface:wlp2s0_admin,192.168.72.2,192.168.72.2,255.255.255.252,1h</div>
+<div class="line">dhcp-option=interface:wlp2s0_admin,6,192.168.71.10</div>
+<div class="line">dhcp-option=interface:wlp2s0_admin,42,192.168.71.10</div>
+<div class="line">dhcp-option=interface:wlp2s0_admin,15,eryann.lan</div>
+<div class="line"> </div>
+<div class="line">interface=wlx40ed00ef7c57</div>
+<div class="line">dhcp-range=interface:wlx40ed00ef7c57,192.168.73.10,192.168.73.100,255.255.255.0,24h</div>
+<div class="line">dhcp-option=interface:wlx40ed00ef7c57,6,192.168.71.10</div>
+<div class="line">dhcp-option=interface:wlx40ed00ef7c57,15,eryann.lan</div>
+</div><!-- fragment --><p>Le service <span class="tt">dnsmasq</span> fournit les adresses IP aux clients Wi-Fi. Il transmet aussi les paramètres DNS, NTP et domaine local aux équipements des réseaux IoT, administration et public.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md735"></a>
+Point d’accès Wi-Fi IoT et administration</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/hostapd/hostapd-iot.conf</div>
+</div><!-- fragment --><div class="fragment"><div class="line">interface=wlp2s0</div>
+<div class="line">driver=nl80211</div>
+<div class="line">bssid=e8:6f:38:93:1a:12</div>
+<div class="line"> </div>
+<div class="line">ssid=mesureQAI</div>
+<div class="line"> </div>
+<div class="line">hw_mode=g</div>
+<div class="line">channel=6</div>
+<div class="line"> </div>
+<div class="line">wpa=2</div>
+<div class="line">wpa_passphrase=&lt;SECRET&gt;</div>
+<div class="line">wpa_key_mgmt=WPA-PSK</div>
+<div class="line">rsn_pairwise=CCMP</div>
+<div class="line">ignore_broadcast_ssid=0</div>
+<div class="line">ap_isolate=1</div>
+<div class="line"> </div>
+<div class="line">bss=wlp2s0_admin</div>
+<div class="line">bssid=e8:6f:38:93:1a:13</div>
+<div class="line">ssid=mesureQAIAdmin</div>
+<div class="line"> </div>
+<div class="line">wpa=2</div>
+<div class="line">wpa_key_mgmt=SAE</div>
+<div class="line">rsn_pairwise=CCMP</div>
+<div class="line">ieee80211w=2</div>
+<div class="line"> </div>
+<div class="line">wpa_passphrase=&lt;SECRET&gt;</div>
+<div class="line"> </div>
+<div class="line">ignore_broadcast_ssid=0</div>
+<div class="line">ap_isolate=1</div>
+</div><!-- fragment --><p>Ce fichier crée deux SSID sur la même carte Wi-Fi : <span class="tt">mesureQAI</span> pour les boîtiers IoT et <span class="tt">mesureQAIAdmin</span> pour les accès techniciens. L’option <span class="tt">ap_isolate=1</span> empêche les clients connectés au même réseau Wi-Fi de communiquer directement entre eux.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md779"></a>
+Point d’accès Wi-Fi public</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/hostapd/hostapd-clients.conf</div>
+</div><!-- fragment --><div class="fragment"><div class="line">interface=wlx40ed00ef7c57</div>
+<div class="line">driver=nl80211</div>
+<div class="line">ssid=mesureQAIClients</div>
+<div class="line">hw_mode=g</div>
+<div class="line">channel=11</div>
+<div class="line">wpa=2</div>
+<div class="line">wpa_passphrase=&lt;SECRET&gt;</div>
+<div class="line">wpa_key_mgmt=WPA-PSK</div>
+<div class="line">rsn_pairwise=CCMP</div>
+<div class="line">ap_isolate=1</div>
+</div><!-- fragment --><p>Ce point d’accès est destiné aux utilisateurs publics. Il donne accès uniquement aux services autorisés, notamment l’interface publique de consultation.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md781"></a>
+Service systemd du point d’accès IoT</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/systemd/system/hostapd-iot.service</div>
+</div><!-- fragment --><div class="fragment"><div class="line">[Unit]</div>
+<div class="line">Description=Hostapd IoT</div>
+<div class="line">After=network.target</div>
+<div class="line"> </div>
+<div class="line">[Service]</div>
+<div class="line">Type=forking</div>
+<div class="line">ExecStart=/usr/sbin/hostapd -B -P /run/hostapd-iot.pid /etc/hostapd/hostapd-iot.conf</div>
+<div class="line">ExecStartPost=/usr/sbin/ip addr replace 192.168.72.1/30 dev wlp2s0_admin</div>
+<div class="line">PIDFile=/run/hostapd-iot.pid</div>
+<div class="line">Restart=on-failure</div>
+<div class="line"> </div>
+<div class="line">[Install]</div>
+<div class="line">WantedBy=multi-user.target</div>
+</div><!-- fragment --><p>Ce service démarre le point d’accès IoT et administration. L’instruction <span class="tt">ExecStartPost</span> applique l’adresse IP de l’interface virtuelle d’administration après le lancement de <span class="tt">hostapd</span>.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md783"></a>
+Service systemd du point d’accès public</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/systemd/system/hostapd-clients.service</div>
+</div><!-- fragment --><div class="fragment"><div class="line">[Unit]</div>
+<div class="line">Description=Hostapd Clients</div>
+<div class="line">After=network.target</div>
+<div class="line"> </div>
+<div class="line">[Service]</div>
+<div class="line">Type=forking</div>
+<div class="line">ExecStart=/usr/sbin/hostapd -B -P /run/hostapd-clients.pid /etc/hostapd/hostapd-clients.conf</div>
+<div class="line">PIDFile=/run/hostapd-clients.pid</div>
+<div class="line">Restart=on-failure</div>
+<div class="line"> </div>
+<div class="line">[Install]</div>
+<div class="line">WantedBy=multi-user.target</div>
+</div><!-- fragment --><p>Ce service démarre le point d’accès public <span class="tt">mesureQAIClients</span>.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md785"></a>
+Synthèse des fichiers opti2</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/network/interfaces</span>  </td><td class="markdownTableBodyNone">Configuration des interfaces réseau et routes statiques  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/nftables.conf</span>  </td><td class="markdownTableBodyNone">Filtrage réseau et NAT  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/dnsmasq.conf</span>  </td><td class="markdownTableBodyNone">DHCP, DNS et options réseau  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/hostapd/hostapd-iot.conf</span>  </td><td class="markdownTableBodyNone">SSID IoT et administration  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/hostapd/hostapd-clients.conf</span>  </td><td class="markdownTableBodyNone">SSID public  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/hostapd-iot.service</span>  </td><td class="markdownTableBodyNone">Service du point d’accès IoT/admin  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/hostapd-clients.service</span>  </td><td class="markdownTableBodyNone">Service du point d’accès public  </td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

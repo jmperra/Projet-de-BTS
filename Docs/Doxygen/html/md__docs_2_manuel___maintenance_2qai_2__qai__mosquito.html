@@ -1,0 +1,330 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Configuration et vérification MQTT du boîtier QAI</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2qai_2__qai__mosquito.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Configuration et vérification MQTT du boîtier QAI </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md860"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md861"></a>
+Objectif</h1>
+<p>Cette procédure décrit l'installation, la configuration et la vérification du client MQTT utilisé par le boîtier QAI pour communiquer avec le serveur de supervision <b>vmmonitoring</b>.</p>
+<p>Le boîtier utilise :</p>
+<ul>
+<li>MQTT sur TLS (port 8883)</li>
+<li>Authentification par identifiant et mot de passe</li>
+<li>Vérification du certificat du serveur MQTT</li>
+</ul>
+<p>Serveur MQTT :</p>
+<div class="fragment"><div class="line">vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><p>Port :</p>
+<div class="fragment"><div class="line">8883</div>
+</div><!-- fragment --><p>Utilisateur MQTT :</p>
+<div class="fragment"><div class="line">boitier_qai</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md863"></a>
+Installation des outils MQTT</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md864"></a>
+Mise à jour du système</h2>
+<div class="fragment"><div class="line">sudo apt update</div>
+<div class="line">sudo apt upgrade -y</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md865"></a>
+Installation des clients MQTT</h2>
+<div class="fragment"><div class="line">sudo apt install mosquitto-clients -y</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">mosquitto_pub --help</div>
+<div class="line">mosquitto_sub --help</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md867"></a>
+Installation du certificat TLS</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md868"></a>
+Création du répertoire</h2>
+<div class="fragment"><div class="line">sudo mkdir -p /etc/mosquitto/certs</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md869"></a>
+Copie du certificat depuis vmmonitoring</h2>
+<p>Depuis le serveur (attention à la configuration de SSH qui a pu être vérouillée) :</p>
+<div class="fragment"><div class="line">scp /etc/mosquitto/certs/server.crt adminmonitor@IP_BOITIER:/tmp/</div>
+</div><!-- fragment --><p>Sur le Raspberry :</p>
+<div class="fragment"><div class="line">sudo cp /tmp/server.crt /etc/mosquitto/certs/server.crt</div>
+<div class="line">sudo chmod 660 /etc/mosquitto/certs/server.crt</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md871"></a>
+Configuration MQTT</h1>
+<p>Le fichier de configuration est situé dans :</p>
+<div class="fragment"><div class="line">/opt/qai/scripts/config/.env</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">cat /opt/qai/scripts/config/.env</div>
+</div><!-- fragment --><p>Configuration attendue :</p>
+<div class="fragment"><div class="line">MQTT_BROKER=vmmonitoring.eryann.lan</div>
+<div class="line">MQTT_PORT=8883</div>
+<div class="line">MQTT_USER=boitier_qai</div>
+<div class="line">MQTT_PASSWORD=xxxxxxxx</div>
+<div class="line">MQTT_CERT=/etc/mosquitto/certs/server.crt</div>
+<div class="line"> </div>
+<div class="line">MQTT_KEEPALIVE=60</div>
+<div class="line">MQTT_RECONNECT_MIN_DELAY=5</div>
+<div class="line">MQTT_RECONNECT_MAX_DELAY=60</div>
+<div class="line">MQTT_QOS=1</div>
+<div class="line">MQTT_PUBLISH_TIMEOUT=5</div>
+<div class="line"> </div>
+<div class="line">MQTT_TOPIC_ANNONCE=qai/boitiers/annonce</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md873"></a>
+Vérification du certificat</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md874"></a>
+Présence du certificat</h2>
+<div class="fragment"><div class="line">ls -l /etc/mosquitto/certs/server.crt</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">-rw-rw---- adminmonitor adminmonitor server.crt</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md875"></a>
+Vérification du certificat</h2>
+<div class="fragment"><div class="line">openssl x509 -in /etc/mosquitto/certs/server.crt -text -noout</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md876"></a>
+Vérification de la date d'expiration</h2>
+<div class="fragment"><div class="line">openssl x509 -enddate -noout -in /etc/mosquitto/certs/server.crt</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">notAfter=May 6 09:19:09 2036 GMT</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md878"></a>
+Vérification réseau</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md879"></a>
+Résolution DNS</h2>
+<div class="fragment"><div class="line">getent hosts vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">192.168.71.10 vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md880"></a>
+Test de connectivité</h2>
+<div class="fragment"><div class="line">ping -c 4 vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md881"></a>
+Vérification du port MQTT</h2>
+<div class="fragment"><div class="line">nc -vz vmmonitoring.eryann.lan 8883</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Connection to vmmonitoring.eryann.lan 8883 port [tcp/*] succeeded!</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md883"></a>
+Vérification TLS</h1>
+<div class="fragment"><div class="line">openssl s_client \</div>
+<div class="line">-connect vmmonitoring.eryann.lan:8883 \</div>
+<div class="line">-CAfile /etc/mosquitto/certs/server.crt</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Verification: OK</div>
+<div class="line">Verify return code: 0 (ok)</div>
+</div><!-- fragment --><p>Le certificat présenté par le broker est alors reconnu comme valide.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md885"></a>
+Vérification MQTT</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md886"></a>
+Publication d'un message de test</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u boitier_qai \</div>
+<div class="line">-P &#39;MOT_DE_PASSE&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t qai/boitiers/annonce \</div>
+<div class="line">-m &#39;{&quot;test&quot;:&quot;ok&quot;}&#39; \</div>
+<div class="line">-d</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Client xxxx sending CONNECT</div>
+<div class="line">Client xxxx received CONNACK (0)</div>
+<div class="line">Client xxxx sending PUBLISH</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md888"></a>
+Vérification depuis le serveur</h2>
+<p>Sur vmmonitoring :</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h localhost \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-u serveur_qai \</div>
+<div class="line">-P &#39;MOT_DE_PASSE&#39; \</div>
+<div class="line">--cafile /etc/mosquitto/certs/server.crt \</div>
+<div class="line">-t &#39;#&#39;</div>
+</div><!-- fragment --><p>Le message de test doit apparaître.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md890"></a>
+Topics MQTT utilisés</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Topic  </th><th class="markdownTableHeadNone">Direction  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">qai/boitiers/annonce</span>  </td><td class="markdownTableBodyNone">Boîtier → Serveur  </td><td class="markdownTableBodyNone">Annonce du boîtier  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">qai/boitiers/&lt;mac&gt;/status</span>  </td><td class="markdownTableBodyNone">Boîtier → Serveur  </td><td class="markdownTableBodyNone">État du boîtier  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">qai/mesures/&lt;mac&gt;</span>  </td><td class="markdownTableBodyNone">Boîtier → Serveur  </td><td class="markdownTableBodyNone">Mesures de qualité d'air  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">qai/boitiers/&lt;mac&gt;/config</span>  </td><td class="markdownTableBodyNone">Serveur → Boîtier  </td><td class="markdownTableBodyNone">Configuration du boîtier  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">qai/boitiers/&lt;mac&gt;/cmd</span>  </td><td class="markdownTableBodyNone">Serveur → Boîtier  </td><td class="markdownTableBodyNone">Commandes envoyées au boîtier  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md892"></a>
+Vérification des paquets installés</h1>
+<div class="fragment"><div class="line">dpkg -l | grep mosquitto</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">libmosquitto1</div>
+<div class="line">mosquitto-clients</div>
+</div><!-- fragment --><p>La présence du paquet <span class="tt">mosquitto</span> n'est pas nécessaire au fonctionnement du boîtier car celui-ci agit uniquement comme client MQTT.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md894"></a>
+Vérification du service QAI</h1>
+<p>Contrôle du service :</p>
+<div class="fragment"><div class="line">sudo systemctl status qai</div>
+</div><!-- fragment --><p>Suivi des journaux :</p>
+<div class="fragment"><div class="line">sudo journalctl -u qai -f</div>
+</div><!-- fragment --><p>Au démarrage du service, les publications suivantes doivent être observées sur le broker :</p>
+<div class="fragment"><div class="line">qai/boitiers/annonce</div>
+<div class="line">qai/boitiers/&lt;mac&gt;/status</div>
+<div class="line">qai/mesures/&lt;mac&gt;</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md896"></a>
+Fichiers importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qai/scripts/config/.env</span>  </td><td class="markdownTableBodyNone">Configuration MQTT  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/mosquitto/certs/server.crt</span>  </td><td class="markdownTableBodyNone">Certificat TLS du serveur  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qai/scripts/main.py</span>  </td><td class="markdownTableBodyNone">Programme principal  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/opt/qai/scripts/modules/</span>  </td><td class="markdownTableBodyNone">Modules du projet  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/var/log/syslog</span>  </td><td class="markdownTableBodyNone">Journaux système  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Cette procédure permet de valider la configuration réseau, TLS et MQTT du boîtier QAI avant son déploiement.  </td><td class="markdownTableBodyNone"></td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

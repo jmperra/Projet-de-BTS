@@ -1,0 +1,618 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche installation d&#39;Apache en Reverse Proxy HTTPS sur VMHome</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmhome_2__vmhome__reverse_proxy_apache2.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche installation d'Apache en Reverse Proxy HTTPS sur VMHome </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1632"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1633"></a>
+Objectif</h1>
+<p>Cette procédure décrit la configuration du serveur <b>Apache2</b> installé sur <b>VMHome</b> afin de publier plusieurs applications internes en <b>HTTPS</b> grâce à un reverse proxy.</p>
+<p>Apache est utilisé pour :</p>
+<ul>
+<li>écouter les ports HTTP et HTTPS ;</li>
+<li>rediriger les accès HTTP vers HTTPS ;</li>
+<li>présenter un certificat SSL auto-signé ;</li>
+<li>transmettre les requêtes vers les services Docker internes ;</li>
+<li>publier GLPI et Zabbix avec des noms DNS distincts.</li>
+</ul>
+<p>Dans cette infrastructure, Apache publie :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Application  </th><th class="markdownTableHeadNone">URL  </th><th class="markdownTableHeadNone">Port local redirigé  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GLPI  </td><td class="markdownTableBodyNone"><span class="tt"><a href="https://glpi.eryann.lan">https://glpi.eryann.lan</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">127.0.0.1:8080</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Zabbix  </td><td class="markdownTableBodyNone"><span class="tt"><a href="https://zabbix.eryann.lan">https://zabbix.eryann.lan</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">127.0.0.1:8081</span>  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1636"></a>
+Architecture</h1>
+<div class="fragment"><div class="line">Client</div>
+<div class="line">  |</div>
+<div class="line">  | HTTPS 443</div>
+<div class="line">  v</div>
+<div class="line">Apache2 sur VMHome</div>
+<div class="line">  |</div>
+<div class="line">  +--&gt; GLPI   : http://127.0.0.1:8080</div>
+<div class="line">  |</div>
+<div class="line">  +--&gt; Zabbix : http://127.0.0.1:8081</div>
+</div><!-- fragment --><p>Apache joue le rôle de point d'entrée HTTPS. Les applications restent accessibles localement sur VMHome par des ports Docker.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1638"></a>
+Installation d'Apache et OpenSSL</h1>
+<p>Installer Apache2 et OpenSSL :</p>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt install apache2 openssl -y</div>
+</div><!-- fragment --><p>Vérifier l'état du service :</p>
+<div class="fragment"><div class="line">systemctl status apache2 --no-pager</div>
+</div><!-- fragment --><p>Sur VMHome, le service Apache est actif et démarré automatiquement :</p>
+<div class="fragment"><div class="line">apache2.service - The Apache HTTP Server</div>
+<div class="line">Active: active (running)</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1640"></a>
+Modules Apache activés</h1>
+<p>Les modules nécessaires au reverse proxy HTTPS sont activés dans :</p>
+<div class="fragment"><div class="line">/etc/apache2/mods-enabled/</div>
+</div><!-- fragment --><p>Les modules importants observés sur VMHome sont :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Module  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">ssl</span>  </td><td class="markdownTableBodyNone">Activation du HTTPS  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">proxy</span>  </td><td class="markdownTableBodyNone">Fonction reverse proxy  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">proxy_http</span>  </td><td class="markdownTableBodyNone">Proxy vers des services HTTP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">headers</span>  </td><td class="markdownTableBodyNone">Ajout des en-têtes <span class="tt">X-Forwarded-*</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rewrite</span>  </td><td class="markdownTableBodyNone">Réécriture/redirection d'URL  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">socache_shmcb</span>  </td><td class="markdownTableBodyNone">Cache SSL utilisé par Apache  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">mpm_event</span>  </td><td class="markdownTableBodyNone">Module de gestion des processus Apache  </td></tr>
+</table>
+<p>Commandes d'activation utilisées ou équivalentes :</p>
+<div class="fragment"><div class="line">a2enmod ssl</div>
+<div class="line">a2enmod proxy</div>
+<div class="line">a2enmod proxy_http</div>
+<div class="line">a2enmod headers</div>
+<div class="line">a2enmod rewrite</div>
+</div><!-- fragment --><p>Redémarrer Apache après activation :</p>
+<div class="fragment"><div class="line">systemctl restart apache2</div>
+</div><!-- fragment --><p>Vérifier les modules chargés :</p>
+<div class="fragment"><div class="line">apache2ctl -M</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1642"></a>
+Certificat SSL utilisé sur VMHome</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1643"></a>
+Type de certificat</h2>
+<p>Le certificat utilisé sur VMHome est un <b>certificat auto-signé</b>.</p>
+<p>Il n'y a pas de CA séparée utilisée pour Apache dans la configuration actuellement observée.</p>
+<p>Le certificat a été généré directement avec OpenSSL.</p>
+<p>Commande présente dans l'historique :</p>
+<div class="fragment"><div class="line">openssl req -x509 -nodes -days 3650 -newkey rsa:4096 \</div>
+<div class="line">-keyout /etc/ssl/private/vmhome.eryann.lan.key \</div>
+<div class="line">-out /etc/ssl/certs/vmhome.eryann.lan.crt \</div>
+<div class="line">-subj &quot;/CN=vmhome.eryann.lan&quot;</div>
+</div><!-- fragment --><p>Cette commande crée directement :</p>
+<ul>
+<li>une clé privée RSA 4096 bits ;</li>
+<li>un certificat auto-signé ;</li>
+<li>une validité de 3650 jours ;</li>
+<li>un sujet <span class="tt">CN=vmhome.eryann.lan</span>.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1645"></a>
+Emplacement des fichiers SSL</h2>
+<p>Certificat public :</p>
+<div class="fragment"><div class="line">/etc/ssl/certs/vmhome.eryann.lan.crt</div>
+</div><!-- fragment --><p>Clé privée :</p>
+<div class="fragment"><div class="line">/etc/ssl/private/vmhome.eryann.lan.key</div>
+</div><!-- fragment --><p>Permissions observées :</p>
+<div class="fragment"><div class="line">-rw-r----- 1 root root 1830 /etc/ssl/certs/vmhome.eryann.lan.crt</div>
+<div class="line">-rw------- 1 root root 3272 /etc/ssl/private/vmhome.eryann.lan.key</div>
+</div><!-- fragment --><p>La clé privée est uniquement lisible par <span class="tt">root</span>, ce qui limite les risques d'exposition.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1647"></a>
+Vérification du certificat</h2>
+<p>Commande utilisée :</p>
+<div class="fragment"><div class="line">openssl x509 -in /etc/ssl/certs/vmhome.eryann.lan.crt -text -noout</div>
+</div><!-- fragment --><p>Informations observées :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Version  </td><td class="markdownTableBodyNone">X.509 v3  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Algorithme de signature  </td><td class="markdownTableBodyNone"><span class="tt">sha256WithRSAEncryption</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Sujet  </td><td class="markdownTableBodyNone"><span class="tt">CN=vmhome.eryann.lan</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Émetteur  </td><td class="markdownTableBodyNone"><span class="tt">CN=vmhome.eryann.lan</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Type  </td><td class="markdownTableBodyNone">Auto-signé  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Clé publique  </td><td class="markdownTableBodyNone">RSA 4096 bits  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Début de validité  </td><td class="markdownTableBodyNone">04/06/2026  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Fin de validité  </td><td class="markdownTableBodyNone">01/06/2036  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Basic Constraints  </td><td class="markdownTableBodyNone"><span class="tt">CA:TRUE</span>  </td></tr>
+</table>
+<p>Le sujet et l'émetteur sont identiques :</p>
+<div class="fragment"><div class="line">Issuer: CN=vmhome.eryann.lan</div>
+<div class="line">Subject: CN=vmhome.eryann.lan</div>
+</div><!-- fragment --><p>Cela confirme que le certificat est auto-signé.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1650"></a>
+Remarque sur les noms DNS</h2>
+<p>Le certificat contient uniquement le nom commun :</p>
+<div class="fragment"><div class="line">CN=vmhome.eryann.lan</div>
+</div><!-- fragment --><p>Aucun champ <span class="tt">Subject Alternative Name</span> n'a été observé dans le certificat.</p>
+<p>Apache utilise cependant ce même certificat pour :</p>
+<div class="fragment"><div class="line">glpi.eryann.lan</div>
+<div class="line">zabbix.eryann.lan</div>
+<div class="line">vmhome.eryann.lan</div>
+</div><!-- fragment --><p>Dans un navigateur moderne, cela peut provoquer un avertissement de certificat, car le certificat n'inclut pas explicitement <span class="tt">glpi.eryann.lan</span> et <span class="tt">zabbix.eryann.lan</span> dans des SAN.</p>
+<p>Pour le projet, cette configuration est acceptable en environnement de laboratoire, mais elle n'est pas équivalente à un certificat public valide.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1652"></a>
+Configuration des ports Apache</h1>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/apache2/ports.conf</div>
+</div><!-- fragment --><p>Contenu observé :</p>
+<div class="fragment"><div class="line">Listen 80</div>
+<div class="line"> </div>
+<div class="line">&lt;IfModule ssl_module&gt;</div>
+<div class="line">        Listen 443</div>
+<div class="line">&lt;/IfModule&gt;</div>
+<div class="line"> </div>
+<div class="line">&lt;IfModule mod_gnutls.c&gt;</div>
+<div class="line">        Listen 443</div>
+<div class="line">&lt;/IfModule&gt;</div>
+</div><!-- fragment --><p>Apache écoute donc sur :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Port  </th><th class="markdownTableHeadNone">Usage  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">80  </td><td class="markdownTableBodyNone">HTTP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">443  </td><td class="markdownTableBodyNone">HTTPS  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1654"></a>
+Sites Apache disponibles</h1>
+<p>Répertoire :</p>
+<div class="fragment"><div class="line">/etc/apache2/sites-available/</div>
+</div><!-- fragment --><p>Fichiers observés :</p>
+<div class="fragment"><div class="line">000-default.conf</div>
+<div class="line">default-ssl.conf</div>
+<div class="line">glpi.conf</div>
+<div class="line">zabbix.conf</div>
+</div><!-- fragment --><p>Les fichiers importants pour le reverse proxy sont :</p>
+<div class="fragment"><div class="line">/etc/apache2/sites-available/glpi.conf</div>
+<div class="line">/etc/apache2/sites-available/zabbix.conf</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1656"></a>
+Sites Apache activés</h1>
+<p>Répertoire :</p>
+<div class="fragment"><div class="line">/etc/apache2/sites-enabled/</div>
+</div><!-- fragment --><p>Sites activés observés :</p>
+<div class="fragment"><div class="line">glpi.conf -&gt; ../sites-available/glpi.conf</div>
+<div class="line">zabbix.conf -&gt; ../sites-available/zabbix.conf</div>
+</div><!-- fragment --><p>Cela signifie que seuls les VirtualHosts GLPI et Zabbix sont actifs pour cette configuration.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1658"></a>
+Configuration Reverse Proxy GLPI</h1>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/apache2/sites-available/glpi.conf</div>
+</div><!-- fragment --><p>Contenu :</p>
+<div class="fragment"><div class="line">&lt;VirtualHost *:80&gt;</div>
+<div class="line">    ServerName vmhome.eryann.lan</div>
+<div class="line">    Redirect permanent / https://glpi.eryann.lan/</div>
+<div class="line">&lt;/VirtualHost&gt;</div>
+<div class="line"> </div>
+<div class="line">&lt;VirtualHost *:443&gt;</div>
+<div class="line">    ServerName glpi.eryann.lan</div>
+<div class="line">    ServerAlias vmhome.eryann.lan</div>
+<div class="line"> </div>
+<div class="line">    SSLEngine on</div>
+<div class="line">    SSLCertificateFile /etc/ssl/certs/vmhome.eryann.lan.crt</div>
+<div class="line">    SSLCertificateKeyFile /etc/ssl/private/vmhome.eryann.lan.key</div>
+<div class="line"> </div>
+<div class="line">    ProxyPreserveHost On</div>
+<div class="line">    RequestHeader set X-Forwarded-Proto &quot;https&quot;</div>
+<div class="line">    RequestHeader set X-Forwarded-Port &quot;443&quot;</div>
+<div class="line"> </div>
+<div class="line">    ProxyPass / http://127.0.0.1:8080/</div>
+<div class="line">    ProxyPassReverse / http://127.0.0.1:8080/</div>
+<div class="line">&lt;/VirtualHost&gt;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1659"></a>
+Explication</h2>
+<p>Le VirtualHost HTTP écoute sur le port 80 :</p>
+<div class="fragment"><div class="line">&lt;VirtualHost *:80&gt;</div>
+</div><!-- fragment --><p>Il redirige vers l'adresse HTTPS de GLPI :</p>
+<div class="fragment"><div class="line">Redirect permanent / https://glpi.eryann.lan/</div>
+</div><!-- fragment --><p>Le VirtualHost HTTPS écoute sur le port 443 :</p>
+<div class="fragment"><div class="line">&lt;VirtualHost *:443&gt;</div>
+</div><!-- fragment --><p>Il utilise le certificat auto-signé installé sur VMHome :</p>
+<div class="fragment"><div class="line">SSLCertificateFile /etc/ssl/certs/vmhome.eryann.lan.crt</div>
+<div class="line">SSLCertificateKeyFile /etc/ssl/private/vmhome.eryann.lan.key</div>
+</div><!-- fragment --><p>Il transmet ensuite les requêtes vers le conteneur GLPI :</p>
+<div class="fragment"><div class="line">ProxyPass / http://127.0.0.1:8080/</div>
+<div class="line">ProxyPassReverse / http://127.0.0.1:8080/</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1661"></a>
+Configuration Reverse Proxy Zabbix</h1>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/apache2/sites-available/zabbix.conf</div>
+</div><!-- fragment --><p>Contenu :</p>
+<div class="fragment"><div class="line">&lt;VirtualHost *:80&gt;</div>
+<div class="line">    ServerName zabbix.eryann.lan</div>
+<div class="line"> </div>
+<div class="line">    Redirect permanent / https://zabbix.eryann.lan/</div>
+<div class="line">&lt;/VirtualHost&gt;</div>
+<div class="line"> </div>
+<div class="line">&lt;VirtualHost *:443&gt;</div>
+<div class="line">    ServerName zabbix.eryann.lan</div>
+<div class="line"> </div>
+<div class="line">    SSLEngine On</div>
+<div class="line">    SSLCertificateFile /etc/ssl/certs/vmhome.eryann.lan.crt</div>
+<div class="line">    SSLCertificateKeyFile /etc/ssl/private/vmhome.eryann.lan.key</div>
+<div class="line"> </div>
+<div class="line">    ProxyPreserveHost On</div>
+<div class="line"> </div>
+<div class="line">    ProxyPass / http://127.0.0.1:8081/</div>
+<div class="line">    ProxyPassReverse / http://127.0.0.1:8081/</div>
+<div class="line"> </div>
+<div class="line">    RequestHeader set X-Forwarded-Proto &quot;https&quot;</div>
+<div class="line">    RequestHeader set X-Forwarded-Port &quot;443&quot;</div>
+<div class="line"> </div>
+<div class="line">    ErrorLog ${APACHE_LOG_DIR}/zabbix-error.log</div>
+<div class="line">    CustomLog ${APACHE_LOG_DIR}/zabbix-access.log combined</div>
+<div class="line">&lt;/VirtualHost&gt;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1662"></a>
+Explication</h2>
+<p>Le VirtualHost HTTP redirige vers HTTPS :</p>
+<div class="fragment"><div class="line">Redirect permanent / https://zabbix.eryann.lan/</div>
+</div><!-- fragment --><p>Le VirtualHost HTTPS utilise le même certificat que GLPI :</p>
+<div class="fragment"><div class="line">SSLCertificateFile /etc/ssl/certs/vmhome.eryann.lan.crt</div>
+<div class="line">SSLCertificateKeyFile /etc/ssl/private/vmhome.eryann.lan.key</div>
+</div><!-- fragment --><p>Les requêtes sont transmises vers le service Zabbix exposé localement sur le port 8081 :</p>
+<div class="fragment"><div class="line">ProxyPass / http://127.0.0.1:8081/</div>
+<div class="line">ProxyPassReverse / http://127.0.0.1:8081/</div>
+</div><!-- fragment --><p>Des journaux spécifiques sont configurés pour Zabbix :</p>
+<div class="fragment"><div class="line">ErrorLog ${APACHE_LOG_DIR}/zabbix-error.log</div>
+<div class="line">CustomLog ${APACHE_LOG_DIR}/zabbix-access.log combined</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1664"></a>
+En-têtes transmis aux applications</h1>
+<p>Les deux configurations utilisent :</p>
+<div class="fragment"><div class="line">RequestHeader set X-Forwarded-Proto &quot;https&quot;</div>
+<div class="line">RequestHeader set X-Forwarded-Port &quot;443&quot;</div>
+</div><!-- fragment --><p>Ces en-têtes indiquent aux applications que la connexion initiale du client est faite en HTTPS, même si Apache transmet ensuite la requête en HTTP local vers le conteneur.</p>
+<p>Cela évite certains problèmes de redirection ou de génération d'URL dans les applications web.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1666"></a>
+Activation des sites</h1>
+<p>Activer les sites :</p>
+<div class="fragment"><div class="line">a2ensite glpi.conf</div>
+<div class="line">a2ensite zabbix.conf</div>
+</div><!-- fragment --><p>Recharger Apache :</p>
+<div class="fragment"><div class="line">systemctl reload apache2</div>
+</div><!-- fragment --><p>Sur VMHome, les liens symboliques suivants sont présents :</p>
+<div class="fragment"><div class="line">/etc/apache2/sites-enabled/glpi.conf -&gt; ../sites-available/glpi.conf</div>
+<div class="line">/etc/apache2/sites-enabled/zabbix.conf -&gt; ../sites-available/zabbix.conf</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1668"></a>
+Vérification des VirtualHosts</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">apachectl -S</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">VirtualHost configuration:</div>
+<div class="line">*:80                   is a NameVirtualHost</div>
+<div class="line">         default server vmhome.eryann.lan (/etc/apache2/sites-enabled/glpi.conf:1)</div>
+<div class="line">         port 80 namevhost vmhome.eryann.lan (/etc/apache2/sites-enabled/glpi.conf:1)</div>
+<div class="line">         port 80 namevhost zabbix.eryann.lan (/etc/apache2/sites-enabled/zabbix.conf:1)</div>
+<div class="line">*:443                  is a NameVirtualHost</div>
+<div class="line">         default server glpi.eryann.lan (/etc/apache2/sites-enabled/glpi.conf:6)</div>
+<div class="line">         port 443 namevhost glpi.eryann.lan (/etc/apache2/sites-enabled/glpi.conf:6)</div>
+<div class="line">                 alias vmhome.eryann.lan</div>
+<div class="line">         port 443 namevhost zabbix.eryann.lan (/etc/apache2/sites-enabled/zabbix.conf:7)</div>
+</div><!-- fragment --><p>Cette sortie confirme que :</p>
+<ul>
+<li>GLPI est le VirtualHost par défaut en HTTPS ;</li>
+<li>Zabbix possède son propre VirtualHost HTTPS ;</li>
+<li><span class="tt">vmhome.eryann.lan</span> est un alias du VirtualHost GLPI ;</li>
+<li>les ports 80 et 443 sont bien configurés en NameVirtualHost.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1670"></a>
+Vérification des ports ouverts</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">ss -tlnp | grep apache</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">LISTEN 0 511 *:443 *:* users:((&quot;apache2&quot;,...))</div>
+<div class="line">LISTEN 0 511 *:80  *:* users:((&quot;apache2&quot;,...))</div>
+</div><!-- fragment --><p>Apache écoute donc correctement sur les ports 80 et 443.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1672"></a>
+Vérification des conteneurs Docker publiés</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">docker ps</div>
+</div><!-- fragment --><p>Conteneurs observés :</p>
+<div class="fragment"><div class="line">glpi/glpi:latest                                0.0.0.0:8080-&gt;80/tcp</div>
+<div class="line">zabbix/zabbix-web-nginx-mysql:alpine-7.4-latest 0.0.0.0:8081-&gt;8080/tcp</div>
+</div><!-- fragment --><p>Les ports utilisés par Apache correspondent donc bien aux ports exposés par Docker.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Application  </th><th class="markdownTableHeadNone">Conteneur  </th><th class="markdownTableHeadNone">Port Docker  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GLPI  </td><td class="markdownTableBodyNone"><span class="tt">glpi-glpi-1</span>  </td><td class="markdownTableBodyNone"><span class="tt">8080 -&gt; 80/tcp</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Zabbix Web  </td><td class="markdownTableBodyNone"><span class="tt">zabbix-zabbix-web-nginx-mysql-1</span>  </td><td class="markdownTableBodyNone"><span class="tt">8081 -&gt; 8080/tcp</span>  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1674"></a>
+Vérification de la configuration Apache</h1>
+<p>Tester la syntaxe :</p>
+<div class="fragment"><div class="line">apachectl configtest</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Syntax OK</div>
+</div><!-- fragment --><p>Recharger la configuration :</p>
+<div class="fragment"><div class="line">systemctl reload apache2</div>
+</div><!-- fragment --><p>Vérifier le service :</p>
+<div class="fragment"><div class="line">systemctl status apache2 --no-pager</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1676"></a>
+Incident rencontré : mauvais chemin de certificat</h1>
+<p>Lors de la configuration du reverse proxy Zabbix, Apache a échoué au rechargement à cause d'un mauvais chemin de certificat.</p>
+<p>Erreur observée :</p>
+<div class="fragment"><div class="line">AH00526: Syntax error on line 11 of /etc/apache2/sites-enabled/zabbix.conf:</div>
+<div class="line">SSLCertificateFile: file &#39;/etc/ssl/certs/eryann.lan.crt&#39; does not exist or is empty</div>
+</div><!-- fragment --><p>Cette erreur indique que le fichier déclaré dans <span class="tt">SSLCertificateFile</span> n'existait pas ou était vide.</p>
+<p>La configuration a été corrigée en utilisant le certificat réellement présent sur VMHome :</p>
+<div class="fragment"><div class="line">SSLCertificateFile /etc/ssl/certs/vmhome.eryann.lan.crt</div>
+<div class="line">SSLCertificateKeyFile /etc/ssl/private/vmhome.eryann.lan.key</div>
+</div><!-- fragment --><p>Après correction, Apache a été rechargé correctement :</p>
+<div class="fragment"><div class="line">Reloaded apache2.service - The Apache HTTP Server.</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1678"></a>
+Maintenance</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1679"></a>
+Recharger Apache</h2>
+<p>À utiliser après une modification de VirtualHost :</p>
+<div class="fragment"><div class="line">systemctl reload apache2</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1680"></a>
+Redémarrer Apache</h2>
+<p>À utiliser après activation de modules ou problème de service :</p>
+<div class="fragment"><div class="line">systemctl restart apache2</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1681"></a>
+Consulter les journaux système</h2>
+<div class="fragment"><div class="line">journalctl -u apache2 -f</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1682"></a>
+Consulter le journal d'erreurs Apache</h2>
+<div class="fragment"><div class="line">tail -f /var/log/apache2/error.log</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1683"></a>
+Consulter les journaux Zabbix dédiés</h2>
+<div class="fragment"><div class="line">tail -f /var/log/apache2/zabbix-error.log</div>
+<div class="line">tail -f /var/log/apache2/zabbix-access.log</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1685"></a>
+Sauvegarde</h1>
+<p>Fichiers et répertoires à sauvegarder :</p>
+<div class="fragment"><div class="line">/etc/apache2/</div>
+<div class="line">/etc/ssl/certs/vmhome.eryann.lan.crt</div>
+<div class="line">/etc/ssl/private/vmhome.eryann.lan.key</div>
+</div><!-- fragment --><p>Exemple de sauvegarde :</p>
+<div class="fragment"><div class="line">tar czf sauvegarde-apache-vmhome.tar.gz \</div>
+<div class="line">/etc/apache2 \</div>
+<div class="line">/etc/ssl/certs/vmhome.eryann.lan.crt \</div>
+<div class="line">/etc/ssl/private/vmhome.eryann.lan.key</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1687"></a>
+Fichiers importants</h1>
+<div class="fragment"><div class="line">/etc/apache2/apache2.conf</div>
+<div class="line">/etc/apache2/ports.conf</div>
+<div class="line"> </div>
+<div class="line">/etc/apache2/sites-available/glpi.conf</div>
+<div class="line">/etc/apache2/sites-available/zabbix.conf</div>
+<div class="line"> </div>
+<div class="line">/etc/apache2/sites-enabled/glpi.conf</div>
+<div class="line">/etc/apache2/sites-enabled/zabbix.conf</div>
+<div class="line"> </div>
+<div class="line">/etc/apache2/mods-enabled/ssl.load</div>
+<div class="line">/etc/apache2/mods-enabled/ssl.conf</div>
+<div class="line">/etc/apache2/mods-enabled/proxy.load</div>
+<div class="line">/etc/apache2/mods-enabled/proxy.conf</div>
+<div class="line">/etc/apache2/mods-enabled/proxy_http.load</div>
+<div class="line">/etc/apache2/mods-enabled/headers.load</div>
+<div class="line">/etc/apache2/mods-enabled/rewrite.load</div>
+<div class="line"> </div>
+<div class="line">/etc/ssl/certs/vmhome.eryann.lan.crt</div>
+<div class="line">/etc/ssl/private/vmhome.eryann.lan.key</div>
+<div class="line"> </div>
+<div class="line">/var/log/apache2/error.log</div>
+<div class="line">/var/log/apache2/access.log</div>
+<div class="line">/var/log/apache2/zabbix-error.log</div>
+<div class="line">/var/log/apache2/zabbix-access.log</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1689"></a>
+Résumé</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Serveur  </td><td class="markdownTableBodyNone">VMHome  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Logiciel  </td><td class="markdownTableBodyNone">Apache2  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Fonction  </td><td class="markdownTableBodyNone">Reverse Proxy HTTPS  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Applications publiées  </td><td class="markdownTableBodyNone">GLPI, Zabbix  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">URL GLPI  </td><td class="markdownTableBodyNone"><span class="tt"><a href="https://glpi.eryann.lan">https://glpi.eryann.lan</a></span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">URL Zabbix  </td><td class="markdownTableBodyNone"><span class="tt"><a href="https://zabbix.eryann.lan">https://zabbix.eryann.lan</a></span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Port HTTP  </td><td class="markdownTableBodyNone">80  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Port HTTPS  </td><td class="markdownTableBodyNone">443  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Port local GLPI  </td><td class="markdownTableBodyNone">8080  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Port local Zabbix  </td><td class="markdownTableBodyNone">8081  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Certificat  </td><td class="markdownTableBodyNone"><span class="tt">/etc/ssl/certs/vmhome.eryann.lan.crt</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Clé privée  </td><td class="markdownTableBodyNone"><span class="tt">/etc/ssl/private/vmhome.eryann.lan.key</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Type de certificat  </td><td class="markdownTableBodyNone">Auto-signé  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Nom commun du certificat  </td><td class="markdownTableBodyNone"><span class="tt">vmhome.eryann.lan</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Algorithme  </td><td class="markdownTableBodyNone">RSA 4096 bits  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Validité  </td><td class="markdownTableBodyNone">04/06/2026 au 01/06/2036  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Sites activés  </td><td class="markdownTableBodyNone"><span class="tt">glpi.conf</span>, <span class="tt">zabbix.conf</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Utilisateur Apache  </td><td class="markdownTableBodyNone"><span class="tt">www-data</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Groupe Apache  </td><td class="markdownTableBodyNone"><span class="tt">www-data</span>  </td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

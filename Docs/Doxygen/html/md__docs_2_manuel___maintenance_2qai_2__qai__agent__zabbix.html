@@ -1,0 +1,303 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Installation et configuration de Zabbix Agent 2 sous Debian 13 (Trixie)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2qai_2__qai__agent__zabbix.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Installation et configuration de Zabbix Agent 2 sous Debian 13 (Trixie) </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md37"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+Objectif</h1>
+<p>Cette procédure permet d'installer et de configurer Zabbix Agent 2 afin qu'un équipement Debian soit supervisé par le serveur Zabbix.</p>
+<p>Le serveur Zabbix utilisé est :</p>
+<div class="fragment"><div class="line">192.168.20.22</div>
+</div><!-- fragment --><p>Le boîtier supervisé est :</p>
+<div class="fragment"><div class="line">Hostname : qai-dd1644</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+Installation de l'agent</h1>
+<p>Mettre à jour les dépôts :</p>
+<div class="fragment"><div class="line">apt update</div>
+</div><!-- fragment --><p>Installer l'agent :</p>
+<div class="fragment"><div class="line">apt install -y zabbix-agent2</div>
+</div><!-- fragment --><p>Vérifier l'installation :</p>
+<div class="fragment"><div class="line">which zabbix_agent2</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">/usr/sbin/zabbix_agent2</div>
+</div><!-- fragment --><p>Afficher la version :</p>
+<div class="fragment"><div class="line">zabbix_agent2 --version</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+Configuration de l'agent</h1>
+<p>Éditer le fichier de configuration :</p>
+<div class="fragment"><div class="line">nano /etc/zabbix/zabbix_agent2.conf</div>
+</div><!-- fragment --><p>Configurer les paramètres suivants :</p>
+<div class="fragment"><div class="line">Server=192.168.20.22</div>
+<div class="line">ServerActive=192.168.20.22</div>
+<div class="line">Hostname=qai-dd1644</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+Description des paramètres</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Server  </td><td class="markdownTableBodyNone">Adresse du serveur autorisé à interroger l'agent  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ServerActive  </td><td class="markdownTableBodyNone">Adresse du serveur recevant les métriques actives  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Hostname  </td><td class="markdownTableBodyNone">Nom de l'équipement déclaré dans Zabbix  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+Activation du service</h1>
+<p>Activer le démarrage automatique :</p>
+<div class="fragment"><div class="line">systemctl enable zabbix-agent2</div>
+</div><!-- fragment --><p>Démarrer le service :</p>
+<div class="fragment"><div class="line">systemctl restart zabbix-agent2</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+Vérification du service</h1>
+<p>Contrôler son état :</p>
+<div class="fragment"><div class="line">systemctl status zabbix-agent2 --no-pager</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Active: active (running)</div>
+</div><!-- fragment --><p>Vérifier le démarrage automatique :</p>
+<div class="fragment"><div class="line">systemctl is-enabled zabbix-agent2</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">enabled</div>
+</div><!-- fragment --><p>Vérifier qu'il est actif :</p>
+<div class="fragment"><div class="line">systemctl is-active zabbix-agent2</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">active</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+Vérification de la configuration</h1>
+<p>Afficher les paramètres essentiels :</p>
+<div class="fragment"><div class="line">grep -E &quot;^(Server|ServerActive|Hostname)&quot; /etc/zabbix/zabbix_agent2.conf</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Server=192.168.20.22</div>
+<div class="line">ServerActive=192.168.20.22</div>
+<div class="line">Hostname=qai-dd1644</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+Vérification de l'écoute réseau</h1>
+<p>L'agent doit écouter sur le port TCP 10050.</p>
+<p>Contrôle :</p>
+<div class="fragment"><div class="line">ss -tlnp | grep zabbix</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">LISTEN *:10050</div>
+</div><!-- fragment --><p>Test local :</p>
+<div class="fragment"><div class="line">nc -zv localhost 10050</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Connection to localhost 10050 port [tcp/zabbix-agent] succeeded!</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+Configuration du pare-feu</h1>
+<p>Autoriser uniquement le serveur Zabbix à interroger l'agent :</p>
+<div class="fragment"><div class="line">ufw allow from 192.168.20.22 to any port 10050 proto tcp</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">ufw status</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">10050/tcp ALLOW 192.168.20.22</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+Vérification des métriques</h1>
+<p>Tester les clés principales de l'agent :</p>
+<p>Version :</p>
+<div class="fragment"><div class="line">zabbix_agent2 -t agent.version</div>
+</div><!-- fragment --><p>Nom d'hôte :</p>
+<div class="fragment"><div class="line">zabbix_agent2 -t system.hostname</div>
+</div><!-- fragment --><p>Temps de fonctionnement :</p>
+<div class="fragment"><div class="line">zabbix_agent2 -t system.uptime</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">agent.version [s|7.0.22]</div>
+<div class="line">system.hostname [s|qai-dd1644]</div>
+<div class="line">system.uptime [s|16331]</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+Vérification des journaux</h1>
+<p>Afficher les derniers événements :</p>
+<div class="fragment"><div class="line">journalctl -u zabbix-agent2 -n 50 --no-pager</div>
+</div><!-- fragment --><p>Rechercher les erreurs :</p>
+<div class="fragment"><div class="line">journalctl -u zabbix-agent2 --since today</div>
+</div><!-- fragment --><p>Le démarrage correct doit afficher :</p>
+<div class="fragment"><div class="line">Starting Zabbix Agent 2</div>
+<div class="line">Zabbix Agent2 hostname: [qai-dd1644]</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
+Vérification de la communication avec le serveur</h1>
+<p>Tester l'accès au serveur Zabbix :</p>
+<div class="fragment"><div class="line">ping 192.168.20.22</div>
+</div><!-- fragment --><p>Tester le port du serveur Zabbix :</p>
+<div class="fragment"><div class="line">nc -zv 192.168.20.22 10051</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Connection to 192.168.20.22 10051 port [tcp/zabbix-trapper] succeeded!</div>
+</div><!-- fragment --><p>Si le test échoue :</p>
+<ul>
+<li>vérifier le pare-feu du serveur ;</li>
+<li>vérifier que le service Zabbix Server est démarré ;</li>
+<li>vérifier le routage réseau.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
+Vérification dans l'interface Zabbix</h1>
+<p>Se connecter à l'interface Web.</p>
+<p>Accéder à :</p>
+<div class="fragment"><div class="line">Monitoring → Hosts</div>
+</div><!-- fragment --><p>Vérifier que l'hôte :</p>
+<div class="fragment"><div class="line">qai-dd1644</div>
+</div><!-- fragment --><p>est présent et affiche :</p>
+<div class="fragment"><div class="line">Availability : ZBX (vert)</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+Contrôle complet</h1>
+<p>Pour effectuer un diagnostic rapide :</p>
+<div class="fragment"><div class="line">echo &quot;===== VERSION =====&quot;</div>
+<div class="line">zabbix_agent2 --version</div>
+<div class="line"> </div>
+<div class="line">echo &quot;===== SERVICE =====&quot;</div>
+<div class="line">systemctl status zabbix-agent2 --no-pager</div>
+<div class="line"> </div>
+<div class="line">echo &quot;===== CONFIGURATION =====&quot;</div>
+<div class="line">grep -E &quot;^(Server|ServerActive|Hostname)&quot; /etc/zabbix/zabbix_agent2.conf</div>
+<div class="line"> </div>
+<div class="line">echo &quot;===== PORT =====&quot;</div>
+<div class="line">ss -tlnp | grep 10050</div>
+<div class="line"> </div>
+<div class="line">echo &quot;===== TEST AGENT =====&quot;</div>
+<div class="line">zabbix_agent2 -t agent.version</div>
+<div class="line"> </div>
+<div class="line">echo &quot;===== LOGS =====&quot;</div>
+<div class="line">journalctl -u zabbix-agent2 -n 20 --no-pager</div>
+</div><!-- fragment --><p>Si tous les contrôles sont corrects, le boîtier est correctement supervisé par le serveur Zabbix. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

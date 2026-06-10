@@ -1,0 +1,420 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche – Configuration réseau et pare-feu UFW du serveur vmmonitoring</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonitoring__ufw.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche – Configuration réseau et pare-feu UFW du serveur vmmonitoring </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md2269"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2370"></a>
+1. Objectif</h1>
+<p>Le serveur <b>vmmonitoring</b> constitue le serveur central du projet QAI.</p>
+<p>Il héberge plusieurs services critiques :</p>
+<ul>
+<li>Broker MQTT sécurisé ;</li>
+<li>Base de données MariaDB ;</li>
+<li>Services DNS ;</li>
+<li>Services Web ;</li>
+<li>Agent Zabbix ;</li>
+<li>Scripts de supervision QAI.</li>
+</ul>
+<p>Afin de limiter la surface d'attaque et de contrôler précisément les communications réseau, le serveur utilise le pare-feu <b>UFW (Uncomplicated Firewall)</b>.</p>
+<p>Cette configuration permet :</p>
+<ul>
+<li>de bloquer les connexions non autorisées ;</li>
+<li>de limiter les accès aux seuls réseaux légitimes ;</li>
+<li>de protéger les services d'administration ;</li>
+<li>de sécuriser les flux de supervision ;</li>
+<li>de renforcer le durcissement du serveur.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2372"></a>
+2. Informations réseau</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2373"></a>
+Configuration IP</h2>
+<p>Commande :</p>
+<div class="fragment"><div class="line">ip route</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">default via 192.168.71.1 dev ens18 onlink</div>
+<div class="line">192.168.71.0/24 dev ens18 proto kernel scope link src 192.168.71.10</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2374"></a>
+Paramètres réseau</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Nom du serveur  </td><td class="markdownTableBodyNone">vmmonitoring  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.71.10  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Interface réseau  </td><td class="markdownTableBodyNone">ens18  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Passerelle par défaut  </td><td class="markdownTableBodyNone">192.168.71.1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Réseau local  </td><td class="markdownTableBodyNone">192.168.71.0/24  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2378"></a>
+3. Service utilisé</h1>
+<p>Le pare-feu est géré par :</p>
+<div class="fragment"><div class="line">ufw.service</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">systemctl status ufw</div>
+</div><!-- fragment --><p>Activation au démarrage :</p>
+<div class="fragment"><div class="line">systemctl is-enabled ufw</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">enabled</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2380"></a>
+4. Politique de sécurité</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">ufw status verbose</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Status: active</div>
+<div class="line">Logging: on (low)</div>
+<div class="line">Default: deny (incoming), allow (outgoing), deny (routed)</div>
+<div class="line">New profiles: skip</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2381"></a>
+Interprétation</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md2382"></a>
+Flux entrants</h3>
+<div class="fragment"><div class="line">deny (incoming)</div>
+</div><!-- fragment --><p>Toutes les connexions entrantes sont bloquées par défaut.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md2383"></a>
+Flux sortants</h3>
+<div class="fragment"><div class="line">allow (outgoing)</div>
+</div><!-- fragment --><p>Le serveur peut initier librement des connexions vers l'extérieur.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md2384"></a>
+Flux routés</h3>
+<div class="fragment"><div class="line">deny (routed)</div>
+</div><!-- fragment --><p>Les flux routés sont interdits sauf lorsqu'une règle explicite les autorise.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2386"></a>
+5. Réseaux autorisés</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Réseau  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">192.168.70.0/24  </td><td class="markdownTableBodyNone">Réseau QAI  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">192.168.71.0/24  </td><td class="markdownTableBodyNone">Réseau serveurs  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">192.168.72.0/30  </td><td class="markdownTableBodyNone">Réseau administration  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">192.168.73.0/24  </td><td class="markdownTableBodyNone">Réseau utilisateurs  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">192.168.20.22  </td><td class="markdownTableBodyNone">Serveur de supervision  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">192.168.40.179  </td><td class="markdownTableBodyNone">Serveur de réplication  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2388"></a>
+6. Services autorisés</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2389"></a>
+DNS</h2>
+<p>Ports :</p>
+<div class="fragment"><div class="line">53/tcp</div>
+<div class="line">53/udp</div>
+</div><!-- fragment --><p>Réseaux autorisés :</p>
+<div class="fragment"><div class="line">192.168.70.0/24</div>
+<div class="line">192.168.71.0/24</div>
+<div class="line">192.168.72.0/30</div>
+<div class="line">192.168.73.0/24</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2391"></a>
+HTTP</h2>
+<p>Port :</p>
+<div class="fragment"><div class="line">80/tcp</div>
+</div><!-- fragment --><p>Réseaux autorisés :</p>
+<div class="fragment"><div class="line">192.168.70.0/24</div>
+<div class="line">192.168.72.0/30</div>
+<div class="line">192.168.73.0/24</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2393"></a>
+HTTPS</h2>
+<p>Port :</p>
+<div class="fragment"><div class="line">443/tcp</div>
+</div><!-- fragment --><p>Réseaux autorisés :</p>
+<div class="fragment"><div class="line">192.168.70.0/24</div>
+<div class="line">192.168.72.0/30</div>
+<div class="line">192.168.73.0/24</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2395"></a>
+MQTT TLS</h2>
+<p>Port :</p>
+<div class="fragment"><div class="line">8883/tcp</div>
+</div><!-- fragment --><p>Réseau autorisé :</p>
+<div class="fragment"><div class="line">192.168.70.0/24</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2397"></a>
+SSH</h2>
+<p>Port :</p>
+<div class="fragment"><div class="line">22/tcp</div>
+</div><!-- fragment --><p>Réseau autorisé :</p>
+<div class="fragment"><div class="line">192.168.72.0/30</div>
+</div><!-- fragment --><p>L'administration est limitée au réseau dédié.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2399"></a>
+NTP</h2>
+<p>Port :</p>
+<div class="fragment"><div class="line">123/udp</div>
+</div><!-- fragment --><p>Réseaux autorisés :</p>
+<div class="fragment"><div class="line">192.168.70.0/24</div>
+<div class="line">192.168.72.0/30</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2401"></a>
+MariaDB</h2>
+<p>Port :</p>
+<div class="fragment"><div class="line">3306/tcp</div>
+</div><!-- fragment --><p>Adresse autorisée :</p>
+<div class="fragment"><div class="line">192.168.20.22</div>
+</div><!-- fragment --><p>L'accès à la base de données est limité au serveur de supervision.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2403"></a>
+Agent Zabbix</h2>
+<p>Port :</p>
+<div class="fragment"><div class="line">10050/tcp</div>
+</div><!-- fragment --><p>Adresses autorisées :</p>
+<div class="fragment"><div class="line">192.168.20.22</div>
+<div class="line">192.168.70.0/24</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2405"></a>
+7. Résultat observé</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">ufw status verbose</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">Status: active</div>
+<div class="line">Logging: on (low)</div>
+<div class="line">Default: deny (incoming), allow (outgoing), deny (routed)</div>
+<div class="line">New profiles: skip</div>
+<div class="line"> </div>
+<div class="line">To                         Action      From</div>
+<div class="line">--                         ------      ----</div>
+<div class="line">443/tcp                    ALLOW IN    192.168.70.0/24</div>
+<div class="line">53/udp                     ALLOW IN    192.168.70.0/24</div>
+<div class="line">53/tcp                     ALLOW IN    192.168.70.0/24</div>
+<div class="line">80/tcp                     ALLOW IN    192.168.70.0/24</div>
+<div class="line">80/tcp                     ALLOW IN    192.168.72.0/30</div>
+<div class="line">443/tcp                    ALLOW IN    192.168.72.0/30</div>
+<div class="line">53/udp                     ALLOW IN    192.168.72.0/30</div>
+<div class="line">53/tcp                     ALLOW IN    192.168.72.0/30</div>
+<div class="line">80/tcp                     ALLOW IN    192.168.73.0/24</div>
+<div class="line">443/tcp                    ALLOW IN    192.168.73.0/24</div>
+<div class="line">53/udp                     ALLOW IN    192.168.73.0/24</div>
+<div class="line">53/tcp                     ALLOW IN    192.168.73.0/24</div>
+<div class="line">8883/tcp                   ALLOW IN    192.168.70.0/24</div>
+<div class="line">22/tcp                     ALLOW IN    192.168.72.0/30</div>
+<div class="line">123/udp                    ALLOW IN    192.168.70.0/24</div>
+<div class="line">123/udp                    ALLOW IN    192.168.72.0/30</div>
+<div class="line">53/udp                     ALLOW IN    192.168.71.0/24</div>
+<div class="line">53/tcp                     ALLOW IN    192.168.71.0/24</div>
+<div class="line">3306/tcp                   ALLOW IN    192.168.20.22</div>
+<div class="line">10050/tcp                  ALLOW IN    192.168.20.22</div>
+<div class="line">10050/tcp                  ALLOW IN    192.168.70.0/24</div>
+<div class="line"> </div>
+<div class="line">192.168.20.22 6514/tcp     ALLOW FWD   192.168.70.0/24</div>
+<div class="line">192.168.20.22 443/tcp      ALLOW FWD   192.168.70.0/24</div>
+<div class="line">192.168.20.22 6514/tcp     ALLOW FWD   192.168.71.1</div>
+<div class="line">192.168.20.22 443/tcp      ALLOW FWD   192.168.71.1</div>
+<div class="line">192.168.20.22 22/tcp       ALLOW FWD   192.168.72.0/30</div>
+<div class="line">192.168.20.22 443/tcp      ALLOW FWD   192.168.72.0/30</div>
+<div class="line">192.168.20.22 6514/tcp     ALLOW FWD   192.168.40.179</div>
+<div class="line">192.168.70.0/24 10050/tcp  ALLOW FWD   192.168.20.22</div>
+<div class="line">192.168.20.22 10051/tcp    ALLOW FWD   192.168.70.0/24</div>
+<div class="line">192.168.20.22 10051/tcp    ALLOW FWD   192.168.40.179</div>
+<div class="line">192.168.40.179 10050/tcp   ALLOW FWD   192.168.20.22</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2407"></a>
+8. Règles de routage</h1>
+<p>Les règles ALLOW FWD permettent :</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2408"></a>
+Supervision</h2>
+<div class="fragment"><div class="line">192.168.20.22:10051</div>
+<div class="line">192.168.20.22:10050</div>
+</div><!-- fragment --><p>Services Zabbix.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2409"></a>
+Collecte des journaux</h2>
+<div class="fragment"><div class="line">192.168.20.22:6514</div>
+</div><!-- fragment --><p>Syslog TLS.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2410"></a>
+Services Web</h2>
+<div class="fragment"><div class="line">192.168.20.22:443</div>
+</div><!-- fragment --><p>Accès sécurisé aux interfaces de supervision.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2411"></a>
+Réplication</h2>
+<div class="fragment"><div class="line">192.168.40.179</div>
+</div><!-- fragment --><p>Communication avec le serveur de réplication.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2413"></a>
+9. Intégration avec la sécurité du projet</h1>
+<p>Le pare-feu fonctionne conjointement avec :</p>
+<ul>
+<li>SSH ;</li>
+<li>TLS ;</li>
+<li>Tunnel SSH inverse de réplication MariaDB ;</li>
+<li>Zabbix ;</li>
+<li>Journalisation centralisée.</li>
+</ul>
+<p>Architecture :</p>
+<div class="fragment"><div class="line">Filtrage réseau      → UFW</div>
+<div class="line">Administration       → SSH</div>
+<div class="line">Chiffrement          → TLS</div>
+<div class="line">Réplication          → Tunnel SSH inverse</div>
+<div class="line">Supervision          → Zabbix</div>
+<div class="line">Journalisation       → Syslog TLS</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2415"></a>
+10. Procédure de contrôle</h1>
+<p>Vérifier le pare-feu :</p>
+<div class="fragment"><div class="line">ufw status verbose</div>
+</div><!-- fragment --><p>Vérifier le service :</p>
+<div class="fragment"><div class="line">systemctl status ufw</div>
+</div><!-- fragment --><p>Vérifier les ports :</p>
+<div class="fragment"><div class="line">ss -tuln</div>
+</div><!-- fragment --><p>Vérifier les règles nftables :</p>
+<div class="fragment"><div class="line">nft list ruleset</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2417"></a>
+11. Validation</h1>
+<p>Les contrôles réalisés montrent :</p>
+<ul>
+<li>UFW actif ;</li>
+<li>journalisation active ;</li>
+<li>politique restrictive ;</li>
+<li>SSH limité au réseau d'administration ;</li>
+<li>MQTT limité au réseau QAI ;</li>
+<li>MariaDB protégée ;</li>
+<li>supervision Zabbix fonctionnelle ;</li>
+<li>routage explicitement contrôlé. </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

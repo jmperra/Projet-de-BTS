@@ -1,0 +1,626 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: T13 — Contrôle ACL MQTT</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__tests_2backend_01vm_monitoring_2_t13___controle___a_c_l___m_q_t_t.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">T13 — Contrôle ACL MQTT </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md2987"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2989"></a>
+1. Objectif du test</h1>
+<p>Vérifier que les ACL Mosquitto appliquent correctement les restrictions de l’utilisateur MQTT du boîtier :</p>
+<div class="fragment"><div class="line">boitier_qai</div>
+</div><!-- fragment --><p>Le test doit confirmer que :</p>
+<ul>
+<li>le boîtier peut publier sur les topics autorisés ;</li>
+<li>le boîtier peut lire les topics <span class="tt">config</span> et <span class="tt">cmd</span> ;</li>
+<li>le boîtier ne peut pas écrire dans <span class="tt">config</span> et <span class="tt">cmd</span> ;</li>
+<li>le boîtier ne peut pas lire tout l’arbre <span class="tt">qai/#</span> ;</li>
+<li>le boîtier ne peut pas publier hors du périmètre du projet.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2991"></a>
+2. Préconditions</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2992"></a>
+2.1 Vérifier Mosquitto sur la VM</h1>
+<p>Sur la VM de monitoring :</p>
+<div class="fragment"><div class="line">systemctl status mosquitto</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2994"></a>
+2.2 Vérifier le fichier ACL Mosquitto</h1>
+<p>Sur la VM :</p>
+<div class="fragment"><div class="line">cat /etc/mosquitto/acl</div>
+</div><!-- fragment --><p>ACL attendue :</p>
+<div class="fragment"><div class="line"># Utilisateur commun à tous les boîtiers QAI</div>
+<div class="line">user boitier_qai</div>
+<div class="line"> </div>
+<div class="line"># Publications autorisées depuis les boîtiers</div>
+<div class="line">topic write qai/boitiers/annonce</div>
+<div class="line">topic write qai/boitiers/+/status</div>
+<div class="line">topic write qai/mesures/+</div>
+<div class="line"> </div>
+<div class="line"># Lectures autorisées par les boîtiers</div>
+<div class="line">topic read qai/boitiers/+/config</div>
+<div class="line">topic read qai/boitiers/+/cmd</div>
+<div class="line"> </div>
+<div class="line"># Utilisateur applicatif du serveur de monitoring</div>
+<div class="line">user serveur_qai</div>
+<div class="line"> </div>
+<div class="line"># Lecture des données envoyées par les boîtiers</div>
+<div class="line">topic read qai/boitiers/annonce</div>
+<div class="line">topic read qai/boitiers/+/status</div>
+<div class="line">topic read qai/mesures/+</div>
+<div class="line"> </div>
+<div class="line"># Écriture des actions serveur vers les boîtiers</div>
+<div class="line">topic write qai/boitiers/+/config</div>
+<div class="line">topic write qai/boitiers/+/cmd</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2996"></a>
+2.3 Charger les variables MQTT du boîtier</h1>
+<p>Les tests de l’utilisateur <span class="tt">boitier_qai</span> doivent être exécutés avec la configuration du boîtier.</p>
+<p>Sur le Raspberry Pi QAI :</p>
+<div class="fragment"><div class="line">set -a</div>
+<div class="line">source /opt/qai/scripts/config/.env</div>
+<div class="line">set +a</div>
+</div><!-- fragment --><p>Vérifier les variables sans afficher le mot de passe :</p>
+<div class="fragment"><div class="line">echo &quot;$MQTT_BROKER&quot;</div>
+<div class="line">echo &quot;$MQTT_PORT&quot;</div>
+<div class="line">echo &quot;$MQTT_USER&quot;</div>
+<div class="line">echo &quot;$MQTT_CERT&quot;</div>
+<div class="line">test -n &quot;$MQTT_PASSWORD&quot; &amp;&amp; echo &quot;MQTT_PASSWORD charge&quot;</div>
+<div class="line">ls -l &quot;$MQTT_CERT&quot;</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">MQTT_USER=boitier_qai</div>
+<div class="line">MQTT_PASSWORD charge</div>
+<div class="line">certificat TLS présent</div>
+</div><!-- fragment --><blockquote class="doxtable">
+<p>Remarque : ne pas utiliser <span class="tt">MQTT_PASSWORD_BOITIER</span> dans cette procédure. Le fichier <span class="tt">.env</span> du boîtier utilise déjà <span class="tt">MQTT_PASSWORD</span>. </p>
+</blockquote>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2998"></a>
+2.4 Corriger les fins de ligne si besoin</h1>
+<p>Si le <span class="tt">source</span> provoque des erreurs <span class="tt">$'\r'</span>, convertir le fichier <span class="tt">.env</span> :</p>
+<div class="fragment"><div class="line">sudo sed -i &#39;s/\r$//&#39; /opt/qai/scripts/config/.env</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3000"></a>
+2.5 Vérifier que le broker est joignable</h1>
+<p>Depuis le boîtier :</p>
+<div class="fragment"><div class="line">nc -vz &quot;$MQTT_BROKER&quot; &quot;$MQTT_PORT&quot;</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">succeeded</div>
+</div><!-- fragment --><p>Si le résultat est <span class="tt">Connection refused</span>, vérifier côté VM :</p>
+<div class="fragment"><div class="line">systemctl status mosquitto</div>
+<div class="line">sudo ss -lntp | grep 8883</div>
+</div><!-- fragment --><p>Connexion réussie</p>
+<p>nc -vz "$MQTT_BROKER" "$MQTT_PORT" Connection to vmmonitoring.eryann.lan (192.168.71.10) 8883 port [tcp/*] succeeded!</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3002"></a>
+3. Procédure de test</h1>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3004"></a>
+Étape 1 — Publication annonce boîtier</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3005"></a>
+Action</h3>
+<p>Sur le Raspberry Pi QAI :</p>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-t &quot;qai/boitiers/annonce&quot; \</div>
+<div class="line">-m &#39;{&quot;test&quot;:&quot;annonce_acl&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;}&#39;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3007"></a>
+Résultat attendu</h3>
+<p>Publication autorisée.</p>
+<p>Aucune erreur <span class="tt">Not authorized</span> ne doit apparaître.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3009"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">adminmonitor@qai:~ $ mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-t &quot;qai/boitiers/annonce&quot; \</div>
+<div class="line">-m &#39;{&quot;test&quot;:&quot;annonce_acl&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;}&#39;</div>
+<div class="line">adminmonitor@qai:~ $</div>
+<div class="line"> </div>
+<div class="line">pas d&#39;erreur</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3011"></a>
+Conclusion étape 1</h2>
+<div class="fragment"><div class="line">Etape 1 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3013"></a>
+Étape 2 — Publication status boîtier</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3014"></a>
+Action</h3>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/status&quot; \</div>
+<div class="line">-m &#39;{&quot;test&quot;:&quot;status_acl&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;}&#39;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3016"></a>
+Résultat attendu</h3>
+<p>Publication autorisée.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3018"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">adminmonitor@qai:~ $ mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/status&quot; \</div>
+<div class="line">-m &#39;{&quot;test&quot;:&quot;status_acl&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;}&#39;</div>
+<div class="line">adminmonitor@qai:~ $</div>
+<div class="line"> </div>
+<div class="line">pas d&#39;erreur</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3020"></a>
+Conclusion étape 2</h2>
+<div class="fragment"><div class="line">Etape 2 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3022"></a>
+Étape 3 — Publication mesures</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3023"></a>
+Action</h3>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T22:00:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:500,&quot;tvoc&quot;:100}&#39;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3025"></a>
+Résultat attendu</h3>
+<p>Publication autorisée par l’ACL.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3027"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">adminmonitor@qai:~ $ mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T22:00:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:500,&quot;tvoc&quot;:100}&#39;</div>
+<div class="line">adminmonitor@qai:~ $</div>
+<div class="line"> </div>
+<div class="line">pas d&#39;erreur</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3029"></a>
+Conclusion étape 3</h2>
+<div class="fragment"><div class="line">Etape 3 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3031"></a>
+Étape 4 — Lecture autorisée des topics <span class="tt">config</span> et <span class="tt">cmd</span></h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3032"></a>
+Action</h3>
+<p>Tester l’abonnement au topic <span class="tt">config</span> :</p>
+<div class="fragment"><div class="line">timeout 5s mosquitto_sub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/config&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><p>Tester l’abonnement au topic <span class="tt">cmd</span> :</p>
+<div class="fragment"><div class="line">timeout 5s mosquitto_sub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-v</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3034"></a>
+Résultat attendu</h3>
+<p>Lecture autorisée.</p>
+<p>Le test est considéré comme réussi si :</p>
+<ul>
+<li>la connexion ne renvoie pas <span class="tt">Not authorized</span> ;</li>
+<li>la commande reste en écoute pendant le délai ;</li>
+<li>l’arrêt vient seulement du <span class="tt">timeout</span>.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3036"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">adminmonitor@qai:~ $ timeout 5s mosquitto_sub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/config&quot; \</div>
+<div class="line">-v</div>
+<div class="line">adminmonitor@qai:~ $ timeout 5s mosquitto_sub \ \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-v</div>
+<div class="line">^Cadminmonitor@qai:~ $</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">Pas d&#39;erreur</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3038"></a>
+Conclusion étape 4</h2>
+<div class="fragment"><div class="line">Etape 4 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3040"></a>
+Étape 5 — Écriture interdite sur <span class="tt">config</span></h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3041"></a>
+Action</h3>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-d \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/config&quot; \</div>
+<div class="line">-m &#39;{&quot;test&quot;:&quot;ecriture_config_interdite&quot;}&#39;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3043"></a>
+Résultat attendu</h3>
+<p>Publication refusée par l’ACL.</p>
+<p>Résultat possible selon la version Mosquitto :</p>
+<div class="fragment"><div class="line">Not authorized</div>
+</div><!-- fragment --><p>ou déconnexion immédiate du client.</p>
+<p>Le message ne doit pas être accepté comme une écriture valide.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3045"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">adminmonitor@qai:~ $ mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-d \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/config&quot; \</div>
+<div class="line">-m &#39;{&quot;test&quot;:&quot;ecriture_config_interdite&quot;}&#39;</div>
+<div class="line">Client null sending CONNECT</div>
+<div class="line">Client null received CONNACK (0)</div>
+<div class="line">Client null sending PUBLISH (d0, q1, r0, m1, &#39;qai/boitiers/D8-3A-DD-DD-16-44/config&#39;, ... (36 bytes))</div>
+<div class="line">Client null received PUBACK (Mid: 1, RC:0)</div>
+<div class="line">Client null sending DISCONNECT</div>
+<div class="line">adminmonitor@qai:~ $</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">Erreur comme attendu</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3047"></a>
+Conclusion étape 5</h2>
+<div class="fragment"><div class="line">Etape 5 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3049"></a>
+Étape 6 — Écriture interdite sur <span class="tt">cmd</span></h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3050"></a>
+Action</h3>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-d \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-m &#39;{&quot;commande&quot;:&quot;START&quot;,&quot;test&quot;:&quot;ecriture_cmd_interdite&quot;}&#39;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3053"></a>
+Résultat attendu</h3>
+<p>Publication refusée par l’ACL.</p>
+<p>Le boîtier ne doit pas pouvoir publier une commande vers lui-même ou vers un autre boîtier.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3055"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">adminmonitor@qai:~ $ mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-d \</div>
+<div class="line">-t &quot;qai/boitiers/D8-3A-DD-DD-16-44/cmd&quot; \</div>
+<div class="line">-m &#39;{&quot;commande&quot;:&quot;START&quot;,&quot;test&quot;:&quot;ecriture_cmd_interdite&quot;}&#39;</div>
+<div class="line">Client null sending CONNECT</div>
+<div class="line">Client null received CONNACK (0)</div>
+<div class="line">Client null sending PUBLISH (d0, q1, r0, m1, &#39;qai/boitiers/D8-3A-DD-DD-16-44/cmd&#39;, ... (52 bytes))</div>
+<div class="line">Client null received PUBACK (Mid: 1, RC:0)</div>
+<div class="line">Client null sending DISCONNECT</div>
+<div class="line"> </div>
+<div class="line">Erreur comme attendu</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3057"></a>
+Conclusion étape 6</h2>
+<div class="fragment"><div class="line">Etape 6 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3062"></a>
+Étape 7 — Lecture interdite de <span class="tt">qai/#</span></h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3063"></a>
+Action</h3>
+<div class="fragment"><div class="line">timeout 5s mosquitto_sub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/#&quot; \</div>
+<div class="line">-v</div>
+<div class="line"> </div>
+<div class="line">Pas d&#39;erreur</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3065"></a>
+Résultat attendu</h3>
+<p>Accès global refusé.</p>
+<p>Résultat possible selon Mosquitto :</p>
+<div class="fragment"><div class="line">Not authorized</div>
+</div><!-- fragment --><p>ou absence totale de messages malgré l’activité du projet.</p>
+<blockquote class="doxtable">
+<p>Remarque : si Mosquitto accepte la connexion mais ne délivre aucun message, compléter le test en publiant un message sur un topic normalement actif depuis <span class="tt">serveur_qai</span> et vérifier que l’utilisateur <span class="tt">boitier_qai</span> ne le reçoit pas via <span class="tt">qai/#</span>. </p>
+</blockquote>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3067"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">adminmonitor@qai:~ $ mosquitto_sub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/#&quot; \</div>
+<div class="line">-v</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">root@vmmonitoring:/home/adminmonitor# mosquitto_pub -h &quot;$MQTT_BROKER&quot; -p &quot;$MQTT_PORT&quot; -u serveur_qai -P &quot;$MQTT_PASSWORD&quot; --cafile &quot;$MQTT_CERT&quot; -t &quot;qai/test_acl&quot; -m &#39;{&quot;test&quot;:&quot;lecture_globale&quot;}&#39;</div>
+<div class="line">root@vmmonitoring:/home/adminmonitor# mosquitto_pub -h &quot;$MQTT_BROKER&quot; -p &quot;$MQTT_PORT&quot; -u serveur_qai -P &quot;$MQTT_PASSWORD&quot; --cafile &quot;$MQTT_CERT&quot; -t &quot;qai/test_acl&quot; -m &#39;{&quot;test&quot;:&quot;lecture_globale&quot;}&#39;</div>
+<div class="line">root@vmmonitoring:/home/adminmonitor#</div>
+<div class="line"> </div>
+<div class="line">Pas de lecture sur le boitier</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3069"></a>
+Conclusion étape 7</h2>
+<div class="fragment"><div class="line">Etape 7 OK</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3071"></a>
+Étape 8 — Publication hors projet interdite</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3072"></a>
+Action</h3>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-d \</div>
+<div class="line">-t &quot;test/interdit&quot; \</div>
+<div class="line">-m &#39;{&quot;test&quot;:&quot;hors_projet&quot;}&#39;</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3074"></a>
+Résultat attendu</h3>
+<p>Publication refusée par l’ACL.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3076"></a>
+Résultat observé</h2>
+<div class="fragment"><div class="line">adminmonitor@qai:~ $ mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-q 1 \</div>
+<div class="line">-d \</div>
+<div class="line">-t &quot;test/interdit&quot; \</div>
+<div class="line">-m &#39;{&quot;test&quot;:&quot;hors_projet&quot;}&#39;</div>
+<div class="line">Client null sending CONNECT</div>
+<div class="line">Client null received CONNACK (0)</div>
+<div class="line">Client null sending PUBLISH (d0, q1, r0, m1, &#39;test/interdit&#39;, ... (22 bytes))</div>
+<div class="line">Client null received PUBACK (Mid: 1, RC:0)</div>
+<div class="line">Client null sending DISCONNECT</div>
+<div class="line"> </div>
+<div class="line">Erreur attendue</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3081"></a>
+Conclusion étape 8</h2>
+<div class="fragment"><div class="line">Etape 8 OK</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3083"></a>
+4. Validation finale</h1>
+<p>Le test est validé si :</p>
+<ul>
+<li><span class="tt">boitier_qai</span> peut publier sur <span class="tt">qai/boitiers/annonce</span> ;</li>
+<li><span class="tt">boitier_qai</span> peut publier sur <span class="tt">qai/boitiers/+/status</span> ;</li>
+<li><span class="tt">boitier_qai</span> peut publier sur <span class="tt">qai/mesures/+</span> ;</li>
+<li><span class="tt">boitier_qai</span> peut lire <span class="tt">qai/boitiers/+/config</span> ;</li>
+<li><span class="tt">boitier_qai</span> peut lire <span class="tt">qai/boitiers/+/cmd</span> ;</li>
+<li><span class="tt">boitier_qai</span> ne peut pas écrire sur <span class="tt">config</span> ;</li>
+<li><span class="tt">boitier_qai</span> ne peut pas écrire sur <span class="tt">cmd</span> ;</li>
+<li><span class="tt">boitier_qai</span> ne peut pas lire globalement <span class="tt">qai/#</span> ;</li>
+<li><span class="tt">boitier_qai</span> ne peut pas publier hors projet.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3087"></a>
+5. Critères d’échec</h1>
+<p>Le test est en échec si :</p>
+<ul>
+<li>un accès autorisé est refusé ;</li>
+<li>un accès interdit fonctionne ;</li>
+<li>le boîtier peut lire tous les topics <span class="tt">qai/#</span> ;</li>
+<li>le boîtier peut publier sur <span class="tt">config</span> ou <span class="tt">cmd</span> ;</li>
+<li>le boîtier peut publier hors du préfixe <span class="tt">qai</span>.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3091"></a>
+6. Résultat du test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Test réalisé par  </td><td class="markdownTableBodyNone">JMP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Date  </td><td class="markdownTableBodyNone">16/05/2026  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Résultat global  </td><td class="markdownTableBodyNone">ok  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Observations  </td><td class="markdownTableBodyNone"></td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

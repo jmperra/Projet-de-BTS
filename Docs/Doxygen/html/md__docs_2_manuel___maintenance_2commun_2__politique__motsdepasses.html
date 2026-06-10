@@ -1,0 +1,421 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche politique de mots de passe</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2commun_2__politique__motsdepasses.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche politique de mots de passe </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md444"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md446"></a>
+Introduction</h1>
+<p>La politique de mots de passe permet de définir les règles de sécurité appliquées aux comptes utilisateurs d'un système Linux.</p>
+<p>Son objectif est de limiter les risques liés :</p>
+<ul>
+<li>aux mots de passe faibles ;</li>
+<li>aux attaques par dictionnaire ;</li>
+<li>aux attaques par force brute ;</li>
+<li>à la compromission des comptes utilisateurs.</li>
+</ul>
+<p>Dans le cadre du projet QAI, une politique de mots de passe renforcée a été mise en place afin d'améliorer la sécurité des accès locaux au système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md452"></a>
+1. Installation du module de contrôle des mots de passe</h1>
+<p>Le contrôle de la complexité des mots de passe est assuré par le module PAM :</p>
+<div class="fragment"><div class="line">pam_pwquality</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md453"></a>
+Installation</h2>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt install libpam-pwquality -y</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md454"></a>
+Vérification</h2>
+<div class="fragment"><div class="line">dpkg -l | grep libpam-pwquality</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">ii  libpam-pwquality</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md458"></a>
+2. Configuration de la complexité des mots de passe</h1>
+<p>Le fichier de configuration utilisé est :</p>
+<div class="fragment"><div class="line">/etc/security/pwquality.conf</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md460"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">minlen = 12</div>
+<div class="line">dcredit = -1</div>
+<div class="line">ucredit = -1</div>
+<div class="line">lcredit = -1</div>
+<div class="line">ocredit = -1</div>
+<div class="line">retry = 3</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md462"></a>
+Longueur minimale</h2>
+<div class="fragment"><div class="line">minlen = 12</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md463"></a>
+Explication</h3>
+<p>Le mot de passe doit contenir au minimum :</p>
+<div class="fragment"><div class="line">12 caractères</div>
+</div><!-- fragment --><p>Une longueur importante augmente considérablement le nombre de combinaisons possibles.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md467"></a>
+Présence obligatoire d'un chiffre</h2>
+<div class="fragment"><div class="line">dcredit = -1</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md468"></a>
+Explication</h3>
+<p>Le mot de passe doit contenir au moins :</p>
+<div class="fragment"><div class="line">1 chiffre</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md470"></a>
+Présence obligatoire d'une lettre majuscule</h2>
+<div class="fragment"><div class="line">ucredit = -1</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md471"></a>
+Explication</h3>
+<p>Le mot de passe doit contenir au moins :</p>
+<div class="fragment"><div class="line">1 lettre majuscule</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md475"></a>
+Présence obligatoire d'une lettre minuscule</h2>
+<div class="fragment"><div class="line">lcredit = -1</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md477"></a>
+Explication</h3>
+<p>Le mot de passe doit contenir au moins :</p>
+<div class="fragment"><div class="line">1 lettre minuscule</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md480"></a>
+Présence obligatoire d'un caractère spécial</h2>
+<div class="fragment"><div class="line">ocredit = -1</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md481"></a>
+Explication</h3>
+<p>Le mot de passe doit contenir au moins :</p>
+<div class="fragment"><div class="line">1 caractère spécial</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">Qai2026!</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md484"></a>
+Nombre de tentatives autorisées</h2>
+<div class="fragment"><div class="line">retry = 3</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md486"></a>
+Explication</h3>
+<p>L'utilisateur dispose de trois tentatives pour saisir un mot de passe conforme aux règles de sécurité.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md489"></a>
+3. Configuration PAM</h1>
+<p>Le contrôle des mots de passe est intégré au système PAM.</p>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/pam.d/common-password</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md492"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">password requisite pam_pwquality.so retry=3</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md494"></a>
+Explication</h3>
+<p>Lors d'un changement de mot de passe, PAM vérifie automatiquement que celui-ci respecte les règles définies dans :</p>
+<div class="fragment"><div class="line">/etc/security/pwquality.conf</div>
+</div><!-- fragment --><p>Si les critères ne sont pas respectés, le changement est refusé.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md497"></a>
+4. Sécurisation du stockage des mots de passe</h1>
+<p>Le même fichier PAM contient :</p>
+<div class="fragment"><div class="line">password [success=1 default=ignore] pam_unix.so obscure use_authtok try_first_pass yescrypt</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md499"></a>
+Utilisation de Yescrypt</h2>
+<div class="fragment"><div class="line">yescrypt</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md500"></a>
+Explication</h3>
+<p>Les mots de passe ne sont jamais enregistrés en clair.</p>
+<p>Ils sont transformés en empreintes cryptographiques à l'aide de l'algorithme :</p>
+<div class="fragment"><div class="line">YESCRYPT</div>
+</div><!-- fragment --><p>Cet algorithme moderne offre :</p>
+<ul>
+<li>une meilleure résistance aux attaques par dictionnaire ;</li>
+<li>une meilleure résistance aux attaques GPU ;</li>
+<li>une sécurité supérieure aux anciens algorithmes SHA-512.</li>
+</ul>
+<p>Les mots de passe sont stockés dans :</p>
+<div class="fragment"><div class="line">/etc/shadow</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md502"></a>
+5. Politique d'expiration des mots de passe</h1>
+<p>Les paramètres globaux sont définis dans :</p>
+<div class="fragment"><div class="line">/etc/login.defs</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md503"></a>
+Configuration</h2>
+<div class="fragment"><div class="line">PASS_MAX_DAYS   365</div>
+<div class="line">PASS_MIN_DAYS   1</div>
+<div class="line">PASS_WARN_AGE   14</div>
+<div class="line">ENCRYPT_METHOD  YESCRYPT</div>
+<div class="line">UMASK           027</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md505"></a>
+Durée maximale de validité</h2>
+<div class="fragment"><div class="line">PASS_MAX_DAYS 365</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md506"></a>
+Explication</h3>
+<p>Un mot de passe reste valide pendant :</p>
+<div class="fragment"><div class="line">365 jours</div>
+</div><!-- fragment --><p>Au-delà de cette période, il doit être renouvelé.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md508"></a>
+Délai minimum entre deux changements</h2>
+<div class="fragment"><div class="line">PASS_MIN_DAYS 1</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md509"></a>
+Explication</h3>
+<p>Un utilisateur doit attendre au minimum :</p>
+<div class="fragment"><div class="line">1 jour</div>
+</div><!-- fragment --><p>avant de pouvoir modifier à nouveau son mot de passe.</p>
+<p>Cette mesure évite certains contournements des politiques de renouvellement.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md511"></a>
+Avertissement avant expiration</h2>
+<div class="fragment"><div class="line">PASS_WARN_AGE 14</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md512"></a>
+Explication</h3>
+<p>L'utilisateur reçoit un avertissement :</p>
+<div class="fragment"><div class="line">14 jours</div>
+</div><!-- fragment --><p>avant l'expiration de son mot de passe.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md515"></a>
+6. Permissions par défaut</h1>
+<p>La configuration suivante est appliquée :</p>
+<div class="fragment"><div class="line">UMASK 027</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md518"></a>
+Explication</h2>
+<p>Lors de la création d'un nouveau fichier :</p>
+<div class="fragment"><div class="line">666 - 027 = 640</div>
+</div><!-- fragment --><p>Permissions obtenues :</p>
+<div class="fragment"><div class="line">rw-r-----</div>
+</div><!-- fragment --><p>Lors de la création d'un nouveau répertoire :</p>
+<div class="fragment"><div class="line">777 - 027 = 750</div>
+</div><!-- fragment --><p>Permissions obtenues :</p>
+<div class="fragment"><div class="line">rwxr-x---</div>
+</div><!-- fragment --><p>Cette configuration limite l'accès aux nouveaux fichiers créés sur le système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md520"></a>
+7. Application de la politique à un compte</h1>
+<p>Après la création d'un utilisateur, la politique peut être appliquée avec :</p>
+<div class="fragment"><div class="line">chage -M 365 -m 1 -W 14 utilisateur</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md521"></a>
+Signification</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Option  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">-M 365  </td><td class="markdownTableBodyNone">Expiration après 365 jours  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">-m 1  </td><td class="markdownTableBodyNone">Délai minimum d'un jour  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">-W 14  </td><td class="markdownTableBodyNone">Avertissement 14 jours avant expiration  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md523"></a>
+8. Vérification de la configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md525"></a>
+Vérification de pwquality</h2>
+<div class="fragment"><div class="line">cat /etc/security/pwquality.conf</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md528"></a>
+Vérification de PAM</h2>
+<div class="fragment"><div class="line">grep pam_pwquality /etc/pam.d/common-password</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">password requisite pam_pwquality.so retry=3</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md530"></a>
+Vérification de l'algorithme de hachage</h2>
+<div class="fragment"><div class="line">grep pam_unix /etc/pam.d/common-password</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">password [success=1 default=ignore] pam_unix.so obscure use_authtok try_first_pass yescrypt</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md532"></a>
+Vérification de la politique globale</h2>
+<div class="fragment"><div class="line">grep -E &#39;PASS_MAX_DAYS|PASS_MIN_DAYS|PASS_WARN_AGE|ENCRYPT_METHOD|UMASK&#39; /etc/login.defs</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">PASS_MAX_DAYS   365</div>
+<div class="line">PASS_MIN_DAYS   1</div>
+<div class="line">PASS_WARN_AGE   14</div>
+<div class="line">ENCRYPT_METHOD  YESCRYPT</div>
+<div class="line">UMASK           027</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md534"></a>
+Vérification d'un compte</h2>
+<div class="fragment"><div class="line">chage -l utilisateur</div>
+</div><!-- fragment --><p>Exemple de résultat :</p>
+<div class="fragment"><div class="line">Password expires : May 07, 2027</div>
+<div class="line">Minimum number of days between password change : 1</div>
+<div class="line">Maximum number of days between password change : 365</div>
+<div class="line">Number of days of warning before password expires : 14</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md539"></a>
+Intérêt pour la sécurité</h1>
+<p>La politique mise en œuvre permet :</p>
+<ul>
+<li>d'imposer des mots de passe robustes ;</li>
+<li>de limiter les mots de passe trop courts ;</li>
+<li>d'obliger l'utilisation de plusieurs catégories de caractères ;</li>
+<li>de protéger le stockage des mots de passe grâce à Yescrypt ;</li>
+<li>de limiter les attaques par dictionnaire ;</li>
+<li>de réduire l'efficacité des attaques par force brute ;</li>
+<li>d'améliorer la confidentialité des fichiers créés par les utilisateurs.</li>
+</ul>
+<p>Cette politique complète les autres mesures de sécurité du projet QAI :</p>
+<ul>
+<li>SSH durci ;</li>
+<li>UFW ;</li>
+<li>Fail2ban ;</li>
+<li>Auditd ;</li>
+<li>Sysctl ;</li>
+<li>Unattended-Upgrades.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md545"></a>
+Récapitulatif</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md547"></a>
+Fichiers importants</h2>
+<div class="fragment"><div class="line">/etc/security/pwquality.conf</div>
+<div class="line">/etc/pam.d/common-password</div>
+<div class="line">/etc/login.defs</div>
+<div class="line">/etc/shadow</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md549"></a>
+Commandes utiles</h2>
+<p>Vérifier la configuration pwquality :</p>
+<div class="fragment"><div class="line">cat /etc/security/pwquality.conf</div>
+</div><!-- fragment --><p>Vérifier PAM :</p>
+<div class="fragment"><div class="line">grep pam_pwquality /etc/pam.d/common-password</div>
+</div><!-- fragment --><p>Vérifier l'algorithme de hachage :</p>
+<div class="fragment"><div class="line">grep pam_unix /etc/pam.d/common-password</div>
+</div><!-- fragment --><p>Vérifier la politique globale :</p>
+<div class="fragment"><div class="line">grep -E &#39;PASS_MAX_DAYS|PASS_MIN_DAYS|PASS_WARN_AGE|ENCRYPT_METHOD|UMASK&#39; /etc/login.defs</div>
+</div><!-- fragment --><p>Afficher les informations d'un compte :</p>
+<div class="fragment"><div class="line">chage -l utilisateur</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md553"></a>
+Conclusion</h1>
+<p>La politique de mots de passe mise en œuvre sur le serveur QAI impose une longueur minimale de douze caractères, l'utilisation de caractères variés et un stockage sécurisé à l'aide de l'algorithme YESCRYPT. Associée aux autres mécanismes de durcissement du système, elle contribue à renforcer la sécurité des comptes utilisateurs et à limiter les risques de compromission. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

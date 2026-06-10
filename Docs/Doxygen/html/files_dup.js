@@ -1,6 +1,8 @@
 var files_dup =
 [
-    [ "qai", "dir_0ea671e9bac4b76700fd1f40f596003c.html", "dir_0ea671e9bac4b76700fd1f40f596003c" ],
-    [ "qai_common", "dir_f2947a32b506f7a45775fa0e2187d249.html", "dir_f2947a32b506f7a45775fa0e2187d249" ],
-    [ "qaimonitor", "dir_f5d2b9fb4de503a986d2ce7738e78256.html", "dir_f5d2b9fb4de503a986d2ce7738e78256" ]
+    [ "Code", "dir_23fdee2f6995db16c755697cdf620cf4.html", "dir_23fdee2f6995db16c755697cdf620cf4" ],
+    [ "Docs", "dir_5baf679cf4943df8904dce5d41d4d3dc.html", "dir_5baf679cf4943df8904dce5d41d4d3dc" ],
+    [ "Réseau", "dir_39ab5d0e13bc6edbb4608f73d9367d2a.html", null ],
+    [ "Tests", "dir_33c78a012c8d08979f57a54a07694c46.html", "dir_33c78a012c8d08979f57a54a07694c46" ],
+    [ "VM", "dir_09bc8c0a215476d10ff144264e9d57cd.html", "dir_09bc8c0a215476d10ff144264e9d57cd" ]
 ];

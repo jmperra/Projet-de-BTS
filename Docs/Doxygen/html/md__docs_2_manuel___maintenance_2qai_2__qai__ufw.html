@@ -1,0 +1,325 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche configuration du pare-feu UFW</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2qai_2__qai__ufw.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche configuration du pare-feu UFW </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1790"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1990"></a>
+1. Présentation</h1>
+<p>UFW (<em>Uncomplicated Firewall</em>) est le pare-feu utilisé sur le boîtier QAI pour contrôler les connexions réseau entrantes et sortantes.</p>
+<p>Il s'appuie sur le moteur de filtrage du noyau Linux (<em>nftables/iptables</em>) et permet de définir simplement les flux autorisés.</p>
+<p>Dans le projet QAI, son rôle est de :</p>
+<ul>
+<li>limiter la surface d'attaque du Raspberry Pi ;</li>
+<li>autoriser uniquement les services nécessaires ;</li>
+<li>protéger l'accès SSH ;</li>
+<li>restreindre les communications de supervision ;</li>
+<li>renforcer la sécurité globale du boîtier.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2004"></a>
+2. Service utilisé</h1>
+<p>Le pare-feu est géré par le service :</p>
+<div class="fragment"><div class="line">ufw.service</div>
+</div><!-- fragment --><p>Activation au démarrage :</p>
+<div class="fragment"><div class="line">systemctl is-enabled ufw</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">enabled</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2009"></a>
+3. Politique de sécurité</h1>
+<p>Configuration observée :</p>
+<div class="fragment"><div class="line">Default: deny (incoming), allow (outgoing)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2012"></a>
+Interprétation</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md2015"></a>
+Flux entrants</h3>
+<div class="fragment"><div class="line">deny</div>
+</div><!-- fragment --><p>Toutes les connexions entrantes sont bloquées par défaut.</p>
+<p>Seuls les ports explicitement autorisés peuvent être utilisés.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md2019"></a>
+Flux sortants</h3>
+<div class="fragment"><div class="line">allow</div>
+</div><!-- fragment --><p>Le boîtier peut librement initier des connexions vers l'extérieur.</p>
+<p>Cette politique est adaptée au projet QAI car :</p>
+<ul>
+<li>le boîtier doit envoyer des mesures MQTT ;</li>
+<li>le boîtier doit communiquer avec les serveurs de supervision ;</li>
+<li>aucun service inutile n'est exposé.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2027"></a>
+4. Règles configurées</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2032"></a>
+Accès SSH</h2>
+<div class="fragment"><div class="line">22/tcp ALLOW IN 192.168.72.0/30</div>
+</div><!-- fragment --><p>Cette règle autorise :</p>
+<ul>
+<li>l'administration distante ;</li>
+<li>la maintenance du système ;</li>
+<li>les mises à jour et diagnostics.</li>
+<li>A partir du réseau administration uniquement</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2042"></a>
+Supervision Zabbix</h2>
+<div class="fragment"><div class="line">10050/tcp ALLOW IN 192.168.20.22</div>
+</div><!-- fragment --><p>Cette règle autorise uniquement le serveur Zabbix à interroger l'agent installé sur le boîtier.</p>
+<p>L'accès est limité à l'adresse IP :</p>
+<div class="fragment"><div class="line">192.168.20.22</div>
+</div><!-- fragment --><p>Cela évite qu'un autre équipement du réseau puisse accéder au service de supervision.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2047"></a>
+5. Vérification de la configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2107"></a>
+État général</h2>
+<div class="fragment"><div class="line">ufw status verbose</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">Status: active</div>
+<div class="line">Logging: on (low)</div>
+<div class="line">Default: deny (incoming), allow (outgoing)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2113"></a>
+Liste des règles</h2>
+<div class="fragment"><div class="line">ufw status</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">22/tcp</div>
+<div class="line">10050/tcp</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2116"></a>
+Vérifier le service</h2>
+<div class="fragment"><div class="line">systemctl status ufw</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2118"></a>
+Vérifier les ports ouverts</h2>
+<div class="fragment"><div class="line">ss -tuln</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2121"></a>
+6. Administration du pare-feu</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2123"></a>
+Activer UFW</h2>
+<div class="fragment"><div class="line">ufw enable</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2125"></a>
+Désactiver UFW</h2>
+<div class="fragment"><div class="line">ufw disable</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2128"></a>
+Recharger la configuration</h2>
+<div class="fragment"><div class="line">ufw reload</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2129"></a>
+Afficher les règles</h2>
+<div class="fragment"><div class="line">ufw status verbose</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2131"></a>
+Supprimer une règle</h2>
+<div class="fragment"><div class="line">ufw numbered</div>
+<div class="line">ufw delete NUMERO</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">ufw delete 2</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2134"></a>
+7. Ajouter une nouvelle règle</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2135"></a>
+Autoriser un port TCP</h2>
+<div class="fragment"><div class="line">ufw allow 1883/tcp</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2136"></a>
+Autoriser un port UDP</h2>
+<div class="fragment"><div class="line">ufw allow 161/udp</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2137"></a>
+Autoriser une adresse IP spécifique</h2>
+<div class="fragment"><div class="line">ufw allow from 192.168.20.10</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2138"></a>
+Autoriser une adresse IP vers un port précis</h2>
+<div class="fragment"><div class="line">ufw allow from 192.168.20.22 to any port 10050 proto tcp</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2140"></a>
+8. Journalisation</h1>
+<p>La journalisation est activée :</p>
+<div class="fragment"><div class="line">Logging: on (low)</div>
+</div><!-- fragment --><p>Consultation des journaux :</p>
+<div class="fragment"><div class="line">journalctl -u ufw</div>
+</div><!-- fragment --><p>ou</p>
+<div class="fragment"><div class="line">grep UFW /var/log/syslog</div>
+</div><!-- fragment --><p>Les événements enregistrés permettent :</p>
+<ul>
+<li>d'identifier les connexions bloquées ;</li>
+<li>de détecter des tentatives d'accès non autorisées ;</li>
+<li>d'analyser un incident de sécurité.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2142"></a>
+9. Intégration avec la sécurité du projet</h1>
+<p>UFW fonctionne conjointement avec :</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2143"></a>
+SSH</h2>
+<p>Protection des accès distants.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2144"></a>
+Fail2Ban</h2>
+<p>Blocage automatique des adresses IP effectuant plusieurs tentatives de connexion SSH échouées.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2145"></a>
+Auditd</h2>
+<p>Traçabilité des modifications de configuration système.</p>
+<p>Cette combinaison fournit plusieurs niveaux de protection :</p>
+<div class="fragment"><div class="line">Filtrage réseau  → UFW</div>
+<div class="line">Protection SSH   → Fail2Ban</div>
+<div class="line">Traçabilité      → Auditd</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2147"></a>
+10. Procédure de contrôle</h1>
+<p>Lors d'une opération de maintenance :</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2148"></a>
+Vérifier que le pare-feu est actif</h2>
+<div class="fragment"><div class="line">ufw status</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">Status: active</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2149"></a>
+Vérifier les règles</h2>
+<div class="fragment"><div class="line">ufw status numbered</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2150"></a>
+Vérifier le service</h2>
+<div class="fragment"><div class="line">systemctl status ufw</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2151"></a>
+Vérifier le port SSH</h2>
+<div class="fragment"><div class="line">ss -tln | grep :22</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2152"></a>
+Vérifier le port Zabbix</h2>
+<div class="fragment"><div class="line">ss -tln | grep :10050</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2154"></a>
+11. Intérêt dans le projet QAI</h1>
+<p>L'utilisation d'UFW permet :</p>
+<ul>
+<li>de limiter les services accessibles depuis le réseau ;</li>
+<li>de réduire les risques d'intrusion ;</li>
+<li>de contrôler précisément les flux autorisés ;</li>
+<li>de protéger les accès d'administration ;</li>
+<li>de sécuriser les communications de supervision.</li>
+</ul>
+<p>Le pare-feu constitue ainsi une mesure de durcissement essentielle du boîtier QAI. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

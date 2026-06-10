@@ -1,0 +1,394 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche installation de Zabbix 7.4 sous Docker sur VMHome</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmhome_2__vmhome__zabbix.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche installation de Zabbix 7.4 sous Docker sur VMHome </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1717"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1739"></a>
+Objectif</h1>
+<p>Cette procédure décrit l'installation de la plateforme de supervision <b>Zabbix 7.4</b> sur le serveur <b>VMHome</b> à l'aide de Docker Compose.</p>
+<p>L'objectif est de disposer d'une solution centralisée permettant de superviser les serveurs, équipements réseau et applications de l'infrastructure.</p>
+<p>L'interface web est publiée en HTTPS via Apache grâce à un reverse proxy.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1752"></a>
+Présentation de l'architecture</h1>
+<div class="fragment"><div class="line">Client</div>
+<div class="line">  |</div>
+<div class="line">  | HTTPS 443</div>
+<div class="line">  v</div>
+<div class="line">Apache2 (VMHome)</div>
+<div class="line">  |</div>
+<div class="line">  +--&gt; Zabbix Web : http://127.0.0.1:8081</div>
+<div class="line">                    |</div>
+<div class="line">                    +--&gt; Conteneur zabbix-web-nginx-mysql</div>
+<div class="line"> </div>
+<div class="line">Docker</div>
+<div class="line">  |</div>
+<div class="line">  +--&gt; mysql-server</div>
+<div class="line">  |</div>
+<div class="line">  +--&gt; zabbix-server</div>
+<div class="line">  |</div>
+<div class="line">  +--&gt; zabbix-web-nginx-mysql</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1756"></a>
+Prérequis</h1>
+<p>Système utilisé :</p>
+<div class="fragment"><div class="line">Debian 13 (Trixie)</div>
+</div><!-- fragment --><p>Logiciels nécessaires :</p>
+<div class="fragment"><div class="line">Docker</div>
+<div class="line">Docker Compose</div>
+<div class="line">Apache2</div>
+<div class="line">OpenSSL</div>
+</div><!-- fragment --><p>Vérification :</p>
+<div class="fragment"><div class="line">docker --version</div>
+<div class="line">docker compose version</div>
+<div class="line">systemctl status apache2</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1760"></a>
+Récupération du dépôt officiel</h1>
+<p>Le projet officiel Zabbix Docker est récupéré depuis GitHub :</p>
+<div class="fragment"><div class="line">git clone https://github.com/zabbix/zabbix-docker.git /opt/zabbix</div>
+<div class="line">cd /opt/zabbix</div>
+</div><!-- fragment --><p>Le dépôt contient les fichiers Docker Compose officiels ainsi que les modèles de configuration nécessaires au déploiement.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1762"></a>
+Configuration de l'environnement</h1>
+<p>Fichier utilisé :</p>
+<div class="fragment"><div class="line">/opt/zabbix/.env</div>
+</div><!-- fragment --><p>Version installée :</p>
+<div class="fragment"><div class="line">OS=alpine</div>
+<div class="line">ZBX_VERSION=7.4</div>
+<div class="line">ZBX_IMAGE_TAG=alpine-7.4-latest</div>
+</div><!-- fragment --><p>Images utilisées :</p>
+<div class="fragment"><div class="line">ZABBIX_SERVER_MYSQL_IMAGE=zabbix/zabbix-server-mysql</div>
+<div class="line">ZABBIX_WEB_NGINX_MYSQL_IMAGE=zabbix/zabbix-web-nginx-mysql</div>
+<div class="line">MYSQL_IMAGE=mysql</div>
+<div class="line">MYSQL_IMAGE_TAG=8.4-oracle</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1764"></a>
+Configuration réseau</h1>
+<p>Ports utilisés :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Service  </th><th class="markdownTableHeadNone">Port  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Zabbix Server  </td><td class="markdownTableBodyNone">10051  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Interface Web HTTP  </td><td class="markdownTableBodyNone">8081  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Interface Web HTTPS  </td><td class="markdownTableBodyNone">8443  </td></tr>
+</table>
+<p>Configuration :</p>
+<div class="fragment"><div class="line">ZABBIX_SERVER_PORT=10051</div>
+<div class="line">ZABBIX_WEB_NGINX_HTTP_PORT=8081</div>
+<div class="line">ZABBIX_WEB_NGINX_HTTPS_PORT=8443</div>
+</div><!-- fragment --><p>Réseaux Docker :</p>
+<div class="fragment"><div class="line">FRONTEND_SUBNET=172.16.238.0/24</div>
+<div class="line">BACKEND_SUBNET=172.16.239.0/24</div>
+<div class="line">ADD_TOOLS_SUBNET=172.16.240.0/24</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1766"></a>
+Gestion des secrets</h1>
+<p>Les identifiants MySQL ne sont pas stockés dans le fichier <span class="tt">.env</span>.</p>
+<p>Le répertoire utilisé est :</p>
+<div class="fragment"><div class="line">/opt/zabbix/env_vars/</div>
+</div><!-- fragment --><p>Fichiers utilisés :</p>
+<div class="fragment"><div class="line">.MYSQL_USER</div>
+<div class="line">.MYSQL_PASSWORD</div>
+<div class="line">.MYSQL_ROOT_USER</div>
+<div class="line">.MYSQL_ROOT_PASSWORD</div>
+</div><!-- fragment --><p>Cette méthode permet de séparer les secrets de la configuration générale.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1768"></a>
+Déploiement de la base de données</h1>
+<p>Initialisation :</p>
+<div class="fragment"><div class="line">docker compose up server-db-init</div>
+</div><!-- fragment --><p>Une fois le schéma créé :</p>
+<div class="fragment"><div class="line">docker compose up -d \</div>
+<div class="line">mysql-server \</div>
+<div class="line">zabbix-server \</div>
+<div class="line">zabbix-web-nginx-mysql</div>
+</div><!-- fragment --><p>Le conteneur d'initialisation crée automatiquement la base de données Zabbix.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1770"></a>
+Conteneurs déployés</h1>
+<p>Services réellement utilisés :</p>
+<div class="fragment"><div class="line">mysql-server</div>
+<div class="line">server-db-init</div>
+<div class="line">zabbix-server</div>
+<div class="line">zabbix-web-nginx-mysql</div>
+</div><!-- fragment --><p>État observé :</p>
+<div class="fragment"><div class="line">mysql-server                    Up (healthy)</div>
+<div class="line">zabbix-server                   Up</div>
+<div class="line">zabbix-web-nginx-mysql          Up (healthy)</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1772"></a>
+Vérification des conteneurs</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">docker compose ps</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">zabbix-mysql-server-1</div>
+<div class="line">zabbix-zabbix-server-1</div>
+<div class="line">zabbix-zabbix-web-nginx-mysql-1</div>
+</div><!-- fragment --><p>Publication des ports :</p>
+<div class="fragment"><div class="line">10051 -&gt; 10051/tcp</div>
+<div class="line">8081  -&gt; 8080/tcp</div>
+<div class="line">8443  -&gt; 8443/tcp</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1774"></a>
+Vérification locale</h1>
+<p>Test HTTP local :</p>
+<div class="fragment"><div class="line">curl http://127.0.0.1:8081</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">&lt;title&gt;Composed installation: Zabbix&lt;/title&gt;</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1776"></a>
+Publication HTTPS via Apache</h1>
+<p>L'accès utilisateur ne se fait pas directement sur le port Docker.</p>
+<p>Apache publie l'interface Zabbix en HTTPS.</p>
+<p>VirtualHost utilisé :</p>
+<div class="fragment"><div class="line">&lt;VirtualHost *:443&gt;</div>
+<div class="line">    ServerName zabbix.eryann.lan</div>
+<div class="line"> </div>
+<div class="line">    SSLEngine On</div>
+<div class="line"> </div>
+<div class="line">    SSLCertificateFile /etc/ssl/certs/vmhome.eryann.lan.crt</div>
+<div class="line">    SSLCertificateKeyFile /etc/ssl/private/vmhome.eryann.lan.key</div>
+<div class="line"> </div>
+<div class="line">    ProxyPreserveHost On</div>
+<div class="line"> </div>
+<div class="line">    ProxyPass / http://127.0.0.1:8081/</div>
+<div class="line">    ProxyPassReverse / http://127.0.0.1:8081/</div>
+<div class="line"> </div>
+<div class="line">    RequestHeader set X-Forwarded-Proto &quot;https&quot;</div>
+<div class="line">    RequestHeader set X-Forwarded-Port &quot;443&quot;</div>
+<div class="line">&lt;/VirtualHost&gt;</div>
+</div><!-- fragment --><p>L'application est accessible à l'adresse :</p>
+<div class="fragment"><div class="line">https://zabbix.eryann.lan</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1778"></a>
+Première connexion</h1>
+<p>Identifiants par défaut :</p>
+<div class="fragment"><div class="line">Utilisateur : Admin</div>
+<div class="line">Mot de passe : zabbix</div>
+</div><!-- fragment --><p>Après la première connexion, le mot de passe administrateur doit être modifié.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1780"></a>
+Installation de l'agent sur VMHome</h1>
+<p>Installation :</p>
+<div class="fragment"><div class="line">apt install zabbix-agent2</div>
+</div><!-- fragment --><p>Configuration :</p>
+<div class="fragment"><div class="line">Server=127.0.0.1</div>
+<div class="line">ServerActive=127.0.0.1</div>
+<div class="line">Hostname=VMHome</div>
+</div><!-- fragment --><p>Validation :</p>
+<div class="fragment"><div class="line">zabbix_agent2 -T -c /etc/zabbix/zabbix_agent2.conf</div>
+</div><!-- fragment --><p>Test :</p>
+<div class="fragment"><div class="line">zabbix_agent2 -t agent.ping</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">agent.ping [s|1]</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1782"></a>
+Sauvegarde</h1>
+<p>Éléments à sauvegarder :</p>
+<div class="fragment"><div class="line">/opt/zabbix/.env</div>
+<div class="line">/opt/zabbix/env_vars/</div>
+<div class="line">/opt/zabbix/zbx_env/</div>
+</div><!-- fragment --><p>Sauvegarde de la base :</p>
+<div class="fragment"><div class="line">docker compose exec mysql-server \</div>
+<div class="line">mysqldump -u root -p zabbix &gt; zabbix.sql</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1784"></a>
+Maintenance</h1>
+<p>Démarrage :</p>
+<div class="fragment"><div class="line">docker compose up -d</div>
+</div><!-- fragment --><p>Arrêt :</p>
+<div class="fragment"><div class="line">docker compose down</div>
+</div><!-- fragment --><p>Redémarrage :</p>
+<div class="fragment"><div class="line">docker compose restart</div>
+</div><!-- fragment --><p>Consultation des journaux :</p>
+<div class="fragment"><div class="line">docker compose logs zabbix-server</div>
+<div class="line">docker compose logs zabbix-web-nginx-mysql</div>
+<div class="line">docker compose logs mysql-server</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1786"></a>
+Fichiers importants</h1>
+<div class="fragment"><div class="line">/opt/zabbix/.env</div>
+<div class="line"> </div>
+<div class="line">/opt/zabbix/compose.yaml</div>
+<div class="line">/opt/zabbix/compose_zabbix_components.yaml</div>
+<div class="line">/opt/zabbix/compose_databases.yaml</div>
+<div class="line"> </div>
+<div class="line">/opt/zabbix/env_vars/.MYSQL_USER</div>
+<div class="line">/opt/zabbix/env_vars/.MYSQL_PASSWORD</div>
+<div class="line">/opt/zabbix/env_vars/.MYSQL_ROOT_USER</div>
+<div class="line">/opt/zabbix/env_vars/.MYSQL_ROOT_PASSWORD</div>
+<div class="line"> </div>
+<div class="line">/etc/apache2/sites-available/zabbix.conf</div>
+<div class="line">/etc/apache2/sites-enabled/zabbix.conf</div>
+<div class="line"> </div>
+<div class="line">/etc/zabbix/zabbix_agent2.conf</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1788"></a>
+Résumé</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Solution  </td><td class="markdownTableBodyNone">Zabbix  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Version  </td><td class="markdownTableBodyNone">7.4  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Mode de déploiement  </td><td class="markdownTableBodyNone">Docker Compose  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Base de données  </td><td class="markdownTableBodyNone">MySQL 8.4  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Frontend  </td><td class="markdownTableBodyNone">Nginx  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">URL  </td><td class="markdownTableBodyNone"><a href="https://zabbix.eryann.lan">https://zabbix.eryann.lan</a>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Reverse proxy  </td><td class="markdownTableBodyNone">Apache2  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Port serveur Zabbix  </td><td class="markdownTableBodyNone">10051  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Port web local  </td><td class="markdownTableBodyNone">8081  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Système  </td><td class="markdownTableBodyNone">Debian 13  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Répertoire d'installation  </td><td class="markdownTableBodyNone">/opt/zabbix  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Gestion des secrets  </td><td class="markdownTableBodyNone">fichiers secrets Docker  </td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

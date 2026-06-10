@@ -1,204 +1,204 @@
-# Documentation d'installation du projet QAI {#mainpage}
+# Boîtier QAI - Documentation de configuration
 
 ## Présentation
 
-Cette documentation regroupe les fiches Markdown utilisées pour installer, configurer et sécuriser l'environnement QAI.
+Ce dossier regroupe l'ensemble des procédures d'installation, de configuration, de sécurisation et de maintenance appliquées aux boîtiers **QAI (Qualité de l'Air Intérieur)** basés sur Raspberry Pi.
 
-Le projet QAI repose sur un Raspberry Pi, des scripts Python, des services système, une base MariaDB, des outils de supervision et plusieurs mécanismes de durcissement Linux.
+Les boîtiers QAI assurent la mesure de la qualité de l'air intérieur et transmettent les données vers l'infrastructure de supervision du projet à l'aide du protocole MQTT sécurisé.
 
----
-
-## 1. Installation de base
-
-- [Installation de Raspberry Pi OS](_qai_installation_raspberry_pi_os.md)
-- [Configuration du nom d'hôte QAI](_qai_qai-hostname.service.md)
-- [Configuration réseau](_qai_reseau.md)
-- [Configuration NTP](_qai_ntp.md)
-- [Installation et environnement Python](_qai_python.md)
+Cette documentation constitue la référence technique utilisée pour le déploiement, la reconstruction et la maintenance des boîtiers.
 
 ---
 
-## 2. Services applicatifs QAI
+# Architecture fonctionnelle
 
-- [Configuration MariaDB](_mariadb.md)
-- [Agent QAI avec Zabbix](_qai_agent_zabbix.md)
-- [Agent GLPI pour QAI](_qai_glpi_agent.md)
-- [Agent GLPI générique](_glpi_agent.md)
-- [Serveur GLPI](_glpiServeur.md)
+Chaque boîtier QAI assure les fonctions suivantes :
+
+* acquisition des mesures de qualité de l'air ;
+* connexion au réseau Wi-Fi de l'infrastructure ;
+* synchronisation de l'heure système ;
+* communication MQTT sécurisée ;
+* supervision distante ;
+* journalisation des événements ;
+* protection contre les attaques courantes ;
+* démarrage automatique des services métier.
+
+---
+## Déploiement d'un nouveau boîtier
+
+### Méthode recommandée
+
+Pour déployer un nouveau boîtier QAI, il est recommandé de cloner une carte SD de référence déjà validée.
+
+Le clonage permet de conserver :
+
+* le système d'exploitation ;
+* les services QAI ;
+* les dépendances Python ;
+* les certificats TLS ;
+* les paramètres MQTT ;
+* les outils de supervision ;
+* les paramètres de sécurité.
+
+Après clonage, seules les opérations suivantes sont nécessaires :
+
+1. Vérifier la configuration réseau.
+2. Vérifier la configuration MQTT.
+3. Vérifier la remontée des mesures.
+4. Vérifier l'enregistrement dans les outils de supervision.
+
+Une réinstallation complète n'est généralement utilisée que pour la création de l'image maître ou lors d'une reconstruction complète du système.
+
+# Documentation disponible
+
+## Installation du système
+
+### Installation de Raspberry Pi OS
+
+Documentation décrivant l'installation du système d'exploitation utilisé sur les boîtiers QAI.
+
+➡️ [_qai_installation_raspberry_pi_os.md](_qai_installation_raspberry_pi_os.md)
 
 ---
 
-## 3. Sécurisation des accès et du réseau
+## Configuration réseau
 
-- [Configuration SSH](_qai_sshd.md)
-- [Configuration UFW](_qai_ufw.md)
-- [Configuration Fail2Ban](_qai_fail2ban.md)
-- [Configuration Sysctl](_qai_sysctl.md)
-- [Politique de mots de passe](_qai_politique_motsdepasses.md)
+### Configuration réseau
 
----
+Paramétrage des interfaces réseau, du Wi-Fi et de la connectivité vers l'infrastructure.
 
-## 4. Journalisation, audit et intégrité
+➡️ [_qai_reseau.md](_qai_reseau.md)
 
-- [Configuration Rsyslog](_qai_rsyslog.md)
-- [Configuration Auditd](_qai_auditd.md)
-- [Configuration AIDE](_qai_aide.md)
-- [Configuration Debsums](_qai_debsum.md)
-- [Configuration Sysstat](_qai_sysstat.md)
+### Synchronisation horaire
+
+Configuration du service NTP utilisé pour maintenir une heure système fiable.
+
+➡️ [_qai_ntp.md](_qai_ntp.md)
 
 ---
 
-## 5. Maintenance et mises à jour
+## Sécurisation du système
 
-- [Mises à jour automatiques avec Unattended-Upgrades](_qai_unattended-upgrades.md)
-- [Durcissement complémentaire du système](_qai_durcissment%20complementaire.md)
+### Serveur SSH
 
----
+Installation, configuration et durcissement du serveur SSH.
 
-## 6. Ordre conseillé d'installation
+➡️ [_qai_sshd.md](_qai_sshd.md)
 
-### Étape 1 : préparation du système
+### Protection Fail2Ban
 
-1. Installer Raspberry Pi OS.
-2. Configurer le nom d'hôte.
-3. Configurer le réseau.
-4. Configurer la synchronisation horaire.
+Mise en place de la détection et du blocage des tentatives d'intrusion.
 
-Fiches associées :
+➡️ [_qai_fail2ban.md](_qai_fail2ban.md)
 
-- [Installation de Raspberry Pi OS](_qai_installation_raspberry_pi_os.md)
-- [Configuration du nom d'hôte QAI](_qai_qai-hostname.service.md)
-- [Configuration réseau](_qai_reseau.md)
-- [Configuration NTP](_qai_ntp.md)
+### Pare-feu UFW
 
-### Étape 2 : installation des composants QAI
+Configuration du filtrage réseau local.
 
-1. Installer Python et les dépendances.
-2. Configurer les agents de supervision.
+➡️ [_qai_ufw.md](_qai_ufw.md)
 
-Fiches associées :
+### Durcissement du noyau Linux
 
-- [Installation et environnement Python](_qai_python.md)
-- [Agent QAI avec Zabbix](_qai_agent_zabbix.md)
-- [Agent GLPI pour QAI](_qai_glpi_agent.md)
+Configuration des paramètres de sécurité du noyau via sysctl.
 
-### Étape 3 : sécurisation du système
-
-1. Sécuriser SSH.
-2. Activer le pare-feu.
-3. Configurer Fail2Ban.
-4. Appliquer le durcissement noyau.
-5. Définir la politique de mots de passe.
-
-Fiches associées :
-
-- [Configuration SSH](_qai_sshd.md)
-- [Configuration UFW](_qai_ufw.md)
-- [Configuration Fail2Ban](_qai_fail2ban.md)
-- [Configuration Sysctl](_qai_sysctl.md)
-- [Politique de mots de passe](_qai_politique_motsdepasses.md)
-
-### Étape 4 : supervision et contrôle d'intégrité
-
-1. Activer la journalisation.
-2. Activer l'audit système.
-3. Mettre en place les contrôles d'intégrité.
-4. Activer les statistiques système.
-
-Fiches associées :
-
-- [Configuration Rsyslog](_qai_rsyslog.md)
-- [Configuration Auditd](_qai_auditd.md)
-- [Configuration AIDE](_qai_aide.md)
-- [Configuration Debsums](_qai_debsum.md)
-- [Configuration Sysstat](_qai_sysstat.md)
-
-### Étape 5 : maintenance et durcissement complémentaire
-
-1. Configurer les mises à jour automatiques.
-2. Appliquer les mesures complémentaires de durcissement.
-3. Vérifier l'état global du système.
-
-Fiches associées :
-
-- [Mises à jour automatiques avec Unattended-Upgrades](_qai_unattended-upgrades.md)
-- [Durcissement complémentaire du système](_qai_durcissment%20complementaire.md)
+➡️ [_qai_sysctl.md](_qai_sysctl.md)
 
 ---
 
-## 7. Vérifications finales
+## Services applicatifs
 
-Après installation, vérifier les services principaux :
+### Configuration MQTT
 
-```bash
-systemctl status ssh
-systemctl status ufw
-systemctl status fail2ban
-systemctl status mariadb
-systemctl status rsyslog
-systemctl status auditd
-systemctl status sysstat
-```
+Installation et paramétrage du client MQTT utilisé par le boîtier.
 
-Vérifier les ports en écoute :
+➡️ [_qai_mosquito.md](_qai_mosquito.md)
 
-```bash
-ss -tulpen
-```
+### Environnement Python
 
-Vérifier l'état du pare-feu :
+Installation des dépendances Python nécessaires au fonctionnement du logiciel QAI.
 
-```bash
-sudo ufw status verbose
-```
+➡️ [_qai_python.md](_qai_python.md)
 
-Lancer un audit système :
+### Service de gestion du nom d'hôte
 
-```bash
-sudo lynis audit system
-```
+Configuration du service systemd permettant la gestion automatique du hostname.
+
+➡️ [_qai_qai-hostname.service.md](_qai_qai-hostname.service.md)
 
 ---
 
-## 8. Fichiers importants
+# Ordre recommandé de déploiement
+
+Pour reconstruire complètement un boîtier QAI, les fiches doivent être appliquées dans l'ordre suivant :
+
+1. [_qai_installation_raspberry_pi_os.md](_qai_installation_raspberry_pi_os.md)
+2. [_qai_reseau.md](_qai_reseau.md)
+3. [_qai_ntp.md](_qai_ntp.md)
+4. [_qai_python.md](_qai_python.md)
+5. [_qai_mosquito.md](_qai_mosquito.md)
+6. [_qai_qai-hostname.service.md](_qai_qai-hostname.service.md)
+7. [_qai_sshd.md](_qai_sshd.md)
+8. [_qai_ufw.md](_qai_ufw.md)
+9. [_qai_fail2ban.md](_qai_fail2ban.md)
+10. [_qai_sysctl.md](_qai_sysctl.md)
+
+---
+
+
+
+# Objectifs de sécurité
+
+Les configurations décrites dans ce dossier permettent :
+
+* le durcissement du système Linux ;
+* la sécurisation des accès distants ;
+* le filtrage des communications réseau ;
+* la limitation des attaques par force brute ;
+* la protection des services applicatifs ;
+* la supervision continue du boîtier ;
+* la fiabilité des communications MQTT ;
+* le maintien d'une heure système cohérente.
+
+---
+
+# Organisation du dossier
 
 ```text
-/etc/hostname
-/etc/hosts
-/etc/network/
-/etc/ssh/sshd_config
-/etc/ssh/sshd_config.d/
-/etc/ufw/
-/etc/fail2ban/
-/etc/sysctl.d/
-/etc/security/pwquality.conf
-/etc/apt/apt.conf.d/
-/etc/mysql/
-/etc/rsyslog.conf
-/etc/rsyslog.d/
-/etc/audit/
-/etc/aide/
-/var/lib/aide/
-/opt/qai/
-/opt/qaimonitor/
+qai/
+├── README.md
+├── _qai_installation_raspberry_pi_os.md
+├── _qai_reseau.md
+├── _qai_ntp.md
+├── _qai_python.md
+├── _qai_mosquito.md
+├── _qai_qai-hostname.service.md
+├── _qai_sshd.md
+├── _qai_ufw.md
+├── _qai_fail2ban.md
+└── _qai_sysctl.md
 ```
 
 ---
 
-## 9. Configuration Doxygen
+# Fiches de référence rapide
 
-Dans le fichier `Doxyfile`, utiliser au minimum :
+| Domaine      | Documentation                                                                |
+| ------------ | ---------------------------------------------------------------------------- |
+| Installation | [_qai_installation_raspberry_pi_os.md](_qai_installation_raspberry_pi_os.md) |
+| Réseau       | [_qai_reseau.md](_qai_reseau.md)                                             |
+| NTP          | [_qai_ntp.md](_qai_ntp.md)                                                   |
+| Python       | [_qai_python.md](_qai_python.md)                                             |
+| MQTT         | [_qai_mosquito.md](_qai_mosquito.md)                                         |
+| Hostname     | [_qai_qai-hostname.service.md](_qai_qai-hostname.service.md)                 |
+| SSH          | [_qai_sshd.md](_qai_sshd.md)                                                 |
+| UFW          | [_qai_ufw.md](_qai_ufw.md)                                                   |
+| Fail2Ban     | [_qai_fail2ban.md](_qai_fail2ban.md)                                         |
+| Sysctl       | [_qai_sysctl.md](_qai_sysctl.md)                                             |
 
-```ini
-MARKDOWN_SUPPORT       = YES
-USE_MDFILE_AS_MAINPAGE = index.md
-INPUT                  = .
-FILE_PATTERNS          = *.md *.py *.sh
-RECURSIVE              = YES
-```
+---
 
-Générer ensuite la documentation :
+# Remarque
 
-```bash
-doxygen Doxyfile
-```
+Les mots de passe, certificats, clés privées, identifiants MQTT et autres informations sensibles ne doivent jamais être intégrés dans la documentation générée par Doxygen.
+
+Les exemples de configuration présents dans les fiches doivent être anonymisés avant diffusion afin de préserver la sécurité de l'infrastructure du projet QAI.

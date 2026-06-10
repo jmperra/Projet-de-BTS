@@ -1,0 +1,737 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Guide d’installation du système de mesure de la qualité de l’air intérieur</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel_01d_0jinstallation_2documentation__installation__complete__systeme__qai.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Guide d’installation du système de mesure de la qualité de l’air intérieur </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md306"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md307"></a>
+Projet BTS CIEL – Option IR</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md308"></a>
+Jean‑Michel Perra – Session 2026</h2>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md310"></a>
+1. Présentation</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md311"></a>
+1.1 Objectif du document</h2>
+<p>Ce document décrit l’installation complète de l’infrastructure du projet E6 « Système de mesure de la qualité de l’air intérieur ».</p>
+<p>Il détaille :</p>
+<ul>
+<li>l’installation de l’hyperviseur Proxmox ;</li>
+<li>la configuration réseau ;</li>
+<li>l’installation des machines virtuelles ;</li>
+<li>l’installation du serveur de monitoring ;</li>
+<li>l’installation du serveur de réplication ;</li>
+<li>l’installation du boîtier Raspberry Pi QAI ;</li>
+<li>l’installation des services MQTT, MariaDB et Node‑RED ;</li>
+<li>la configuration des services systemd ;</li>
+<li>les règles de sécurité et de filtrage réseau.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md313"></a>
+2. Architecture générale</h1>
+<p>Le projet repose sur quatre systèmes principaux :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Système  </th><th class="markdownTableHeadNone">Fonction  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Proxmox VE  </td><td class="markdownTableBodyNone">Hyperviseur et routage réseau  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">vmMonitoring  </td><td class="markdownTableBodyNone">Supervision, MQTT, Node‑RED, MariaDB  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">vmReplication  </td><td class="markdownTableBodyNone">Réplication MariaDB  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Raspberry Pi QAI  </td><td class="markdownTableBodyNone">Mesure CO₂ / TVOC  </td></tr>
+</table>
+<p>L’architecture repose sur plusieurs réseaux segmentés :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Réseau  </th><th class="markdownTableHeadNone">Usage  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">192.168.40.0/24  </td><td class="markdownTableBodyNone">Réseau infrastructure  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">192.168.70.0/24  </td><td class="markdownTableBodyNone">Réseau IoT principal  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">192.168.71.0/24  </td><td class="markdownTableBodyNone">Réseau interne monitoring  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">192.168.72.0/30  </td><td class="markdownTableBodyNone">Réseau administration  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">192.168.73.0/24  </td><td class="markdownTableBodyNone">Réseau public isolé  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md315"></a>
+3. Installation de Proxmox VE</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md316"></a>
+3.1 Préparation du serveur</h2>
+<p>Configuration matérielle utilisée :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Hyperviseur  </td><td class="markdownTableBodyNone">Proxmox VE 9  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Nom  </td><td class="markdownTableBodyNone">opti2.eryann.lan  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OS  </td><td class="markdownTableBodyNone">Debian 13 / Proxmox  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.40.178  </td></tr>
+</table>
+<p>Services principaux détectés :</p>
+<ul>
+<li>pveproxy ;</li>
+<li>pvedaemon ;</li>
+<li>pve-firewall ;</li>
+<li>dnsmasq ;</li>
+<li>hostapd ;</li>
+<li>chrony ;</li>
+<li>nftables.</li>
+</ul>
+<p>fileciteturn0file2</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md318"></a>
+3.2 Installation de Proxmox</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md319"></a>
+Téléchargement de l’ISO</h3>
+<p>Télécharger l’image ISO depuis :</p>
+<div class="fragment"><div class="line">https://www.proxmox.com</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md320"></a>
+Installation</h3>
+<ol type="1">
+<li>Démarrer sur l’ISO ;</li>
+<li>Choisir « Install Proxmox VE » ;</li>
+<li>Configurer le disque ;</li>
+<li>Définir le mot de passe root ;</li>
+<li>Configurer le réseau principal.</li>
+</ol>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md322"></a>
+3.3 Configuration réseau Proxmox</h2>
+<p>Interfaces utilisées :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Interface  </th><th class="markdownTableHeadNone">Fonction  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">vmbr0  </td><td class="markdownTableBodyNone">Réseau infrastructure  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">vmbr1  </td><td class="markdownTableBodyNone">Réseau monitoring  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">wlp2s0  </td><td class="markdownTableBodyNone">Point d’accès IoT  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">wlp2s0_admin  </td><td class="markdownTableBodyNone">Réseau administration  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">wlx40ed00ef7c57  </td><td class="markdownTableBodyNone">Réseau public  </td></tr>
+</table>
+<p>fileciteturn0file2</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md324"></a>
+3.4 Installation des points d’accès Wi‑Fi</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md325"></a>
+Installation des paquets</h3>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt install hostapd dnsmasq</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md327"></a>
+Activation des services</h3>
+<div class="fragment"><div class="line">systemctl enable hostapd-iot.service</div>
+<div class="line">systemctl enable hostapd-clients.service</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md329"></a>
+3.5 Configuration NAT et routage</h2>
+<p>Le routage est réalisé via nftables.</p>
+<p>Exemple de règle NAT :</p>
+<div class="fragment"><div class="line">ip saddr 192.168.70.0/24 oifname &quot;vmbr0&quot; masquerade</div>
+</div><!-- fragment --><p>Réseaux autorisés :</p>
+<ul>
+<li>accès MQTT vers vmMonitoring ;</li>
+<li>accès HTTPS vers le dashboard ;</li>
+<li>accès SSH depuis le réseau administration.</li>
+</ul>
+<p>fileciteturn0file2</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md331"></a>
+4. Installation de la machine virtuelle vmMonitoring</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md332"></a>
+4.1 Présentation</h2>
+<p>Caractéristiques de la VM :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Nom  </td><td class="markdownTableBodyNone">vmmonitoring.eryann.lan  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.71.10  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OS  </td><td class="markdownTableBodyNone">Debian 13  </td></tr>
+</table>
+<p>Services principaux :</p>
+<ul>
+<li>Mosquitto ;</li>
+<li>MariaDB ;</li>
+<li>Node‑RED ;</li>
+<li>Apache2 ;</li>
+<li>Fail2Ban ;</li>
+<li>UFW ;</li>
+<li>Services Python QAI.</li>
+</ul>
+<p>fileciteturn0file0</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md334"></a>
+5. Installation Debian vmMonitoring</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md335"></a>
+5.1 Installation système</h2>
+<p>Installation minimale Debian 13.</p>
+<p>Paquets de base :</p>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt install sudo vim git curl wget htop</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md337"></a>
+5.2 Installation Python</h2>
+<p>Version utilisée :</p>
+<div class="fragment"><div class="line">Python 3.15</div>
+</div><!-- fragment --><p>fileciteturn0file0</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="autotoc_md339"></a>
+Installation des dépendances</h3>
+<div class="fragment"><div class="line">apt install python3 python3-venv python3-pip</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md341"></a>
+5.3 Création de l’environnement virtuel</h2>
+<div class="fragment"><div class="line">python3 -m venv /opt/qaimonitor/venv</div>
+</div><!-- fragment --><p>Activation :</p>
+<div class="fragment"><div class="line">source /opt/qaimonitor/venv/bin/activate</div>
+</div><!-- fragment --><p>Installation des bibliothèques :</p>
+<div class="fragment"><div class="line">pip install paho-mqtt</div>
+<div class="line">pip install mysql-connector-python</div>
+<div class="line">pip install python-dotenv</div>
+</div><!-- fragment --><p>fileciteturn0file0</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md343"></a>
+6. Installation Mosquitto MQTT</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md344"></a>
+6.1 Installation</h2>
+<div class="fragment"><div class="line">apt install mosquitto mosquitto-clients</div>
+</div><!-- fragment --><p>Version utilisée :</p>
+<div class="fragment"><div class="line">Mosquitto 2.0.21</div>
+</div><!-- fragment --><p>fileciteturn0file0</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md346"></a>
+6.2 Configuration TLS</h2>
+<p>Configuration placée dans :</p>
+<div class="fragment"><div class="line">/etc/mosquitto/conf.d/</div>
+</div><!-- fragment --><p>Configuration principale :</p>
+<div class="fragment"><div class="line">/etc/mosquitto/mosquitto.conf</div>
+</div><!-- fragment --><p>fileciteturn0file0</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md348"></a>
+6.3 Configuration ACL</h2>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/mosquitto/acl</div>
+</div><!-- fragment --><p>Exemple :</p>
+<div class="fragment"><div class="line">user boitier_qai</div>
+<div class="line"> </div>
+<div class="line">topic write qai/boitiers/annonce</div>
+<div class="line">topic write qai/boitiers/+/status</div>
+<div class="line">topic write qai/mesures/+</div>
+</div><!-- fragment --><p>fileciteturn0file0</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md350"></a>
+6.4 Activation du service</h2>
+<div class="fragment"><div class="line">systemctl enable mosquitto</div>
+<div class="line">systemctl start mosquitto</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md352"></a>
+6.5 Vérification MQTT</h2>
+<p>Écoute des mesures :</p>
+<div class="fragment"><div class="line">mosquitto_sub \</div>
+<div class="line">-h vmmonitoring.eryann.lan \</div>
+<div class="line">-p 8883 \</div>
+<div class="line">-t &quot;qai/mesures/#&quot;</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md354"></a>
+7. Installation MariaDB</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md355"></a>
+7.1 Installation</h2>
+<div class="fragment"><div class="line">apt install mariadb-server mariadb-client</div>
+</div><!-- fragment --><p>Version utilisée :</p>
+<div class="fragment"><div class="line">MariaDB 11.8.6</div>
+</div><!-- fragment --><p>fileciteturn0file0</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md357"></a>
+7.2 Sécurisation</h2>
+<div class="fragment"><div class="line">mysql_secure_installation</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md359"></a>
+7.3 Création de la base</h2>
+<div class="fragment"><div class="line"><span class="keyword">CREATE</span> DATABASE qai_db;</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md361"></a>
+7.4 Import de la structure</h2>
+<div class="fragment"><div class="line">mariadb -u root -p qai_db &lt; structure_complete_qai_db.sql</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md363"></a>
+8. Installation Node‑RED</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md364"></a>
+8.1 Installation Node.js</h2>
+<div class="fragment"><div class="line">apt install nodejs npm</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md366"></a>
+8.2 Installation Node‑RED</h2>
+<div class="fragment"><div class="line">npm install -g --unsafe-perm node-red</div>
+</div><!-- fragment --><p>Version utilisée :</p>
+<div class="fragment"><div class="line">Node‑RED v4.1.10</div>
+<div class="line">Node.js v20.20.2</div>
+</div><!-- fragment --><p>fileciteturn0file0</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md368"></a>
+8.3 Instances Node‑RED</h2>
+<p>Deux instances sont utilisées :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Instance  </th><th class="markdownTableHeadNone">Port  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Node‑RED privé  </td><td class="markdownTableBodyNone">1880  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Node‑RED public  </td><td class="markdownTableBodyNone">1881  </td></tr>
+</table>
+<p>fileciteturn0file0</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md370"></a>
+8.4 Services systemd</h2>
+<p>Services utilisés :</p>
+<div class="fragment"><div class="line">nodered.service</div>
+<div class="line">nodered-public.service</div>
+</div><!-- fragment --><p>Activation :</p>
+<div class="fragment"><div class="line">systemctl enable nodered</div>
+<div class="line">systemctl enable nodered-public</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md372"></a>
+9. Installation Apache2</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md373"></a>
+9.1 Installation</h2>
+<div class="fragment"><div class="line">apt install apache2</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md375"></a>
+9.2 Activation HTTPS</h2>
+<div class="fragment"><div class="line">a2enmod ssl</div>
+<div class="line">systemctl restart apache2</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md377"></a>
+9.3 Ports utilisés</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Port  </th><th class="markdownTableHeadNone">Usage  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">80  </td><td class="markdownTableBodyNone">HTTP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">443  </td><td class="markdownTableBodyNone">HTTPS  </td></tr>
+</table>
+<p>fileciteturn0file0</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md379"></a>
+10. Installation des services Python QAI</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md380"></a>
+10.1 Services utilisés</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Service  </th><th class="markdownTableHeadNone">Fonction  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">qaimonitor-annonces.service  </td><td class="markdownTableBodyNone">Réception des annonces  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">qaimonitor-mesures.service  </td><td class="markdownTableBodyNone">Réception des mesures  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">qaimonitor-status.service  </td><td class="markdownTableBodyNone">Réception des statuts  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">qaimonitor-surveillance-mesures.service  </td><td class="markdownTableBodyNone">Surveillance automatique  </td></tr>
+</table>
+<p>fileciteturn0file0</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md382"></a>
+10.2 Exemple de service systemd</h2>
+<div class="fragment"><div class="line">[Unit]</div>
+<div class="line">Description=Service reception mesures QAI</div>
+<div class="line">After=network-online.target mariadb.service mosquitto.service</div>
+<div class="line"> </div>
+<div class="line">[Service]</div>
+<div class="line">Type=simple</div>
+<div class="line">User=adminmonitor</div>
+<div class="line">WorkingDirectory=/opt/qaimonitor/scripts</div>
+<div class="line">ExecStart=/opt/qaimonitor/venv/bin/python -u /opt/qaimonitor/scripts/reception_mesures.py</div>
+<div class="line">Restart=always</div>
+<div class="line">RestartSec=10</div>
+<div class="line"> </div>
+<div class="line">[Install]</div>
+<div class="line">WantedBy=multi-user.target</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md384"></a>
+10.3 Activation</h2>
+<div class="fragment"><div class="line">systemctl daemon-reload</div>
+<div class="line">systemctl enable qaimonitor-mesures.service</div>
+<div class="line">systemctl start qaimonitor-mesures.service</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md386"></a>
+11. Installation du serveur de réplication</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md387"></a>
+11.1 Présentation</h2>
+<p>Caractéristiques :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Nom  </td><td class="markdownTableBodyNone">vmreplication.eryann.lan  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.40.179  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OS  </td><td class="markdownTableBodyNone">Debian 13  </td></tr>
+</table>
+<p>fileciteturn0file1</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md389"></a>
+11.2 Installation MariaDB</h2>
+<div class="fragment"><div class="line">apt install mariadb-server</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md391"></a>
+11.3 Configuration réplication</h2>
+<p>Le serveur est utilisé pour :</p>
+<ul>
+<li>la réplication de sécurité ;</li>
+<li>les sauvegardes ;</li>
+<li>la continuité de service.</li>
+</ul>
+<p>Le tunnel SSH inverse est utilisé depuis vmMonitoring.</p>
+<p>Service détecté :</p>
+<div class="fragment"><div class="line">mariadb-replication-tunnel.service</div>
+</div><!-- fragment --><p>fileciteturn0file0</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md393"></a>
+12. Installation du Raspberry Pi QAI</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md394"></a>
+12.1 Présentation</h2>
+<p>Caractéristiques :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Nom  </td><td class="markdownTableBodyNone">qai.eryann.lan  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OS  </td><td class="markdownTableBodyNone">Debian 13 Raspberry Pi  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Adresse IP  </td><td class="markdownTableBodyNone">192.168.70.13  </td></tr>
+</table>
+<p>fileciteturn0file3</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md396"></a>
+12.2 Installation système</h2>
+<p>Écriture de l’image Debian sur carte microSD.</p>
+<p>Activation SSH avant premier démarrage.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md398"></a>
+12.3 Installation des paquets</h2>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt install git python3 python3-venv python3-pip</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md400"></a>
+12.4 Installation des dépendances Python</h2>
+<p>Création de l’environnement virtuel :</p>
+<div class="fragment"><div class="line">python3 -m venv /opt/qai/venv315</div>
+</div><!-- fragment --><p>Activation :</p>
+<div class="fragment"><div class="line">source /opt/qai/venv315/bin/activate</div>
+</div><!-- fragment --><p>Installation :</p>
+<div class="fragment"><div class="line">pip install adafruit-circuitpython-sgp30</div>
+<div class="line">pip install paho-mqtt</div>
+<div class="line">pip install gpiozero</div>
+<div class="line">pip install RPi.GPIO</div>
+<div class="line">pip install python-dotenv</div>
+</div><!-- fragment --><p>Bibliothèques détectées :</p>
+<ul>
+<li>Adafruit-Blinka ;</li>
+<li>adafruit-circuitpython-sgp30 ;</li>
+<li>paho-mqtt ;</li>
+<li>gpiozero ;</li>
+<li>RPi.GPIO.</li>
+</ul>
+<p>fileciteturn0file3</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md402"></a>
+13. Installation matérielle Raspberry Pi</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md403"></a>
+13.1 Raccordement du capteur SGP30</h2>
+<p>Bus utilisé :</p>
+<div class="fragment"><div class="line">I2C</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md405"></a>
+13.2 Activation I2C</h2>
+<div class="fragment"><div class="line">raspi-config</div>
+</div><!-- fragment --><p>Activer :</p>
+<div class="fragment"><div class="line">Interface Options → I2C</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md407"></a>
+13.3 Vérification du capteur</h2>
+<div class="fragment"><div class="line">i2cdetect -y 1</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md409"></a>
+14. Installation du service QAI</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md410"></a>
+14.1 Service systemd</h2>
+<p>Service détecté :</p>
+<div class="fragment"><div class="line">qai.service</div>
+</div><!-- fragment --><p>Description :</p>
+<div class="fragment"><div class="line">Service boîtier QAI - mesures capteur et MQTT</div>
+</div><!-- fragment --><p>fileciteturn0file3</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md412"></a>
+14.2 Exemple de configuration</h2>
+<div class="fragment"><div class="line">[Unit]</div>
+<div class="line">Description=Service boîtier QAI - mesures capteur et MQTT</div>
+<div class="line">After=network-online.target</div>
+<div class="line"> </div>
+<div class="line">[Service]</div>
+<div class="line">Type=simple</div>
+<div class="line">User=pi</div>
+<div class="line">WorkingDirectory=/opt/qai/scripts</div>
+<div class="line">ExecStart=/opt/qai/venv315/bin/python /opt/qai/scripts/main.py</div>
+<div class="line">Restart=always</div>
+<div class="line"> </div>
+<div class="line">[Install]</div>
+<div class="line">WantedBy=multi-user.target</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md414"></a>
+14.3 Activation</h2>
+<div class="fragment"><div class="line">systemctl daemon-reload</div>
+<div class="line">systemctl enable qai.service</div>
+<div class="line">systemctl start qai.service</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md416"></a>
+15. Configuration réseau Raspberry Pi</h1>
+<p>Connexion Wi‑Fi utilisée :</p>
+<div class="fragment"><div class="line">192.168.70.0/24</div>
+</div><!-- fragment --><p>Passerelle :</p>
+<div class="fragment"><div class="line">192.168.70.1</div>
+</div><!-- fragment --><p>fileciteturn0file3</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md418"></a>
+16. Sécurisation des systèmes</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md419"></a>
+16.1 Pare‑feu UFW</h2>
+<p>Politique utilisée :</p>
+<div class="fragment"><div class="line">Default: deny incoming</div>
+</div><!-- fragment --><p>fileciteturn0file0turn0file1turn0file3</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md421"></a>
+16.2 Fail2Ban</h2>
+<p>Jails utilisées :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Jail  </th><th class="markdownTableHeadNone">Fonction  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">sshd  </td><td class="markdownTableBodyNone">Protection SSH  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">mosquitto  </td><td class="markdownTableBodyNone">Protection MQTT  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">mysqld-auth  </td><td class="markdownTableBodyNone">Protection MariaDB  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">nodered  </td><td class="markdownTableBodyNone">Protection Node‑RED  </td></tr>
+</table>
+<p>fileciteturn0file0turn0file1</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md423"></a>
+16.3 MQTT TLS</h2>
+<p>Les communications MQTT utilisent TLS.</p>
+<p>Port utilisé :</p>
+<div class="fragment"><div class="line">8883/tcp</div>
+</div><!-- fragment --><p>fileciteturn0file0</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md425"></a>
+16.4 Séparation réseau</h2>
+<p>Le projet applique une segmentation réseau :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Réseau  </th><th class="markdownTableHeadNone">Isolation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IoT  </td><td class="markdownTableBodyNone">Isolé du réseau public  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Accès restreint  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Administration  </td><td class="markdownTableBodyNone">Accès SSH et Proxmox  </td></tr>
+</table>
+<p>fileciteturn0file2</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md427"></a>
+17. Vérifications finales</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md428"></a>
+17.1 Vérification des services</h2>
+<div class="fragment"><div class="line">systemctl --type=service --state=running</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md430"></a>
+17.2 Vérification MQTT</h2>
+<div class="fragment"><div class="line">mosquitto_sub -h vmmonitoring.eryann.lan -p 8883 -t &quot;qai/#&quot;</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md432"></a>
+17.3 Vérification Node‑RED</h2>
+<p>Accès navigateur :</p>
+<div class="fragment"><div class="line">https://vmmonitoring.eryann.lan</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md434"></a>
+17.4 Vérification MariaDB</h2>
+<div class="fragment"><div class="line">mariadb -u root -p</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md436"></a>
+18. Sauvegarde et maintenance</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md437"></a>
+18.1 Sauvegardes Proxmox</h2>
+<p>Les sauvegardes automatiques sont réalisées via Proxmox VE.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md439"></a>
+18.2 Journaux systemd</h2>
+<p>Consultation des logs :</p>
+<div class="fragment"><div class="line">journalctl -u qai.service -f</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md441"></a>
+18.3 Mises à jour système</h2>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt upgrade</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md443"></a>
+19. Conclusion</h1>
+<p>L’architecture mise en place permet :</p>
+<ul>
+<li>une supervision centralisée ;</li>
+<li>une séparation des réseaux ;</li>
+<li>une communication sécurisée MQTT ;</li>
+<li>une supervision temps réel ;</li>
+<li>la gestion multi‑boîtiers ;</li>
+<li>une maintenance simplifiée via systemd ;</li>
+<li>une sécurisation des échanges et des accès.</li>
+</ul>
+<p>Le système est conçu pour être modulaire, extensible et maintenable dans le cadre du projet BTS CIEL. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

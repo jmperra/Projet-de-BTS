@@ -1,0 +1,369 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: T06 — Validation des mesures CO2 / TVOC</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__tests_2backend_01vm_monitoring_2_t06___validation___mesures___c_o2___t_v_o_c.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">T06 — Validation des mesures CO2 / TVOC </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md3165"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3166"></a>
+1. Objectif</h1>
+<p>Vérifier que le service <span class="tt">qaimonitor-mesures.service</span> n’insère dans MariaDB que des mesures MQTT valides.</p>
+<p>Les contrôles portent sur :</p>
+<ul>
+<li>les bornes CO2 ;</li>
+<li>les bornes TVOC ;</li>
+<li>les champs obligatoires ;</li>
+<li>le format JSON ;</li>
+<li>la taille du payload ;</li>
+<li>la cohérence générale du message MQTT.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3168"></a>
+2. Prérequis</h1>
+<p>Services actifs :</p>
+<div class="fragment"><div class="line">systemctl status mosquitto</div>
+<div class="line">systemctl status mariadb</div>
+<div class="line">systemctl status qaimonitor-mesures.service</div>
+</div><!-- fragment --><p>Chargement des variables MQTT :</p>
+<div class="fragment"><div class="line">set -a</div>
+<div class="line">source /opt/qaimonitor/scripts/config/.env</div>
+<div class="line">set +a</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3170"></a>
+3. Point de référence avant tests</h1>
+<p>Relever le dernier identifiant de mesure avant les injections :</p>
+<div class="fragment"><div class="line"><span class="keyword">SELECT</span></div>
+<div class="line">    MAX(id_mesure) <span class="keyword">AS</span> dernier_id_avant_test</div>
+<div class="line"><span class="keyword">FROM</span> mesure;</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3172"></a>
+4. Tests</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3173"></a>
+4.1 Mesure valide</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3174"></a>
+Action</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T18:00:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:650,&quot;tvoc&quot;:220}&#39;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3176"></a>
+Résultat attendu</h2>
+<p>Enregistrement ajouté</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3177"></a>
+Réalisation</h2>
+<p>MariaDB [qai_db]&gt; SELECT MAX(id_mesure) AS dernier_id_avant_test FROM mesure; +--------------------&mdash;+ | dernier_id_avant_test | +--------------------&mdash;+ | 4317 | +--------------------&mdash;+ 1 row in set (0,000 sec)</p>
+<p>root@qai:/opt/qai# mosquitto_pub -h "$MQTT_BROKER" -p "$MQTT_PORT" -u "$MQTT_USER" -P "$MQTT_PASSWORD" &ndash;cafile "$MQTT_CERT" -t "qai/mesures/D8-3A-DD-DD-16-44" -m '{"timestamp":"2026-05-15T18:00:00+00:00","mac":"D8:3A:DD:DD:16:44","mac_topic":"D8-3A-DD-DD-16-44","campagne_id":7,"co2":650,"tvoc":220}'</p>
+<p>MariaDB [qai_db]&gt; SELECT MAX(id_mesure) AS dernier_id_avant_test FROM mesure; +--------------------&mdash;+ | dernier_id_avant_test | +--------------------&mdash;+ | 4318 | +--------------------&mdash;+ 1 row in set (0,000 sec)</p>
+<p>Enregistrement ajouté</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3182"></a>
+Conclusion</h2>
+<p>Etape 4.1 OK</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3184"></a>
+4.2 CO2 trop bas</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3185"></a>
+Action</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T18:01:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:-10,&quot;tvoc&quot;:220}&#39;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3186"></a>
+Résultat attendu</h2>
+<p>Message rejeté, aucune insertion.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3188"></a>
+Réalisation</h2>
+<p>root@qai:/opt/qai# mosquitto_pub -h "$MQTT_BROKER" -p "$MQTT_PORT" -u "$MQTT_USER" -P "$MQTT_PASSWORD" &ndash;cafile "$MQTT_CERT" -t "qai/mesures/D8-3A-DD-DD-16-44" -m '{"timestamp":"2026-05-15T18:01:00+00:00","mac":"D8:3A:DD:DD:16:44","mac_topic":"D8-3A-DD-DD-16-44","campagne_id":7,"co2":-10,"tvoc":220}'</p>
+<p>MariaDB [qai_db]&gt; SELECT MAX(id_mesure) AS dernier_id_avant_test FROM mesure; +--------------------&mdash;+ | dernier_id_avant_test | +--------------------&mdash;+ | 4318 | +--------------------&mdash;+ 1 row in set (0,000 sec)</p>
+<p>pas d'enregistrement ajouté</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3189"></a>
+Conclusion</h2>
+<p>Etape 4.2 validé</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3190"></a>
+4.3 CO2 trop haut</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3191"></a>
+Action</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T18:02:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:999999,&quot;tvoc&quot;:220}&#39;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3192"></a>
+Résultat attendu</h2>
+<p>Message rejeté, aucune insertion.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3194"></a>
+Réalisation</h2>
+<p>root@qai:/opt/qai# mosquitto_pub \ -h "$MQTT_BROKER" \ -p "$MQTT_PORT" \ -u "$MQTT_USER" \ -P "$MQTT_PASSWORD" \ &ndash;cafile "$MQTT_CERT" \ -t "qai/mesures/D8-3A-DD-DD-16-44" \ -m '{"timestamp":"2026-05-15T18:02:00+00:00","mac":"D8:3A:DD:DD:16:44","mac_topic":"D8-3A-DD-DD-16-44","campagne_id":7,"co2":999999,"tvoc":220}' root@qai:/opt/qai#</p>
+<p>MariaDB [qai_db]&gt; SELECT MAX(id_mesure) AS dernier_id_avant_test FROM mesure; +--------------------&mdash;+ | dernier_id_avant_test | +--------------------&mdash;+ | 4318 | +--------------------&mdash;+ 1 row in set (0,000 sec)</p>
+<p>pas d'enregistrement ajouté</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3195"></a>
+Conclusion</h2>
+<p>Etape 4.3 validé</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3196"></a>
+4.4 TVOC invalide</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3197"></a>
+Action</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T18:03:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;mac_topic&quot;:&quot;D8-3A-DD-DD-16-44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:650,&quot;tvoc&quot;:-500}&#39;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3198"></a>
+Résultat attendu</h2>
+<p>Message rejeté, aucune insertion.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3200"></a>
+Réalisation</h2>
+<p>root@qai:/opt/qai# mosquitto_pub \ -h "$MQTT_BROKER" \ -p "$MQTT_PORT" \ -u "$MQTT_USER" \ -P "$MQTT_PASSWORD" \ &ndash;cafile "$MQTT_CERT" \ -t "qai/mesures/D8-3A-DD-DD-16-44" \ -m '{"timestamp":"2026-05-15T18:03:00+00:00","mac":"D8:3A:DD:DD:16:44","mac_topic":"D8-3A-DD-DD-16-44","campagne_id":7,"co2":650,"tvoc":-500}' root@qai:/opt/qai#</p>
+<p>MariaDB [qai_db]&gt; SELECT MAX(id_mesure) AS dernier_id_avant_test FROM mesure; +--------------------&mdash;+ | dernier_id_avant_test | +--------------------&mdash;+ | 4318 | +--------------------&mdash;+ 1 row in set (0,000 sec)</p>
+<p>pas d'enregistrement ajouté</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3201"></a>
+Conclusion</h2>
+<p>Etape 4.4 validé</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3202"></a>
+4.5 Champ manquant</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3203"></a>
+Action</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T18:04:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,&quot;campagne_id&quot;:7,&quot;co2&quot;:650}&#39;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3204"></a>
+Résultat attendu</h2>
+<p>Message rejeté.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3206"></a>
+Réalisation</h2>
+<p>root@qai:/opt/qai# mosquitto_pub \ -h "$MQTT_BROKER" \ -p "$MQTT_PORT" \ -u "$MQTT_USER" \ -P "$MQTT_PASSWORD" \ &ndash;cafile "$MQTT_CERT" \ -t "qai/mesures/D8-3A-DD-DD-16-44" \ -m '{"timestamp":"2026-05-15T18:04:00+00:00","mac":"D8:3A:DD:DD:16:44","campagne_id":7,"co2":650}' root@qai:/opt/qai#</p>
+<p>MariaDB [qai_db]&gt; SELECT MAX(id_mesure) AS dernier_id_avant_test FROM mesure; +--------------------&mdash;+ | dernier_id_avant_test | +--------------------&mdash;+ | 4318 | +--------------------&mdash;+ 1 row in set (0,000 sec)</p>
+<p>pas d'enregistrement ajouté</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3207"></a>
+Conclusion</h2>
+<p>Etape 4.5 validé</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3208"></a>
+4.6 JSON invalide</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3209"></a>
+Action</h2>
+<div class="fragment"><div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-m &#39;{&quot;timestamp&quot;:&quot;2026-05-15T18:05:00+00:00&quot;,&quot;mac&quot;:&quot;D8:3A:DD:DD:16:44&quot;,INVALID_JSON}&#39;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3210"></a>
+Résultat attendu</h2>
+<p>Message ignoré.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3212"></a>
+Réalisation</h2>
+<p>root@qai:/opt/qai# mosquitto_pub \ -h "$MQTT_BROKER" \ -p "$MQTT_PORT" \ -u "$MQTT_USER" \ -P "$MQTT_PASSWORD" \ &ndash;cafile "$MQTT_CERT" \ -t "qai/mesures/D8-3A-DD-DD-16-44" \ -m '{"timestamp":"2026-05-15T18:05:00+00:00","mac":"D8:3A:DD:DD:16:44",INVALID_JSON}'</p>
+<p>MariaDB [qai_db]&gt; SELECT MAX(id_mesure) AS dernier_id_avant_test FROM mesure; +--------------------&mdash;+ | dernier_id_avant_test | +--------------------&mdash;+ | 4318 | +--------------------&mdash;+ 1 row in set (0,000 sec)</p>
+<p>pas d'enregistrement ajouté</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3213"></a>
+Conclusion</h2>
+<p>Etape 4.6 validé</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3214"></a>
+4.7 Payload trop gros</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3215"></a>
+Action</h2>
+<div class="fragment"><div class="line">python3 -c &#39;print(&quot;{\&quot;data\&quot;:\&quot;&quot; + &quot;A&quot;*20000 + &quot;\&quot;}&quot;)&#39; &gt; payload.txt</div>
+<div class="line"> </div>
+<div class="line">mosquitto_pub \</div>
+<div class="line">-h &quot;$MQTT_BROKER&quot; \</div>
+<div class="line">-p &quot;$MQTT_PORT&quot; \</div>
+<div class="line">-u &quot;$MQTT_USER&quot; \</div>
+<div class="line">-P &quot;$MQTT_PASSWORD&quot; \</div>
+<div class="line">--cafile &quot;$MQTT_CERT&quot; \</div>
+<div class="line">-t &quot;qai/mesures/D8-3A-DD-DD-16-44&quot; \</div>
+<div class="line">-f payload.txt</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3216"></a>
+Résultat attendu</h2>
+<p>Payload rejeté ou ignoré.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3218"></a>
+Réalisation</h2>
+<p>root@qai:/opt/qai# python3 -c 'print("{\"data\":\"" + "A"*20000 + "\"}")' &gt; payload.txt</p>
+<p>mosquitto_pub \ -h "$MQTT_BROKER" \ -p "$MQTT_PORT" \ -u "$MQTT_USER" \ -P "$MQTT_PASSWORD" \ &ndash;cafile "$MQTT_CERT" \ -t "qai/mesures/D8-3A-DD-DD-16-44" \ -f payload.txt root@qai:/opt/qai#</p>
+<p>MariaDB [qai_db]&gt; SELECT MAX(id_mesure) AS dernier_id_avant_test FROM mesure; +--------------------&mdash;+ | dernier_id_avant_test | +--------------------&mdash;+ | 4318 | +--------------------&mdash;+ 1 row in set (0,000 sec)</p>
+<p>pas d'enregistrement ajouté</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3219"></a>
+Conclusion</h2>
+<p>Etape 4.7 validé</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3220"></a>
+6. Critères de réussite</h1>
+<p>Le test est validé si :</p>
+<ul>
+<li>seule la mesure valide est insérée ;</li>
+<li>les payloads invalides sont rejetés ;</li>
+<li>aucun crash n’apparaît dans les logs ;</li>
+<li>le service MQTT reste actif ;</li>
+<li>MariaDB ne contient aucune valeur aberrante injectée.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3222"></a>
+7. Résultat global</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément  </th><th class="markdownTableHeadNone">Valeur  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Test réalisé par  </td><td class="markdownTableBodyNone">JMP  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Date  </td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Résultat global  </td><td class="markdownTableBodyNone">OK  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Observations  </td><td class="markdownTableBodyNone"></td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

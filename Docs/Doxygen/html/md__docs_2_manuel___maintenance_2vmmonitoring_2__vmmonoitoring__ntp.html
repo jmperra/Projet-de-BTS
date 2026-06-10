@@ -1,0 +1,416 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche – Installation et configuration du serveur NTP Chrony sur vmmonitoring</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmmonitoring_2__vmmonoitoring__ntp.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche – Installation et configuration du serveur NTP Chrony sur vmmonitoring </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md2661"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2677"></a>
+1. Objectif</h1>
+<p>Le serveur <b>vmmonitoring</b> assure la synchronisation horaire de l'infrastructure du projet QAI.</p>
+<p>La cohérence temporelle est indispensable pour :</p>
+<ul>
+<li>l'horodatage des mesures de qualité de l'air ;</li>
+<li>les journaux système ;</li>
+<li>les journaux de sécurité ;</li>
+<li>la supervision Zabbix ;</li>
+<li>les communications MQTT ;</li>
+<li>la réplication MariaDB.</li>
+</ul>
+<p>Le serveur vmmonitoring agit à la fois comme :</p>
+<ul>
+<li>client NTP synchronisé sur Internet ;</li>
+<li>serveur NTP interne pour les équipements du projet.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2679"></a>
+2. Présentation de Chrony</h1>
+<p>Chrony est une implémentation moderne du protocole NTP (<em>Network Time Protocol</em>).</p>
+<p>Service utilisé :</p>
+<div class="fragment"><div class="line">chrony.service</div>
+</div><!-- fragment --><p>Processus principal :</p>
+<div class="fragment"><div class="line">chronyd</div>
+</div><!-- fragment --><p>Version observée :</p>
+<div class="fragment"><div class="line">4.6.1</div>
+</div><!-- fragment --><p>Chrony a été retenu pour :</p>
+<ul>
+<li>sa précision ;</li>
+<li>sa rapidité de synchronisation ;</li>
+<li>sa faible consommation de ressources ;</li>
+<li>son bon fonctionnement dans les environnements virtualisés.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2681"></a>
+3. Installation</h1>
+<p>Mise à jour du système :</p>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt upgrade -y</div>
+</div><!-- fragment --><p>Installation :</p>
+<div class="fragment"><div class="line">apt install chrony -y</div>
+</div><!-- fragment --><p>Activation au démarrage :</p>
+<div class="fragment"><div class="line">systemctl enable chrony</div>
+</div><!-- fragment --><p>Démarrage du service :</p>
+<div class="fragment"><div class="line">systemctl start chrony</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2683"></a>
+4. Configuration du serveur</h1>
+<p>Fichier principal :</p>
+<div class="fragment"><div class="line">/etc/chrony/chrony.conf</div>
+</div><!-- fragment --><p>Configuration observée :</p>
+<div class="fragment"><div class="line"># Sources NTP externes</div>
+<div class="line">pool pool.ntp.org iburst</div>
+<div class="line"> </div>
+<div class="line"># Autoriser le réseau local des boîtiers</div>
+<div class="line">allow 192.168.70.0/24</div>
+<div class="line"> </div>
+<div class="line"># Servir l&#39;heure même sans Internet</div>
+<div class="line">local stratum 10</div>
+<div class="line"> </div>
+<div class="line"># Source Debian</div>
+<div class="line">pool 2.debian.pool.ntp.org iburst</div>
+<div class="line"> </div>
+<div class="line">sourcedir /run/chrony-dhcp</div>
+<div class="line">sourcedir /etc/chrony/sources.d</div>
+<div class="line"> </div>
+<div class="line">keyfile /etc/chrony/chrony.keys</div>
+<div class="line"> </div>
+<div class="line">driftfile /var/lib/chrony/chrony.drift</div>
+<div class="line"> </div>
+<div class="line">ntsdumpdir /var/lib/chrony</div>
+<div class="line"> </div>
+<div class="line">logdir /var/log/chrony</div>
+<div class="line"> </div>
+<div class="line">maxupdateskew 100.0</div>
+<div class="line"> </div>
+<div class="line">rtcsync</div>
+<div class="line"> </div>
+<div class="line">makestep 1 3</div>
+<div class="line"> </div>
+<div class="line">leapseclist /usr/share/zoneinfo/leap-seconds.list</div>
+<div class="line"> </div>
+<div class="line">confdir /etc/chrony/conf.d</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2685"></a>
+5. Explication des paramètres</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2686"></a>
+Sources de temps</h2>
+<div class="fragment"><div class="line">pool pool.ntp.org iburst</div>
+<div class="line">pool 2.debian.pool.ntp.org iburst</div>
+</div><!-- fragment --><p>Ces pools fournissent plusieurs serveurs NTP publics assurant la synchronisation du serveur.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2688"></a>
+Réseau autorisé</h2>
+<div class="fragment"><div class="line">allow 192.168.70.0/24</div>
+</div><!-- fragment --><p>Autorise les boîtiers QAI du réseau :</p>
+<div class="fragment"><div class="line">192.168.70.0/24</div>
+</div><!-- fragment --><p>à interroger le serveur NTP.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2690"></a>
+Fonctionnement hors ligne</h2>
+<div class="fragment"><div class="line">local stratum 10</div>
+</div><!-- fragment --><p>Le serveur continue à fournir l'heure aux clients même en cas de perte temporaire d'accès Internet.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2692"></a>
+Compensation de dérive</h2>
+<div class="fragment"><div class="line">driftfile /var/lib/chrony/chrony.drift</div>
+</div><!-- fragment --><p>Chrony mémorise la dérive de l'horloge système afin d'améliorer la précision.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2694"></a>
+Synchronisation RTC</h2>
+<div class="fragment"><div class="line">rtcsync</div>
+</div><!-- fragment --><p>Synchronise périodiquement l'horloge matérielle avec l'horloge système.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2696"></a>
+Correction rapide au démarrage</h2>
+<div class="fragment"><div class="line">makestep 1 3</div>
+</div><!-- fragment --><p>Permet de corriger immédiatement un décalage important lors du démarrage.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2698"></a>
+6. État du service</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">systemctl status chrony</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">chrony.service - chrony, an NTP client/server</div>
+<div class="line">Loaded: loaded</div>
+<div class="line">Active: active (running)</div>
+<div class="line">Enabled: yes</div>
+<div class="line">Main PID: 872 (chronyd)</div>
+<div class="line">Version: 4.6.1</div>
+</div><!-- fragment --><p>Le service est actif et démarré automatiquement au lancement du système.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2700"></a>
+7. Sources NTP utilisées</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">chronyc sources</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">pool.ntp.org</div>
+<div class="line">2.debian.pool.ntp.org</div>
+<div class="line">time.cloudflare.com</div>
+<div class="line">meshflow.net</div>
+<div class="line">neel.ch</div>
+</div><!-- fragment --><p>Source actuellement sélectionnée :</p>
+<div class="fragment"><div class="line">^* neel.ch</div>
+</div><!-- fragment --><p>Le symbole :</p>
+<div class="fragment"><div class="line">*</div>
+</div><!-- fragment --><p>indique la source actuellement utilisée pour la synchronisation.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2702"></a>
+8. État de la synchronisation</h1>
+<p>Commande :</p>
+<div class="fragment"><div class="line">chronyc tracking</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Reference ID    : 4F8FFA21 (neel.ch)</div>
+<div class="line">Stratum         : 2</div>
+<div class="line">System time     : 0.000325614 seconds fast of NTP time</div>
+<div class="line">Last offset     : +0.000076187 seconds</div>
+<div class="line">RMS offset      : 0.000283534 seconds</div>
+<div class="line">Frequency       : 2.673 ppm slow</div>
+<div class="line">Residual freq   : +0.003 ppm</div>
+<div class="line">Skew            : 0.027 ppm</div>
+<div class="line">Root delay      : 0.026418392 seconds</div>
+<div class="line">Root dispersion : 0.001093297 seconds</div>
+<div class="line">Update interval : 1043.3 seconds</div>
+<div class="line">Leap status     : Normal</div>
+</div><!-- fragment --><p>Cette sortie montre que l'horloge du serveur est synchronisée avec une précision de l'ordre de quelques microsecondes.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2704"></a>
+9. Fonctionnement comme serveur NTP</h1>
+<p>Chrony écoute sur le port :</p>
+<div class="fragment"><div class="line">123/udp</div>
+</div><!-- fragment --><p>Commande :</p>
+<div class="fragment"><div class="line">ss -lun | grep 123</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">UNCONN 0 0 0.0.0.0:123 0.0.0.0:*</div>
+</div><!-- fragment --><p>Le service écoute sur toutes les interfaces IPv4 du serveur.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2706"></a>
+10. Configuration du pare-feu</h1>
+<p>Règles observées :</p>
+<div class="fragment"><div class="line">ufw status | grep 123</div>
+</div><!-- fragment --><p>Résultat :</p>
+<div class="fragment"><div class="line">123/udp ALLOW 192.168.70.0/24</div>
+<div class="line">123/udp ALLOW 192.168.72.0/30</div>
+</div><!-- fragment --><p>Les requêtes NTP sont autorisées depuis :</p>
+<ul>
+<li>le réseau des boîtiers QAI ;</li>
+<li>le réseau d'administration.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2708"></a>
+11. Architecture de synchronisation</h1>
+<p>Le serveur joue deux rôles.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2709"></a>
+Client NTP</h2>
+<div class="fragment"><div class="line">vmmonitoring</div>
+<div class="line">    │</div>
+<div class="line">    ├── pool.ntp.org</div>
+<div class="line">    ├── 2.debian.pool.ntp.org</div>
+<div class="line">    ├── time.cloudflare.com</div>
+<div class="line">    └── autres serveurs du pool</div>
+</div><!-- fragment --><p>Le serveur récupère l'heure de référence sur Internet.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2711"></a>
+Serveur NTP interne</h2>
+<div class="fragment"><div class="line">vmmonitoring</div>
+<div class="line">      │</div>
+<div class="line">      ├── Boîtiers QAI</div>
+<div class="line">      ├── vmreplication</div>
+<div class="line">      ├── vmhome</div>
+<div class="line">      └── Réseau administration</div>
+</div><!-- fragment --><p>Le serveur redistribue ensuite cette heure à l'infrastructure interne.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2713"></a>
+12. Journaux</h1>
+<p>Afficher les événements Chrony :</p>
+<div class="fragment"><div class="line">journalctl -u chrony</div>
+</div><!-- fragment --><p>Afficher les derniers événements :</p>
+<div class="fragment"><div class="line">journalctl -u chrony -n 50</div>
+</div><!-- fragment --><p>Exemples observés :</p>
+<div class="fragment"><div class="line">Selected source 162.159.200.1 (pool.ntp.org)</div>
+<div class="line">Selected source 79.143.250.33 (2.debian.pool.ntp.org)</div>
+<div class="line">Selected source neel.ch</div>
+<div class="line">System clock TAI offset set to 37 seconds</div>
+</div><!-- fragment --><p>Ces événements permettent de suivre les changements de source de temps.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2715"></a>
+13. Procédure de contrôle</h1>
+<p>Vérifier le service :</p>
+<div class="fragment"><div class="line">systemctl status chrony</div>
+</div><!-- fragment --><p>Vérifier les sources :</p>
+<div class="fragment"><div class="line">chronyc sources</div>
+</div><!-- fragment --><p>Vérifier la synchronisation :</p>
+<div class="fragment"><div class="line">chronyc tracking</div>
+</div><!-- fragment --><p>Vérifier l'écoute réseau :</p>
+<div class="fragment"><div class="line">ss -lun | grep 123</div>
+</div><!-- fragment --><p>Vérifier les règles UFW :</p>
+<div class="fragment"><div class="line">ufw status | grep 123</div>
+</div><!-- fragment --><p>Consulter les journaux :</p>
+<div class="fragment"><div class="line">journalctl -u chrony -n 50</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2717"></a>
+14. Fichiers importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/chrony/chrony.conf</span>  </td><td class="markdownTableBodyNone">Configuration principale  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/chrony/chrony.keys</span>  </td><td class="markdownTableBodyNone">Clés d'authentification  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/var/lib/chrony/chrony.drift</span>  </td><td class="markdownTableBodyNone">Compensation de dérive  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/var/log/chrony/</span>  </td><td class="markdownTableBodyNone">Journaux Chrony  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/systemd/system/</span>  </td><td class="markdownTableBodyNone">Services systemd  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/hosts</span>  </td><td class="markdownTableBodyNone">Résolution locale  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/resolv.conf</span>  </td><td class="markdownTableBodyNone">Configuration DNS  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2719"></a>
+15. Validation</h1>
+<p>Les contrôles réalisés montrent :</p>
+<ul>
+<li>Chrony installé ;</li>
+<li>service actif ;</li>
+<li>démarrage automatique activé ;</li>
+<li>synchronisation NTP opérationnelle ;</li>
+<li>serveur NTP accessible sur le port UDP 123 ;</li>
+<li>pare-feu correctement configuré ;</li>
+<li>source de temps sélectionnée ;</li>
+<li>précision inférieure à la milliseconde.</li>
+</ul>
+<p>Le serveur <b>vmmonitoring</b> assure correctement la synchronisation horaire de l'infrastructure QAI et constitue la référence temporelle interne du projet. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

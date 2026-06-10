@@ -1,0 +1,333 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: ============================================================</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__8gitlab-ci.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">============================================================ </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md0"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Pipeline CI/CD - Projet e6mqa</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+============================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Objectifs :</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+- vérifier la qualité du code Python ;</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+- contrôler la syntaxe des fichiers Python ;</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+- exécuter les tests logiciels compatibles avec GitLab CI ;</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+- détecter les fichiers sensibles ;</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+- lancer les analyses de sécurité GitLab ;</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+- générer et publier la documentation Doxygen avec GitLab Pages.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+============================================================</h1>
+<p>stages:</p><ul>
+<li>quality</li>
+<li>test</li>
+<li>security</li>
+<li>documentation</li>
+</ul>
+<p>variables: </p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Cache pip utilisé pour accélérer les installations Python.</h1>
+<p>PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+Chemins Python nécessaires pour retrouver les modules du projet pendant les tests.</h1>
+<p>PYTHONPATH: "$CI_PROJECT_DIR/Code/qai/scripts:$CI_PROJECT_DIR/Code/qai/scripts/modules:$CI_PROJECT_DIR/Code/qaimonitor/scripts"</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+Profondeur maximale utilisée par certains analyseurs de sécurité GitLab.</h1>
+<p>SEARCH_MAX_DEPTH: "20"</p>
+<p>cache: paths:</p><ul>
+<li>.cache/pip/</li>
+</ul>
+<p>include: </p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+Analyse statique de sécurité du code source.</h1>
+<ul>
+<li>template: Jobs/SAST.gitlab-ci.yml</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+Détection de secrets : mots de passe, clés privées, tokens ou certificats oubliés.</h1>
+<ul>
+<li>template: Jobs/Secret-Detection.gitlab-ci.yml</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+============================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+Qualité du code Python</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+============================================================</h1>
+<p>python_quality: stage: quality image: python:3.12-slim before_script:</p><ul>
+<li>python &ndash;version</li>
+<li>pip install &ndash;upgrade pip</li>
+<li>pip install ruff script: </li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+Vérifie les règles définies dans pyproject.toml.</h1>
+<ul>
+<li>ruff check Code/</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+Vérifie que les fichiers Python sont syntaxiquement valides.</h1>
+<ul>
+<li>python -m compileall Code/</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+============================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+Tests logiciels</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+============================================================</h1>
+<p>python_tests: stage: test image: python:3.12-slim before_script:</p><ul>
+<li>python &ndash;version</li>
+<li>pip install &ndash;upgrade pip</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+Installe les dépendances du projet si requirements.txt existe.</h1>
+<ul>
+<li>if [ -f requirements.txt ]; then pip install -r requirements.txt; fi</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+Installe les dépendances nécessaires aux tests logiciels en CI.</h1>
+<ul>
+<li>pip install pytest pytest-cov python-dotenv paho-mqtt mysql-connector-python script:</li>
+<li>mkdir -p reports</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+Les tests matériels *_materiel.py sont ignorés en CI.</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+Ils nécessitent le Raspberry Pi, les GPIO ou le capteur SGP30.</h1>
+<ul>
+<li>| if find Code -type f -name "test_*.py" ! -name "*_materiel.py" | grep -q .; then pytest Code/ \ &ndash;ignore-glob="*_materiel.py" \ &ndash;junitxml=reports/pytest.xml \ &ndash;cov=Code \ &ndash;cov-report=term \ &ndash;cov-report=xml:reports/coverage.xml else echo "Aucun test logiciel détecté." echo "Les tests matériels *_materiel.py sont ignorés dans GitLab CI." fi coverage: '/TOTAL.*\s+(\d+%)/' artifacts: when: always reports: junit: reports/pytest.xml coverage_report: coverage_format: cobertura path: reports/coverage.xml paths:<ul>
+<li>reports/ expire_in: 1 week allow_failure: true</li>
+</ul>
+</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+============================================================</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+Contrôle des fichiers sensibles</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+============================================================</h1>
+<p>check_sensitive_files: stage: security image: alpine:latest script:</p><ul>
+<li><p class="startli">| if find . -type f ( \ -name ".env" -o \ -name "*.key" -o \ -name "*.pem" -o \ -name "*.p12" -o \ -name "*.kdbx" \ ) | grep -q .; then echo "Erreur : fichier sensible détecté dans le dépôt." find . -type f ( \ -name ".env" -o \ -name "*.key" -o \ -name "*.pem" -o \ -name "*.p12" -o \ -name "*.kdbx" \ ) exit 1 fi</p>
+<p class="startli">echo "Aucun fichier sensible interdit détecté."</p>
+</li>
+</ul>
+<p>check_nodered_credentials: stage: security image: alpine:latest script:</p><ul>
+<li><p class="startli">| echo "Contrôle spécifique Node-RED..."</p>
+<p class="startli">if find . -type f -name "flows_cred.json" | grep -q .; then echo "Erreur : fichier flows_cred.json détecté." find . -type f -name "flows_cred.json" exit 1 fi</p>
+<p class="startli">if grep -RInE \ &ndash;exclude-dir=.git \ &ndash;exclude-dir=node_modules \ &ndash;include="*.json" \ '"(mqtt_password|mysql_password|password|passwd|credentials|secret|token|api_key)"[[:space:]]*:[[:space:]]*"[^"]{4,}"' \
+        .; then
+        echo "Erreur : secret réel détecté dans un fichier JSON."
+        exit 1
+      fi
+
+      echo "Aucun credential Node-RED réel détecté."
+check_secrets_in_files:
+  stage: security
+  image: alpine:latest
+  script:
+    - |
+      echo "Recherche de secrets dans les fichiers texte..."
+
+      if grep -RInE \
+        &amp;ndash;exclude-dir=.git \
+        &amp;ndash;exclude-dir=node_modules \
+        &amp;ndash;exclude="*.md" \
+        &amp;ndash;exclude=".gitlab-ci.yml" \
+        "(password|passwd|mot_de_passe|mqtt_password|mysql_password|secret|token|api_key)["'= :]+[^"' ]{4,}" \
+        .; then
+        echo "Erreur : secret potentiel détecté dans un fichier."
+        exit 1
+      fi
+
+      echo "Aucun secret évident détecté dans le contenu des fichiers."
+
+
+@section autotoc_md31 ============================================================
+@section autotoc_md32 Documentation Doxygen publiée avec GitLab Pages
+@section autotoc_md33 ============================================================
+
+pages:
+  stage: documentation
+  image: alpine:latest
+
+  before_script:
+    - apk add &amp;ndash;no-cache doxygen graphviz
+    - mkdir -p Docs/Doxygen public
+
+  script:
+    - doxygen Doxyfile
+    - find Docs/Doxygen -type f | head -50
+    - ls -la Docs/Doxygen/html
+    - cp -r Docs/Doxygen/html/* public/
+
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 week
+
+  only:
+    - main
+
+@section autotoc_md34 ============================================================
+@section autotoc_md35 Aide au déploiement manuel
+@section autotoc_md36 ============================================================
+
+deploy_manual_help:
+  stage: documentation
+  image: alpine:latest
+  script:
+    - echo "Déploiement manuel recommandé :"
+    - echo ""
+    - echo "Sur le Raspberry Pi QAI :"
+    - echo " git pull"
+    - echo " sudo systemctl restart qai.service"
+    - echo " journalctl -u qai.service -f"
+    - echo ""
+    - echo "Sur la VM de monitoring :"
+    - echo " git pull"
+    - echo " sudo systemctl restart qaimonitor-annonces.service"
+    - echo " sudo systemctl restart qaimonitor-mesures.service"
+    - echo " sudo systemctl restart qaimonitor-status.service"
+    - echo " sudo systemctl restart qaimonitor-surveillance-mesures.service" when: manual only:</p>
+</li>
+<li>main </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

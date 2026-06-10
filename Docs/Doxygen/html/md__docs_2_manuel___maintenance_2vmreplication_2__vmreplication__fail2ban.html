@@ -1,0 +1,416 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>e6mqa: Fiche installation et configuration de Fail2Ban - vmreplication</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', init_search);
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">e6mqa
+   </div>
+   <div id="projectbrief">Documentation technique du projet E6 MQA</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md__docs_2_manuel___maintenance_2vmreplication_2__vmreplication__fail2ban.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Fiche installation et configuration de Fail2Ban - vmreplication </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md1789"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1795"></a>
+1. Présentation</h1>
+<p>Fail2Ban est un mécanisme de protection permettant de détecter et bloquer automatiquement les tentatives d'intrusion sur les services exposés d'un serveur Linux.</p>
+<p>Sur <b>vmreplication</b>, il est utilisé pour protéger :</p>
+<ul>
+<li>le service SSH utilisé pour l'administration distante ;</li>
+<li>le service MariaDB utilisé pour la réplication des données.</li>
+</ul>
+<p>Fail2Ban analyse les journaux système et ajoute automatiquement des règles de blocage dans <b>nftables</b> lorsqu'un comportement suspect est détecté.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1802"></a>
+2. Objectifs de sécurité</h1>
+<p>Les objectifs du déploiement de Fail2Ban sont :</p>
+<ul>
+<li>limiter les attaques par force brute ;</li>
+<li>bloquer automatiquement les adresses IP malveillantes ;</li>
+<li>renforcer la sécurité de SSH ;</li>
+<li>renforcer la sécurité de MariaDB ;</li>
+<li>compléter la protection assurée par UFW et le durcissement des services.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1807"></a>
+3. Installation de Fail2Ban</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1808"></a>
+Mise à jour du système</h2>
+<div class="fragment"><div class="line">apt update</div>
+<div class="line">apt upgrade -y</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1809"></a>
+Installation du paquet</h2>
+<div class="fragment"><div class="line">apt install fail2ban -y</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1810"></a>
+Vérification de l'installation</h2>
+<div class="fragment"><div class="line">fail2ban-client version</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">1.1.0</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1812"></a>
+4. Activation du service</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1813"></a>
+Démarrage</h2>
+<div class="fragment"><div class="line">systemctl start fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1814"></a>
+Activation au démarrage</h2>
+<div class="fragment"><div class="line">systemctl enable fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1816"></a>
+Vérification</h2>
+<div class="fragment"><div class="line">systemctl status fail2ban</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Loaded: loaded (/usr/lib/systemd/system/fail2ban.service; enabled)</div>
+<div class="line">Active: active (running)</div>
+</div><!-- fragment --><p>Le service démarre automatiquement au démarrage de la machine.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1819"></a>
+5. Architecture de protection</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1821"></a>
+Services protégés</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Jail  </th><th class="markdownTableHeadNone">Service protégé  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">sshd  </td><td class="markdownTableBodyNone">Serveur SSH  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">mysqld-auth  </td><td class="markdownTableBodyNone">MariaDB  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1830"></a>
+Pare-feu utilisé</h2>
+<div class="fragment"><div class="line">nftables</div>
+</div><!-- fragment --><p>Fail2Ban crée dynamiquement des règles de blocage dans nftables lorsqu'une adresse IP dépasse les seuils définis.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1836"></a>
+6. Configuration globale</h1>
+<p>Fichier utilisé :</p>
+<div class="fragment"><div class="line">/etc/fail2ban/jail.local</div>
+</div><!-- fragment --><p>Configuration observée :</p>
+<div class="fragment"><div class="line">[DEFAULT]</div>
+<div class="line">bantime = 1h</div>
+<div class="line">findtime = 10m</div>
+<div class="line">maxretry = 5</div>
+<div class="line">backend = systemd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1839"></a>
+Signification des paramètres</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Paramètre  </th><th class="markdownTableHeadNone">Valeur  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">bantime  </td><td class="markdownTableBodyNone">1h  </td><td class="markdownTableBodyNone">Durée du bannissement  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">findtime  </td><td class="markdownTableBodyNone">10m  </td><td class="markdownTableBodyNone">Fenêtre d'observation  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">maxretry  </td><td class="markdownTableBodyNone">5  </td><td class="markdownTableBodyNone">Nombre d'échecs autorisés  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">backend  </td><td class="markdownTableBodyNone">systemd  </td><td class="markdownTableBodyNone">Lecture des journaux via Journald  </td></tr>
+</table>
+<p>Une adresse IP effectuant plus de cinq tentatives échouées en moins de dix minutes est bannie pendant une heure.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1855"></a>
+7. Protection SSH</h1>
+<p>Configuration :</p>
+<div class="fragment"><div class="line">[sshd]</div>
+<div class="line">enabled = true</div>
+<div class="line">port = ssh</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1859"></a>
+Service protégé</h2>
+<div class="fragment"><div class="line">SSH</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1861"></a>
+Port surveillé</h2>
+<div class="fragment"><div class="line">22/TCP</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1863"></a>
+Journaux surveillés</h2>
+<p>Le backend systemd utilise :</p>
+<div class="fragment"><div class="line">_SYSTEMD_UNIT=ssh.service</div>
+<div class="line">_COMM=sshd</div>
+</div><!-- fragment --><p>Fail2Ban détecte notamment :</p>
+<ul>
+<li>les mots de passe incorrects ;</li>
+<li>les utilisateurs inexistants ;</li>
+<li>les utilisateurs interdits par AllowUsers ;</li>
+<li>les tentatives excessives d'authentification.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1869"></a>
+8. Protection MariaDB</h1>
+<p>Configuration :</p>
+<div class="fragment"><div class="line">[mysqld-auth]</div>
+<div class="line">enabled = true</div>
+<div class="line">port = 3306</div>
+<div class="line">filter = mysqld-auth</div>
+<div class="line">logpath = /var/log/mysql/error.log</div>
+<div class="line">maxretry = 5</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1872"></a>
+Service protégé</h2>
+<div class="fragment"><div class="line">MariaDB</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1874"></a>
+Port surveillé</h2>
+<div class="fragment"><div class="line">3306/TCP</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1876"></a>
+Événements surveillés</h2>
+<p>Le filtre détecte les messages :</p>
+<div class="fragment"><div class="line">Access denied for user ...</div>
+</div><!-- fragment --><p>Une adresse IP effectuant plusieurs tentatives d'authentification invalides est automatiquement bloquée.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1882"></a>
+9. Configuration nftables</h1>
+<p>Fichier :</p>
+<div class="fragment"><div class="line">/etc/fail2ban/jail.d/defaults-debian.conf</div>
+</div><!-- fragment --><p>Configuration observée :</p>
+<div class="fragment"><div class="line">[DEFAULT]</div>
+<div class="line">banaction = nftables</div>
+<div class="line">banaction_allports = nftables[type=allports]</div>
+</div><!-- fragment --><p>Fail2Ban utilise directement nftables pour appliquer les blocages.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1894"></a>
+10. Vérification du fonctionnement</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1897"></a>
+État général</h2>
+<div class="fragment"><div class="line">fail2ban-client status</div>
+</div><!-- fragment --><p>Résultat observé :</p>
+<div class="fragment"><div class="line">Status</div>
+<div class="line">|- Number of jail: 2</div>
+<div class="line">`- Jail list: mysqld-auth, sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1901"></a>
+État de la protection SSH</h2>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1903"></a>
+État de la protection MariaDB</h2>
+<div class="fragment"><div class="line">fail2ban-client status mysqld-auth</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1907"></a>
+11. Consultation des journaux</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1908"></a>
+Journal Fail2Ban</h2>
+<div class="fragment"><div class="line">journalctl -u fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1910"></a>
+Journal SSH</h2>
+<div class="fragment"><div class="line">journalctl -u ssh</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1912"></a>
+Journal MariaDB</h2>
+<div class="fragment"><div class="line">tail -f /var/log/mysql/error.log</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1915"></a>
+12. Administration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1916"></a>
+Redémarrer le service</h2>
+<div class="fragment"><div class="line">systemctl restart fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1917"></a>
+Recharger la configuration</h2>
+<div class="fragment"><div class="line">fail2ban-client reload</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1918"></a>
+Vérifier l'activation au démarrage</h2>
+<div class="fragment"><div class="line">systemctl is-enabled fail2ban</div>
+</div><!-- fragment --><p>Résultat attendu :</p>
+<div class="fragment"><div class="line">enabled</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1921"></a>
+13. Gestion des bannissements</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1923"></a>
+Afficher les IP bannies SSH</h2>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1924"></a>
+Afficher les IP bannies MariaDB</h2>
+<div class="fragment"><div class="line">fail2ban-client status mysqld-auth</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1926"></a>
+Bannir manuellement une adresse</h2>
+<div class="fragment"><div class="line">fail2ban-client set sshd banip 192.168.1.10</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1928"></a>
+Débannir une adresse</h2>
+<div class="fragment"><div class="line">fail2ban-client set sshd unbanip 192.168.1.10</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1931"></a>
+14. Vérification des règles nftables</h1>
+<p>Afficher la table Fail2Ban :</p>
+<div class="fragment"><div class="line">nft list table inet f2b-table</div>
+</div><!-- fragment --><p>Afficher toutes les tables :</p>
+<div class="fragment"><div class="line">nft list tables</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1933"></a>
+15. Procédure de contrôle</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1934"></a>
+Vérifier le service</h2>
+<div class="fragment"><div class="line">systemctl status fail2ban</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1935"></a>
+Vérifier la version</h2>
+<div class="fragment"><div class="line">fail2ban-client version</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1937"></a>
+Vérifier les jails</h2>
+<div class="fragment"><div class="line">fail2ban-client status</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1939"></a>
+Vérifier SSH</h2>
+<div class="fragment"><div class="line">fail2ban-client status sshd</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1941"></a>
+Vérifier MariaDB</h2>
+<div class="fragment"><div class="line">fail2ban-client status mysqld-auth</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1942"></a>
+Vérifier la configuration</h2>
+<div class="fragment"><div class="line">cat /etc/fail2ban/jail.local</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1944"></a>
+Vérifier les règles nftables</h2>
+<div class="fragment"><div class="line">nft list table inet f2b-table</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1946"></a>
+Vérifier les journaux</h2>
+<div class="fragment"><div class="line">journalctl -u fail2ban -n 100</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1954"></a>
+16. Fichiers importants</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/fail2ban/jail.local</span>  </td><td class="markdownTableBodyNone">Configuration principale  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/fail2ban/jail.d/defaults-debian.conf</span>  </td><td class="markdownTableBodyNone">Configuration nftables  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/etc/fail2ban/filter.d/sshd.conf</span>  </td><td class="markdownTableBodyNone">Filtre SSH  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/etc/fail2ban/filter.d/mysqld-auth.conf</span>  </td><td class="markdownTableBodyNone">Filtre MariaDB  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/var/log/mysql/error.log</span>  </td><td class="markdownTableBodyNone">Journal MariaDB  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/var/lib/fail2ban/fail2ban.sqlite3</span>  </td><td class="markdownTableBodyNone">Base de données interne Fail2Ban  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1988"></a>
+17. Synthèse de sécurité</h1>
+<p>La configuration actuelle permet :</p>
+<ul>
+<li>de protéger SSH contre les attaques par force brute ;</li>
+<li>de protéger MariaDB contre les tentatives d'authentification répétées ;</li>
+<li>de bloquer automatiquement les adresses IP malveillantes ;</li>
+<li>d'utiliser nftables pour appliquer les blocages ;</li>
+<li>de conserver un historique des événements de sécurité ;</li>
+<li>de compléter les protections déjà assurées par UFW et le durcissement système.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1997"></a>
+Conclusion</h1>
+<p>Fail2Ban constitue une couche de sécurité supplémentaire sur <b>vmreplication</b>. La solution surveille les journaux de SSH et MariaDB, détecte les comportements suspects et applique automatiquement des règles de blocage via nftables.</p>
+<p>Cette protection réduit considérablement les risques liés aux attaques automatisées tout en nécessitant peu de ressources système. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
